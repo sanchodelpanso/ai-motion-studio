@@ -1,0 +1,12 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {"$files":"parts/*/part.json","order":["bandsim"]},
+ "sequences": {"$files":"takes/*/take.json","order":["the-band@sim"]},
+ "look": {"library":"sim-sheet","version":"v1","dim":"3d"},
+ "play": {},
+ "stills": {
+  "$files": "stills/*.json",
+  "order": ["s01-the-band-sim-look-still","s08-one-slice-sim-look-still","s16-cross-attention-sim-look-still","s02-nobody-can-tell-sim-look-still","s03-the-promise-sim-look-still","s04-our-song-sim-look-still","s05-a-song-is-a-wave-sim-look-still","s06-too-far-back-sim-look-still","s07-the-codec-sim-look-still","s09-leftovers-sim-look-still","s10-how-it-learns-sim-look-still","s11-a-book-of-sound-sim-look-still","s12-like-chatgpt-sim-look-still","s13-pick-and-repeat-sim-look-still","s14-close-enough-sim-look-still","s15-words-to-numbers-sim-look-still","s17-the-voice-sim-look-still","s18-never-heard-sim-look-still","s19-all-the-music-sim-look-still","s20-the-labels-sim-look-still","s21-back-to-sound-sim-look-still","s22-the-other-way-sim-look-still","s23-the-mark-sim-look-still","s24-the-check-sim-look-still","s25-the-close-sim-look-still"]
+ }
+}

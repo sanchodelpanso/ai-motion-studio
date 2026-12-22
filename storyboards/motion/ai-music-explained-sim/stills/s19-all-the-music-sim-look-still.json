@@ -1,0 +1,20 @@
+{
+ "$name": "s19-all-the-music-sim-look-still",
+ "scene": "all-the-music",
+ "title": "S19 all-the-music (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "all-the-music",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s19","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766649445,
+ "oneoffs": [
+  {"type":"still-s19","about":"S19 in the Sim look: a sea of songs pours into Suno's model; beside it, the real line from Suno's August 2024 answer in court, marked.","size":[1600,900]}
+ ]
+}

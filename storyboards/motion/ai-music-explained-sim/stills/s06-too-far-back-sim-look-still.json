@@ -1,0 +1,20 @@
+{
+ "$name": "s06-too-far-back-sim-look-still",
+ "scene": "too-far-back",
+ "title": "S06 too-far-back (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "too-far-back",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s06","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766680445,
+ "oneoffs": [
+  {"type":"still-s06","about":"S06 in the Sim look: the song as a long ribbon of dots, chorus 1 marked far left; at the right end a cursor writes one number at a time; a red arc reaches back 2,646,000 numbers to the chorus and snaps.","size":[1600,900]}
+ ]
+}

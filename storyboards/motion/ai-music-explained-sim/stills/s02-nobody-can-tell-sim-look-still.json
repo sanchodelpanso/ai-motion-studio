@@ -1,0 +1,20 @@
+{
+ "$name": "s02-nobody-can-tell-sim-look-still",
+ "scene": "nobody-can-tell",
+ "title": "S02 nobody-can-tell (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "nobody-can-tell",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s02","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766648994,
+ "oneoffs": [
+  {"type":"still-s02","about":"S02 in the Sim look: two speaker tiles, A and B, play into a field of 9,000 listeners; 97 of every 100 have turned to a grey \"?\", a few stay lit.","size":[1600,900]}
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "$name": "s24-the-check-sim-look-still",
+ "scene": "the-check",
+ "title": "S24 the-check (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "the-check",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s24","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766649553,
+ "oneoffs": [
+  {"type":"still-s24","about":"S24 in the Sim look: a scan passes over a floor of songs; behind it the AI-made ones have turned red and pour out like the reference's rejects; Suno's and Udio's tracks carry the comb; the check is right more than 99 times in 100.","size":[1600,900]}
+ ]
+}

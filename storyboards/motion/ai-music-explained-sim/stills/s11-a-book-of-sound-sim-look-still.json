@@ -1,0 +1,20 @@
+{
+ "$name": "s11-a-book-of-sound-sim-look-still",
+ "scene": "a-book-of-sound",
+ "title": "S11 a-book-of-sound (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "a-book-of-sound",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s11","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766649230,
+ "oneoffs": [
+  {"type":"still-s11","about":"S11 in the Sim look: the rows of chips fold into an open book, lines of tokens like lines of text; 32,000 numbers a second became 200 tokens a second, and the whole song is 36,000 tokens.","size":[1600,900]}
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "$name": "s21-back-to-sound-sim-look-still",
+ "scene": "back-to-sound",
+ "title": "S21 back-to-sound (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "back-to-sound",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s21","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766093452,
+ "oneoffs": [
+  {"type":"still-s21","about":"S21 in the Sim look: the rows of tokens feed S10's DECODER, which stretches them back into a wave in stages, each longer and finer, from 50 slices a second to 32,000 numbers a second, out to a speaker.","size":[1600,900]}
+ ]
+}

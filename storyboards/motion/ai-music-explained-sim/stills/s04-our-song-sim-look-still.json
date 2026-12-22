@@ -1,0 +1,20 @@
+{
+ "$name": "s04-our-song-sim-look-still",
+ "scene": "our-song",
+ "title": "S04 our-song (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "our-song",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s04","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766092922,
+ "oneoffs": [
+  {"type":"still-s04","about":"S04 in the Sim look: the prompt box with its nine words numbered 1-9; paper planes fly from it to the music model's tile, and three minutes of waveform come out.","size":[1600,900]}
+ ]
+}

@@ -1,0 +1,27 @@
+{
+ "$name": "pick-and-repeat@pencil",
+ "scene": "pick-and-repeat",
+ "length": 16.32,
+ "transition": {"kind":"dissolve","length":0.6},
+ "instances": [
+  {"params":{"orbit":[-14.4,57.2,-42.7,45,35.26,2400,24,860]},"id":"camera","type":"camera","about":"Isometric, orthographic: close on the row's end and tray 1; out as the four trays arrive; out again to the 50 columns and the 3:00 card.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"gs","type":"guesses","about":"The row of token chips (columns of four, table 1 on top), four trays of 2,048 entries with the odds as pillars, the picks, the staircase, the counter, the 1-second line and the 3:00 card.","means":"the model writing music one guess at a time","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,0.421],"ids":["gs"],"why":"the odds rise on tray 1, 2,048 entries"},
+  {"at":[0.421,2.684],"ids":["gs"],"why":"the pick: entry washed sage, its chip arcs into level 1 of column 10"},
+  {"at":[2.684,5.287],"ids":["gs"],"why":"asks again: new odds"},
+  {"at":[5.287,7.31],"ids":["gs"],"why":"MusicGen fills all four tables: trays 2, 3, 4 arrive"},
+  {"at":[7.31,8.231],"ids":["gs"],"why":"four chips at once, one in each level, on a diagonal"},
+  {"at":[8.231,10.073],"ids":["gs"],"why":"each a step behind the one above: the next guess one column on, the step-line round the staircase"},
+  {"at":[10.073,12.557],"ids":["gs"],"why":"a second of music: the guesses run to 50, the floor line under them"},
+  {"at":[12.557,16.32],"ids":["gs"],"why":"the whole song: 1 s × 180 = 3:00; the counter to 9,000"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1797691538625,
+  "notes": "S13 staged by hand from plan docs/ai-music-explained/plans/13-pick-and-repeat.md v2 (scripts/ai-music/takes/13-pick-and-repeat.mjs)."
+ },
+ "dim": "3d"
+}

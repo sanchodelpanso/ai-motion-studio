@@ -1,0 +1,8 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {"$files":"parts/*/part.json","order":["guesses"]},
+ "sequences": {"$files":"takes/*/take.json","order":["pick-and-repeat@pencil"]},
+ "look": {"library":"pencil","version":"v1","dim":"3d","system":{"id":"pencil","theme":"ai"}},
+ "play": {"pick-and-repeat":"pick-and-repeat@pencil"}
+}

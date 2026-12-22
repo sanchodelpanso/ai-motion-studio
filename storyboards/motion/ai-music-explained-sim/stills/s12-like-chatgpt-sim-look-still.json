@@ -1,0 +1,20 @@
+{
+ "$name": "s12-like-chatgpt-sim-look-still",
+ "scene": "like-chatgpt",
+ "title": "S12 like-chatgpt (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "like-chatgpt",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s12","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766649263,
+ "oneoffs": [
+  {"type":"still-s12","about":"S12 in the Sim look: above, ChatGPT writing a sentence one word at a time, the next word an empty slot; below, the same trick on music: the TRANSFORMER reads the row of chips and gives odds for all 2,048 entries over the empty slot, a few tall.","size":[1600,900]}
+ ]
+}

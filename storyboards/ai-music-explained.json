@@ -1,0 +1,2192 @@
+{
+  "version": 1,
+  "id": "ai-music-explained",
+  "title": "AI Music Explained in 7 Minutes",
+  "kicker": "Nine words in, three minutes out: how a machine writes a song, and the fingerprint it leaves",
+  "lede": "A band that swore it was real turns out to be made by Suno, and 97 out of 100 listeners cannot tell. We follow one song of our own from nine typed words: why a song is too many numbers to write one by one, how a codec turns sound into tokens, how a transformer picks the next one 9,000 times while the prompt steers it, where the training music came from, and the mark the decoder leaves that no ear can hear but a simple check finds.",
+  "source": "docs/ai-music-explained/script-v1.md (beats approved 2026-12-18; look pencil + iso and song Stable Audio take 3, 2026-12-19). A remake of a Kind of Burgundy hit, improved (memory remake-strategy).",
+  "duration": 417.412,
+  "legend": [],
+  "categories": {
+    "hook": {
+      "label": "The band",
+      "color": "#559C6C"
+    },
+    "song": {
+      "label": "One song",
+      "color": "#6F7780"
+    },
+    "wall": {
+      "label": "The wall",
+      "color": "#5E6B7A"
+    },
+    "tokens": {
+      "label": "Sound becomes tokens",
+      "color": "#559C6C"
+    },
+    "predict": {
+      "label": "The next token",
+      "color": "#3A3F47"
+    },
+    "prompt": {
+      "label": "How the prompt steers it",
+      "color": "#6F7780"
+    },
+    "learned": {
+      "label": "Where it learned",
+      "color": "#5E6B7A"
+    },
+    "back": {
+      "label": "Back to sound",
+      "color": "#559C6C"
+    },
+    "mark": {
+      "label": "The fingerprint",
+      "color": "#3A3F47"
+    }
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "name": "The band",
+      "title": "The band"
+    },
+    {
+      "id": "song",
+      "name": "One song",
+      "title": "One song"
+    },
+    {
+      "id": "wall",
+      "name": "The wall",
+      "title": "The wall"
+    },
+    {
+      "id": "tokens",
+      "name": "Sound becomes tokens",
+      "title": "Sound becomes tokens"
+    },
+    {
+      "id": "predict",
+      "name": "The next token",
+      "title": "The next token"
+    },
+    {
+      "id": "prompt",
+      "name": "How the prompt steers it",
+      "title": "How the prompt steers it"
+    },
+    {
+      "id": "learned",
+      "name": "Where it learned",
+      "title": "Where it learned"
+    },
+    {
+      "id": "back",
+      "name": "Back to sound",
+      "title": "Back to sound"
+    },
+    {
+      "id": "mark",
+      "name": "The fingerprint",
+      "title": "The fingerprint"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "the-band",
+      "title": "The band that swore it was real",
+      "short": "The band",
+      "start": 0,
+      "end": 15.149,
+      "category": "hook",
+      "chapter": "hook",
+      "hero": true,
+      "camera": {
+        "shot": "A real web page, read front-on",
+        "angle": "Front-on (flat)",
+        "move": "Pans and zooms only",
+        "transition": "Opens the video"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "In June 2025, a band called The Velvet Sundown climbs to almost a million monthly listeners on Spotify, while its bio swears it never uses AI."
+        },
+        {
+          "id": "p0102",
+          "say": "Then it admits that every one of its songs comes from an app called Suno."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"listeners\": The band's real Spotify artist page. The monthly-listener count ticks up toward 1,000,000.",
+        "5.2s On \"swears\": Their real bio line appears beside it: \"Yes, We Are A Real Band & We Never Use AI #NeverAI\".",
+        "10.6s On \"Suno\": A line strikes through the bio, and the Suno logo arrives beside the page."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"listeners\": The band's real Spotify artist page. The monthly-listener count ticks up toward 1,000,000.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          5.186,
+          "On \"swears\": Their real bio line appears beside it: \"Yes, We Are A Real Band & We Never Use AI #NeverAI\".",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          10.552,
+          "On \"Suno\": A line strikes through the bio, and the Suno logo arrives beside the page.",
+          {
+            "part": "p0102"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "The Velvet Sundown",
+        "the listener count",
+        "Yes, We Are A Real Band & We Never Use AI #NeverAI",
+        "the Suno logo"
+      ],
+      "composition": "",
+      "purpose": "A true story with a twist in the first ten seconds: an AI band nobody caught.",
+      "assumes": [],
+      "establishes": [
+        "The Velvet Sundown page",
+        "Suno"
+      ],
+      "link": "And almost nobody can hear it.",
+      "keep": [
+        "The band page returns in the close with an AI-generated tag"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0101\",\"say\":\"In June 2025, a band called The Velvet Sundown climbs to almost a million monthly listeners on Spotify, while its bio swears it never uses AI.\"},{\"id\":\"p0102\",\"say\":\"Then it admits that every one of its songs comes from an app called Suno.\"}]",
+        "duration": 15.149,
+        "parts": [
+          {
+            "id": "p0101",
+            "start": 0,
+            "end": 10.372
+          },
+          {
+            "id": "p0102",
+            "start": 10.552,
+            "end": 14.799
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "nobody-can-tell",
+      "title": "97 out of 100",
+      "short": "97 of 100",
+      "start": 15.149,
+      "end": 24.718,
+      "category": "hook",
+      "chapter": "hook",
+      "camera": {
+        "shot": "A crowd of 9,000 figures seen from above, so the 97 out of 100 who turn to \"?\" read as an area",
+        "angle": "Isometric (yaw 45, pitch 35.26)",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve from the band page"
+      },
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "And almost nobody can hear it, because in a blind test with 9,000 listeners, 97 out of 100 can't tell which songs are made by AI."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"9,000\": A crowd of 9,000 small figures, standing still.",
+        "4.6s On \"97\": 97 of every 100 figures turn to a \"?\". Three stay lit."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"9,000\": A crowd of 9,000 small figures, standing still.",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          4.61,
+          "On \"97\": 97 of every 100 figures turn to a \"?\". Three stay lit.",
+          {
+            "part": "p0201"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "9,000",
+        "97%"
+      ],
+      "composition": "",
+      "purpose": "Why it matters: the ear cannot catch it.",
+      "assumes": [],
+      "establishes": [
+        "The crowd, 97% \"?\""
+      ],
+      "link": "So how does a machine write a song?",
+      "keep": [
+        "The crowd returns in the close"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0201\",\"say\":\"And almost nobody can hear it, because in a blind test with 9,000 listeners, 97 out of 100 can't tell which songs are made by AI.\"}]",
+        "duration": 9.569,
+        "parts": [
+          {
+            "id": "p0201",
+            "start": 0,
+            "end": 9.219
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-promise",
+      "title": "Guesses and a fingerprint",
+      "short": "The promise",
+      "start": 24.718,
+      "end": 36.831,
+      "category": "hook",
+      "chapter": "hook",
+      "camera": {
+        "shot": "A row of chips with a wave pouring out of its end, read left to right",
+        "angle": "Front-on (flat)",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve from the crowd"
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "So how does a machine write a song in thirty seconds? It guesses, thousands of times in a row, and every song it makes carries a fingerprint that no listener can hear. Here's how both of those work."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"guesses\": A row of small chips is laid down fast, one at a time, and a sound wave pours out of the end of the row.",
+        "5.9s On \"fingerprint\": For one moment a faint comb of evenly spaced spikes glints along the wave, then hides."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"guesses\": A row of small chips is laid down fast, one at a time, and a sound wave pours out of the end of the row.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          5.882,
+          "On \"fingerprint\": For one moment a faint comb of evenly spaced spikes glints along the wave, then hides.",
+          {
+            "part": "p0301"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "The promise before 0:45: the guesses and the fingerprint, both paid off later.",
+      "assumes": [],
+      "establishes": [
+        "The row of chips",
+        "The comb glint"
+      ],
+      "link": "Let's follow one song.",
+      "keep": [
+        "The row pouring out its wave, with the comb, is the last picture of the video"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0301\",\"say\":\"So how does a machine write a song in thirty seconds? It guesses, thousands of times in a row, and every song it makes carries a fingerprint that no listener can hear. Here's how both of those work.\"}]",
+        "duration": 12.113,
+        "parts": [
+          {
+            "id": "p0301",
+            "start": 0,
+            "end": 11.763
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "our-song",
+      "title": "Nine words in, three minutes out",
+      "short": "Our song",
+      "start": 36.831,
+      "end": 56.485,
+      "category": "song",
+      "chapter": "song",
+      "hero": true,
+      "camera": {
+        "shot": "The prompt box and the waveform",
+        "angle": "Front-on (flat)",
+        "move": "Pans and zooms only",
+        "transition": "Continues from the row"
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "Let's follow one song all the way through. We type nine words: an eighties synthpop sea shanty about losing the Wi-Fi."
+        },
+        {
+          "id": "p0402",
+          "say": "Seconds later, this is what comes out."
+        },
+        {
+          "id": "p0403",
+          "pause": "our shanty plays, with no words over it",
+          "seconds": 8
+        }
+      ],
+      "visuals": [
+        "0.0s On \"nine\": The prompt is typed into a box. Small numbers 1–9 mark the words.",
+        "9.3s On \"comes\": The waveform starts to draw out of the box.",
+        "11.7s The song plays for 8 seconds, with no words over it. Its three-minute waveform scrolls by."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"nine\": The prompt is typed into a box. Small numbers 1–9 mark the words.",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          9.32,
+          "On \"comes\": The waveform starts to draw out of the box.",
+          {
+            "part": "p0402"
+          }
+        ],
+        [
+          11.654,
+          "The song plays for 8 seconds, with no words over it. Its three-minute waveform scrolls by.",
+          {
+            "part": "p0403"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "an eighties synthpop sea shanty about losing the Wi-Fi",
+        "3:00"
+      ],
+      "composition": "",
+      "purpose": "The running example: our own song, heard once, so every later scene is about something the viewer has heard.",
+      "assumes": [],
+      "establishes": [
+        "The nine-word prompt",
+        "Our shanty's waveform"
+      ],
+      "link": "To a computer, this song is a wave.",
+      "keep": [
+        "The prompt (S15) and the waveform (S05, S22) are this same object"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0401\",\"say\":\"Let's follow one song all the way through. We type nine words: an eighties synthpop sea shanty about losing the Wi-Fi.\"},{\"id\":\"p0402\",\"say\":\"Seconds later, this is what comes out.\"},{\"id\":\"p0403\",\"pause\":\"our shanty plays, with no words over it\",\"seconds\":8}]",
+        "duration": 19.654,
+        "parts": [
+          {
+            "id": "p0401",
+            "start": 0,
+            "end": 9.14
+          },
+          {
+            "id": "p0402",
+            "start": 9.32,
+            "end": 11.654
+          },
+          {
+            "id": "p0403",
+            "start": 11.654,
+            "end": 19.654
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "a-song-is-a-wave",
+      "title": "Almost eight million numbers",
+      "short": "A wave",
+      "start": 56.485,
+      "end": 74.649,
+      "category": "wall",
+      "chapter": "wall",
+      "camera": {
+        "shot": "A wave and its dots, as a line",
+        "angle": "Front-on (flat)",
+        "move": "Pans and zooms only",
+        "transition": "Continues from the waveform"
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "To a computer, this song isn't notes or words. It's a wave, the shape of the air pushing on your ear, and the computer measures that shape 44,100 times every second."
+        },
+        {
+          "id": "p0502",
+          "say": "Each measurement is a single number, so our three-minute shanty is almost eight million numbers in a row."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"wave\": A zoom into our song's waveform until the single measurements show as dots on thin stems.",
+        "5.9s On \"44,100\": A readout appears beside the dots: 44,100 / s.",
+        "12.0s On \"eight\": A pull-out: the dots run together into one long ribbon. A counter rolls to 7,938,000."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"wave\": A zoom into our song's waveform until the single measurements show as dots on thin stems.",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          5.899,
+          "On \"44,100\": A readout appears beside the dots: 44,100 / s.",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          11.978,
+          "On \"eight\": A pull-out: the dots run together into one long ribbon. A counter rolls to 7,938,000.",
+          {
+            "part": "p0502"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "44,100 / s",
+        "7,938,000"
+      ],
+      "composition": "",
+      "purpose": "The size of the problem, in our own song.",
+      "assumes": [
+        "Our shanty's waveform"
+      ],
+      "establishes": [
+        "The ribbon of numbers"
+      ],
+      "link": "Now try writing that one number at a time.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0501\",\"say\":\"To a computer, this song isn't notes or words. It's a wave, the shape of the air pushing on your ear, and the computer measures that shape 44,100 times every second.\"},{\"id\":\"p0502\",\"say\":\"Each measurement is a single number, so our three-minute shanty is almost eight million numbers in a row.\"}]",
+        "duration": 18.164,
+        "parts": [
+          {
+            "id": "p0501",
+            "start": 0,
+            "end": 11.798
+          },
+          {
+            "id": "p0502",
+            "start": 11.978,
+            "end": 17.814
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "too-far-back",
+      "title": "A minute is 2.6 million numbers",
+      "short": "Too far back",
+      "start": 74.649,
+      "end": 93.106,
+      "category": "wall",
+      "chapter": "wall",
+      "camera": {
+        "shot": "The ribbon and the arc over it",
+        "angle": "Front-on (flat)",
+        "move": "Pans and zooms only",
+        "transition": "Continues from the ribbon"
+      },
+      "narration": [
+        {
+          "id": "p0601",
+          "say": "Now try writing that one number at a time. Every number has to fit the one before it, and the chorus has to come back a minute later, more than two and a half million numbers back."
+        },
+        {
+          "id": "p0602",
+          "say": "No model keeps a tune across a gap that long, so before a machine can write music, the music has to get much shorter."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"one\": A cursor at the end of the ribbon adds dots one by one.",
+        "5.3s On \"chorus\": An arc springs from the cursor back to the first chorus, far to the left. It reads 2,646,000.",
+        "10.9s On \"gap\": The arc frays and snaps.",
+        "14.5s On \"shorter\": The ribbon is gripped at both ends, ready to be squeezed."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"one\": A cursor at the end of the ribbon adds dots one by one.",
+          {
+            "part": "p0601"
+          }
+        ],
+        [
+          5.341,
+          "On \"chorus\": An arc springs from the cursor back to the first chorus, far to the left. It reads 2,646,000.",
+          {
+            "part": "p0601"
+          }
+        ],
+        [
+          10.863,
+          "On \"gap\": The arc frays and snaps.",
+          {
+            "part": "p0602"
+          }
+        ],
+        [
+          14.485,
+          "On \"shorter\": The ribbon is gripped at both ends, ready to be squeezed.",
+          {
+            "part": "p0602"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "2,646,000"
+      ],
+      "composition": "",
+      "purpose": "The wall: a tune cannot be kept across millions of numbers, so music must get shorter first.",
+      "assumes": [
+        "The ribbon"
+      ],
+      "establishes": [
+        "The snapped arc"
+      ],
+      "link": "That job belongs to a codec.",
+      "keep": [
+        "The snapped arc returns in S14"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0601\",\"say\":\"Now try writing that one number at a time. Every number has to fit the one before it, and the chorus has to come back a minute later, more than two and a half million numbers back.\"},{\"id\":\"p0602\",\"say\":\"No model keeps a tune across a gap that long, so before a machine can write music, the music has to get much shorter.\"}]",
+        "duration": 18.457,
+        "parts": [
+          {
+            "id": "p0601",
+            "start": 0,
+            "end": 10.683
+          },
+          {
+            "id": "p0602",
+            "start": 10.863,
+            "end": 18.107
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-codec",
+      "title": "An MP3 that taught itself",
+      "short": "The codec",
+      "start": 93.106,
+      "end": 121.358,
+      "category": "tokens",
+      "chapter": "tokens",
+      "camera": {
+        "shot": "The codec box, the three model cards, the wave cut into 50 slices",
+        "angle": "Front-on (flat)",
+        "move": "Pans and zooms only",
+        "transition": "Continues from the gripped ribbon"
+      },
+      "narration": [
+        {
+          "id": "p0701",
+          "say": "That job belongs to a second model called a codec, which works like an MP3 that taught itself how to compress."
+        },
+        {
+          "id": "p0702",
+          "say": "Suno keeps its exact model secret, but the idea goes back to OpenAI's Jukebox in 2020, then Google's MusicLM and Meta's MusicGen in 2023, and MusicGen's insides are public, so let's open it."
+        },
+        {
+          "id": "p0703",
+          "say": "It listens at 32,000 numbers a second and cuts every second into 50 thin slices."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"codec\": A box labelled codec. The ribbon runs into it.",
+        "7.0s On \"Jukebox\": Three cards arrive in a row: OpenAI Jukebox 2020, Google MusicLM 2023, Meta MusicGen 2023, each with its logo.",
+        "14.1s On \"open\": The MusicGen card opens, and its inside becomes the stage for the next scenes.",
+        "21.3s On \"32,000\": The readout changes to 32,000 / s as the wave enters.",
+        "24.6s On \"50\": One second of the wave is cut by 50 thin lines into slices."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"codec\": A box labelled codec. The ribbon runs into it.",
+          {
+            "part": "p0701"
+          }
+        ],
+        [
+          7.044,
+          "On \"Jukebox\": Three cards arrive in a row: OpenAI Jukebox 2020, Google MusicLM 2023, Meta MusicGen 2023, each with its logo.",
+          {
+            "part": "p0702"
+          }
+        ],
+        [
+          14.07,
+          "On \"open\": The MusicGen card opens, and its inside becomes the stage for the next scenes.",
+          {
+            "part": "p0702"
+          }
+        ],
+        [
+          21.276,
+          "On \"32,000\": The readout changes to 32,000 / s as the wave enters.",
+          {
+            "part": "p0703"
+          }
+        ],
+        [
+          24.589,
+          "On \"50\": One second of the wave is cut by 50 thin lines into slices.",
+          {
+            "part": "p0703"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "codec",
+        "OpenAI Jukebox 2020",
+        "Google MusicLM 2023",
+        "Meta MusicGen 2023",
+        "32,000 / s",
+        "50"
+      ],
+      "composition": "",
+      "purpose": "Names the codec and why we open MusicGen: Suno is secret, MusicGen is public.",
+      "assumes": [],
+      "establishes": [
+        "The codec",
+        "MusicGen as the model we open",
+        "50 slices a second"
+      ],
+      "link": "Take one slice.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0701\",\"say\":\"That job belongs to a second model called a codec, which works like an MP3 that taught itself how to compress.\"},{\"id\":\"p0702\",\"say\":\"Suno keeps its exact model secret, but the idea goes back to OpenAI's Jukebox in 2020, then Google's MusicLM and Meta's MusicGen in 2023, and MusicGen's insides are public, so let's open it.\"},{\"id\":\"p0703\",\"say\":\"It listens at 32,000 numbers a second and cuts every second into 50 thin slices.\"}]",
+        "duration": 28.252,
+        "parts": [
+          {
+            "id": "p0701",
+            "start": 0,
+            "end": 6.864
+          },
+          {
+            "id": "p0702",
+            "start": 7.044,
+            "end": 21.096
+          },
+          {
+            "id": "p0703",
+            "start": 21.276,
+            "end": 27.902
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "one-slice",
+      "title": "640 numbers, one token",
+      "short": "One slice",
+      "start": 121.358,
+      "end": 135.837,
+      "category": "tokens",
+      "chapter": "tokens",
+      "camera": {
+        "shot": "The 640 dots as a line; then the table of 2,048 tiles as a 64 × 32 tray on the floor, the search sweeping across it",
+        "angle": "Front-on (flat), then isometric at \"2,048\"",
+        "move": "Pans and zooms only",
+        "transition": "Continues; dissolves to iso at \"2,048\""
+      },
+      "narration": [
+        {
+          "id": "p0801",
+          "say": "Take one slice, 640 numbers long. The codec squeezes it into a short description, then finds the closest match in a table of 2,048 little sound shapes, and keeps only that entry's number."
+        },
+        {
+          "id": "p0802",
+          "say": "That number is a token."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"640\": One slice lifts out, and its 640 dots spread across the frame.",
+        "4.1s On \"squeezes\": The dots press down into a short bar of a few values.",
+        "8.2s On \"2,048\": A tray of 2,048 tiles. A search sweeps it, and one tile lights.",
+        "12.5s On \"token\": A single chip drops out, carrying that tile's number (1,409)."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"640\": One slice lifts out, and its 640 dots spread across the frame.",
+          {
+            "part": "p0801"
+          }
+        ],
+        [
+          4.107,
+          "On \"squeezes\": The dots press down into a short bar of a few values.",
+          {
+            "part": "p0801"
+          }
+        ],
+        [
+          8.213,
+          "On \"2,048\": A tray of 2,048 tiles. A search sweeps it, and one tile lights.",
+          {
+            "part": "p0801"
+          }
+        ],
+        [
+          12.5,
+          "On \"token\": A single chip drops out, carrying that tile's number (1,409).",
+          {
+            "part": "p0802"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "640",
+        "2,048",
+        "1,409"
+      ],
+      "composition": "",
+      "purpose": "What a token is: one entry number from a table of sound shapes.",
+      "assumes": [],
+      "establishes": [
+        "The tray of 2,048 tiles",
+        "The chip"
+      ],
+      "link": "One token misses the detail.",
+      "keep": [
+        "The same tray returns in S13 with the odds as pillars"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0801\",\"say\":\"Take one slice, 640 numbers long. The codec squeezes it into a short description, then finds the closest match in a table of 2,048 little sound shapes, and keeps only that entry's number.\"},{\"id\":\"p0802\",\"say\":\"That number is a token.\"}]",
+        "duration": 14.479,
+        "parts": [
+          {
+            "id": "p0801",
+            "start": 0,
+            "end": 12.32
+          },
+          {
+            "id": "p0802",
+            "start": 12.5,
+            "end": 14.129
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "leftovers",
+      "title": "Four tokens, each fixing the last",
+      "short": "Leftovers",
+      "start": 135.837,
+      "end": 152.305,
+      "category": "tokens",
+      "chapter": "tokens",
+      "camera": {
+        "shot": "Four trays one behind another; the four chips stack into a column visibly four high",
+        "angle": "Isometric (yaw 45, pitch 35.26)",
+        "move": "Pans and zooms only",
+        "transition": "Continues in iso"
+      },
+      "narration": [
+        {
+          "id": "p0901",
+          "say": "One token gets the rough shape but misses the detail, so the codec measures what's left over and looks that up in a second table, then a third, then a fourth."
+        },
+        {
+          "id": "p0902",
+          "say": "That makes four tokens per slice, and each one fixes the mistake of the one before it."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"left\": The slice and the token's rough shape are laid over each other. The gap between them glows.",
+        "5.4s On \"second\": The glowing leftover goes to a second tray, which gives a second chip. Then a third and a fourth follow, each leftover smaller.",
+        "10.9s On \"four\": The four chips stack into one column, read top to bottom 1–4 like a table's rows, the biggest correction on top (so S13's \"each a step behind the one above\" holds)."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"left\": The slice and the token's rough shape are laid over each other. The gap between them glows.",
+          {
+            "part": "p0901"
+          }
+        ],
+        [
+          5.362,
+          "On \"second\": The glowing leftover goes to a second tray, which gives a second chip. Then a third and a fourth follow, each leftover smaller.",
+          {
+            "part": "p0901"
+          }
+        ],
+        [
+          10.905,
+          "On \"four\": The four chips stack into one column, read top to bottom 1–4 like a table's rows, the biggest correction on top (so S13's \"each a step behind the one above\" holds).",
+          {
+            "part": "p0902"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "composition": "",
+      "purpose": "Why a slice is four tokens, not one.",
+      "assumes": [
+        "The tray",
+        "The chip"
+      ],
+      "establishes": [
+        "The four-chip column"
+      ],
+      "link": "Nobody writes those tables by hand.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0901\",\"say\":\"One token gets the rough shape but misses the detail, so the codec measures what's left over and looks that up in a second table, then a third, then a fourth.\"},{\"id\":\"p0902\",\"say\":\"That makes four tokens per slice, and each one fixes the mistake of the one before it.\"}]",
+        "duration": 16.468,
+        "parts": [
+          {
+            "id": "p0901",
+            "start": 0,
+            "end": 10.725
+          },
+          {
+            "id": "p0902",
+            "start": 10.905,
+            "end": 16.118
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "how-it-learns",
+      "title": "Squeeze, rebuild, compare",
+      "short": "How it learns",
+      "start": 152.305,
+      "end": 166.437,
+      "category": "tokens",
+      "chapter": "tokens",
+      "camera": {
+        "shot": "The encoder, the tokens and the decoder on the floor as one loop; the two waves compared on a card facing the camera",
+        "angle": "Isometric (yaw 45, pitch 35.26)",
+        "move": "Pans and zooms only",
+        "transition": "Continues in iso"
+      },
+      "narration": [
+        {
+          "id": "p1001",
+          "say": "Nobody writes those tables by hand. The codec learns them by squeezing millions of clips into tokens, rebuilding each clip from the tokens with its other half, the decoder, and adjusting itself whenever the copy comes out wrong."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"squeezing\": A loop: a clip goes in, tokens come out, and a rebuilt clip comes back.",
+        "4.6s On \"decoder\": The half that rebuilds is labelled decoder; it is the same box that returns in S21.",
+        "9.2s On \"wrong\": The rebuilt wave is laid over the original. The difference between them shrinks with each turn of the loop."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"squeezing\": A loop: a clip goes in, tokens come out, and a rebuilt clip comes back.",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          4.594,
+          "On \"decoder\": The half that rebuilds is labelled decoder; it is the same box that returns in S21.",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          9.188,
+          "On \"wrong\": The rebuilt wave is laid over the original. The difference between them shrinks with each turn of the loop.",
+          {
+            "part": "p1001"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "encoder",
+        "decoder"
+      ],
+      "composition": "",
+      "purpose": "How the codec learns, and the decoder named early so the ending can use it.",
+      "assumes": [],
+      "establishes": [
+        "The decoder"
+      ],
+      "link": "So one second becomes 200 tokens.",
+      "keep": [
+        "The decoder returns in S21, S22 and S25"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1001\",\"say\":\"Nobody writes those tables by hand. The codec learns them by squeezing millions of clips into tokens, rebuilding each clip from the tokens with its other half, the decoder, and adjusting itself whenever the copy comes out wrong.\"}]",
+        "duration": 14.132,
+        "parts": [
+          {
+            "id": "p1001",
+            "start": 0,
+            "end": 13.782
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "a-book-of-sound",
+      "title": "36,000 tokens",
+      "short": "A book of sound",
+      "start": 166.437,
+      "end": 178.392,
+      "category": "tokens",
+      "chapter": "tokens",
+      "camera": {
+        "shot": "The rows of chips folding onto pages lying open like a book",
+        "angle": "Isometric (yaw 45, pitch 35.26)",
+        "move": "Pans and zooms only",
+        "transition": "Continues in iso"
+      },
+      "narration": [
+        {
+          "id": "p1101",
+          "say": "So one second of music becomes 200 tokens instead of 32,000 numbers, and our whole shanty becomes 36,000 tokens, which is as long as a short book written in an alphabet of sound."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"200\": The readout changes from 32,000 / s to 200 / s.",
+        "5.8s On \"36,000\": The ribbon folds into rows of chips like lines of text on pages, and the counter shows 36,000."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"200\": The readout changes from 32,000 / s to 200 / s.",
+          {
+            "part": "p1101"
+          }
+        ],
+        [
+          5.803,
+          "On \"36,000\": The ribbon folds into rows of chips like lines of text on pages, and the counter shows 36,000.",
+          {
+            "part": "p1101"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "200 / s",
+        "36,000"
+      ],
+      "composition": "",
+      "purpose": "The payoff of the codec: music becomes a text-sized alphabet.",
+      "assumes": [],
+      "establishes": [
+        "36,000 tokens"
+      ],
+      "link": "And once music is an alphabet…",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1101\",\"say\":\"So one second of music becomes 200 tokens instead of 32,000 numbers, and our whole shanty becomes 36,000 tokens, which is as long as a short book written in an alphabet of sound.\"}]",
+        "duration": 11.955,
+        "parts": [
+          {
+            "id": "p1101",
+            "start": 0,
+            "end": 11.605
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "like-chatgpt",
+      "title": "Odds for the next chip",
+      "short": "Like ChatGPT",
+      "start": 178.392,
+      "end": 195.343,
+      "category": "predict",
+      "chapter": "predict",
+      "camera": {
+        "shot": "The ChatGPT sentence, then the odds over the empty slot as a bar chart",
+        "angle": "Front-on (flat)",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve back to flat"
+      },
+      "narration": [
+        {
+          "id": "p1201",
+          "say": "And once music is written in an alphabet, a machine can write it the way ChatGPT writes a sentence."
+        },
+        {
+          "id": "p1202",
+          "say": "A transformer reads every token so far and gives odds for what comes next, not one answer but a score for all 2,048 entries."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"ChatGPT\": The ChatGPT logo. A sentence grows word by word, and its words turn into a row of chips.",
+        "6.5s On \"odds\": Above the next empty slot, 2,048 thin bars rise. A few are tall."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"ChatGPT\": The ChatGPT logo. A sentence grows word by word, and its words turn into a row of chips.",
+          {
+            "part": "p1201"
+          }
+        ],
+        [
+          6.471,
+          "On \"odds\": Above the next empty slot, 2,048 thin bars rise. A few are tall.",
+          {
+            "part": "p1202"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "the ChatGPT logo",
+        "transformer",
+        "2,048"
+      ],
+      "composition": "",
+      "purpose": "Ties music generation to what viewers already know: next-word prediction.",
+      "assumes": [],
+      "establishes": [
+        "The odds bars over the slot"
+      ],
+      "link": "It picks one, and asks again.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1201\",\"say\":\"And once music is written in an alphabet, a machine can write it the way ChatGPT writes a sentence.\"},{\"id\":\"p1202\",\"say\":\"A transformer reads every token so far and gives odds for what comes next, not one answer but a score for all 2,048 entries.\"}]",
+        "duration": 16.951,
+        "parts": [
+          {
+            "id": "p1201",
+            "start": 0,
+            "end": 6.291
+          },
+          {
+            "id": "p1202",
+            "start": 6.471,
+            "end": 16.601
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "pick-and-repeat",
+      "title": "9,000 guesses",
+      "short": "9,000 guesses",
+      "start": 195.343,
+      "end": 211.663,
+      "category": "predict",
+      "chapter": "predict",
+      "hero": true,
+      "camera": {
+        "shot": "The odds as pillars on S08's tray, all 2,048 entries on screen; the four rows' stagger as a staircase at the row's end (still: renders/art-direction/ai-music/next-chip.iso.jpg)",
+        "angle": "Isometric (yaw 45, pitch 35.26)",
+        "move": "Pans and zooms only",
+        "transition": "Match cut from S12's bars to the pillars"
+      },
+      "narration": [
+        {
+          "id": "p1301",
+          "say": "It picks one, adds it to the row, and asks again. With one small trick, MusicGen fills all four tables at once, each a step behind the one above, so a second of music takes 50 guesses, and a three-minute song like ours takes 9,000."
+        },
+        {
+          "id": "p1302",
+          "pause": "the count holds at 9,000",
+          "seconds": 1
+        }
+      ],
+      "visuals": [
+        "0.0s On \"picks\": A tall pillar wins, its chip drops into the slot, and new pillars rise over the next slot.",
+        "5.1s On \"four\": Four rows fill together on a staggered diagonal, each one step behind the row above.",
+        "10.2s On \"9,000\": A step counter runs to 9,000."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"picks\": A tall pillar wins, its chip drops into the slot, and new pillars rise over the next slot.",
+          {
+            "part": "p1301"
+          }
+        ],
+        [
+          5.107,
+          "On \"four\": Four rows fill together on a staggered diagonal, each one step behind the row above.",
+          {
+            "part": "p1301"
+          }
+        ],
+        [
+          10.213,
+          "On \"9,000\": A step counter runs to 9,000.",
+          {
+            "part": "p1301"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "50 / s",
+        "9,000"
+      ],
+      "composition": "",
+      "purpose": "The guesses promised in the hook, counted.",
+      "assumes": [
+        "The tray",
+        "The four-chip column"
+      ],
+      "establishes": [
+        "9,000 steps"
+      ],
+      "link": "And it looks back over the whole row.",
+      "keep": [
+        "This row pours out its wave in the close"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1301\",\"say\":\"It picks one, adds it to the row, and asks again. With one small trick, MusicGen fills all four tables at once, each a step behind the one above, so a second of music takes 50 guesses, and a three-minute song like ours takes 9,000.\"},{\"id\":\"p1302\",\"pause\":\"the count holds at 9,000\",\"seconds\":1}]",
+        "duration": 16.32,
+        "parts": [
+          {
+            "id": "p1301",
+            "start": 0,
+            "end": 15.32
+          },
+          {
+            "id": "p1302",
+            "start": 15.32,
+            "end": 16.32
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "close-enough",
+      "title": "A minute is 3,000 steps",
+      "short": "Close enough",
+      "start": 211.663,
+      "end": 223.763,
+      "category": "predict",
+      "chapter": "predict",
+      "camera": {
+        "shot": "S06's arc in S06's view",
+        "angle": "Front-on (flat)",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve to flat"
+      },
+      "narration": [
+        {
+          "id": "p1401",
+          "say": "And the transformer looks back over the whole row at every step, so the chorus from a minute ago isn't two and a half million numbers away anymore. It's 3,000 steps back, close enough to remember."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"two\": The snapped arc from S06 reappears, labelled 2,646,000.",
+        "3.9s On \"3,000\": The arc shrinks and holds solid, now labelled 3,000.",
+        "7.8s On \"remember\": The first chorus's chips light, and the new chorus's chips are laid in the same pattern."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"two\": The snapped arc from S06 reappears, labelled 2,646,000.",
+          {
+            "part": "p1401"
+          }
+        ],
+        [
+          3.917,
+          "On \"3,000\": The arc shrinks and holds solid, now labelled 3,000.",
+          {
+            "part": "p1401"
+          }
+        ],
+        [
+          7.833,
+          "On \"remember\": The first chorus's chips light, and the new chorus's chips are laid in the same pattern.",
+          {
+            "part": "p1401"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "2,646,000",
+        "3,000"
+      ],
+      "composition": "",
+      "purpose": "The wall from S06, solved.",
+      "assumes": [
+        "The snapped arc"
+      ],
+      "establishes": [],
+      "link": "Nothing so far says sea shanty.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1401\",\"say\":\"And the transformer looks back over the whole row at every step, so the chorus from a minute ago isn't two and a half million numbers away anymore. It's 3,000 steps back, close enough to remember.\"}]",
+        "duration": 12.1,
+        "parts": [
+          {
+            "id": "p1401",
+            "start": 0,
+            "end": 11.75
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "words-to-numbers",
+      "title": "The prompt becomes numbers",
+      "short": "Words to numbers",
+      "start": 223.763,
+      "end": 234.924,
+      "category": "prompt",
+      "chapter": "prompt",
+      "camera": {
+        "shot": "Words in, columns of numbers out",
+        "angle": "Front-on (flat)",
+        "move": "Pans and zooms only",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p1501",
+          "say": "Nothing so far tells it to write a sea shanty. That's the prompt's job, so our nine words go through a language model of their own and come out as rows of numbers the music model can read."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"shanty\": The row of chips stops, waiting.",
+        "5.4s On \"numbers\": The nine words from S04 pass through a box, and each comes out as a short column of numbers."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"shanty\": The row of chips stops, waiting.",
+          {
+            "part": "p1501"
+          }
+        ],
+        [
+          5.406,
+          "On \"numbers\": The nine words from S04 pass through a box, and each comes out as a short column of numbers.",
+          {
+            "part": "p1501"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "an eighties synthpop sea shanty about losing the Wi-Fi"
+      ],
+      "composition": "",
+      "purpose": "Where the prompt enters.",
+      "assumes": [
+        "The nine-word prompt"
+      ],
+      "establishes": [
+        "The nine word columns"
+      ],
+      "link": "At every step, it looks across at them.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1501\",\"say\":\"Nothing so far tells it to write a sea shanty. That's the prompt's job, so our nine words go through a language model of their own and come out as rows of numbers the music model can read.\"}]",
+        "duration": 11.161,
+        "parts": [
+          {
+            "id": "p1501",
+            "start": 0,
+            "end": 10.811
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "cross-attention",
+      "title": "Which words matter right now",
+      "short": "Cross-attention",
+      "start": 234.924,
+      "end": 256.363,
+      "category": "prompt",
+      "chapter": "prompt",
+      "camera": {
+        "shot": "Lines from the slot to the nine word columns; each line's thickness is its weight, which reads only front-on",
+        "angle": "Front-on (flat)",
+        "move": "Pans and zooms only",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p1601",
+          "say": "At every one of the 9,000 steps, the music model looks across at those words and weighs which ones matter right now. That look across is called cross-attention, and it's how nine words steer 36,000 tokens."
+        },
+        {
+          "id": "p1602",
+          "say": "When the next slice is a drum hit, eighties synthpop weighs most, and when it's the swaying melody, sea shanty takes over."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"across\": Lines run from the slot being written across to the nine word columns. Each line's thickness is the weight.",
+        "6.7s On \"cross-attention\": The term appears once, small, at the lines.",
+        "13.6s On \"drum\": On a drum-hit slot, the lines to \"eighties synthpop\" turn thick.",
+        "17.4s On \"melody\": On a melody slot, the lines to \"sea shanty\" turn thick."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"across\": Lines run from the slot being written across to the nine word columns. Each line's thickness is the weight.",
+          {
+            "part": "p1601"
+          }
+        ],
+        [
+          6.72,
+          "On \"cross-attention\": The term appears once, small, at the lines.",
+          {
+            "part": "p1601"
+          }
+        ],
+        [
+          13.62,
+          "On \"drum\": On a drum-hit slot, the lines to \"eighties synthpop\" turn thick.",
+          {
+            "part": "p1602"
+          }
+        ],
+        [
+          17.355,
+          "On \"melody\": On a melody slot, the lines to \"sea shanty\" turn thick.",
+          {
+            "part": "p1602"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "cross-attention",
+        "the nine words"
+      ],
+      "composition": "",
+      "purpose": "How nine words steer 36,000 tokens.",
+      "assumes": [
+        "The nine word columns",
+        "9,000 steps"
+      ],
+      "establishes": [
+        "Cross-attention lines"
+      ],
+      "link": "Our shanty has no singer, but Suno songs do.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1601\",\"say\":\"At every one of the 9,000 steps, the music model looks across at those words and weighs which ones matter right now. That look across is called cross-attention, and it's how nine words steer 36,000 tokens.\"},{\"id\":\"p1602\",\"say\":\"When the next slice is a drum hit, eighties synthpop weighs most, and when it's the swaying melody, sea shanty takes over.\"}]",
+        "duration": 21.439,
+        "parts": [
+          {
+            "id": "p1601",
+            "start": 0,
+            "end": 13.44
+          },
+          {
+            "id": "p1602",
+            "start": 13.62,
+            "end": 21.089
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-voice",
+      "title": "A voice is more tokens",
+      "short": "The voice",
+      "start": 256.363,
+      "end": 274.35,
+      "category": "prompt",
+      "chapter": "prompt",
+      "camera": {
+        "shot": "A typed line in, voice chips out",
+        "angle": "Front-on (flat)",
+        "move": "Pans and zooms only",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p1701",
+          "say": "Our shanty has no singer, but Suno's songs do, and their lyrics steer the model the same way. Suno's open speech model, Bark, shows the idea: typed words go in, and the tokens of a voice saying them come out."
+        },
+        {
+          "id": "p1702",
+          "say": "So a singing voice is just more tokens, steered by the words."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Bark\": The Bark name with the Suno logo. A typed line goes in, and a row of voice chips comes out.",
+        "13.8s On \"singing\": A sung line sits above its voice chips, word by word (not ours: our shanty is instrumental)."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Bark\": The Bark name with the Suno logo. A typed line goes in, and a row of voice chips comes out.",
+          {
+            "part": "p1701"
+          }
+        ],
+        [
+          13.78,
+          "On \"singing\": A sung line sits above its voice chips, word by word (not ours: our shanty is instrumental).",
+          {
+            "part": "p1702"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Bark",
+        "the Suno logo",
+        "the sung line"
+      ],
+      "composition": "",
+      "purpose": "Answers the most asked question (where does the voice come from) without a new mechanism.",
+      "assumes": [],
+      "establishes": [],
+      "link": "So how does it write a song that does not exist?",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1701\",\"say\":\"Our shanty has no singer, but Suno's songs do, and their lyrics steer the model the same way. Suno's open speech model, Bark, shows the idea: typed words go in, and the tokens of a voice saying them come out.\"},{\"id\":\"p1702\",\"say\":\"So a singing voice is just more tokens, steered by the words.\"}]",
+        "duration": 17.987,
+        "parts": [
+          {
+            "id": "p1701",
+            "start": 0,
+            "end": 13.6
+          },
+          {
+            "id": "p1702",
+            "start": 13.78,
+            "end": 17.637
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "never-heard",
+      "title": "A song that doesn't exist yet",
+      "short": "Never heard",
+      "start": 274.35,
+      "end": 296.65,
+      "category": "prompt",
+      "chapter": "prompt",
+      "camera": {
+        "shot": "A map of styles on the floor, the two styles as far-apart markers, the chip pulled between them",
+        "angle": "Isometric (yaw 45, pitch 35.26)",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve to iso"
+      },
+      "narration": [
+        {
+          "id": "p1801",
+          "say": "So how does it write an eighties synthpop sea shanty when no such song exists? It never needs one, because from millions of songs it learns what each word does to the sound."
+        },
+        {
+          "id": "p1802",
+          "say": "Shanty pulls toward a swaying beat and a rolling folk tune, synthpop toward bright synths and big echoing drums, and asking for both pulls every step both ways at once."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"exists\": A map of styles: \"sea shanty\" and \"80s synthpop\" are two far-apart points, with nothing between them.",
+        "10.7s On \"both\": Two arrows pull the next chip toward each point.",
+        "16.3s On \"once\": The chip lands between them, and the next one is pulled the same two ways."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"exists\": A map of styles: \"sea shanty\" and \"80s synthpop\" are two far-apart points, with nothing between them.",
+          {
+            "part": "p1801"
+          }
+        ],
+        [
+          10.666,
+          "On \"both\": Two arrows pull the next chip toward each point.",
+          {
+            "part": "p1802"
+          }
+        ],
+        [
+          16.308,
+          "On \"once\": The chip lands between them, and the next one is pulled the same two ways.",
+          {
+            "part": "p1802"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "sea shanty",
+        "80s synthpop"
+      ],
+      "composition": "",
+      "purpose": "Why a model can make something new: it learns what words do, not songs to copy.",
+      "assumes": [],
+      "establishes": [
+        "The style map"
+      ],
+      "link": "All of that is learned from music.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1801\",\"say\":\"So how does it write an eighties synthpop sea shanty when no such song exists? It never needs one, because from millions of songs it learns what each word does to the sound.\"},{\"id\":\"p1802\",\"say\":\"Shanty pulls toward a swaying beat and a rolling folk tune, synthpop toward bright synths and big echoing drums, and asking for both pulls every step both ways at once.\"}]",
+        "duration": 22.3,
+        "parts": [
+          {
+            "id": "p1801",
+            "start": 0,
+            "end": 10.486
+          },
+          {
+            "id": "p1802",
+            "start": 10.666,
+            "end": 21.95
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "all-the-music",
+      "title": "Tens of millions of recordings",
+      "short": "All the music",
+      "start": 296.65,
+      "end": 311.105,
+      "category": "learned",
+      "chapter": "learned",
+      "camera": {
+        "shot": "A sea of song tiles pouring into the model; then the court line as a document",
+        "angle": "Isometric (yaw 45, pitch 35.26), then front-on at \"essentially\"",
+        "move": "Pans and zooms only",
+        "transition": "Continues in iso; dissolves to flat at \"essentially\""
+      },
+      "narration": [
+        {
+          "id": "p1901",
+          "say": "All of that is learned from music, and a lot of it. In court in 2024, Suno says its model is trained on tens of millions of recordings, essentially all the music files of reasonable quality on the open internet."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"tens\": A sea of song tiles pours into the model.",
+        "7.1s On \"essentially\": The real line from Suno's August 2024 answer, with the court caption readable."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"tens\": A sea of song tiles pours into the model.",
+          {
+            "part": "p1901"
+          }
+        ],
+        [
+          7.052,
+          "On \"essentially\": The real line from Suno's August 2024 answer, with the court caption readable.",
+          {
+            "part": "p1901"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "the quoted line from the filing",
+        "Aug 2024"
+      ],
+      "composition": "",
+      "purpose": "Where the knowledge comes from, in Suno's own words.",
+      "assumes": [],
+      "establishes": [
+        "Suno's court answer"
+      ],
+      "link": "The labels that own that music sue.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1901\",\"say\":\"All of that is learned from music, and a lot of it. In court in 2024, Suno says its model is trained on tens of millions of recordings, essentially all the music files of reasonable quality on the open internet.\"}]",
+        "duration": 14.455,
+        "parts": [
+          {
+            "id": "p1901",
+            "start": 0,
+            "end": 14.105
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-labels",
+      "title": "Sued, then licensed",
+      "short": "The labels",
+      "start": 311.105,
+      "end": 333.614,
+      "category": "learned",
+      "chapter": "learned",
+      "camera": {
+        "shot": "Logos and documents facing each other",
+        "angle": "Front-on (flat)",
+        "move": "Pans and zooms only",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p2001",
+          "say": "The labels that own much of that music, Universal, Sony and Warner, sue Suno and its rival Udio in June 2024."
+        },
+        {
+          "id": "p2002",
+          "say": "Warner settles, and in September 2026 Suno releases version 6, trained on music licensed from Warner, BMG and Believe, and retires its older models, while Universal and Sony fight on in court."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"sue\": Three label logos and the complaint's first page, facing the Suno and Udio logos.",
+        "9.1s On \"licensed\": The Warner logo moves to Suno's side, and the BMG and Believe logos join it.",
+        "13.4s On \"retires\": Cards for the older Suno versions fade out.",
+        "17.8s On \"fight\": Universal and Sony stay facing Suno."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"sue\": Three label logos and the complaint's first page, facing the Suno and Udio logos.",
+          {
+            "part": "p2001"
+          }
+        ],
+        [
+          9.061,
+          "On \"licensed\": The Warner logo moves to Suno's side, and the BMG and Believe logos join it.",
+          {
+            "part": "p2002"
+          }
+        ],
+        [
+          13.427,
+          "On \"retires\": Cards for the older Suno versions fade out.",
+          {
+            "part": "p2002"
+          }
+        ],
+        [
+          17.793,
+          "On \"fight\": Universal and Sony stay facing Suno.",
+          {
+            "part": "p2002"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Jun 2024",
+        "Sep 2026",
+        "v6",
+        "the label logos",
+        "Suno",
+        "Udio"
+      ],
+      "composition": "",
+      "purpose": "Where that leaves the training data today.",
+      "assumes": [],
+      "establishes": [
+        "Udio"
+      ],
+      "link": "When the last step is done…",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p2001\",\"say\":\"The labels that own much of that music, Universal, Sony and Warner, sue Suno and its rival Udio in June 2024.\"},{\"id\":\"p2002\",\"say\":\"Warner settles, and in September 2026 Suno releases version 6, trained on music licensed from Warner, BMG and Believe, and retires its older models, while Universal and Sony fight on in court.\"}]",
+        "duration": 22.509,
+        "parts": [
+          {
+            "id": "p2001",
+            "start": 0,
+            "end": 8.881
+          },
+          {
+            "id": "p2002",
+            "start": 9.061,
+            "end": 22.159
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "back-to-sound",
+      "title": "The decoder stretches it back",
+      "short": "Back to sound",
+      "start": 333.614,
+      "end": 350.528,
+      "category": "back",
+      "chapter": "back",
+      "camera": {
+        "shot": "S10's decoder, its layers as stages one behind another, the wave longer and finer after each",
+        "angle": "Isometric (yaw 45, pitch 35.26)",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve to iso"
+      },
+      "narration": [
+        {
+          "id": "p2101",
+          "say": "When the last step is done, the decoder takes the 36,000 tokens and stretches them back into a wave, from 50 slices a second to 32,000 numbers a second, layer by layer, until the speakers can move the air."
+        },
+        {
+          "id": "p2102",
+          "pause": "the song plays, with no words over it",
+          "seconds": 3
+        }
+      ],
+      "visuals": [
+        "0.0s On \"decoder\": The chip rows feed into the decoder from S10.",
+        "4.6s On \"stretches\": The wave grows in stages, each layer stretching it longer and finer.",
+        "9.3s On \"32,000\": A readout climbs from 50 / s to 32,000 / s.",
+        "13.9s The song plays for 3 seconds."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"decoder\": The chip rows feed into the decoder from S10.",
+          {
+            "part": "p2101"
+          }
+        ],
+        [
+          4.638,
+          "On \"stretches\": The wave grows in stages, each layer stretching it longer and finer.",
+          {
+            "part": "p2101"
+          }
+        ],
+        [
+          9.276,
+          "On \"32,000\": A readout climbs from 50 / s to 32,000 / s.",
+          {
+            "part": "p2101"
+          }
+        ],
+        [
+          13.914,
+          "The song plays for 3 seconds.",
+          {
+            "part": "p2102"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "50 / s",
+        "32,000 / s"
+      ],
+      "composition": "",
+      "purpose": "Closes the loop: tokens back to sound, through the decoder that leaves the mark.",
+      "assumes": [
+        "The decoder",
+        "36,000 tokens"
+      ],
+      "establishes": [
+        "The decoder stretch, layer by layer"
+      ],
+      "link": "Not every model writes left to right.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p2101\",\"say\":\"When the last step is done, the decoder takes the 36,000 tokens and stretches them back into a wave, from 50 slices a second to 32,000 numbers a second, layer by layer, until the speakers can move the air.\"},{\"id\":\"p2102\",\"pause\":\"the song plays, with no words over it\",\"seconds\":3}]",
+        "duration": 16.914,
+        "parts": [
+          {
+            "id": "p2101",
+            "start": 0,
+            "end": 13.914
+          },
+          {
+            "id": "p2102",
+            "start": 13.914,
+            "end": 16.914
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-other-way",
+      "title": "Diffusion, the other family",
+      "short": "The other way",
+      "start": 350.528,
+      "end": 365.598,
+      "category": "back",
+      "chapter": "back",
+      "camera": {
+        "shot": "A slab of noise the song's length clearing everywhere at once, then the same decoder as S21",
+        "angle": "Isometric (yaw 45, pitch 35.26)",
+        "move": "Pans and zooms only",
+        "transition": "Continues in iso"
+      },
+      "narration": [
+        {
+          "id": "p2201",
+          "say": "Not every model writes left to right, and the one that made our shanty doesn't. Stable Audio starts from pure noise and cleans the whole song at once, step by step, the trick image generators use, and then a decoder stretches the result back into sound."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"shanty\": Our song's waveform from S04, with the Stable Audio name beside it.",
+        "4.9s On \"noise\": A block of noise the length of the song clears into structure everywhere at once.",
+        "9.8s On \"decoder\": The same decoder stretch as in S21."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"shanty\": Our song's waveform from S04, with the Stable Audio name beside it.",
+          {
+            "part": "p2201"
+          }
+        ],
+        [
+          4.907,
+          "On \"noise\": A block of noise the length of the song clears into structure everywhere at once.",
+          {
+            "part": "p2201"
+          }
+        ],
+        [
+          9.813,
+          "On \"decoder\": The same decoder stretch as in S21.",
+          {
+            "part": "p2201"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Stable Audio"
+      ],
+      "composition": "",
+      "purpose": "The honest turn: our own song was made by diffusion, the other family.",
+      "assumes": [
+        "Our shanty's waveform",
+        "The decoder stretch"
+      ],
+      "establishes": [
+        "Diffusion"
+      ],
+      "link": "And the codec's stretch leaves a mark.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p2201\",\"say\":\"Not every model writes left to right, and the one that made our shanty doesn't. Stable Audio starts from pure noise and cleans the whole song at once, step by step, the trick image generators use, and then a decoder stretches the result back into sound.\"}]",
+        "duration": 15.07,
+        "parts": [
+          {
+            "id": "p2201",
+            "start": 0,
+            "end": 14.72
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-mark",
+      "title": "Evenly spaced spikes",
+      "short": "The mark",
+      "start": 365.598,
+      "end": 380.944,
+      "category": "mark",
+      "chapter": "mark",
+      "camera": {
+        "shot": "A spectrum, the comb and a ruler as lines; the paper's title page",
+        "angle": "Front-on (flat)",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve to flat"
+      },
+      "narration": [
+        {
+          "id": "p2301",
+          "say": "And the codec's stretch leaves a mark. In 2025, researchers at Deezer show that each of its stretching layers adds tiny spikes at evenly spaced frequencies, with the same spacing every time, far too quiet for anyone to hear."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"mark\": The wave turns into its spectrum, low to high frequencies, left to right.",
+        "5.0s On \"spikes\": A comb of tiny, evenly spaced spikes rises out of the spectrum.",
+        "10.0s On \"spacing\": A ruler shows the gaps are all equal."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"mark\": The wave turns into its spectrum, low to high frequencies, left to right.",
+          {
+            "part": "p2301"
+          }
+        ],
+        [
+          4.999,
+          "On \"spikes\": A comb of tiny, evenly spaced spikes rises out of the spectrum.",
+          {
+            "part": "p2301"
+          }
+        ],
+        [
+          9.997,
+          "On \"spacing\": A ruler shows the gaps are all equal.",
+          {
+            "part": "p2301"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "the Deezer logo",
+        "A Fourier Explanation of AI-music Artifacts"
+      ],
+      "composition": "",
+      "purpose": "The fingerprint promised in the hook.",
+      "assumes": [
+        "The decoder stretch"
+      ],
+      "establishes": [
+        "The comb"
+      ],
+      "link": "A simple check finds it.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p2301\",\"say\":\"And the codec's stretch leaves a mark. In 2025, researchers at Deezer show that each of its stretching layers adds tiny spikes at evenly spaced frequencies, with the same spacing every time, far too quiet for anyone to hear.\"}]",
+        "duration": 15.346,
+        "parts": [
+          {
+            "id": "p2301",
+            "start": 0,
+            "end": 14.996
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-check",
+      "title": "99 out of 100",
+      "short": "99 of 100",
+      "start": 380.944,
+      "end": 392.356,
+      "category": "mark",
+      "chapter": "mark",
+      "camera": {
+        "shot": "A floor of song tiles, a scan sweeping across it, the AI-made ones flagging up",
+        "angle": "Isometric (yaw 45, pitch 35.26)",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve to iso"
+      },
+      "narration": [
+        {
+          "id": "p2401",
+          "say": "A simple check that looks only for those spikes catches AI-made tracks more than 99 times out of 100 in their tests, and the spikes show up in songs from Suno and Udio too."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"99\": A scan passes over a floor of song tiles, and the AI-made ones flag.",
+        "5.5s On \"Udio\": The comb lights on tracks under the Suno and Udio logos."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"99\": A scan passes over a floor of song tiles, and the AI-made ones flag.",
+          {
+            "part": "p2401"
+          }
+        ],
+        [
+          5.531,
+          "On \"Udio\": The comb lights on tracks under the Suno and Udio logos.",
+          {
+            "part": "p2401"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "99%",
+        "Suno",
+        "Udio"
+      ],
+      "composition": "",
+      "purpose": "The mirror of S02: the ear misses it, a check catches it.",
+      "assumes": [
+        "The comb"
+      ],
+      "establishes": [],
+      "link": "So 97 out of 100 listeners can't hear it…",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p2401\",\"say\":\"A simple check that looks only for those spikes catches AI-made tracks more than 99 times out of 100 in their tests, and the spikes show up in songs from Suno and Udio too.\"}]",
+        "duration": 11.412,
+        "parts": [
+          {
+            "id": "p2401",
+            "start": 0,
+            "end": 11.062
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-close",
+      "title": "Signed in every second",
+      "short": "The close",
+      "start": 392.356,
+      "end": 417.412,
+      "category": "mark",
+      "chapter": "mark",
+      "hero": true,
+      "camera": {
+        "shot": "The callbacks (the crowd, the band page, the row with its comb) seen front-on, as an ending",
+        "angle": "Front-on (flat)",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve to flat"
+      },
+      "narration": [
+        {
+          "id": "p2501",
+          "say": "So 97 out of 100 listeners can't hear the difference, while on its busiest days more than half the new music arriving at Deezer is made by AI, and Deezer marks those albums, The Velvet Sundown's included, as AI-generated."
+        },
+        {
+          "id": "p2502",
+          "say": "And a three-minute song from a token model is the same: nine words, 9,000 guesses, 36,000 tokens, and one decoder that signs every second of it."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"half\": The crowd from S02 (97% \"?\") beside a Deezer daily-upload counter passing 50%.",
+        "7.1s On \"marks\": The Velvet Sundown page from S01, now with an AI-generated tag.",
+        "14.5s On \"signs\": S13's row of chips pours out its wave, with the comb glinting along its whole length. Readouts: 9 · 9,000 · 36,000."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"half\": The crowd from S02 (97% \"?\") beside a Deezer daily-upload counter passing 50%.",
+          {
+            "part": "p2501"
+          }
+        ],
+        [
+          7.146,
+          "On \"marks\": The Velvet Sundown page from S01, now with an AI-generated tag.",
+          {
+            "part": "p2501"
+          }
+        ],
+        [
+          14.472,
+          "On \"signs\": S13's row of chips pours out its wave, with the comb glinting along its whole length. Readouts: 9 · 9,000 · 36,000.",
+          {
+            "part": "p2502"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "50%",
+        "AI-generated",
+        "9",
+        "9,000",
+        "36,000"
+      ],
+      "composition": "",
+      "purpose": "The callbacks answered: the crowd, the band, and the row with its mark.",
+      "assumes": [
+        "The crowd",
+        "The band page",
+        "The row of chips",
+        "The comb"
+      ],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p2501\",\"say\":\"So 97 out of 100 listeners can't hear the difference, while on its busiest days more than half the new music arriving at Deezer is made by AI, and Deezer marks those albums, The Velvet Sundown's included, as AI-generated.\"},{\"id\":\"p2502\",\"say\":\"And a three-minute song from a token model is the same: nine words, 9,000 guesses, 36,000 tokens, and one decoder that signs every second of it.\"}]",
+        "duration": 25.056,
+        "parts": [
+          {
+            "id": "p2501",
+            "start": 0,
+            "end": 14.292
+          },
+          {
+            "id": "p2502",
+            "start": 14.472,
+            "end": 24.706
+          }
+        ]
+      },
+      "visualClocks": []
+    }
+  ],
+  "voice": {
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "voice": "26df0f64",
+    "speed": 1,
+    "numbers": true,
+    "source": "narration",
+    "script": ""
+  }
+}

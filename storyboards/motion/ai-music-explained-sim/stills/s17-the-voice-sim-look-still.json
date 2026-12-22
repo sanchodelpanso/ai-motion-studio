@@ -1,0 +1,20 @@
+{
+ "$name": "s17-the-voice-sim-look-still",
+ "scene": "the-voice",
+ "title": "S17 the-voice (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "the-voice",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s17","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766093309,
+ "oneoffs": [
+  {"type":"still-s17","about":"S17 in the Sim look: Suno's open speech model Bark: a typed line flies in as a paper plane and a row of voice chips comes out; below, a sung line sits over its voice chips, word by word.","size":[1600,900]}
+ ]
+}

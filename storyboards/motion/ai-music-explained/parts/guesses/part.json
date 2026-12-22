@@ -1,0 +1,64 @@
+{
+ "$name": "guesses",
+ "about": "The guesses: a row of token chips (columns of four, table 1 on top) running up-right, four trays of 2,048 entries with the odds as pillars, a pick arcing from a sage pillar into the row, guesses four at a time on a staircase, a counter, the 1-second floor line and the song's 3:00 card.",
+ "size": [1600,900],
+ "params": {
+  "arcK": {
+   "kind": "number",
+   "default": 2,
+   "about": "guesses up to this one arc from their pillars; later ones drop straight in"
+  }
+ },
+ "channels": {
+  "rise": {"about":"the pillars rise from flat","min":0,"max":1,"default":1},
+  "odds": {
+   "about": "set n of the odds stands; between n and n+1 it sinks and the next rises",
+   "min": 0,
+   "max": 2,
+   "default": 0
+  },
+  "win": {"about":"the current set's picked pillars, sage and widened","min":0,"max":1,"default":0},
+  "amp2": {"about":"the pillars on trays 2–4","min":0,"max":1,"default":0},
+  "t2": {"about":"tray 2 slides in","min":0,"max":1,"default":0},
+  "t3": {"about":"tray 3 slides in","min":0,"max":1,"default":0},
+  "t4": {"about":"tray 4 slides in","min":0,"max":1,"default":0},
+  "calm": {"about":"pillars sink and every tray fades","min":0,"max":1,"default":0},
+  "pick": {
+   "about": "the first pick's chip: off its pillar, then the arc into level 1 of column 10",
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  "lit0": {"about":"the first pick's chip in sage","min":0,"max":1,"default":0},
+  "g": {
+   "about": "guesses done since the first pick (guess k fills level l, column 10 + k − l)",
+   "min": 0,
+   "max": 39,
+   "default": 0
+  },
+  "ent": {"about":"the tag 2,048 entries","min":0,"max":1,"default":0},
+  "idTag": {"about":"the first pick's number on its pillar","min":0,"max":1,"default":0},
+  "trayTags": {"about":"the tags table 1…4","min":0,"max":1,"default":0},
+  "lv": {"about":"the levels' tags 1…4, one after another","min":0,"max":1,"default":0},
+  "step": {"about":"the dashed step-line round the staircase's front edge","min":0,"max":1,"default":0},
+  "stepOut": {"about":"the step-line fades","min":0,"max":1,"default":0},
+  "span": {"about":"the floor line in front of the row, to this column","min":0,"max":49,"default":0},
+  "spanTag": {"about":"the tags 1 s under the floor line and 50 at its end","min":0,"max":1,"default":0},
+  "extra": {"about":"guesses added to the counter (the race to 9,000)","min":0,"max":8950,"default":0},
+  "cx": {"about":"the counter, x","min":-3000,"max":3000,"default":0},
+  "cy": {"about":"the counter, y","min":-3000,"max":3000,"default":430},
+  "cz": {"about":"the counter, z","min":-5000,"max":3000,"default":-20},
+  "cs": {"about":"the counter's size","min":0.2,"max":4,"default":0.7},
+  "card": {"about":"the 3:00 waveform card","min":0,"max":1,"default":0},
+  "cur": {"about":"the card's cursor, from the start to 3:00","min":0,"max":1,"default":0},
+  "kx": {"about":"the card, x","min":-3000,"max":3000,"default":0},
+  "ky": {"about":"the card, y","min":-3000,"max":3000,"default":1080},
+  "kz": {"about":"the card, z","min":-5000,"max":3000,"default":-280},
+  "ks": {"about":"the card's size","min":0.2,"max":4,"default":1},
+  "mg": {"about":"the tag MusicGen over the trays","min":0,"max":1,"default":0},
+  "curA": {"about":"the card's cursor, faded in","min":0,"max":1,"default":0},
+  "x180": {"about":"the card's × 180","min":0,"max":1,"default":0}
+ },
+ "code": {"file":"parts/guesses/guesses.js"},
+ "made": {"by":"hand","at":1797691507324}
+}

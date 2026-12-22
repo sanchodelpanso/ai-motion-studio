@@ -1,0 +1,20 @@
+{
+ "$name": "s13-pick-and-repeat-sim-look-still",
+ "scene": "pick-and-repeat",
+ "title": "S13 pick-and-repeat (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "pick-and-repeat",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s13","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766649296,
+ "oneoffs": [
+  {"type":"still-s13","about":"S13 in the Sim look: four rows of chips fill together on a staircase, each a step behind the row above; over the next slot the tallest odds bar wins and its chip drops in; 50 guesses a second, 9,000 for a three-minute song.","size":[1600,900]}
+ ]
+}

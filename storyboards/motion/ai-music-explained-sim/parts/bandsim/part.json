@@ -1,0 +1,41 @@
+{
+ "$name": "bandsim",
+ "about": "S01 in the Sim Sheet look: a crowd of Spotify listeners (capsules and dots) streams into The Velvet Sundown's artist card (avatar with four members, name, six numbered tracks with play counts); the dashboard counts monthly listeners from the arrivals (June 2025, two albums, AI-made songs, listeners by week); the bio quote (BIO tab) pops above the card, gets a marker under NEVER USE AI, then a red strike; the tracks turn red one by one and AI-MADE SONGS counts to 26 / 26; the Suno app icon drops in on a white tile and red arrows run into the tracks.",
+ "size": [1600,900],
+ "params": {
+  "first": {"kind":"list","default":[0.4,1.45],"about":"listener #1 leaves at, arrives at (s)"},
+  "trickle": {"kind":"list","default":[2.3,4.2,8],"about":"[first arrival, last arrival, how many]: a few more"},
+  "flood": {
+   "kind": "list",
+   "default": [4.3,6.45,72],
+   "about": "[first, last, how many]: the flood, the counter racing to the peak"
+  },
+  "steady": {"kind":"list","default":[6.6,16.2,30],"about":"[first, last, how many]: the trickle that keeps arriving"},
+  "peak": {"kind":"number","default":987412,"about":"monthly listeners when the flood has arrived"}
+ },
+ "channels": {
+  "clock": {
+   "about": "the take's seconds (keyed linearly 0 → length): the crowd and every trip run on it",
+   "min": 0,
+   "max": 60,
+   "default": 0
+  },
+  "june": {"about":"JUNE types into the dashboard","min":0,"max":1,"default":1},
+  "year": {"about":"2025 types in after it","min":0,"max":1,"default":1},
+  "members": {"about":"the four band members pop into the avatar, one after another","min":0,"max":4,"default":4},
+  "name": {"about":"the name comes in a word group at a time: 0–1 THE VELVET, 1–2 SUNDOWN","min":0,"max":2,"default":2},
+  "quote": {"about":"the bio tag pops in above the card","min":0,"max":1,"default":0},
+  "typed": {"about":"how much of the bio has typed on","min":0,"max":1,"default":0},
+  "marker": {"about":"the marker swipe under NEVER USE AI","min":0,"max":1,"default":0},
+  "strike": {"about":"the red line through the bio","min":0,"max":1,"default":0},
+  "qred": {"about":"the bio tag turns red","min":0,"max":1,"default":0},
+  "slots": {"about":"how many tracks have turned red (AI-MADE SONGS counts with them)","min":0,"max":6,"default":0},
+  "pulse": {"about":"the SPOTIFY LISTENERS label and the counter swell once","min":0,"max":1,"default":0},
+  "tile": {"about":"the Suno app icon tile drops in and settles","min":0,"max":1,"default":0},
+  "sunoTag": {"about":"the SUNO tag under the tile","min":0,"max":1,"default":0},
+  "arrows": {"about":"the red arrows from the tile into the tracks","min":0,"max":1,"default":0},
+  "spot": {"about":"a green marker under SPOTIFY on the card's header","min":0,"max":1,"default":0}
+ },
+ "code": {"file":"parts/bandsim/bandsim.js"},
+ "made": {"by":"hand","at":1797764061614}
+}

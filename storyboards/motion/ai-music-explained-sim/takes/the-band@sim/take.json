@@ -1,0 +1,26 @@
+{
+ "$name": "the-band@sim",
+ "scene": "the-band",
+ "length": 15.799,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,0,2400,24,900]},"id":"camera","type":"camera","about":"Front-on, orthographic: the whole sheet, one slow push towards the card.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"first":[0.4,1.45],"trickle":[2.3,4.2,8],"flood":[4.3,6.49,72],"steady":[6.6,16.2,30],"peak":987412},"id":"band","type":"bandsim","about":"Spotify listeners (left) streaming into The Velvet Sundown's artist card (centre), the dashboard (right), the bio above the card, the Suno app tile right of the tracks.","means":"a band with almost a million listeners that turns out to be made by an app","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.4,2.303],"ids":["band"],"why":"one listener picks a song: the first trip, followed by the reticle"},
+  {"at":[2.303,4.265],"ids":["band"],"why":"the band: its members, then its name"},
+  {"at":[4.265,8.09],"ids":["band"],"why":"the flood: the counter races to 987,412 by \"listeners\""},
+  {"at":[8.09,11.053],"ids":["band"],"why":"the bio: \"Yes, we are a real band & we never use AI\""},
+  {"at":[11.053,11.754],"ids":["band"],"why":"the claim struck in red"},
+  {"at":[11.754,13.447],"ids":["band"],"why":"every track turns red; AI-made songs 26 / 26"},
+  {"at":[13.447,15.799],"ids":["band"],"why":"where the songs came from: the Suno app, arrows into every track"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1797764806413,
+  "notes": "S01 staged by hand in the Sim Sheet look from plan docs/ai-music-explained/plans/01-the-band-sim.md v2 (scripts/ai-music/sim/takes/01-the-band.mjs). The first scene of the video: no transition in (a dissolve from nothing opened it on black)."
+ },
+ "dim": "3d"
+}

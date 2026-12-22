@@ -1,0 +1,20 @@
+{
+ "$name": "s07-the-codec-sim-look-still",
+ "scene": "the-codec",
+ "title": "S07 the-codec (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "the-codec",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s07","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766093004,
+ "oneoffs": [
+  {"type":"still-s07","about":"S07 in the Sim look: three model cards (OpenAI Jukebox 2020, Google MusicLM 2023, Meta MusicGen 2023), MusicGen opened; the ribbon flows into its CODEC at 32,000 numbers a second, and one second comes out cut into 50 slices.","size":[1600,900]}
+ ]
+}

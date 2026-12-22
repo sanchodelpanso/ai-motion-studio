@@ -1,0 +1,20 @@
+{
+ "$name": "s01-the-band-sim-look-still",
+ "scene": "the-band",
+ "title": "S01 the-band (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "the-band",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s01","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766092813,
+ "oneoffs": [
+  {"type":"still-s01","about":"S01 in the Sim look: a crowd of listeners streams into The Velvet Sundown's artist tile (987,412 monthly listeners); its bio is struck in red, and red arrows run from the Suno tile into every track.","size":[1600,900]}
+ ]
+}

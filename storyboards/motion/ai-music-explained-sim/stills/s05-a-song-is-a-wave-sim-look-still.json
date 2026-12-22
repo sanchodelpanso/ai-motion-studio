@@ -1,0 +1,20 @@
+{
+ "$name": "s05-a-song-is-a-wave-sim-look-still",
+ "scene": "a-song-is-a-wave",
+ "title": "S05 a-song-is-a-wave (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "a-song-is-a-wave",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s05","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766649065,
+ "oneoffs": [
+  {"type":"still-s05","about":"S05 in the Sim look: our song's waveform with a magnifier ring; in the zoom, single measurements as dots on stems (44,100 a second); the whole song as a ribbon of dots, 7,938,000 numbers.","size":[1600,900]}
+ ]
+}

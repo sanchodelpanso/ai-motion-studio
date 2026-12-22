@@ -1,0 +1,20 @@
+{
+ "$name": "s10-how-it-learns-sim-look-still",
+ "scene": "how-it-learns",
+ "title": "S10 how-it-learns (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "how-it-learns",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s10","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766649201,
+ "oneoffs": [
+  {"type":"still-s10","about":"S10 in the Sim look: the codec's loop, a clip into the ENCODER, tokens out, the DECODER rebuilding a copy, and back again; below, the copy over the original, the gap between them shrinking turn by turn.","size":[1600,900]}
+ ]
+}

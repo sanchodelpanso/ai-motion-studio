@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- AI music explained, look still B (flat editorial, after Kind of Burgundy's look: dotted paper, crimson, words in
+     thin serif boxes, a black sans box for the machine, italic crimson term names): scene S13 "pick-and-repeat" at the
+     moment the winning chip drops. Drawn by scripts/ai-music/still2d.mjs. -->
+<style>
+@font-face { font-family: Serif; src: url(../../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-normal.woff2); font-weight: 200 900; }
+@font-face { font-family: Serif; font-style: italic; src: url(../../../node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-opsz-italic.woff2); font-weight: 200 900; }
+@font-face { font-family: Mono; src: url(../../../node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2); font-weight: 500; }
+@font-face { font-family: Sans; src: url(../../../node_modules/@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2); font-weight: 100 900; }
+html, body { margin: 0; background: #000; }
+canvas { display: block; }
+</style></head>
+<body><canvas id="c" width="1600" height="900"></canvas>
+<script>
+const W = 1600, H = 900, c = document.getElementById('c').getContext('2d');
+const PAPER = '#ecebe7', DOT = '#d3d0c9', INK = '#1d1b1a', GREY = '#8d8984', RED = '#c3122f', REDK = '#8f0d22', WHITE = '#fbfaf8';
+let s = 7; const rnd = () => ((s = (s * 16807) % 2147483647) / 2147483647);
+
+function paper() {
+  c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
+  c.fillStyle = DOT;
+  for (let y = 8; y < H; y += 16) for (let x = 8; x < W; x += 16) { c.beginPath(); c.arc(x, y, 1.05, 0, 7); c.fill(); }
+  // grain
+  const g = c.getImageData(0, 0, W, H), d = g.data;
+  for (let i = 0; i < d.length; i += 4) { const n = (rnd() - 0.5) * 9; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  c.putImageData(g, 0, 0);
+  const v = c.createRadialGradient(W / 2, H / 2, 300, W / 2, H / 2, 980); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(60,40,30,0.10)');
+  c.fillStyle = v; c.fillRect(0, 0, W, H);
+}
+const rr = (x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+// a halftone shadow: dots on a grid, clipped to the box moved down-right
+function halftone(x, y, w, h, r, col, step = 4.2, rad = 1.25) {
+  c.save(); rr(x + 4, y + 5, w, h, r); c.clip(); c.fillStyle = col;
+  for (let yy = y; yy < y + h + 8; yy += step) for (let xx = x; xx < x + w + 8; xx += step) { c.beginPath(); c.arc(xx + ((yy / step) % 2) * step / 2, yy, rad, 0, 7); c.fill(); }
+  c.restore();
+}
+function box(x, y, w, h, o = {}) {
+  const r = o.r ?? 5;
+  halftone(x, y, w, h, r, o.shade ?? 'rgba(29,27,26,0.55)');
+  rr(x, y, w, h, r); c.fillStyle = o.fill ?? WHITE; c.fill();
+  if (o.stroke !== false) { c.lineWidth = o.lw ?? 1.6; c.strokeStyle = o.stroke ?? INK; c.stroke(); }
+}
+function text(t, x, y, font, col, align = 'left', base = 'middle') { c.font = font; c.fillStyle = col; c.textAlign = align; c.textBaseline = base; c.fillText(t, x, y); }
+
+function draw() {
+  paper();
+  c.translate(0, 40);
+
+  // ── the prompt: nine words, each in its own serif box ──
+  text('prompt', 232, 96, 'italic 400 34px Serif', RED);
+  let x = 232; const PY = 128, PH = 50;
+  for (const w of ['an', 'eighties', 'synthpop', 'sea', 'shanty', 'about', 'losing', 'the', 'Wi-Fi']) {
+    c.font = '400 29px Serif'; const tw = c.measureText(w).width + 24;
+    box(x, PY, tw, PH, { r: 5 }); text(w, x + tw / 2, PY + PH / 2 + 1, '400 29px Serif', INK, 'center');
+    x += tw + 8;
+  }
+
+  // ── the row of tokens: columns of four, the biggest correction at the bottom ──
+  const X0 = 232, STEP = 88, CW = 68, HS = [46, 38, 32, 27], GAP = 7, BASE = 650, N = 8, SLOT = X0 + N * STEP;
+  for (let i = 0; i < N; i++) {
+    let y = BASE;
+    HS.forEach((h, k) => {
+      y -= h; box(X0 + i * STEP - CW / 2, y, CW, h, { r: 5 });
+      text(String(Math.floor(rnd() * 2048)), X0 + i * STEP, y + h / 2 + 1, `500 ${Math.min(17, h * 0.46)}px Mono`, INK, 'center');
+      y -= GAP;
+    });
+  }
+  // the empty slot
+  c.save(); c.setLineDash([6, 6]); c.strokeStyle = GREY; c.lineWidth = 1.5;
+  { let y = BASE; HS.forEach((h) => { y -= h; rr(SLOT - CW / 2, y, CW, h, 5); c.stroke(); y -= GAP; }); }
+  c.restore();
+  text('tokens', X0 - CW / 2, BASE + 44, 'italic 400 30px Serif', RED);
+
+  // ── the song's wave above the row, one slice per column ──
+  const WY = 330, L = X0 - STEP / 2, R = SLOT + STEP / 2;
+  const amp = (x) => { const u = (x - L) / (R - L); return 46 * (0.55 + 0.45 * Math.sin(u * 7.1 + 0.6)) * (0.7 + 0.3 * Math.sin(u * 23)); };
+  const wav = (x) => Math.sin(x * 0.19) * 0.6 + Math.sin(x * 0.077 + 1.3) * 0.4;
+  c.strokeStyle = '#bdb9b2'; c.lineWidth = 1.2;
+  for (let i = 0; i <= N + 1; i++) { const sx = L + i * STEP; c.beginPath(); c.moveTo(sx, WY - 62); c.lineTo(sx, WY + 62); c.stroke(); }
+  const wave = (x0, x1) => { c.beginPath(); for (let x = x0; x <= x1; x += 1) { const y = WY + amp(x) * wav(x); x === x0 ? c.moveTo(x, y) : c.lineTo(x, y); } c.stroke(); };
+  c.strokeStyle = INK; c.lineWidth = 2.2; wave(L, SLOT - STEP / 2);
+  c.save(); c.setLineDash([4, 6]); c.strokeStyle = GREY; c.lineWidth = 1.8; wave(SLOT - STEP / 2, R); c.restore();
+  // slice → column threads
+  c.save(); c.setLineDash([2, 6]); c.strokeStyle = '#a9a59e'; c.lineWidth = 1.2;
+  for (let i = 0; i <= N; i++) { const sx = X0 + i * STEP; c.beginPath(); c.moveTo(sx, WY + 66); c.lineTo(sx, BASE - 4 * GAP - HS.reduce((a, b) => a + b) - 10); c.stroke(); }
+  c.restore();
+
+  // ── the machine and its odds ──
+  const TX = 1092, TW = 316, TY = 300, TH = 66;
+  box(TX, TY, TW, TH, { fill: INK, stroke: false, r: 8, shade: 'rgba(29,27,26,0.6)' });
+  text('Transformer', TX + TW / 2, TY + TH / 2 + 2, '700 32px Sans', WHITE, 'center');
+  // it reads the whole row so far
+  c.strokeStyle = '#9d9993'; c.lineWidth = 1.1;
+  for (let i = 0; i < N; i++) { const top = BASE - 4 * GAP - HS.reduce((a, b) => a + b) + GAP; c.beginPath(); c.moveTo(X0 + i * STEP, top - 4); c.bezierCurveTo(X0 + i * STEP, top - 44, TX - 170, TY + TH + 30, TX - 4, TY + TH - 14); c.stroke(); }
+  // odds for every entry: a sample of the 2,048, one tall winner
+  const B0 = 1100, B1 = 1400, NB = 60, WIN = 23, bw = 3.2, bs = (B1 - B0) / (NB - 1);
+  for (let i = 0; i < NB; i++) {
+    const near = Math.exp(-Math.pow((i - WIN) / 3.0, 2)) * 52, far = Math.exp(-Math.pow((i - 47) / 2.4, 2)) * 44;
+    const h = i === WIN ? 170 : 6 + rnd() * 10 + near + far;
+    c.fillStyle = i === WIN ? RED : '#a7a39c'; c.fillRect(B0 + i * bs - bw / 2, BASE - h, bw, h);
+  }
+  c.strokeStyle = INK; c.lineWidth = 1.4; c.beginPath(); c.moveTo(B0 - 12, BASE + 1); c.lineTo(B1 + 12, BASE + 1); c.stroke();
+  text('2,048', B0 - 12, BASE + 40, '700 30px Sans', INK);
+  text('odds', B0 + 92, BASE + 41, 'italic 400 30px Serif', RED);
+  const wx = B0 + WIN * bs;
+  text('1409', wx + 12, BASE - 158, '500 22px Mono', RED, 'left');
+  // fan from the machine to its odds
+  c.strokeStyle = '#b3afa8'; c.lineWidth = 1;
+  { const ax = TX + TW / 2 + 50, y0 = TY + TH + 10, y1 = BASE - 182; c.strokeStyle = GREY; c.lineWidth = 1.8; c.beginPath(); c.moveTo(ax, y0); c.lineTo(ax, y1); c.moveTo(ax - 8, y1 - 10); c.lineTo(ax, y1); c.lineTo(ax + 8, y1 - 10); c.stroke(); }
+
+  // the winner's chip, dropping into the slot, on a crimson arc
+  const CY = BASE - HS[0] - 16;
+  const A = [wx - 6, BASE - 176], C1 = [wx - 70, BASE - 214], C2 = [SLOT + 130, CY - 40], E = [SLOT + CW / 2 + 12, CY + HS[0] / 2];
+  c.strokeStyle = RED; c.lineWidth = 3.2; c.lineCap = 'round'; c.lineJoin = 'round';
+  c.beginPath(); c.moveTo(...A); c.bezierCurveTo(...C1, ...C2, ...E); c.stroke();
+  { const an = Math.atan2(E[1] - C2[1], E[0] - C2[0]); c.beginPath(); for (const da of [-0.5, 0.5]) { c.moveTo(...E); c.lineTo(E[0] - 18 * Math.cos(an + da), E[1] - 18 * Math.sin(an + da)); } c.stroke(); }
+  box(SLOT - CW / 2, CY, CW, HS[0], { fill: RED, stroke: REDK, r: 5, shade: 'rgba(143,13,34,0.55)' });
+  text('1409', SLOT, CY + HS[0] / 2 + 1, '500 17px Mono', WHITE, 'center');
+
+  // ── where we are in the song ──
+  text('STEP', 1408, 96, '600 15px Sans', GREY, 'right');
+  text('4,512 / 9,000', 1408, 134, '800 40px Sans', INK, 'right');
+  document.title = 'done';
+}
+Promise.all(['400 29px Serif', 'italic 400 30px Serif', '500 17px Mono', '700 32px Sans', '800 40px Sans'].map(f => document.fonts.load(f))).then(draw);
+</script></body></html>

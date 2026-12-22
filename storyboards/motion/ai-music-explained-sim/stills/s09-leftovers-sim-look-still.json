@@ -1,0 +1,20 @@
+{
+ "$name": "s09-leftovers-sim-look-still",
+ "scene": "leftovers",
+ "title": "S09 leftovers (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "leftovers",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s09","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766680481,
+ "oneoffs": [
+  {"type":"still-s09","about":"S09 in the Sim look: four tables in a line; table 1 gives the first chip, what it misses (the leftover, orange) goes to table 2, then 3, then 4, the leftover smaller each time; the four chips stack into one column, 1-4.","size":[1600,900]}
+ ]
+}

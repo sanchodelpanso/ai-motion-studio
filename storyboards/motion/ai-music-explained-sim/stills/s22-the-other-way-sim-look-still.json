@@ -1,0 +1,20 @@
+{
+ "$name": "s22-the-other-way-sim-look-still",
+ "scene": "the-other-way",
+ "title": "S22 the-other-way (Sim look still)",
+ "at": 0,
+ "seq": {
+  "scene": "the-other-way",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The still's camera.","at":{"x":0,"y":0},"params":{"orbit":[0,0,0,0,0,2400,24,900]}},
+   {"id":"still","type":"still-s22","about":"still","params":{},"at":{"y":0,"z":0,"x":0}}
+  ],
+  "clips": []
+ },
+ "made": 1797766093486,
+ "oneoffs": [
+  {"type":"still-s22","about":"S22 in the Sim look: Stable Audio, the model that made our shanty, starts from pure noise the length of the song and cleans all of it at once, step by step, then the same decoder stretches it back into sound.","size":[1600,900]}
+ ]
+}
