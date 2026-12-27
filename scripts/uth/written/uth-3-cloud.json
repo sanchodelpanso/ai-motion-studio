@@ -1,0 +1,262 @@
+[
+ [
+  "the-fire",
+  "p0101",
+  "On the tenth of March, twenty twenty-one, a data center in Strasbourg burned down."
+ ],
+ [
+  "the-fire",
+  "p0102",
+  "Three point six million websites went dark. Banks, shops, news, government pages."
+ ],
+ [
+  "two-outcomes",
+  "p0201",
+  "One of the things inside was a video game called Rust. Eleven hours later its twenty-five servers were running again, a thousand kilometers away."
+ ],
+ [
+  "two-outcomes",
+  "p0202",
+  "The players' progress was gone for good. It had been backed up, on the same site."
+ ],
+ [
+  "two-outcomes",
+  "p0203",
+  "Same fire, same game. The difference was one question that somebody had asked, or had not. What if this one is gone?"
+ ],
+ [
+  "tonight",
+  "p0301",
+  "Tonight it is ours. Four minutes past six, in the rain, with a rider halfway home, the building their ride runs in is on fire. For sixty-eight seconds nothing in it can be made final, and the car keeps going."
+ ],
+ [
+  "tonight",
+  "p0302",
+  "Why does it keep going? Because every piece of a cloud is somebody's answer to that question."
+ ],
+ [
+  "a-slice",
+  "p0401",
+  "Start six minutes earlier. At two minutes to six, twelve times the usual crowd arrives in one minute. Nobody can buy a server in one minute."
+ ],
+ [
+  "a-slice",
+  "p0402",
+  "So nobody does. The building is full of machines that software has cut into slices. A slice is yours less than a minute after you ask for it: EC2 at Amazon, Compute Engine at Google, virtual machines at Azure."
+ ],
+ [
+  "a-slice",
+  "p0403",
+  "You pay for it by the second. If it dies, you ask for another. When the rain stops, you give it back."
+ ],
+ [
+  "someone-is-looking",
+  "p0501",
+  "But a machine with an address on the internet can be found by anyone on the internet, and someone is always looking."
+ ],
+ [
+  "someone-is-looking",
+  "p0502",
+  "In twenty twenty-one, researchers at Unit 42 left eighty Postgres databases open on purpose, with weak passwords, and waited. On average, the first break-in came after eight and a half hours. One attacker went through seventy-seven of the eighty in thirty seconds."
+ ],
+ [
+  "someone-is-looking",
+  "p0503",
+  "Ours holds every rider, every trip and every payment."
+ ],
+ [
+  "the-wall",
+  "p0601",
+  "So before anything is switched on, you draw a wall. Inside it is a private network. The machines can talk to each other, and none of them has an address outside."
+ ],
+ [
+  "the-wall",
+  "p0602",
+  "The database goes in. The code goes in. Redis, the queue, all of it."
+ ],
+ [
+  "the-wall",
+  "p0603",
+  "One thing stands in front, a load balancer, with the only public address. It can pass requests in to the code, and that is all it can do."
+ ],
+ [
+  "the-wall",
+  "p0604",
+  "The probes keep coming. They find a wall."
+ ],
+ [
+  "five-minutes",
+  "p0701",
+  "A wall is no use if the key is lying in the street. Someone is testing something late at night, writes a key into a file, and the file goes up to a public page with the rest of the code."
+ ],
+ [
+  "five-minutes",
+  "p0702",
+  "Unit 42 tried that too, in twenty twenty-three. A stranger was using the key within five minutes."
+ ],
+ [
+  "badges",
+  "p0801",
+  "So the machines do not carry keys. Each one is handed a badge when it starts: this job, these doors, the next hour. Before the hour is up it gets a new one, and nobody has to touch it."
+ ],
+ [
+  "badges",
+  "p0802",
+  "Steal the badge, and you have part of an hour in one room. What if this one is gone? It runs out."
+ ],
+ [
+  "tokyo",
+  "p0901",
+  "Now someone taps in Tokyo. The question goes to Frankfurt, and the answer is back two hundred thirty-five milliseconds later."
+ ],
+ [
+  "tokyo",
+  "p0902",
+  "Some of that is physics. Even in a straight line, light in glass would need ninety-three. And cables do not run straight. They go around continents."
+ ],
+ [
+  "tokyo",
+  "p0903",
+  "And one tap is not one trip. Say hello, agree on a secret, and only then ask: three round trips, seven tenths of a second, before the first answer."
+ ],
+ [
+  "copies-nearby",
+  "p1001",
+  "For things that do not change, there is an easy way out. Keep copies nearby. The pictures, the map, the app's own code wait on shelves in cities all over the world: Cloudflare, CloudFront, Fastly. Eleven milliseconds."
+ ],
+ [
+  "copies-nearby",
+  "p1002",
+  "The map is there at once. Then the rider taps, and it is slow again. A ride is not a file. Nobody can keep a copy of something that has not happened yet."
+ ],
+ [
+  "a-city-of-its-own",
+  "p1101",
+  "So the work has to move too. A region is a group of buildings in one part of the world, and in Tokyo you can rent exactly what you rent in Frankfurt."
+ ],
+ [
+  "a-city-of-its-own",
+  "p1102",
+  "Usually that is where the trouble starts, because two regions have to agree on the same data. Rides are the lucky case. Nobody in Shibuya will ever take a car in Berlin. Each city keeps its own cars and its own trips, and never has to ask the other."
+ ],
+ [
+  "two-buildings",
+  "p1201",
+  "Back to Frankfurt, and the fire. A region is not one building. It is several sites, called availability zones, each of one building or more, up to a hundred kilometers apart. Far enough that one fire stays one fire, and close enough to answer each other in a few milliseconds."
+ ],
+ [
+  "two-buildings",
+  "p1202",
+  "So everything runs twice. Forty-eight copies of the ride code in Zone A, forty-eight in Zone B. The load balancer deals to both, and every few seconds it asks each one, are you well?"
+ ],
+ [
+  "two-buildings",
+  "p1203",
+  "A third site, Zone C, holds very little: one more copy of the queue, and a vote. Two can never agree on which of them is gone. Three can."
+ ],
+ [
+  "half-of-them-stop",
+  "p1301",
+  "At four minutes past six, half of them stop answering. Two missed answers in a row, and nothing more is sent there."
+ ],
+ [
+  "half-of-them-stop",
+  "p1302",
+  "The other forty-eight take it all, and more are already starting. Redis has a copy in the other building, too."
+ ],
+ [
+  "half-of-them-stop",
+  "p1303",
+  "On the street, the wipers go back and forth, and that is all that happens."
+ ],
+ [
+  "the-one-that-cannot",
+  "p1401",
+  "But one thing here cannot simply run twice. The database."
+ ],
+ [
+  "the-one-that-cannot",
+  "p1402",
+  "It has a twin in Zone B, with every row, written at the same moment. And the twin is only allowed to listen. If both could write, both could give away the same car, and there would be nobody to say which of them was right."
+ ],
+ [
+  "the-one-that-cannot",
+  "p1403",
+  "So one of them is the real one. It was in the building that is burning."
+ ],
+ [
+  "sixty-eight",
+  "p1501",
+  "Something has to decide that it is dead, and not just slow. From Zone B, a burned building and a cut cable look the same. So Zone C is asked as well, and two out of three agree."
+ ],
+ [
+  "sixty-eight",
+  "p1502",
+  "The twin finishes what it was told, and becomes the real one. Then everyone who knew the old one by name is sent to the new one."
+ ],
+ [
+  "sixty-eight",
+  "p1503",
+  "Amazon's own documents say to expect sixty to a hundred twenty seconds. Tonight it takes sixty-eight."
+ ],
+ [
+  "sixty-eight",
+  "p1504",
+  "For sixty-eight seconds, nothing in the whole system can be made final."
+ ],
+ [
+  "the-line-holds",
+  "p1601",
+  "A hundred eighty thousand people are using it, and every second thousands more tap. Some phones will give up waiting. The servers refuse nobody."
+ ],
+ [
+  "the-line-holds",
+  "p1602",
+  "The new rides stand in the queue, on disk, in the two sites that are not burning. The rides already under way do not need the database at all. The driver has the route, and the positions are in memory."
+ ],
+ [
+  "the-line-holds",
+  "p1603",
+  "At five minutes and eight seconds past six the twin starts to write, and the line runs down. Anything that was sent twice carries the same key, and is written once."
+ ],
+ [
+  "the-line-holds",
+  "p1604",
+  "People call that zero downtime. The downtime was sixty-eight seconds. It was spent standing in a line, behind the wall."
+ ],
+ [
+  "also-for-rent",
+  "p1701",
+  "The same buildings rent out a great deal more. Shelves for files, for photos and receipts, that grow without anyone buying a disk."
+ ],
+ [
+  "also-for-rent",
+  "p1702",
+  "Functions that exist only while they run, for the receipt at the end of the ride."
+ ],
+ [
+  "also-for-rent",
+  "p1703",
+  "Even that database and its twin, and the queue, are rented whole. Someone else repairs them at three in the morning."
+ ],
+ [
+  "also-for-rent",
+  "p1704",
+  "All of it rented, and all of it standing somewhere."
+ ],
+ [
+  "where-is-it",
+  "p1801",
+  "Twenty-four minutes past six. The rider gets out, and never knows."
+ ],
+ [
+  "where-is-it",
+  "p1802",
+  "In Strasbourg the game came back, because there was room for it a thousand kilometers away. The progress did not, because every copy of it was on the same site."
+ ],
+ [
+  "where-is-it",
+  "p1803",
+  "That is the cloud. It is always somebody's building. So of everything you keep there, ask: what if this one is gone?"
+ ]
+]

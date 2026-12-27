@@ -1,0 +1,14 @@
+{
+ "$name": "studio",
+ "about": "The studio itself, one in every take: its lights (dark 0 → 1 is the power cut: key and fill fall to 5%, the floor to slate, only what glows is left), its lens (blur 0 → 1 the macro rig's shallow depth of field; focus the distance in mm to what is sharp, 0 = what the camera looks at) and its weather (rain 0 → 1: thin streaks falling, where p.rain).",
+ "size": [10,10],
+ "params": {"rain":{"kind":"toggle","default":false,"about":"rain can fall in this take"}},
+ "channels": {
+  "dark": {"kind":"number","default":0,"about":"the power cut, 0 → 1"},
+  "blur": {"kind":"number","default":0,"about":"depth of field, 0 → 1"},
+  "focus": {"kind":"number","default":0,"about":"mm to what is sharp; 0 = the camera's target"},
+  "rain": {"kind":"number","default":0,"about":"rain, 0 → 1"}
+ },
+ "code": {"file":"parts/studio/studio.js"},
+ "made": {"by":"hand","at":1796259158619}
+}

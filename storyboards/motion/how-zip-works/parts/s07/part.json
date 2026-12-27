@@ -1,0 +1,33 @@
+{
+ "$name": "s07",
+ "about": "SC 07 letter-counts: the roll rolls back along the Hamlet tape winding it up and leaves left; goal note and counter go; lights on; letter tiles fall and stack by how often they come (e 8, t 6, o 6, a 5, one lone z); under each a strip of eight bit squares (digits on e 01100101 and z 01111010); the e and z strips light amber; tags \"12.7% of English letters\" and 0.07%, joined by an amber line with a badge ≈ 180× and \"stacks not to scale\"; both strips pulse.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "tapeOut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the roll rolls left along the tape winding it up and leaves; the counter fades"
+  },
+  "fall": {"kind":"progress","default":0,"about":"the letter tiles fall into their stacks"},
+  "strips": {"kind":"progress","default":0,"about":"eight bit squares lay down under every stack"},
+  "lightE": {"kind":"progress","default":0,"about":"the e strip lights amber"},
+  "lightZ": {"kind":"progress","default":0,"about":"the z strip lights amber"},
+  "tagE": {"kind":"progress","default":0,"about":"the tag \"12.7% of English letters\" by the e stack"},
+  "tagZ": {"kind":"progress","default":0,"about":"the tag 0.07% by the z"},
+  "pulse": {"kind":"progress","default":0,"about":"both strips pulse amber again (keyed up and down)"},
+  "ratio": {
+   "kind": "progress",
+   "default": 0,
+   "about": "an amber line from the e tag to the z tag draws on, then the badge ≈ 180× and \"stacks not to scale\""
+  },
+  "mark": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the plan note: an amber outline draws round its second box (idea 2 starts)"
+  },
+  "planOut": {"kind":"progress","default":0,"about":"the plan note, whole, lifts away off the top and fades"}
+ },
+ "code": {"file":"parts/s07/s07.js"},
+ "made": {"by":"hand","at":1796671220143}
+}

@@ -1,0 +1,13 @@
+{
+ "about": "SC 03 one-line on the mat: the line as one row of eighteen large tiles, to_be_or_not_to_be; a brace under it counts 18 bytes; a slip: _ = space, 1 byte; the first and the last to_be turn pale orange and lift.",
+ "size": [1600, 900],
+ "params": {"style": {"kind": "text", "default": "zip", "about": "the look of the compression video"}},
+ "channels": {
+  "tiles": {"kind": "number", "default": 18, "about": "how many tiles have dropped in (0…18)"},
+  "count": {"kind": "progress", "default": 0, "about": "the brace opens under the row and the slip counts up to 18 bytes"},
+  "space": {"kind": "number", "default": 0, "about": "the slip over the third tile: 0 none, 1 shown, 2 gone"},
+  "hl1": {"kind": "progress", "default": 0, "about": "the first to_be turns pale orange"},
+  "hl2": {"kind": "progress", "default": 0, "about": "the last to_be turns pale orange"},
+  "jump": {"kind": "progress", "default": 0, "about": "the marked tiles lift a little"}
+ }
+}

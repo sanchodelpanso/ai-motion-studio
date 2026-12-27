@@ -1,0 +1,21 @@
+{
+ "$name": "job-loss@cb",
+ "scene": "job-loss",
+ "length": 25.313,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{"light":0.3,"spot":1,"cool":0.5,"dark":1},"id":"stage","type":"stage","about":"The chapter's stage.","at":{"x":1218,"y":0,"z":650},"params":{"table":"#4a3e35","tableCool":"#38404b","wall":"#15120f","cone":0.34}},
+  {"ch":{"ym":2010.17},"id":"city-detroit","type":"city","about":"detroit's start districts.","at":{"x":0,"y":0,"z":0},"params":{"metro":"detroit","built":true,"skip":"2006-03"}},
+  {"ch":{"m":48},"id":"pair","type":"duo","about":"The pair detroit-2006, run live.","at":{"x":1218,"y":0,"z":650},"params":{"hero":"detroit-2006","house":"/scenes/models/rvb-house-71b01461.glb","unit":2500}},
+  {"ch":{"m":48,"on":1},"id":"rope","type":"rope","about":"Who is ahead.","at":{"x":1218,"y":0,"z":350},"params":{"hero":"detroit-2006","scale":60000,"lift":250}},
+  {"ch":{"m":48,"mode":1},"id":"clock","type":"flipclock","about":"The calendar.","at":{"x":1218,"y":0,"z":334},"params":{"start":"2006-03","place":"DETROIT","modes":["","▶ PLAY","◀◀ REWIND","▶▶ FAST","❚❚ PAUSE"],"w":300,"h":110,"lift":300,"side":1}},
+  {"ch":{},"id":"camera","type":"camera","about":"The camera.","params":{"orbit":[1218,0,650,0,64,1500,30]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797207839578,
+  "notes": "detroit-2006, months 48–124: job loss months 90–124, savings to 0 by month 110, four months behind, forced sale month 120 (2016-03)."
+ }
+}

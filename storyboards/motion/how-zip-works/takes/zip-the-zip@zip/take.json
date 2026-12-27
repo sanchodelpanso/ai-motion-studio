@@ -1,0 +1,22 @@
+{
+ "$name": "zip-the-zip@zip",
+ "scene": "zip-the-zip",
+ "length": 18.077,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,-26,0,90,2065.4,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"s11","about":"70 KB in, a wider 70.1 KB out on a belt of bits; the two tricks ticked; its bits as noise (after both tricks); even bars; Hamlet, before, striped; captions; push in.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.991],"ids":["it"],"why":"zip the zip"},
+  {"at":[3.991,6.146],"ids":["it"],"why":"it gets bigger: 70.1 KB"},
+  {"at":[6.146,7.819],"ids":["it"],"why":"nothing left to find: noise"},
+  {"at":[7.819,8.911],"ids":["it"],"why":"Hamlet beside it: striped; uneven bars"},
+  {"at":[8.911,12.136],"ids":["it"],"why":"every pattern as common as any other"},
+  {"at":[12.136,18.077],"ids":["it"],"why":"it looks like noise: noise can't be compressed"}
+ ],
+ "made": {"by":"hand","at":1796597128136,"notes":"SC 11 staged by hand (scripts/zip/takes/11-zip-the-zip.mjs)."},
+ "dim": "3d"
+}

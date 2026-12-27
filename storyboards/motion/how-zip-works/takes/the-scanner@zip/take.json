@@ -1,0 +1,21 @@
+{
+ "$name": "the-scanner@zip",
+ "scene": "the-scanner",
+ "length": 20.397,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2205.3,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"s15","about":"The envelope, quiet; a magnifier; early scanners go down every layer and the MEMORY tube bursts; today's count two layers and STOP.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,4.304],"ids":["it"],"why":"harmless on its own; a small file"},
+  {"at":[4.304,6.421],"ids":["it"],"why":"the danger: whatever opens it"},
+  {"at":[6.421,12.358],"ids":["it"],"why":"early scanners unpacked every layer"},
+  {"at":[12.358,15.41],"ids":["it"],"why":"out of memory, long before the bottom"},
+  {"at":[15.41,20.397],"ids":["it"],"why":"today's count the layers and stop"}
+ ],
+ "made": {"by":"hand","at":1796603215691,"notes":"SC 15 staged by hand (scripts/zip/takes/15-the-scanner.mjs)."},
+ "dim": "3d"
+}

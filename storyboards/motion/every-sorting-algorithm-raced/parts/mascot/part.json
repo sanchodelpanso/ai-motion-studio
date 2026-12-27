@@ -1,0 +1,27 @@
+{
+ "$name": "mascot",
+ "about": "The box mascot in putty pencil (washed orange when it is the subject): a rounded body on two short legs, stubby arms, tall graphite eyes with a glint, hatched cheeks. It hops, squashes, looks and blinks, and holds a pose (glad: arms up; puzzled: a tilt, one arm up to its head; tired: slumped, lids half shut). It never walks.",
+ "size": [260,240],
+ "params": {
+  "sc": {"kind":"number","default":1,"about":"its size (1: about 200 wide)"},
+  "fill": {
+   "kind": "text",
+   "about": "its colour: rest (putty, the default) or hero (the lane's colour for good)",
+   "default": "rest"
+  }
+ },
+ "channels": {
+  "in": {"about":"drops in and lands with a squash","min":0,"max":1,"default":1},
+  "look": {"about":"eyes left (-1) to right (1)","min":-1,"max":1,"default":0},
+  "up": {"about":"eyes up","min":0,"max":1,"default":0},
+  "blink": {"about":"a blink as it goes 0 to 1","min":0,"max":1,"default":0},
+  "hop": {"about":"one hop as it goes 0 to 1","min":0,"max":1,"default":0},
+  "squash": {"about":"one squash as it goes 0 to 1","min":0,"max":1,"default":0},
+  "glad": {"about":"both arms up","min":0,"max":1,"default":0},
+  "puzzled": {"about":"a tilt, one arm up to its head, eyes apart","min":0,"max":1,"default":0},
+  "tired": {"about":"slumped, arms limp, lids half shut","min":0,"max":1,"default":0},
+  "hot": {"about":"washed in the lane's colour (when it is the subject)","min":0,"max":1,"default":0}
+ },
+ "code": {"file":"parts/mascot/mascot.js"},
+ "made": {"by":"hand","at":1796985584019}
+}

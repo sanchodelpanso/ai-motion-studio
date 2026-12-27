@@ -1,0 +1,44 @@
+{
+ "$name": "s14",
+ "about": "SC 14 layers: one tiny code repeated is a pattern too, so the 4.2 MB zip zips again to 4 KB; sixteen copies in one zip, five layers deep: 1,048,576 files × 4.3 GB = 4.5 PB in 42 KB.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "clear": {
+   "kind": "progress",
+   "default": 0,
+   "about": "S13's row and ruler leave; the 0, the codes and the count gather to the centre"
+  },
+  "scroll": {"kind":"number","default":877.3,"about":"S13's row still moving right (px)"},
+  "card": {"kind":"progress","default":0,"about":"the 4.2 MB card at centre"},
+  "ctr": {"kind":"progress","default":0,"about":"the counter: 4.2 MB"},
+  "open": {"kind":"progress","default":0,"about":"the card opens: rows of the same two-square code"},
+  "hot": {"kind":"progress","default":0,"about":"the first code, ringed amber"},
+  "rep": {"kind":"progress","default":0,"about":"the code repeated row after row"},
+  "wave": {"kind":"progress","default":0,"about":"a glow passes across the codes: a pattern"},
+  "pack": {"kind":"progress","default":0,"about":"the card closes and goes to the machine's right end"},
+  "mach": {"kind":"progress","default":0,"about":"a short tape and two stations drop in"},
+  "run": {"kind":"progress","default":0,"about":"the card runs left through the stations, out as a 4 KB envelope"},
+  "arcs": {"kind":"progress","default":0,"about":"arcs fire at station 1"},
+  "kb": {"kind":"progress","default":0,"about":"the counter: 4.2 MB → 4 KB"},
+  "machOut": {"kind":"progress","default":0,"about":"the stations lift away; the envelope to centre"},
+  "layer": {"kind":"number","default":0,"about":"layers: 0 the envelope … 5; the fraction is the fan into sixteen"},
+  "times": {"kind":"number","default":0,"about":"× 16 by the readout: 0 off, pulses at 1 and 2, 3 gone"},
+  "adds": {"kind":"progress","default":0,"about":"the counter creeps 4 KB → 42 KB"},
+  "pow": {"kind":"progress","default":0,"about":"the readout: 16⁵ = 1,048,576 files"},
+  "gb": {"kind":"progress","default":0,"about":"the readout: … × 4.3 GB"},
+  "fold": {"kind":"progress","default":0,"about":"the grid folds into the envelope 42.zip · 42 KB"},
+  "goal": {"kind":"progress","default":0,"about":"the goal note comes down"},
+  "pb": {"kind":"progress","default":0,"about":"the readout: = 4.5 PB"},
+  "flood": {"kind":"number","default":0,"about":"the flood round the envelope (0 … 1)"},
+  "tick": {"kind":"progress","default":0,"about":"the goal note's envelope fills in and ticks"},
+  "tw": {"kind":"number","default":0,"about":"time for the amber cells' twinkle (seconds)"},
+  "nest": {
+   "kind": "number",
+   "default": 0,
+   "about": "amber outlines round the top-left file of layers 4, 3, 2, 1 (0 … 4; past 4 they fade)"
+  }
+ },
+ "code": {"file":"parts/s14/s14.js"},
+ "made": {"by":"hand","at":1796671803828}
+}

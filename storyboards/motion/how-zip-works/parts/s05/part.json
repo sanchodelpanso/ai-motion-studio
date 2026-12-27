@@ -1,0 +1,38 @@
+{
+ "$name": "s05",
+ "about": "SC 05 reading-it-back, on the bench: the stored row (13 tiles, the small taped note ← 13 |—5—| with its tag back 13 · copy 5, its arc) rises; the amber reader walks it and each letter drops into a row below, solid, the stored tiles stepping back once read; at the note the reader hops back along the arc and five letters slide to the end of the lower row on 'copies five'; the byte ruler 15 → 18 bytes; the stored row gives way to the original line (tagged original) above the restored one (unzipped); amber ticks join each pair; 'lossless' is printed under it; the restored line rises into the line's place.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "rise": {"kind":"progress","default":0,"about":"the compressed row rises and moves back to the left"},
+  "pointer": {"kind":"progress","default":0,"about":"the paper pointer appears"},
+  "walk": {
+   "kind": "number",
+   "default": 0,
+   "about": "the pointer reads along the row (0-13, then 14 at the note); letters drop into the row below"
+  },
+  "hit": {"kind":"progress","default":0,"about":"the note glows when the pointer hits it"},
+  "jump": {"kind":"progress","default":0,"about":"the pointer jumps back along the arc to the first t"},
+  "copy": {"kind":"number","default":0,"about":"five letters are copied down to the end of the lower row (0-5)"},
+  "span": {"kind":"progress","default":0,"about":"the amber bracket under the five letters copied"},
+  "ruler": {"kind":"progress","default":0,"about":"the ruler slides 15 → 18 bytes"},
+  "ticks": {
+   "kind": "number",
+   "default": 0,
+   "about": "amber ticks over the lower row's letters (0-18), each joining it to its tile in the original line"
+  },
+  "restore": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the original line fades; the restored line rises into the line's place"
+  },
+  "away": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the stored row steps away and the original line (18 tiles) takes its place above, to check against"
+  },
+  "lossless": {"kind":"progress","default":0,"about":"the tag 'lossless' under the restored line"}
+ },
+ "code": {"file":"parts/s05/s05.js"},
+ "made": {"by":"hand","at":1796677719558}
+}

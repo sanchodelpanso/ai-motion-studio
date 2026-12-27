@@ -1,0 +1,17 @@
+{"id":"stage-spot-k1","target":"stage","verb":"keys","channel":"spot","keys":[[0,0],[0.014092,0],[0.022548,1]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"stage-light-k2","target":"stage","verb":"keys","channel":"light","keys":[[0,0],[0.266234,0],[0.350789,0.08,"eio"]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"pair-dropRent-k3","target":"pair","verb":"keys","channel":"dropRent","keys":[[0,0],[0.126268,0],[0.151635,1,"ein"]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"pair-dropBuy-k4","target":"pair","verb":"keys","channel":"dropBuy","keys":[[0,0],[0.151635,0],[0.177001,1,"ein"]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"pair-cards-k5","target":"pair","verb":"keys","channel":"cards","keys":[[0,0],[0.225592,0],[0.259414,1,"eout"]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"pair-litBuy-k6","target":"pair","verb":"keys","channel":"litBuy","keys":[[0,0],[0.402818,0],[0.428185,1,"eout"]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"pair-litRent-k7","target":"pair","verb":"keys","channel":"litRent","keys":[[0,0],[0.462627,0],[0.487993,1,"eout"]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"rope-on-k8","target":"rope","verb":"keys","channel":"on","keys":[[0,0],[0.556257,0],[0.595716,1,"eout"]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"rope-swing-k9","target":"rope","verb":"keys","channel":"swing","keys":[[0,0],[0.590079,0],[0.595772,0.38,"eio"],[0.697576,-0.36,"eio"],[0.758625,0.3,"eio"],[0.835513,-0.26,"eio"],[0.894363,0,"eio"]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"clock-mode-k10","target":"clock","verb":"keys","channel":"mode","keys":[[0,0],[0.902818,0],[0.905637,1]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"pair-m-k11","target":"pair","verb":"keys","channel":"m","keys":[[0,0],[0.911274,0],[1,0.9,"ein"]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"rope-m-k12","target":"rope","verb":"keys","channel":"m","keys":[[0,0],[0.911274,0],[1,0.9,"ein"]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"clock-m-k13","target":"clock","verb":"keys","channel":"m","keys":[[0,0],[0.911274,0],[1,0.9,"ein"]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"camera-orbit-k14","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[1218,345,334,6,3,620,32]],[0.06257,[1218,345,334,2,3,580,32],"eio"],[0.126268,[1218,190,610,24,5,1150,32],"eio"],[0.351973,[1218,185,610,10,5,1000,32],"eio"],[0.55062,[1218,185,610,10,5,1000,32]],[0.714487,[1158,170,530,4,11,1380,30],"eio"],[0.946336,[1178,150,550,2,10,1250,30],"eio"],[1,[1188,140,560,1,10,1180,30],"eio"]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"stage-cool-k15","target":"stage","verb":"keys","channel":"cool","keys":[[0,0],[1,0]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"stage-dark-k16","target":"stage","verb":"keys","channel":"dark","keys":[[0,1],[1,1]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}
+{"id":"city-detroit-ym-k17","target":"city-detroit","verb":"keys","channel":"ym","keys":[[0,2006.17],[1,2006.17]],"start":{"at":0},"length":17.74,"by":"hand","moment":"at-0"}

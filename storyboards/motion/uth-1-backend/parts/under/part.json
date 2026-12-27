@@ -1,0 +1,12 @@
+{
+ "$name": "under",
+ "about": "Scenes 3 and 20, under the street: a dark floor the size of the block (size) and the machinery on it, nothing named: a door of glass, a box, a wall of lights, a long line, one small table. The node's place is the pavement's outer corner; it lies behind it (−x, −z). up (0 → 1): the pieces stand up as the street lifts off them; in (0 → 1): their teal lamps light.",
+ "size": [1200,1200],
+ "params": {"size":{"kind":"number","default":1200,"about":"the block's side, mm"}},
+ "channels": {
+  "up": {"kind":"number","default":0,"about":"standing, 0 → 1"},
+  "in": {"kind":"number","default":0,"about":"lit, 0 → 1"}
+ },
+ "code": {"file":"parts/under/under.js"},
+ "made": {"by":"hand","at":1796291168030}
+}

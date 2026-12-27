@@ -1,0 +1,7 @@
+{"id":"ground-dark-m1","target":"ground","verb":"keys","channel":"dark","keys":[[0,1]],"start":{"at":0},"length":13.008,"by":"hand","moment":"at-0"}
+{"id":"ground-mat-m2","target":"ground","verb":"keys","channel":"mat","keys":[[0,1]],"start":{"at":0},"length":13.008,"by":"hand","moment":"at-0"}
+{"id":"camera-orbit-m3","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[0,0,0,0,90,2117.1,24]],[1,[0,0,4,0,90,2050,24],"linear"]],"start":{"at":0},"length":13.008,"by":"hand","moment":"at-0"}
+{"id":"it-grow-m4","target":"it","verb":"keys","channel":"grow","keys":[[0,0],[0.011531,0],[0.207565,6.2,"linear"]],"start":{"at":0},"length":13.008,"by":"hand","moment":"at-0"}
+{"id":"it-pathE-m5","target":"it","verb":"keys","channel":"pathE","keys":[[0,0],[0.246002,0],[0.315191,1,"linear"]],"start":{"at":0},"length":13.008,"by":"hand","moment":"at-0"}
+{"id":"it-pathZ-m6","target":"it","verb":"keys","channel":"pathZ","keys":[[0,0],[0.384379,0],[0.461255,1,"linear"]],"start":{"at":0},"length":13.008,"by":"hand","moment":"at-0"}
+{"id":"it-avg-m7","target":"it","verb":"keys","channel":"avg","keys":[[0,0],[0.722632,0],[0.914822,1,"linear"]],"start":{"at":0},"length":13.008,"by":"hand","moment":"at-0"}

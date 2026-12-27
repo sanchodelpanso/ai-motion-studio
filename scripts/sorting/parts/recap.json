@@ -1,0 +1,12 @@
+{
+ "about": "The recap board: eight rows lying on the paper, one per sorting algorithm, ranked front to back: a dark name chip, a putty bar as long as its comparisons, the count at its end. It can switch to the rematch's counts (almost in order): the old bars shrink, the rows slide into their new order, the new bars grow. One row can be orange; the winner's chip can carry a star.",
+ "size": [900, 600],
+ "params": {},
+ "channels": {
+  "in": { "about": "the rows appear, front first", "min": 0, "max": 1, "default": 1 },
+  "grow": { "about": "the bars grow from the left", "min": 0, "max": 1, "default": 1 },
+  "race": { "about": "race 1 (shuffled) to race 2 (almost in order)", "min": 0, "max": 1, "default": 0 },
+  "hot": { "about": "the orange row: 1 bubble, 2 selection, 3 insertion, 4 shell, 5 merge, 6 heap, 7 quick, 8 the ? lane; 0 none", "min": 0, "max": 8, "default": 0 },
+  "star": { "about": "the winner's star on its chip", "min": 0, "max": 1, "default": 0 }
+ }
+}

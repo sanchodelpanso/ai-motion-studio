@@ -1,0 +1,29 @@
+# The socket under Moscow: a steel well in the war table with brass contact pins, tungsten lamps and a slow gear train.
+# Origin = Moscow's place on the map, 1 unit = 1 km, z 0 = the table, the land's top at 40. The stage turns gear_a..d.
+_o = [(13,125.4),(86.3,90.8),(136.3,-4.3),(54.5,-101.5),(-16.6,-107.6),(-117.5,-25.6),(-125,-3.8),(-118.6,22.8)]
+_w = extrude2d([(8+(x-8)*1.035, y*1.035) for (x,y) in _o], -74, 30)
+_c1 = extrude2d([(8+(x-8)*0.955, y*0.955) for (x,y) in _o], 6, 60)
+_c2 = extrude2d([(8+(x-8)*0.80, y*0.80) for (x,y) in _o], -62, 60)
+well = _w | cut(_c1) | cut(_c2) | mat("steel", color=(0.20,0.22,0.25), metallic=0.8, roughness=0.42)
+_t1 = extrude2d([(8+(x-8)*0.965, y*0.965) for (x,y) in _o], 29, 34)
+trim = _t1 | cut(extrude2d([(8+(x-8)*0.915, y*0.915) for (x,y) in _o], 10, 60)) | mat("brass", color=(0.72,0.53,0.26), metallic=0.95, roughness=0.3)
+_l1 = extrude2d([(8+(x-8)*0.825, y*0.825) for (x,y) in _o], 4, 9)
+lip = _l1 | cut(extrude2d([(8+(x-8)*0.785, y*0.785) for (x,y) in _o], -10, 60)) | mat("brass", color=(0.72,0.53,0.26), metallic=0.95, roughness=0.3)
+# contact pins on the ledge, two to a side
+_prof = [(0,5),(7,5),(7,12),(5,14),(5,15),(3.6,16),(3.6,33),(2.4,36.5),(0,37.6)]
+_pin = revolve(_prof, segs=24)
+_at = [(28.6,103.0,0),(60.9,87.7,0),(88.1,59.1,0),(110.1,17.2,0),(109.1,-18.1,0),(85.1,-46.7,0),(61.0,-75.2,0),(33.3,-90.9,0),(2.0,-93.6,0),(-28.5,-82.8,0),(-58.2,-58.7,0),(-87.9,-34.6,0),(-106.0,-13.0,0),(-106.5,8.4,0),(-89.2,31.4,0),(-60.1,54.0,0),(-31.1,76.7,0),(-2.1,99.3,0)]
+pins = union([_pin | move(x, y, 0) for (x,y,z) in _at]) | mat("brass", color=(0.72,0.53,0.26), metallic=0.95, roughness=0.3)
+_cup = revolve([(0,-63),(9,-63),(9,-52),(7,-50),(0,-50)], segs=28)
+_bulb = revolve([(0,-51),(5,-51),(6.5,-46),(6.5,-42),(4.5,-37.5),(0,-35.5)], segs=28)
+_la = [(58,-52),(34,80),(4,78),(12,-70)]
+cups = union([_cup | move(x, y, 0) for (x,y) in _la]) | mat("brass", color=(0.72,0.53,0.26), metallic=0.95, roughness=0.3)
+bulbs = union([_bulb | move(x, y, 0) for (x,y) in _la]) | mat("lit", color=(1,0.7,0.36), emissive=(1,0.6,0.25))
+# the gear train: teeth 32, 14, 20, 12 of module 3 (radii 48, 21, 30, 18)
+def wheel(z, r, n, s) = gear(z, m=3, h=9, bore=6) | cut([cyl(s, 40, at=(r*cos(i*6.283185/n), r*sin(i*6.283185/n), 0)) for i in range(n)]) | add(pipe(11, 5.9, 16))
+gear_a = wheel(32, 27, 6, 10) | move(38, 13, -38) | pivot((38, 13, 0)) | mat("gold", color=(0.66,0.47,0.22), metallic=0.9, roughness=0.34)
+gear_b = gear(14, m=3, h=13, bore=5) | move(-26.8, 36.6, -37) | pivot((-26.8, 36.6, 0)) | mat("iron", color=(0.42,0.45,0.5), metallic=0.85, roughness=0.36)
+gear_c = wheel(20, 19, 5, 5) | move(-29.5, -26, -38) | pivot((-29.5, -26, 0)) | mat("gold", color=(0.66,0.47,0.22), metallic=0.9, roughness=0.34)
+gear_d = gear(12, m=3, h=12, bore=4) | move(-71.1, -2, -36) | pivot((-71.1, -2, 0)) | mat("iron", color=(0.42,0.45,0.5), metallic=0.85, roughness=0.36)
+_ax = [(38,13,5.7),(-26.8,36.6,4.7),(-29.5,-26,5.7),(-71.1,-2,3.7)]
+axles = union([cyl(r, 42, at=(x, y, -44)) for (x,y,r) in _ax]) | mat("iron", color=(0.42,0.45,0.5), metallic=0.85, roughness=0.36)

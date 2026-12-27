@@ -6,7 +6,7 @@ export const WPS = 152 / 60, GAP = .35, TAIL = .6;
 const DEFAULT_WPS = WPS;
 const words = s => s.trim().split(/\s+/).length;
 const bare = w => w.replace(/^[^\w]+|[^\w]+$/g, '');
-export const mm = s => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
+export const mm = s => { const t = Math.round(s); return `${Math.floor(t / 60)}:${String(t % 60).padStart(2, '0')}`; };
 
 /**
  * Scenes as written → scenes as the board keeps them. A scene: {id, title, short, chapter, hero?, camera: [shot, angle,
@@ -32,7 +32,9 @@ export function buildScenes(scenes, { wpm } = {}) {
       let when = startOf[j], on = typeof p === 'string' ? bare(p.trim().split(/\s+/)[0]) : null;
       if (word) {
         if (typeof p !== 'string') throw new Error(`${s.id}: part ${j + 1} is a pause, it has no word "${word}"`);
-        const ws = p.split(/\s+/), k = ws.findIndex(w => w.toLowerCase().includes(word.toLowerCase()));
+        // the word itself first ("no" is not "Now", "fix" not "fixes"), else the first word it is part of
+        const ws = p.split(/\s+/), want = bare(word).toLowerCase(), whole = ws.findIndex(w => bare(w).toLowerCase() === want);
+        const k = whole >= 0 ? whole : ws.findIndex(w => w.toLowerCase().includes(word.toLowerCase()));
         if (k < 0) throw new Error(`${s.id}: "${word}" is not in part ${j + 1}`);
         when += durOf[j] * k / ws.length; on = bare(ws[k]);
       }

@@ -1,0 +1,32 @@
+{
+ "about": "Under the Hood, episode 1. A studio product render on a drafting sheet; the creator's reference sheets are the target (docs/under-the-hood/ep1/refs).",
+ "colour": [
+  "The sheet is warm paper #F4F2EC with a square grid (major #D6D2C8, minor #E7E4DC); never pure white.",
+  "Hardware is matte off-white ceramic #ECEAE3; what stores for good (Postgres) is heavier stone #D1CDC3; machined steel #4A4E57.",
+  "Type is ink #1B1E23; small telemetry is #6C727D.",
+  "Teal #1E9B8A means valid, active, healthy, and rider 4821. Nothing else is teal.",
+  "Crimson #D94848 means a fault, a block, contention, and bots. Nothing else is crimson.",
+  "The power cut (scenes 11 and 17): the floor falls to #14171C and only what glows teal lights the scene."
+ ],
+ "material": [
+  "What lasts is opaque and heavy (ceramic, stone-steel); what is fast or passing is frosted glass (the door, the auth gate, Redis, the queue rail).",
+  "Barriers are crimson glass lit from inside (429, 403, the 3 ms gap, the UNIQUE INDEX rail).",
+  "No drawn outlines on solids. Soft key from the upper left, soft grounded shadows."
+ ],
+ "type": [
+  "No slide chrome: no headers, pills, lower thirds or wordmark. Every word lives in the world: printed on hardware, on a card, or flush on the floor.",
+  "JetBrains Mono for values and code; a bold grotesque for short hardware names.",
+  "Rider 7103 is always square and dark; rider 4821 is always round and teal.",
+  "After scene 6, \"rider: 4821\" is struck out; the id lives only in the seal as \"sub: 4821\".",
+  "Words on screen never repeat the narration: numbers, names, real code and labels only."
+ ],
+ "staging": [
+  "One scene, one clean sheet: only what the scene explains stands on it; nothing is left over from the scene before.",
+  "One big event at a time; the subject is central and the largest thing in frame.",
+  "Hardware snaps (fast in, crisp settle, 0.3–0.45 s); data streams move at a constant speed.",
+  "Four rigs: hero 3/4 (50 mm, 34°/40°), macro (85 mm, 22°/30°, shallow focus), top-down, low-angle (35 mm, 16°/35°)."
+ ],
+ "sourcing": [
+  "Complex models (cars) are generated through Higgsfield and cleaned in Blender; every other model is built in Blender through its MCP server (scripts/uth/blender-mcp.mjs); small pictures come from the local Qwen image model."
+ ]
+}

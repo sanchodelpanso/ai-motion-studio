@@ -1,0 +1,34 @@
+{
+ "$name": "bubble-sort@pencil",
+ "scene": "bubble-sort",
+ "length": 35.587,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[6020,155,0,0,0,2400,24,566]},"id":"camera","type":"camera","about":"Flat front view: as scene 2 ended, a little wider for the flag; then out to both rows.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"bubble","kind":"shuffled","n":32,"seed":5,"tall":8,"plane":"front","verdictAs":"both"},"id":"row","type":"stage","about":"The 32 shuffled values as scene 2 left them, sorted by bubble sort.","means":"bubble sort, step by step","at":{"x":6000,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"compare neighbours · swap if left is bigger","size":20,"dark":0},"id":"rule","type":"pill","about":"The rule tag above the row, as scene 2 left it.","means":"bubble sort's rule","at":{"x":5870,"y":392,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"compare neighbours · stop when a pass swaps nothing","size":20,"dark":0},"id":"rule2","type":"pill","about":"The rule tag, now with the stopping rule.","means":"a pass that swaps nothing stops it","at":{"x":5870,"y":392,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"bubble","kind":"shuffled","n":64,"seed":5,"tall":8,"plane":"front","chips":2,"dropH":0},"id":"row64","type":"stage","about":"Sixty-four values, the same width and height as the first row, sorted by bubble sort.","means":"double the row","at":{"x":6000,"y":-250,"z":0,"a":1,"rot":0,"sc":0.5}},
+  {"params":{"text":"32 × 31 / 2","size":26,"dark":0},"id":"pairs","type":"pill","about":"How many pairs 32 numbers make, left of the counter.","means":"one comparison for every pair","at":{"x":6150,"y":322,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"n","sup":"2","size":40},"id":"sq","type":"pill","about":"n squared, beside the two counters.","means":"the work grows like n squared","at":{"x":6492,"y":78,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"chase","type":"chase","about":"The chase tracker: race 1's counts so far under the ? lane's 114, in the frame's lower right corner.","means":"which textbook sort comes closest to the ? lane","params":{"rows":"","add":"bubble:496","q":114},"at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[-0.02,0],"ids":["row"],"why":"the bigger neighbour carried right, step by step"},
+  {"at":[0,2.568],"ids":["row"],"why":"bubble sort's row as the first moves left it"},
+  {"at":[2.568,8.086],"ids":["row"],"why":"the biggest it meets rises to the end, like a bubble"},
+  {"at":[8.086,11.475],"ids":["row"],"why":"one pass, one number in its final place"},
+  {"at":[11.475,13.982],"ids":["row"],"why":"it starts again, one place shorter"},
+  {"at":[13.982,20.654],"ids":["row","rule2"],"why":"if a pass swaps nothing, it stops; on this shuffle, never"},
+  {"at":[20.654,27.958],"ids":["row"],"why":"496 comparisons: one for every pair"},
+  {"at":[27.958,32.565],"ids":["row","row64"],"why":"double the row: about four times the pairs"},
+  {"at":[32.565,35.587],"ids":["sq"],"why":"the work grows like n squared"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1797018458640,
+  "notes": "Scene 3 staged by hand from plan docs/sorting/plans/01-03-pilot.md v3 (scripts/sorting/takes/03-bubble-sort.mjs)."
+ },
+ "dim": "3d"
+}

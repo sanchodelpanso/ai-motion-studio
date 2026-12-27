@@ -1,0 +1,16 @@
+{
+ "$name": "jars",
+ "about": "A row of houses each with a glass jar in front: savers' coins drop into their jar, the others' roll off the table.",
+ "size": [1700,400],
+ "params": {
+  "n": {"kind":"number","default":9},
+  "none": {"kind":"list","default":[1,3,5,7],"about":"the houses that save none"}
+ },
+ "channels": {
+  "flow": {"kind":"number","default":0,"about":"coins so far"},
+  "empty": {"kind":"number","default":0,"about":"every jar's coins go, 0 → 1"},
+  "dark": {"kind":"number","default":0,"about":"two of the households that save none lose the home, 0 → 1"}
+ },
+ "code": {"file":"parts/jars/jars.js"},
+ "made": {"by":"hand","at":1797206937691}
+}

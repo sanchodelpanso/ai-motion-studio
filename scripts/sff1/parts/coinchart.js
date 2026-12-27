@@ -27,7 +27,7 @@ function draw(c, p, ch, x) {
     let bo = 60; for (let d = 60; d <= 100; d++) if (w1[d] > w1[bo]) bo = d;
     const sl = (w1[l2] - w1[l1]) / (l2 - l1), xe = 100;
     _ccPencil(c, _ccX(l1), _ccY(w1[l1]) + 6, _ccX(xe), _ccY(w1[l1] + sl * (xe - l1)) + 6, eout(clamp(mk * 1.6)), 1);
-    const ca = clamp(mk * 2 - 1); if (ca > 0) { c.save(); c.strokeStyle = P.inkSoft; c.lineWidth = 2.2; c.beginPath(); c.ellipse(_ccX(bo), _ccY(w1[bo]), 34, 26, -.2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ca); c.stroke(); c.restore(); caps(c, 'Breakout!', _ccX(bo) - 40, _ccY(w1[bo]) - 44, { size: 15, col: P.inkSoft, align: 'right', track: 1.5, w: 700, a: ca }); }
+    const ca = clamp(mk * 2 - 1); if (ca > 0) { c.save(); c.strokeStyle = P.inkSoft; c.lineWidth = 2.2; c.beginPath(); c.ellipse(_ccX(bo), _ccY(w1[bo]), 34, 26, -.2, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * ca); c.stroke(); c.restore(); }   // the pencil circle marks the breakout: the voice names it
   }
   const sp = clamp(ch.stamp || 0);
   if (sp > 0) {

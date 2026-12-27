@@ -1,5 +1,7 @@
 # Statistics for Finance: series plan
 
+**Revised 2026-12-08: a channel of its own, and a new look.** The series opens a separate statistics channel (not VisuPlain), which later widens to time series (ARCH/GARCH), machine learning and data science, with finance as one field of examples among others. The look is now **Ledger**, flat 2D editorial on cream graph paper, from the creator's twelve reference sheets ([art-direction/ledger/](art-direction/ledger/)); it is built as components and described in [look-ledger.md](look-ledger.md). This replaces the Sunlit Alabaster direction and the paper-desk collage that episodes 1–3 were built in. See "What changed on 2026-12-08" at the end; the sections below are updated where marked, and the per-episode "Frame" lines keep their content but are to be read in Ledger's terms.
+
 Status: updated 2026-11-29 (art direction updated to Sunlit Alabaster & Cobalt Sphere editorial hybrid, signature opening sting of about 6 s added for every episode, colour grammar switched to Cobalt / Warm Stone / Crimson, Episode 1 aligned with real 1977–1987 Dow pre-crash data; review fixes applied the same day, see "What changed"). Reference frames are in [art-direction/](art-direction/). The series' production kit (3D props modelled in Blender, the shared 2D helpers and parts, board `sff-kit`) is in [toolkit.md](toolkit.md), built 2026-11-29 from the creator's reference videos. Episodes are planned and built one at a time.
 
 ## What the series is
@@ -7,6 +9,8 @@ Status: updated 2026-11-29 (art direction updated to Sunlit Alabaster & Cobalt S
 Eight stand-alone videos, 12–18 minutes each, that teach the statistics and probability behind investing. Each one answers a money question and leaves the viewer with one real formula they saw built from a picture.
 
 **Viewer.** Someone curious about markets who never took statistics, or took it and forgot it. They need school arithmetic and percentages, nothing more.
+
+**Positioning (2026-12-08).** The level is an introduction to statistics, but the series is not packaged as one. Measured that day: intro phrases are searched heavily ("statistics for beginners" 89 of 100, "standard deviation" 94) but are held by videos with 150k–2M views, and textbook-titled uploads of the last year sit at a median of a few hundred to 2k views. The finance concept names are searched about as much ("sharpe ratio" 96, "value at risk" 81, "random walk" 71, "fat tails" 68) and are held by videos with 12k–37k views. So titles stay money questions, the concept's name is taught inside the video, and the same videos also go into a second playlist ordered by concept.
 
 **Level.** No prior statistics assumed; each episode ends at medium level. No proofs, no matrices, no stochastic calculus.
 
@@ -34,64 +38,25 @@ Eight stand-alone videos, 12–18 minutes each, that teach the statistics and pr
 
 - **Signature opening sequence (about 6 seconds, every episode).** Never at `0:00`. Every episode opens cold straight into its real-world hook (30–50 seconds, as long as the hook needs). The hook's last spoken line is the episode's question, and it is spoken over the sting, so the sting adds no silence. On that line the camera pulls back smoothly, the hook's chart flattens into a single rising cobalt S-curve above a sunlit alabaster floor (the one place a line may change its colour role: the hook's line turns cobalt as it becomes the series' mark), and a matte cobalt 3D ceramic sphere rolls in along the floor in front of the curve (never on or across it) and settles on the right with a quiet, heavy ceramic *clack*. As the sphere stops, the episode's question appears on the left in crisp black editorial serif (e.g., *Is the Stock Market Random?*) with tiny tracked-out caps underneath: `STATISTICS FOR FINANCE`. This gives binge-watchers a cohesive flagship identity while keeping Rule 1 intact (standalone YouTube titles with no "Ep N").
 - **The fund fact sheet (Act 1 only).** A one-page tearsheet for an imaginary, unbranded fund (`GLOBAL EQUITY FUND`). It replaces "Meridian" from [the layout reference](art-direction/ref-factsheet-hifi.jpg), since Meridian Funds is an active US fund family, and "Halcyon", checked on 2026-11-29: Halcyon Capital Management was a real New York firm until it became Bardin Hill in 2018. Not "index fund": its beta of 0.92 and its Sharpe ratio (episode 4's question of skill) do not suit a tracker. Its numbers agree with each other and with the episodes: annualized volatility 15.8% (≈ 1.0% a day), average return 9.4% against compound 8.2%, beta 0.92 with correlation 0.90, Sharpe 0.54, maximum drawdown −34.2%, one-day 99% value at risk −2.3%. Each of episodes 1–5 stamps its number onto the sheet in a short beat just before the closing lines, together with that number's biggest blind spot. The sheet is complete at the end of episode 5. Episodes 6–8 do not add to it.
-- **One colour grammar**, written into the series' design rules: **cobalt** for the model, average, and expectation; **warm stone grey** for what actually happened and ordinary outcomes (with muted teal reserved only when a second distinct asset line is needed beside cobalt, as in episodes 3 and 8); **deep crimson** for the tail, loss, and ruin (see Art direction). Every episode uses the same roles, solving red-green colour-blindness and luminance clash natively.
+- **One colour grammar**, written into the series' design rules: **cobalt** for the model, average, and expectation; **slate grey** (Ledger's step for the earlier warm stone) for what actually happened and ordinary outcomes (a second asset line beside cobalt is still to be chosen in Ledger, for episodes 3 and 8); **crimson** for the tail, loss, and ruin (see Art direction). Every episode uses the same roles, solving red-green colour-blindness and luminance clash natively.
 - **A small set of recurring objects**, drawn once and shared: the cobalt signature sphere, the daily-returns histogram, the price path, the tactile coin, the belief bar, the bet-size slider, the correlation gauge. Charts are crisp 2D vector; only the signature sphere (and optionally the coin) carries subtle studio 3D materiality.
 - **Callbacks.** Episode 5 reuses episode 1's histogram. Episode 7 uses the logs from episode 2 and the uncertainty from episodes 4 and 6. Episode 8 reuses episode 6's idea of updating a belief (as uncertainty bands on the chart) and closes the loop on episode 1's crash.
 
 ## Art direction
 
-Chosen by the creator on 2026-11-29: **Sunlit Alabaster Editorial Hybrid** — breathable, minimal 2D data graphics on warm sunlit alabaster paired with one tactile matte-cobalt 3D ceramic hero object (the rolling sphere of the signature sting). Calm institutional authority with generous negative space.
+**Ledger**, chosen by the creator on 2026-12-08 from their twelve reference sheets ([art-direction/ledger/](art-direction/ledger/)), as the look the channel starts with. The full description, the component list and how to change it are in [look-ledger.md](look-ledger.md).
 
-**Reference frames**
+- **Ground:** cream graph paper `#F2F0E0` with a faint square grid, flat: no light, no shadow, no texture. The dark ground is the same grid on charcoal `#1C2121`, laid over the page as a block or a diagonal wedge when a model breaks.
+- **Drawing:** flat 2D vector. Hairline ink frames and axes, thick data lines, solid bars, a model curve with a pale fill of its own colour. No gradients, glow, drop shadows or 3D.
+- **Colour roles** (measured on the sheets): cobalt `#2C5ABA` = the model, the average, the expectation, a gain; crimson `#BA2430` = a loss, the tail, what the model missed; slate `#747A86` = the data as counted; ink `#1C2020` = type, axes, frames.
+- **Type:** a heavy serif for the scene's question or claim, over a thick rule in a role's colour; a bold grotesque for one big figure; mono for every label, tick and number.
+- **Objects:** flat cobalt coins and stacks, a flat magnifier, dice, dot grids, a pegboard: solid shapes with one darker step, never shaded.
+- **Motion:** lines draw on along their length, bars rise from the baseline, words rise out of a mask, a thing arrives with a short overshoot and speed lines behind it.
+- **Not carried over from the sheets:** their misspelt and placeholder text, the repeated `+1.24% 0.89 94.2` rows, wrong axes (frame 04's ticks, frame 08's sine under "The bell expects"), the perspective tilt and motion blur of sheets 4, 6 and 7 (to be decided: the look as built is straight on), and "FRAME NN" labels, which belong to the sheets and not to the videos.
 
-- **Primary target (2026-11-29):** [alabaster style board](art-direction/ref-alabaster-style.jpg) · [signature opening sequence](art-direction/ref-opening-sting.jpg).
-- **Layout & content archive (earlier financial-print round, for chart layout and fact-sheet structure only):** [episode 1](art-direction/ref-ep1-hifi.jpg) · [episode 5](art-direction/ref-ep5-hifi.jpg) · [fact sheet](art-direction/ref-factsheet-hifi.jpg) · [crash mode](art-direction/ref-crash-mode-dark.jpg) · [thumbnails](art-direction/ref-thumbnails-ctr.jpg) · [episodes 2–8 sketches](art-direction/ref-ep2.jpg).
+**Signature opening (proposal, replaces the cobalt sphere sting):** the cold open's chart line straightens into the thick crimson rule, and the episode's question rises above it in the heavy serif, spoken as the hook's last line. It is the `headline` component and needs no 3D.
 
-All reference frames are image-model concepts. Their exact numbers, curve axes, and AI artefacts are not to be copied; see "Not carried over" below and each episode's plan.
-
-**What the look is**
-
-- **Ground (daylight studio):** warm sunlit alabaster (`#F3EFE6`) with subtle directional studio light falloff and an ultra-faint warm grid (`#E5DFD3`). Main charts sit directly on the alabaster ground with no heavy box around them.
-- **Crash / Event mode (sparingly, for extreme crashes only — e.g. 1987, 2008, LTCM, Aug 2007):** deep matte obsidian (`#111622`) with a faint cool-slate grid, ivory ink (`#F2EFE9`), brighter cobalt (`#4A80C4`) and crisp crimson (`#E03E3E`). The ground dissolves smoothly between alabaster and obsidian (~1 s) while the chart stays anchored. No hard cuts.
-- **Slips & Cards (formula card, worked ledgers, fund fact sheet, archive clippings):** wafer-thin warm paper cards (`#FAF7F2`) with a crisp `1 px` warm stone border (`#D6CFC2`) and a soft, grounded studio contact shadow (replacing the heavy black offset drop shadows of the first round). Generous padding, clean hairline rules.
-- **Type:** headlines and episode questions in a heavy high-contrast editorial serif (`#14171F`, Playfair / Bodoni-style); labels, tracked-out series kickers (`STATISTICS FOR FINANCE`), axis ticks, and numbers in clean sans/monospace with tabular figures so counters never jitter horizontally.
-- **Maths:** formulas in a real serif maths face (STIX Two Math), symbols in deep ink. Each term is tied to its chart counterpart by a thin underline in that counterpart's colour (`σ` and `μ` in cobalt, `x` in warm stone).
-- **Worked arithmetic:** right-aligned ledger columns with crisp hairline sum rules, not busy flowchart arrows.
-- **Tactile 3D anchor (restraint rule):** only the signature cobalt sphere (and optionally the flipped coin in episodes 1, 2 and 7) carries matte ceramic/studio 3D shading and floor reflection. All charts, histograms, gauges, and axes remain flat, razor-sharp 2D vector so numbers never distort in perspective.
-- **Archive material** (1987, Markowitz 1952, LTCM 1998, August 2007): monochrome or warm duotone halftone newsprint on slightly warmer stock, plainly typeset or real licensed photography; never a faked front page.
-- **Tags:** clean tracked-out uppercase pill or hairline tag carrying the event anchor, e.g. `19 OCT 1987` (never introducing terms like `20σ` before the viewer has learned them).
-
-**Colour roles, fixed for the whole series**
-
-| Role | Colour | Examples |
-|---|---|---|
-| The model, the average, the expectation | Cobalt blue `#1E4D8C` (`#4A80C4` on dark) | signature sphere, bell curve, average line, `±1σ` band, Asset A |
-| What actually happened, ordinary data | Warm stone `#9A958C` fills, `#5C5852` strokes (light `#B7B2A8` / dark `#7D7971`) | histogram bars, ordinary return tiles, price path, median path |
-| Second asset (multi-series episodes only, Ep 3 & 8) | Muted teal `#2E7D6B` | Asset B or diversified mix alongside Cobalt Asset A |
-| The tail, the loss, ruin, blind spot | Deep crimson `#C2272D` (`#E03E3E` on dark), solid on pins/stamps and clean 45° hatching (≥ 3 px) or tint on tail zones | the 1987 plunge & marker, fat-tail excess blocks, volatility drag, crash zone |
-| Everything else | Deep ink `#14171F` and warm greys | editorial serif titles, axes, labels, hairline dividers |
-
-- **Accessibility & compression:** Cobalt (`#1E4D8C`), warm stone (`#9A958C`), and crimson (`#C2272D`) separate cleanly in both hue and luminance without relying on red vs green. Tail zones still carry labels and/or hatching (≥ 3 px lines fixed to the ground so diagonals never shimmer under video compression).
-
-**How the layout is used in a video**
-
-The reference grid shows slide-style summaries; an actual episode is dynamic and never opens on a textbook definition:
-
-- **Home frame:** the main chart breathes generously on the left two-thirds of the alabaster ground; one clean slip (worked ledger, ladder, or formula card) slides into the right third only when needed, then clears when done.
-- **Single beats:** the main chart owns the whole frame with generous negative space whenever one idea needs the room. No hard cuts.
-- **Signature sting (straight after the cold open, about 6 s; `0:45–0:51` in episode 1):** full sunlit alabaster floor with the rising cobalt S-curve and rolling cobalt sphere on the right, serif episode question + `STATISTICS FOR FINANCE` on the left.
-
-**Not carried over from the reference frames**
-
-- **No 3D extruded charts:** drop the dark 3D pie chart (panel 8 of [ref-alabaster-style.jpg](art-direction/ref-alabaster-style.jpg)). Charts stay crisp 2D.
-- **No decorative corner circles / bokeh blobs:** drop the unlabelled translucent circles behind text in [ref-alabaster-style.jpg](art-direction/ref-alabaster-style.jpg). Every mark on screen earns its place.
-- **No static textbook-slide headings:** do not replicate the permanent left-hand "Title + 2-line definition" layout from panels 2–7 of [ref-alabaster-style.jpg](art-direction/ref-alabaster-style.jpg). Teach by building the visual mechanism live.
-- **No premature hook spoiler or downward count bars:** panel 1 of [ref-opening-sting.jpg](art-direction/ref-opening-sting.jpg) shows `μ`, `±3σ`, and a `-22.6%` bar pointing below zero on a count axis. In Episode 1's cold open, show only the 1987 intraday plunge; save the histogram and bell for SC 03–06, and keep the sphere on one consistent side of the curve during the sting.
-- **No "ACT 1 · EP 1" pills or "complete at episode 5" labels** inside the video (Rule 1).
-
-**Thumbnails** use the same high-contrast editorial serif (two to four words), one crisp graphic anchor (bell curve + crimson plunge/bar), and one crimson focal number; bottom-right corner clear. Test both dark obsidian and sunlit alabaster variants.
-
-**To settle in the pilot:** procedural 2D canvas vs pre-rendered 3D pass for the rolling cobalt sphere sting (about 4 s of motion, 2 s hold); the warm-stone histogram's contrast on alabaster at phone size; serif maths rendering in canvas; crimson hatching test export; exact obsidian dark-mode values.
+**Earlier directions** (flat graph-paper print, 2026-11-28; Sunlit Alabaster, 2026-11-29; the 3D paper desk and its collage take, 2026-12-01, in which episodes 1–3 exist) are superseded for this channel. Their reference frames stay in [art-direction/](art-direction/) for chart layout and fact-sheet structure only.
 
 ## The episodes
 
@@ -115,6 +80,7 @@ Hooks marked ✔︎ rest on historical facts that must be verified before script
 
 #### 2. Why does +50% then −50% lose money?
 
+- **Current script:** [ep2/plan.md](ep2/plan.md), v3 of 2026-12-01, revised after episode 1 as finished. It replaces the hook, the frame, the fact sheet stamp and the test title below.
 - **Mechanism:** returns multiply, they do not add → the typical path falls behind the average → logs turn multiplying into adding.
 - **Twist:** the more a return swings, the more growth it loses: volatility drag.
 - **Named in passing:** the lognormal shape of prices; geometric mean as the name for the typical growth rate.
@@ -220,7 +186,7 @@ Changed from the first draft, which asked "is this fund manager skilled?" and re
 
 ## Publishing
 
-- **Playlist name:** "Statistics for Finance" (the head phrase).
+- **Playlist name:** "Statistics for Finance" (the head phrase). A second playlist holds the same videos in concept order ("Statistics from zero": spread, compounding, correlation, sampling error, percentiles, Bayes, expected value).
 - **Thumbnails:** one object, an arrow or circle, two to four large words; bottom-right corner kept clear.
 - **Shorts:** one or two per episode from the hook and the main picture, through the usual Shorts workspace. To make that easy, each episode's main picture keeps its labels close to the object, not out at the frame's edges, so a vertical camera still reads it.
 
@@ -228,20 +194,31 @@ Changed from the first draft, which asked "is this fund manager skilled?" and re
 
 Proposed, with the review and my own suggestion agreeing. Each stands unless the creator says otherwise.
 
-1. **Channel:** VisuPlain, as a broader "explained visually" channel (computing, AI, maths, finance).
+1. **Channel:** a separate statistics channel (the creator, 2026-12-08), named and described for statistics and data in general so that time series, machine learning and data science fit later. Not VisuPlain. Its name is open.
 2. **Fact sheet:** kept, for Act 1 only, as a stamp before the closing beat.
 3. **Episode 8:** gated after episode 3.
 4. **Voice:** the same narrator as the programming languages video.
-5. **Look:** Sunlit Alabaster Editorial Hybrid (warm alabaster ground, crisp 2D vector charts, Cobalt / Warm Stone / Deep Crimson colour roles, plus the rolling matte-cobalt 3D sphere signature sting, about 6 s, after each episode's cold open), chosen by the creator on 2026-11-29. No "ACT · EP" pill inside the videos; `STATISTICS FOR FINANCE` appears only as quiet tracked-out subtext on the signature sting card.
+5. **Look:** Ledger (flat 2D editorial on cream graph paper, cobalt / slate / crimson, heavy serif over a thick rule), chosen by the creator on 2026-12-08; built as components, see [look-ledger.md](look-ledger.md). Before that: Sunlit Alabaster Editorial Hybrid, chosen on 2026-11-29, then the paper desk. No "ACT · EP" pill inside the videos; `STATISTICS FOR FINANCE` appears only as quiet tracked-out subtext on the signature sting card.
 
 Still open for the creator:
 
 6. **Episode 8's shape.** The creator asked for statistical arbitrage with a Kalman filter; the review says to pick one of the two. This draft keeps both, with Kalman as a three-minute picture of uncertainty bands on the chart. To be confirmed at the gate.
-7. **Second season:** the review suggests options and Black-Scholes first (built from coin-flip trees), then volatility clustering.
+7. **Second season:** with the channel widening, the proposal is now volatility first: volatility clustering into ARCH/GARCH (episode 1 already shows that wild days bunch), then regression (beta done properly) as the bridge to machine learning (overfitting a backtest, bias and variance). "GARCH model" is searched little (32 of 100) and its best explainer of the last year has 3k views, so each of these needs a question for a title. Options and Black-Scholes (from coin-flip trees) stay a candidate.
+8. **Episodes 1–3 in the new look.** They exist in the paper-desk collage. For one look across the channel they are restaged in Ledger, episode 1 first as the pilot, voice and script kept. Whether the versions already published stay on VisuPlain is the creator's call.
+9. **Episode 8** could move to the second season beside the time-series episodes, ending the first at seven. To be decided at its gate.
 
 ## Left out on purpose
 
-Formal hypothesis tests beyond skill-or-luck, time series models, options pricing, regression mechanics, multi-dimensional Kalman filters, anything that reads as a trading recommendation.
+Formal hypothesis tests beyond skill-or-luck, options pricing, multi-dimensional Kalman filters, anything that reads as a trading recommendation. Time series models and regression mechanics are left out of this season only: they are the second season's subject (decision 7).
+
+## What changed on 2026-12-08
+
+- **Channel:** the series moves to a separate statistics channel that later covers time series, machine learning and data science.
+- **Positioning measured:** YouTube uploads of the last year for 27 phrases and TubeBuddy scores for 36 (figures under "What the series is"). Not packaged as an introduction to statistics; money-question titles kept; a second playlist in concept order added.
+- **Look:** Ledger replaces Sunlit Alabaster and the paper desk. It is kept as components on its own board (`stat-kit`), seventeen built that day and the rest listed in [look-ledger.md](look-ledger.md).
+- **Signature opening:** the 3D sphere sting gives way to a flat one (proposal).
+- **Second season:** volatility and ARCH/GARCH first, then regression towards machine learning.
+- **Not changed yet:** episodes 1–3's boards, the per-episode plans and their "Frame" lines, which still name alabaster, slips and the paper desk.
 
 ## What changed on 2026-11-29
 

@@ -1,0 +1,32 @@
+{
+ "$name": "s15",
+ "about": "SC 15 the-scanner: harmless on its own; early scanners unpacked every layer and ran out of memory at layer 3, each layer sixteen times the one above; today's count the layers and stop early.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "calm": {"kind":"progress","default":0,"about":"S14's flood, readout and goal note go"},
+  "small": {"kind":"progress","default":0,"about":"the envelope shrinks a little: a small file"},
+  "mag": {"kind":"progress","default":0,"about":"a magnifier comes down to the envelope"},
+  "cols": {
+   "kind": "progress",
+   "default": 0,
+   "about": "two columns: the envelope and its five layers, each with a MEMORY tube (the right one dim)"
+  },
+  "step": {
+   "kind": "number",
+   "default": 0,
+   "about": "the left magnifier's place: 0 the envelope, 1 … 5 the layers (each opens as it is reached)"
+  },
+  "mem": {"kind":"progress","default":0,"about":"the left tube fills"},
+  "burst": {"kind":"progress","default":0,"about":"the left tube bursts; the magnifier stops dead"},
+  "today": {"kind":"progress","default":0,"about":"the right column comes up; its magnifier comes down"},
+  "count": {"kind":"number","default":0,"about":"the right magnifier counts layers (0 … 2), a tick and number by each"},
+  "stop": {"kind":"progress","default":0,"about":"a STOP strip slides across under layer 2"},
+  "mem2": {"kind":"progress","default":0,"about":"the right tube barely fills"},
+  "glow": {"kind":"progress","default":0,"about":"both envelopes glow: files like this one"},
+  "name1": {"kind":"progress","default":0,"about":"the paper tag \"early scanner\" over the left stack"},
+  "name2": {"kind":"progress","default":0,"about":"the paper tag \"today's scanner\" over the right stack"}
+ },
+ "code": {"file":"parts/s15/s15.js"},
+ "made": {"by":"hand","at":1796671490571}
+}

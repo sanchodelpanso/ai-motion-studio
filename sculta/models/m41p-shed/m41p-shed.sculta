@@ -1,0 +1,7 @@
+# A saw-tooth workshop, a low shed and a house: the small buildings of the town, matte clay. Front = -y, base at z 0.
+_saw = [(0,0),(0,13),(9,18.5),(9,13),(18,18.5),(18,13),(27,18.5),(27,0)]
+shed = extrude2d(_saw, -10, 10) | rot(90,0,0) | move(-13.5,0,0) | mat("wall", color=(0.80,0.76,0.69), roughness=0.85)
+_rf = [box(10.8, 20.6, 1.1, at=(0,0,0)) | rot(0,-31.4,0) | move(-9+9*i, 0, 16.4) for i in range(3)]
+shedroof = union(_rf) | mat("roof", color=(0.50,0.53,0.55), roughness=0.8)
+_wn = [box(4.2, 1.2, 4.6, at=(-9.5+6.4*i, -10, 6.4)) for i in range(4)]
+shedwin = union(_wn) | mat("glass", color=(0.40,0.42,0.43), roughness=0.6)

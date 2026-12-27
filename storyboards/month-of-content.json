@@ -1,0 +1,1223 @@
+{
+  "version": 1,
+  "id": "month-of-content",
+  "title": "Schedule a Month of Content in 30 Minutes",
+  "kicker": "Tutorial video A (agency showcase): a module for a consultant's course on scaling a business",
+  "lede": "A small accounting firm plans and schedules February in under 30 minutes: 12 ideas from client questions, stories and reminders, one kind per day on a calendar, 24 drafts from one ChatGPT prompt with three fixes each, and Buffer's queue.",
+  "source": "Planned by hand on 2026-12-17 from showcases/videos/month-of-content/script-v4.md (the aim agreed with the creator).",
+  "duration": 112.194,
+  "legend": [],
+  "categories": {
+    "open": {
+      "label": "The problem and the result",
+      "color": "#141413"
+    },
+    "ideas": {
+      "label": "1 · Ideas",
+      "color": "#2C6BED"
+    },
+    "calendar": {
+      "label": "2 · Calendar",
+      "color": "#1E8E3E"
+    },
+    "writing": {
+      "label": "3 · Writing",
+      "color": "#C93B3B"
+    },
+    "scheduling": {
+      "label": "4 · Scheduling",
+      "color": "#2C4BFF"
+    },
+    "reuse": {
+      "label": "Next month",
+      "color": "#68665F"
+    }
+  },
+  "chapters": [
+    {
+      "id": "open",
+      "name": "The problem and the result",
+      "title": "The problem and the result"
+    },
+    {
+      "id": "ideas",
+      "name": "1 · Ideas",
+      "title": "1 · Ideas"
+    },
+    {
+      "id": "calendar",
+      "name": "2 · Calendar",
+      "title": "2 · Calendar"
+    },
+    {
+      "id": "writing",
+      "name": "3 · Writing",
+      "title": "3 · Writing"
+    },
+    {
+      "id": "scheduling",
+      "name": "4 · Scheduling",
+      "title": "4 · Scheduling"
+    },
+    {
+      "id": "reuse",
+      "name": "Next month",
+      "title": "Next month"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "an-hour",
+      "title": "An hour, then nothing",
+      "short": "The problem",
+      "start": 0,
+      "end": 7.908,
+      "category": "open",
+      "chapter": "open",
+      "hero": true,
+      "camera": {
+        "shot": "The owner's desk as UI: a stopwatch, Chrome, the LinkedIn box, a calendar",
+        "angle": "Front-on",
+        "move": "Slow push",
+        "transition": "Opens the video"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "If you run a small business, social media gets whatever time is left. You spend an hour on one post, and then nothing goes out for weeks."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"hour\": A stopwatch races to 1h 05m beside one post with 3 likes.",
+        "2.5s On \"post\": Chrome tabs pile up; the LinkedIn box types a line and deletes it.",
+        "5.0s On \"weeks\": January's empty weeks are stamped 0."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"hour\": A stopwatch races to 1h 05m beside one post with 3 likes.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          2.519,
+          "On \"post\": Chrome tabs pile up; the LinkedIn box types a line and deletes it.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          5.039,
+          "On \"weeks\": January's empty weeks are stamped 0.",
+          {
+            "part": "p0101"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "The student's problem, felt: an hour for one post, then gaps.",
+      "establishes": [
+        "The cost of posting one at a time"
+      ],
+      "link": "Here's the other way.",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0101\",\"say\":\"If you run a small business, social media gets whatever time is left. You spend an hour on one post, and then nothing goes out for weeks.\"}]",
+        "duration": 7.908,
+        "parts": [
+          {
+            "id": "p0101",
+            "start": 0,
+            "end": 7.558
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          0.3,
+          "tick: the day fills"
+        ],
+        [
+          2.8,
+          "snap: social squeezed in"
+        ],
+        [
+          4.6,
+          "tick: runs over: 1h 05m"
+        ],
+        [
+          5.5,
+          "snap: one post"
+        ],
+        [
+          6,
+          "whoosh: day into January"
+        ],
+        [
+          6.5,
+          "snap: week stamped 0"
+        ],
+        [
+          6.8,
+          "snap: week stamped 0"
+        ],
+        [
+          7.1,
+          "snap: week stamped 0"
+        ]
+      ]
+    },
+    {
+      "id": "a-month",
+      "title": "A whole month in 30 minutes",
+      "short": "The result",
+      "start": 7.908,
+      "end": 15.429,
+      "category": "open",
+      "chapter": "open",
+      "camera": {
+        "shot": "Buffer's February calendar",
+        "angle": "Front-on",
+        "move": "Push in",
+        "transition": "The desk clears"
+      },
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "Here's the other way. In one sitting, you plan a whole month of posts, all 24 of them, and you schedule them, in under 30 minutes."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"month\": Buffer's February calendar fills: LinkedIn and Facebook posts snap onto every Tuesday, Wednesday and Thursday.",
+        "2.4s On \"24\": A counter climbs to 24.",
+        "4.8s On \"30\": The title \"Schedule a Month of Content in 30 Minutes\" holds above it."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"month\": Buffer's February calendar fills: LinkedIn and Facebook posts snap onto every Tuesday, Wednesday and Thursday.",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          2.39,
+          "On \"24\": A counter climbs to 24.",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          4.781,
+          "On \"30\": The title \"Schedule a Month of Content in 30 Minutes\" holds above it.",
+          {
+            "part": "p0201"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "The finished result first, with the title.",
+      "establishes": [
+        "Buffer's February calendar, full"
+      ],
+      "link": "We'll follow a small accounting firm.",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0201\",\"say\":\"Here's the other way. In one sitting, you plan a whole month of posts, all 24 of them, and you schedule them, in under 30 minutes.\"}]",
+        "duration": 7.521,
+        "parts": [
+          {
+            "id": "p0201",
+            "start": 0,
+            "end": 7.171
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          0.3,
+          "whoosh: iris to Buffer"
+        ],
+        [
+          4.1,
+          "tick: 24 posts land"
+        ],
+        [
+          6.2,
+          "tick: timer to 28"
+        ]
+      ]
+    },
+    {
+      "id": "the-steps",
+      "title": "The firm and the four steps",
+      "short": "Four steps",
+      "start": 15.429,
+      "end": 24.916,
+      "category": "open",
+      "chapter": "open",
+      "camera": {
+        "shot": "The firm's LinkedIn page, then the step tracker",
+        "angle": "Front-on",
+        "move": "Pull back",
+        "transition": "From the calendar"
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "We'll follow a small accounting firm as it plans its February, and it takes 4 steps: finding ideas, putting them on a calendar, writing the posts and scheduling them."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"firm\": Okafor & Lind's LinkedIn page header: logo, \"Accounting for small businesses\", 8 employees.",
+        "3.0s On \"steps\": The four steps appear as a tracker, each block sized by its minutes: Ideas 8, Calendar 3, Writing 12, Scheduling 5.",
+        "6.1s On \"scheduling\": A 30:00 timer at 0:00."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"firm\": Okafor & Lind's LinkedIn page header: logo, \"Accounting for small businesses\", 8 employees.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          3.046,
+          "On \"steps\": The four steps appear as a tracker, each block sized by its minutes: Ideas 8, Calendar 3, Writing 12, Scheduling 5.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          6.091,
+          "On \"scheduling\": A 30:00 timer at 0:00.",
+          {
+            "part": "p0301"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "The example and the map of the lesson.",
+      "establishes": [
+        "Okafor & Lind",
+        "The step tracker and the timer"
+      ],
+      "link": "Start with the ideas.",
+      "keep": [
+        "The tracker and timer stay to the end"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0301\",\"say\":\"We'll follow a small accounting firm as it plans its February, and it takes 4 steps: finding ideas, putting them on a calendar, writing the posts and scheduling them.\"}]",
+        "duration": 9.487,
+        "parts": [
+          {
+            "id": "p0301",
+            "start": 0,
+            "end": 9.137
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          0.3,
+          "whoosh: the firm"
+        ],
+        [
+          2.7,
+          "tick: FEB 2027 flaps"
+        ],
+        [
+          5.2,
+          "snap: step 1"
+        ],
+        [
+          6.6,
+          "snap: step 2"
+        ],
+        [
+          7.3,
+          "snap: step 3"
+        ],
+        [
+          8.4,
+          "snap: step 4"
+        ],
+        [
+          9.1,
+          "whoosh: dive into step 1"
+        ]
+      ]
+    },
+    {
+      "id": "ideas",
+      "title": "Your clients already wrote them",
+      "short": "Ideas",
+      "start": 24.916,
+      "end": 34.949,
+      "category": "ideas",
+      "chapter": "ideas",
+      "camera": {
+        "shot": "Gmail's sent folder",
+        "angle": "Front-on",
+        "move": "Dive into step 1",
+        "transition": "From the tracker"
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "Start with the ideas, and don't try to invent them. Open your sent emails and look for the questions clients asked you this month, because every answer you wrote back is already a post."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"questions\": Gmail's sent folder: four client questions light up in the list.",
+        "4.8s On \"post\": The four questions lift out and land as tip cards."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"questions\": Gmail's sent folder: four client questions light up in the list.",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          4.842,
+          "On \"post\": The four questions lift out and land as tip cards.",
+          {
+            "part": "p0401"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "Where ideas come from: real client questions.",
+      "establishes": [
+        "Four tip cards"
+      ],
+      "link": "Then add two other kinds.",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0401\",\"say\":\"Start with the ideas, and don't try to invent them. Open your sent emails and look for the questions clients asked you this month, because every answer you wrote back is already a post.\"}]",
+        "duration": 10.033,
+        "parts": [
+          {
+            "id": "p0401",
+            "start": 0,
+            "end": 9.683
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          1.6,
+          "snap: blank page crossed out"
+        ],
+        [
+          3.6,
+          "tick: Sent folder"
+        ],
+        [
+          4.9,
+          "tick: questions marked"
+        ],
+        [
+          6.8,
+          "whoosh: questions lift out"
+        ]
+      ]
+    },
+    {
+      "id": "twelve",
+      "title": "Twelve ideas",
+      "short": "Twelve ideas",
+      "start": 34.949,
+      "end": 47.447,
+      "category": "ideas",
+      "chapter": "ideas",
+      "camera": {
+        "shot": "Three columns of cards",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "Then add 2 other kinds of post: a client story, like the café owner who had missed 9,000 dollars in deductions, and a reminder that a deadline is coming up."
+        },
+        {
+          "id": "p0502",
+          "say": "Take 4 of each, and you have 12 ideas."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"story\": A green story column fills; the $9,000 café card lands on its word.",
+        "4.7s On \"reminder\": An amber reminder column fills: 15 Mar, 15 Apr.",
+        "9.5s On \"12\": A counter reads 12; the timer reads 8:00."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"story\": A green story column fills; the $9,000 café card lands on its word.",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          4.661,
+          "On \"reminder\": An amber reminder column fills: 15 Mar, 15 Apr.",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          9.503,
+          "On \"12\": A counter reads 12; the timer reads 8:00.",
+          {
+            "part": "p0502"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "Three kinds of post, twelve ideas.",
+      "establishes": [
+        "The twelve idea cards in three colours"
+      ],
+      "link": "Next comes the calendar.",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0501\",\"say\":\"Then add 2 other kinds of post: a client story, like the café owner who had missed 9,000 dollars in deductions, and a reminder that a deadline is coming up.\"},{\"id\":\"p0502\",\"say\":\"Take 4 of each, and you have 12 ideas.\"}]",
+        "duration": 12.498,
+        "parts": [
+          {
+            "id": "p0501",
+            "start": 0,
+            "end": 9.323
+          },
+          {
+            "id": "p0502",
+            "start": 9.503,
+            "end": 12.148
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          0.3,
+          "whoosh: tips to their column"
+        ],
+        [
+          5.3,
+          "tick: $9,000 adds up"
+        ],
+        [
+          8.2,
+          "snap: Mar 15"
+        ],
+        [
+          10.4,
+          "tick: stories fill"
+        ],
+        [
+          10.8,
+          "tick: reminders fill"
+        ],
+        [
+          11.2,
+          "snap: 12"
+        ]
+      ]
+    },
+    {
+      "id": "calendar",
+      "title": "One kind per day",
+      "short": "Calendar",
+      "start": 47.447,
+      "end": 59.848,
+      "category": "calendar",
+      "chapter": "calendar",
+      "camera": {
+        "shot": "A Google Sheets calendar",
+        "angle": "Front-on",
+        "move": "Push in",
+        "transition": "The cards fly"
+      },
+      "narration": [
+        {
+          "id": "p0601",
+          "say": "Next comes the calendar, where each kind gets its own day: tips go out on Tuesdays, stories on Wednesdays and reminders on Thursdays."
+        },
+        {
+          "id": "p0602",
+          "say": "That puts 12 ideas on 12 days, and February is planned."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Tuesdays\": Blue tip cards land on every Tuesday.",
+        "2.6s On \"Wednesdays\": Green story cards land on every Wednesday.",
+        "5.2s On \"Thursdays\": Amber reminder cards land on every Thursday.",
+        "8.0s On \"planned\": The timer reads 11:00."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Tuesdays\": Blue tip cards land on every Tuesday.",
+          {
+            "part": "p0601"
+          }
+        ],
+        [
+          2.596,
+          "On \"Wednesdays\": Green story cards land on every Wednesday.",
+          {
+            "part": "p0601"
+          }
+        ],
+        [
+          5.193,
+          "On \"Thursdays\": Amber reminder cards land on every Thursday.",
+          {
+            "part": "p0601"
+          }
+        ],
+        [
+          7.969,
+          "On \"planned\": The timer reads 11:00.",
+          {
+            "part": "p0602"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "A rhythm makes the calendar decision trivial.",
+      "assumes": [
+        "The twelve idea cards"
+      ],
+      "establishes": [
+        "February planned"
+      ],
+      "link": "Then comes the writing.",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0601\",\"say\":\"Next comes the calendar, where each kind gets its own day: tips go out on Tuesdays, stories on Wednesdays and reminders on Thursdays.\"},{\"id\":\"p0602\",\"say\":\"That puts 12 ideas on 12 days, and February is planned.\"}]",
+        "duration": 12.401,
+        "parts": [
+          {
+            "id": "p0601",
+            "start": 0,
+            "end": 7.789
+          },
+          {
+            "id": "p0602",
+            "start": 7.969,
+            "end": 12.051
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          0.3,
+          "whoosh: the sheet comes in"
+        ],
+        [
+          4.5,
+          "tick: Tuesday: cards to cells"
+        ],
+        [
+          5.9,
+          "tick: Wednesday: cards to cells"
+        ],
+        [
+          7.3,
+          "tick: Thursday: cards to cells"
+        ],
+        [
+          10,
+          "tick: 12 days"
+        ],
+        [
+          11.6,
+          "chime: February planned"
+        ]
+      ]
+    },
+    {
+      "id": "writing",
+      "title": "Twenty-four drafts",
+      "short": "Writing",
+      "start": 59.848,
+      "end": 74.662,
+      "category": "writing",
+      "chapter": "writing",
+      "camera": {
+        "shot": "ChatGPT",
+        "angle": "Front-on",
+        "move": "Push in",
+        "transition": "From the calendar"
+      },
+      "narration": [
+        {
+          "id": "p0701",
+          "say": "Then comes the writing, and ChatGPT does the first draft: paste in all 12 ideas with one saved prompt that asks for each idea twice, once as a LinkedIn post and once as a shorter Facebook post, and you get 24 drafts back in about a minute."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"prompt\": The saved prompt and the twelve ideas are pasted into ChatGPT.",
+        "4.8s On \"twice\": Each idea comes back as a LinkedIn post and a Facebook post.",
+        "9.6s On \"24\": 24 drafts stack up."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"prompt\": The saved prompt and the twelve ideas are pasted into ChatGPT.",
+          {
+            "part": "p0701"
+          }
+        ],
+        [
+          4.821,
+          "On \"twice\": Each idea comes back as a LinkedIn post and a Facebook post.",
+          {
+            "part": "p0701"
+          }
+        ],
+        [
+          9.643,
+          "On \"24\": 24 drafts stack up.",
+          {
+            "part": "p0701"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "The drafting is the fast part.",
+      "assumes": [
+        "The twelve ideas"
+      ],
+      "establishes": [
+        "24 drafts"
+      ],
+      "link": "Each draft still needs you.",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0701\",\"say\":\"Then comes the writing, and ChatGPT does the first draft: paste in all 12 ideas with one saved prompt that asks for each idea twice, once as a LinkedIn post and once as a shorter Facebook post, and you get 24 drafts back in about a minute.\"}]",
+        "duration": 14.814,
+        "parts": [
+          {
+            "id": "p0701",
+            "start": 0,
+            "end": 14.464
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          0.4,
+          "tick: cells selected"
+        ],
+        [
+          0.9,
+          "pop: copied"
+        ],
+        [
+          1.5,
+          "whoosh: to ChatGPT"
+        ],
+        [
+          3.9,
+          "snap: twelve ideas pasted"
+        ],
+        [
+          5.8,
+          "snap: saved prompt"
+        ],
+        [
+          7.9,
+          "send: sent"
+        ],
+        [
+          8.8,
+          "type: drafts stream in"
+        ],
+        [
+          12.1,
+          "tick: 24 drafts"
+        ]
+      ]
+    },
+    {
+      "id": "fixes",
+      "title": "Three fixes",
+      "short": "Three fixes",
+      "start": 74.662,
+      "end": 84.636,
+      "category": "writing",
+      "chapter": "writing",
+      "hero": true,
+      "camera": {
+        "shot": "One LinkedIn draft, full frame",
+        "angle": "Front-on",
+        "move": "Push in",
+        "transition": "From the stack"
+      },
+      "narration": [
+        {
+          "id": "p0801",
+          "say": "Each draft still needs you, but only for about 30 seconds: cut the hype it opens with, swap the vague claim for your real number, and add one detail that only you would know."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"hype\": \"🚀 Tax season is here!\" is struck through and shoved off the card.",
+        "2.4s On \"number\": \"helped a local business save big…\" is struck; \"Last month we found $9,000 in missed deductions for a café owner.\" writes in.",
+        "4.8s On \"know\": \"Most of it was one espresso machine, bought last spring.\" writes in.",
+        "7.2s On \"know\": The other drafts run through the same fixes; the timer reads 23:00."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"hype\": \"🚀 Tax season is here!\" is struck through and shoved off the card.",
+          {
+            "part": "p0801"
+          }
+        ],
+        [
+          2.406,
+          "On \"number\": \"helped a local business save big…\" is struck; \"Last month we found $9,000 in missed deductions for a café owner.\" writes in.",
+          {
+            "part": "p0801"
+          }
+        ],
+        [
+          4.812,
+          "On \"know\": \"Most of it was one espresso machine, bought last spring.\" writes in.",
+          {
+            "part": "p0801"
+          }
+        ],
+        [
+          7.218,
+          "On \"know\": The other drafts run through the same fixes; the timer reads 23:00.",
+          {
+            "part": "p0801"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "Why AI drafts sound fake, and the three fixes that make them yours.",
+      "assumes": [
+        "The $9,000 story card"
+      ],
+      "link": "The last step is scheduling.",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0801\",\"say\":\"Each draft still needs you, but only for about 30 seconds: cut the hype it opens with, swap the vague claim for your real number, and add one detail that only you would know.\"}]",
+        "duration": 9.974,
+        "parts": [
+          {
+            "id": "p0801",
+            "start": 0,
+            "end": 9.624
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          0.3,
+          "whoosh: one draft"
+        ],
+        [
+          3.7,
+          "strike: hype struck"
+        ],
+        [
+          4.2,
+          "whoosh: hype removed"
+        ],
+        [
+          5.4,
+          "strike: vague claim struck"
+        ],
+        [
+          6.4,
+          "type: the real number"
+        ],
+        [
+          7.6,
+          "type: the detail"
+        ],
+        [
+          9.3,
+          "chime: ready"
+        ],
+        [
+          9.8,
+          "tick: all drafts fixed"
+        ]
+      ]
+    },
+    {
+      "id": "scheduling",
+      "title": "Buffer fills the month",
+      "short": "Scheduling",
+      "start": 84.636,
+      "end": 98.251,
+      "category": "scheduling",
+      "chapter": "scheduling",
+      "camera": {
+        "shot": "Buffer",
+        "angle": "Front-on",
+        "move": "Push in, then out to the month",
+        "transition": "From the draft"
+      },
+      "narration": [
+        {
+          "id": "p0901",
+          "say": "The last step is scheduling, and in Buffer you set your posting times only once: Tuesday, Wednesday and Thursday at 9."
+        },
+        {
+          "id": "p0902",
+          "say": "After that, you add each post to the queue in calendar order, and Buffer drops it into the next free slot."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"once\": Buffer's posting schedule: Tue, Wed, Thu ticked at 9:00.",
+        "7.5s On \"queue\": The composer with LinkedIn and Facebook selected; Add to Queue.",
+        "10.4s On \"slot\": Posts fly into February one slot after another; the counter reaches 24; the timer stops at 28:00."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"once\": Buffer's posting schedule: Tue, Wed, Thu ticked at 9:00.",
+          {
+            "part": "p0901"
+          }
+        ],
+        [
+          7.504,
+          "On \"queue\": The composer with LinkedIn and Facebook selected; Add to Queue.",
+          {
+            "part": "p0902"
+          }
+        ],
+        [
+          10.384,
+          "On \"slot\": Posts fly into February one slot after another; the counter reaches 24; the timer stops at 28:00.",
+          {
+            "part": "p0902"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "The automatic part: set once, then the queue places every post.",
+      "assumes": [
+        "24 drafts",
+        "February planned"
+      ],
+      "establishes": [
+        "28:00"
+      ],
+      "link": "That's 28 minutes.",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0901\",\"say\":\"The last step is scheduling, and in Buffer you set your posting times only once: Tuesday, Wednesday and Thursday at 9.\"},{\"id\":\"p0902\",\"say\":\"After that, you add each post to the queue in calendar order, and Buffer drops it into the next free slot.\"}]",
+        "duration": 13.615,
+        "parts": [
+          {
+            "id": "p0901",
+            "start": 0,
+            "end": 7.324
+          },
+          {
+            "id": "p0902",
+            "start": 7.504,
+            "end": 13.265
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          0.3,
+          "whoosh: iris to Buffer"
+        ],
+        [
+          2.6,
+          "snap: posting schedule"
+        ],
+        [
+          5.1,
+          "tick: Tue"
+        ],
+        [
+          5.7,
+          "tick: Wed"
+        ],
+        [
+          6.4,
+          "tick: Thu"
+        ],
+        [
+          6.9,
+          "tick: 9:00 AM"
+        ],
+        [
+          7.9,
+          "snap: composer"
+        ],
+        [
+          9.5,
+          "click: Add to Queue"
+        ],
+        [
+          10.2,
+          "pop: day 1 scheduled"
+        ],
+        [
+          10.7,
+          "pop: day 2 scheduled"
+        ],
+        [
+          11.3,
+          "pop: day 3 scheduled"
+        ],
+        [
+          11.7,
+          "pop: day 4 scheduled"
+        ],
+        [
+          11.9,
+          "pop: day 5 scheduled"
+        ],
+        [
+          12.1,
+          "pop: day 6 scheduled"
+        ],
+        [
+          12.3,
+          "pop: day 7 scheduled"
+        ],
+        [
+          12.5,
+          "pop: day 8 scheduled"
+        ],
+        [
+          12.7,
+          "pop: day 9 scheduled"
+        ],
+        [
+          12.9,
+          "pop: day 10 scheduled"
+        ],
+        [
+          13.1,
+          "pop: day 11 scheduled"
+        ],
+        [
+          13.3,
+          "pop: day 12 scheduled"
+        ]
+      ]
+    },
+    {
+      "id": "next-month",
+      "title": "Only the ideas are new",
+      "short": "Next month",
+      "start": 98.251,
+      "end": 112.194,
+      "category": "reuse",
+      "chapter": "reuse",
+      "hero": true,
+      "camera": {
+        "shot": "The whole month, then the template",
+        "angle": "Front-on",
+        "move": "Pull back",
+        "transition": "From Buffer"
+      },
+      "narration": [
+        {
+          "id": "p1001",
+          "say": "That's 28 minutes, and February is done, with 24 posts that go out on their own."
+        },
+        {
+          "id": "p1002",
+          "say": "Next month, the days, the prompt and the posting times are already set, so all you bring is new questions."
+        },
+        {
+          "id": "p1003",
+          "pause": "the template holds",
+          "seconds": 1.6
+        }
+      ],
+      "visuals": [
+        "0.0s On \"done\": Buffer's February, full.",
+        "5.5s On \"set\": Calendar, Writing and Scheduling lock on the tracker; Ideas empties to four blank question cards.",
+        "8.9s On \"questions\": The calendar folds into a one-page template: the course's download."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"done\": Buffer's February, full.",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          5.498,
+          "On \"set\": Calendar, Writing and Scheduling lock on the tracker; Ideas empties to four blank question cards.",
+          {
+            "part": "p1002"
+          }
+        ],
+        [
+          8.92,
+          "On \"questions\": The calendar folds into a one-page template: the course's download.",
+          {
+            "part": "p1002"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "The repeatable system, and the hand-off to a worksheet.",
+      "assumes": [
+        "Everything"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1001\",\"say\":\"That's 28 minutes, and February is done, with 24 posts that go out on their own.\"},{\"id\":\"p1002\",\"say\":\"Next month, the days, the prompt and the posting times are already set, so all you bring is new questions.\"},{\"id\":\"p1003\",\"pause\":\"the template holds\",\"seconds\":1.6}]",
+        "duration": 13.943,
+        "parts": [
+          {
+            "id": "p1001",
+            "start": 0,
+            "end": 5.318
+          },
+          {
+            "id": "p1002",
+            "start": 5.498,
+            "end": 12.343
+          },
+          {
+            "id": "p1003",
+            "start": 12.343,
+            "end": 13.943
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          0.5,
+          "chime: 28 minutes"
+        ],
+        [
+          2.5,
+          "tick: Scheduled"
+        ],
+        [
+          4.3,
+          "whoosh: posts go out"
+        ],
+        [
+          5.8,
+          "whoosh: next month"
+        ],
+        [
+          6.7,
+          "lock: days set"
+        ],
+        [
+          7.3,
+          "lock: prompt set"
+        ],
+        [
+          8.5,
+          "lock: times set"
+        ],
+        [
+          10.9,
+          "whoosh: new questions"
+        ],
+        [
+          11.7,
+          "chime: the end"
+        ]
+      ]
+    }
+  ],
+  "voice": {
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "voice": "c0ac7e07",
+    "speed": 1,
+    "numbers": true,
+    "source": "narration",
+    "script": ""
+  },
+  "stage": {
+    "scenes": [
+      "an-hour",
+      "a-month",
+      "the-steps",
+      "ideas",
+      "twelve",
+      "calendar",
+      "writing",
+      "fixes",
+      "scheduling",
+      "next-month"
+    ],
+    "takes": [
+      {
+        "id": "v4",
+        "label": "v4",
+        "src": "/showcases/videos/month-of-content/stage-v4/index.html"
+      }
+    ]
+  },
+  "sequence": {
+    "notes": [
+      {
+        "id": "mxs2mnrsvnor",
+        "n": 1,
+        "start": 24.89,
+        "end": 24.95,
+        "text": "why empty box?\n[Area: x 92–99%, y 45–73% of the frame; frame 493 at 24 fps]",
+        "at": 1797542896600
+      }
+    ],
+    "lastNote": 1
+  },
+  "review": {
+    "findings": [],
+    "revision": 10
+  }
+}

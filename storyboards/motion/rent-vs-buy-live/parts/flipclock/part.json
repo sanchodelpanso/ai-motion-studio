@@ -1,0 +1,21 @@
+{
+ "$name": "flipclock",
+ "about": "A flip clock on a stand: MONTH YEAR on a dark card that dips as each month turns, a small mode plate under it (PLAY, REWIND…).",
+ "size": [420,300],
+ "params": {
+  "start": {"kind":"text","default":"2006-03"},
+  "modes": {"kind":"list","default":[""]},
+  "w": {"kind":"number","default":420},
+  "h": {"kind":"number","default":120},
+  "lift": {"kind":"number","default":0},
+  "side": {"kind":"number","default":0,"about":"1: the mode plate right of the date"},
+  "place": {"kind":"text","default":"","about":"a line over the date (DETROIT)"}
+ },
+ "channels": {
+  "m": {"kind":"number","default":0,"about":"months since start"},
+  "ym": {"kind":"number","default":0,"about":"or year + month / 12 (when over 1900)"},
+  "mode": {"kind":"number","default":0,"about":"which mode plate"}
+ },
+ "code": {"file":"parts/flipclock/flipclock.js"},
+ "made": {"by":"hand","at":1797206937690}
+}

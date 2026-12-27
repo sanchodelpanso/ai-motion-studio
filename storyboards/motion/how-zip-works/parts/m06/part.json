@@ -1,0 +1,19 @@
+{
+ "$name": "m06",
+ "about": "SC 06 hamlet on the mat: the line is set aside small at the top left (−3 bytes); a large roll of tape comes in at the left, its tape pulled out to the right with the play printed large; a card: HAMLET, 190 KB; orange arcs spring along the tape from repeats back to earlier copies; three callout slips: “the”, “my lord”, spaces; the roll shrinks to half and the card turns orange: 190 KB → 100 KB.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "away": {"kind":"progress","default":0,"about":"scene 5's line shrinks to the top left; −3 bytes"},
+  "roll": {"kind":"progress","default":0,"about":"the roll comes in at the left"},
+  "pull": {"kind":"progress","default":0,"about":"its tape is pulled out to the right and stops"},
+  "name": {"kind":"progress","default":0,"about":"the card HAMLET · 190 KB"},
+  "arcs": {"kind":"progress","default":0,"about":"repeats light and arcs spring from each back to its earlier copy"},
+  "c1": {"kind":"progress","default":0,"about":"callout “the”"},
+  "c2": {"kind":"progress","default":0,"about":"callout “my lord”"},
+  "c3": {"kind":"progress","default":0,"about":"callout: spaces"},
+  "shrink": {"kind":"progress","default":0,"about":"the roll shrinks to half; the card counts 190 KB → 100 KB"}
+ },
+ "code": {"file":"parts/m06/m06.js"},
+ "made": {"by":"hand","at":1796776384005}
+}

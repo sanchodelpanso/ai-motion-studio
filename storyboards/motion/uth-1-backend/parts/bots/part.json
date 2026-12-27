@@ -1,0 +1,18 @@
+{
+ "$name": "bots",
+ "about": "Bots: a loose cluster of small crimson robots (n within r mm, facing face radians). in (0 → 1) they land one by one; out (0 → 1) they go out one by one.",
+ "size": [260,220],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/….glb"},
+  "n": {"kind":"number","default":10,"about":"how many"},
+  "r": {"kind":"number","default":120,"about":"cluster radius, mm"},
+  "face": {"kind":"number","default":0,"about":"radians"},
+  "seed": {"kind":"number","default":5,"about":"layout"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"landed, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"gone, 0 → 1"}
+ },
+ "code": {"file":"parts/bots/bots.js"},
+ "made": {"by":"hand","at":1796259796534}
+}

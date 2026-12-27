@@ -1,0 +1,16 @@
+{
+ "$name": "ds",
+ "about": "The whole data-structures stage from its spec: a list of states, each a list of elements (cells as 3D blocks; the chapter chip, the answer tags, the dial, the latency meter, pictures, leaps and arrows drawn on one card of the frame). The channel b moves from one state to the next: shared elements glide, new ones draw on, gone ones fade.",
+ "size": [1600,900],
+ "params": {"spec":"{}"},
+ "channels": {
+  "b": {
+   "about": "where the take is: a whole number is a state, between two the move from one to the next",
+   "min": 0,
+   "max": 100,
+   "default": 0
+  }
+ },
+ "code": {"file":"parts/ds/ds.js"},
+ "made": {"by":"hand","at":1797037194862}
+}

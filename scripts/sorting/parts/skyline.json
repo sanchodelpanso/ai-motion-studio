@@ -1,0 +1,23 @@
+{
+ "about": "A skyline: a big row (1,000 values) drawn as one pencil skyline facing the viewer, sorted by one algorithm a comparison a tick (kept every 20 comparisons), its name chip at the left and a counter card at the right; brackets under the stretches already in order.",
+ "size": [1500, 300],
+ "params": {
+  "n": { "kind": "number", "default": 1000, "about": "how many values" },
+  "algo": { "kind": "text", "default": "tim", "about": "the algorithm" },
+  "kind": { "kind": "text", "default": "shuffled", "about": "the input: shuffled, reversed, runs" },
+  "seed": { "kind": "number", "default": 5, "about": "the shuffle's seed" },
+  "w": { "kind": "number", "default": 1100, "about": "the skyline's width" },
+  "h": { "kind": "number", "default": 230, "about": "the skyline's height" },
+  "name": { "kind": "text", "default": "", "about": "the name chip (the algorithm's name if empty)" },
+  "every": { "kind": "number", "default": 20, "about": "the row is kept every this many comparisons" }
+ },
+ "channels": {
+  "in": { "about": "the skyline draws on, left to right", "min": 0, "max": 1, "default": 1 },
+  "tick": { "about": "the clock, in comparisons", "min": 0, "max": 20000, "default": 0 },
+  "runs": { "about": "brackets under the stretches already in order", "min": 0, "max": 1, "default": 0 },
+  "name": { "about": "the name chip", "min": 0, "max": 1, "default": 1 },
+  "meter": { "about": "the counter card", "min": 0, "max": 1, "default": 1 },
+  "loop": { "about": "a pencil loop round the counter", "min": 0, "max": 1, "default": 0 },
+  "hot": { "about": "the skyline's top line in orange", "min": 0, "max": 1, "default": 0 }
+ }
+}

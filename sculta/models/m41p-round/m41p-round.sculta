@@ -1,0 +1,3 @@
+# A faceted round tree. Base at z 0.
+trunk = cyl(1.5, 9, segs=6, at=(0,0,3)) | mat("bark", color=(0.47,0.37,0.29), roughness=0.95)
+crown = icosphere(7.6, subdiv=1) | scale(1, 0.94, 1.18) | move(0,0,14.5) | flat() | mat("leaf", color=(0.53,0.65,0.52), roughness=0.95)

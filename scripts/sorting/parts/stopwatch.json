@@ -1,0 +1,62 @@
+{
+ "about": "A chunky toy stopwatch in putty pencil fill, modelled in Blender: a drum standing on its rim, a cream face with four big graphite ticks and eight small, a graphite hand and hub, a stem and a button on top. Its hand turns; its button presses; its body can be washed orange.",
+ "size": [
+  160,
+  180
+ ],
+ "params": {
+  "fmt": {
+   "kind": "text",
+   "default": "s2",
+   "about": "the readout's format: s2 (0.02 s) or mmss (8:00)"
+  },
+  "hero": {
+   "kind": "number",
+   "default": 0,
+   "about": "1: the hand and the readout in the lane colour"
+  },
+  "size": {
+   "kind": "number",
+   "default": 44,
+   "about": "the readout's type size"
+  }
+ },
+ "channels": {
+  "in": {
+   "about": "drops in and lands with a squash",
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  "run": {
+   "about": "the hand's turns (1 = once round)",
+   "min": 0,
+   "max": 20,
+   "default": 0
+  },
+  "hot": {
+   "about": "the body washed orange",
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  "press": {
+   "about": "the button pressed as it goes 0 to 1",
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  "read": {
+   "about": "the readout under it shows",
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  "secs": {
+   "about": "the time the readout shows, in seconds",
+   "min": 0,
+   "max": 100000,
+   "default": 0
+  }
+ }
+}

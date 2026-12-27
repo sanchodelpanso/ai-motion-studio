@@ -1,0 +1,24 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["bell","bignum","callout","coin","coinstack","dotgrid","equation","headline","histogram","linechart","magnifier","panel","paper","spikes","table","wedge","arrow","digits","label","daystack","binom","galton","sqgaps","daysquare","ruler","crowd","pushes","level","subscribe"]
+ },
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["impossible-day@ledger","the-coin@ledger","the-shape@ledger","the-bell@ledger","the-rule-of-16@ledger","the-edges@ledger","why-it-broke@ledger","the-blind-spot@ledger"]
+ },
+ "look": {"library":"ledger","version":"v1","dim":"3d"},
+ "play": {
+  "impossible-day": "impossible-day@ledger",
+  "the-coin": "the-coin@ledger",
+  "the-shape": "the-shape@ledger",
+  "the-bell": "the-bell@ledger",
+  "the-rule-of-16": "the-rule-of-16@ledger",
+  "the-edges": "the-edges@ledger",
+  "why-it-broke": "why-it-broke@ledger",
+  "the-blind-spot": "the-blind-spot@ledger"
+ },
+ "lookPatch": {"$file":"look/patch.json"}
+}

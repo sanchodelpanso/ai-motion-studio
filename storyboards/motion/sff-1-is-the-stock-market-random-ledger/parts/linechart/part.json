@@ -1,0 +1,33 @@
+{
+ "$name": "linechart",
+ "about": "A jagged data line drawn on from the left over faint horizontal rules, with hairline axes and a dot at its tip. kind: walk (a random walk), crash (a walk that falls steeply at its end, with an arrowhead), trend (rising), calm (a smooth low wave), storm (violent swings), calmstorm (a cobalt calm wave that turns into a crimson storm).",
+ "size": [640,420],
+ "params": {
+  "kind": {"kind":"choice","default":"walk","about":"walk, crash, trend, calm, storm or calmstorm"},
+  "seed": {"kind":"number","default":3},
+  "n": {"kind":"number","default":44,"about":"points on the line"},
+  "tone": {"kind":"choice","default":"crimson","about":"cobalt, crimson, slate or ink"},
+  "w": {"kind":"number","default":640},
+  "h": {"kind":"number","default":420},
+  "rules": {"kind":"number","default":6,"about":"horizontal rules; 0 for none"},
+  "axis": {"kind":"choice","default":"yes","about":"yes: a left axis and a zero line; no: the bare line"},
+  "night": {"kind":"choice","default":"no","about":"yes on the dark ground"},
+  "series": {
+   "kind": "text",
+   "default": "",
+   "about": "a named series of the board’s data (SERIES.<name>) drawn in place of a made-up one"
+  },
+  "lo": {"kind":"number","about":"the value at the box’s foot, to share a scale with another chart"},
+  "hi": {"kind":"number","about":"the value at the box’s top"},
+  "tone2": {"kind":"choice","default":"","about":"the tone the line turns to as `turn` rises"},
+  "lw": {"kind":"number","about":"its weight, when not the look’s"},
+  "dot": {"kind":"choice","default":"yes","about":"yes: a dot at its tip"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0: not drawn; 1: whole"},
+  "draw": {"kind":"progress","default":1,"about":"the line drawn on from the left"},
+  "turn": {"kind":"progress","default":0,"about":"the line turned to tone2, a little heavier"}
+ },
+ "code": {"file":"parts/linechart/linechart.js"},
+ "made": {"by":"hand","at":1796753326135}
+}

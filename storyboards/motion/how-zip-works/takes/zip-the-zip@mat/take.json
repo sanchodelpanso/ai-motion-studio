@@ -1,0 +1,20 @@
+{
+ "$name": "zip-the-zip@mat",
+ "scene": "zip-the-zip",
+ "length": 21.692,
+ "transition": {"kind":"dissolve","length":0.4},
+ "instances": [
+  {"params":{"orbit":[0,0,-26,0,90,2065.4,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"m11","about":"The 70 KB slip loops back in: 0 repeats, equal bars, 70.1 KB; inside it is noise, Hamlet was striped.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3],"ids":["it"],"why":"zip the zip"},
+  {"at":[3,8.2],"ids":["it"],"why":"it gets bigger: 70.1 KB"},
+  {"at":[8.2,15.5],"ids":["it"],"why":"no repeats; all patterns equal"},
+  {"at":[15.5,21.692],"ids":["it"],"why":"noise"}
+ ],
+ "dim": "3d",
+ "made": {"by":"hand","at":1796772067475}
+}

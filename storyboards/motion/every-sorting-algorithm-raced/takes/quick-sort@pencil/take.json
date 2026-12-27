@@ -1,0 +1,32 @@
+{
+ "$name": "quick-sort@pencil",
+ "scene": "quick-sort",
+ "length": 50.842,
+ "transition": {"kind":"dissolve","length":0.8},
+ "instances": [
+  {"params":{"orbit":[10,245,0,0,0,2400,24,820]},"id":"camera","type":"camera","about":"Flat front view: the logos over the row; the row; out to both rows.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"ids":"logo-cpp,go-logo","size":140,"gap":40},"id":"logos","type":"logos","about":"C++ and Go: their standard sorts start with quick sort.","means":"quick sort is where C++ and Go start","at":{"x":0,"y":385,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"quick","kind":"shuffled","n":32,"seed":5,"tall":8,"plane":"front","verdictAs":"word","memo":"merge: 122|? 114","mark":"16"},"id":"row","type":"stage","about":"The race's 32 shuffled values, sorted by quick sort (middle pivot).","means":"quick sort, step by step","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"quickfirst","kind":"sorted","n":32,"seed":5,"tall":8,"plane":"front","verdictAs":"word","chips":2,"dropH":0,"name":"first number as pivot"},"id":"row2","type":"stage","about":"The 32 values already in order, quick sort taking the first number as its pivot: 496.","means":"a bad pivot makes quick sort as slow as bubble sort","at":{"x":0,"y":-300,"z":0,"a":1,"rot":0,"sc":0.5}},
+  {"params":{"text":"pick a pivot · smaller left, bigger right · repeat","size":20,"dark":0},"id":"rule","type":"pill","about":"The rule tag above the row.","means":"the algorithm in one line","at":{"x":0,"y":392,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"pivot: the middle","size":20,"dark":0},"id":"mid","type":"pill","about":"The pivot this version takes: the middle number.","means":"a middle pivot","at":{"x":-12,"y":182,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"chase","type":"chase","about":"The chase tracker: race 1's counts so far under the ? lane's 114, in the frame's lower right corner.","means":"which textbook sort comes closest to the ? lane","params":{"rows":"bubble:496,selection:496,insertion:278,shell:149,merge:122","add":"quick:138","q":114},"at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,6.867],"ids":["row","logos"],"why":"quick sort: where C++ and Go start"},
+  {"at":[6.867,13.396],"ids":["row"],"why":"the pivot: smaller to the left, bigger to the right"},
+  {"at":[13.396,17.034],"ids":["row"],"why":"the pivot drops in between, where it belongs"},
+  {"at":[17.034,28.811],"ids":["row"],"why":"each side a smaller row, the same trick: 138"},
+  {"at":[28.811,31.555],"ids":["logos"],"why":"C++ bets on quick sort"},
+  {"at":[31.555,35.756],"ids":["row"],"why":"merge sort needed fewer: 122"},
+  {"at":[35.756,47.285],"ids":["row2"],"why":"first number as pivot on a sorted row: every split peels off one: 496"},
+  {"at":[47.285,50.842],"ids":["row"],"why":"this version: the middle number as pivot"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1797018459310,
+  "notes": "Scene 9 staged by hand from the creator's script v4 (scripts/sorting/takes/09-quick-sort.mjs)."
+ },
+ "dim": "3d"
+}

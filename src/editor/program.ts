@@ -29,6 +29,8 @@ export interface Program {
   clips: VoiceClipPlacement[];
   music: MusicPiece[];
   effects: EffectPiece[];
+  /** The effects left out of the cut (muted): silent everywhere, shown dimmed on the timeline to switch back on. */
+  mutedEffects?: EffectPiece[];
   /** dB. */
   buses: Record<EditBus, number>;
   /** The levels before any edit: what a fader goes back to. */
@@ -103,13 +105,14 @@ export function resolveProgram(doc: StoryboardDoc, sources: ProgramSources = {})
     return { ...m, start: ms(Math.max(0, m.start - into / 2)), end: ms(Math.min(doc.duration, m.end + out / 2)), fadeIn: Math.max(m.fadeIn, into), fadeOut: Math.max(m.fadeOut, out) };
   });
 
-  const effects: EffectPiece[] = currentSoundEffects(doc, sound).flatMap(e => {
+  const effects: EffectPiece[] = [], mutedEffects: EffectPiece[] = [];
+  for (const e of currentSoundEffects(doc, sound)) {
     const x = edit?.effects?.[e.id] ?? {};
-    return x.mute ? [] : [{ id: e.id, file: e.file, start: ms(e.at + (x.offset ?? 0)), srcIn: 0, gain: x.gain ?? 0 }];
-  });
+    (x.mute ? mutedEffects : effects).push({ id: e.id, file: e.file, start: ms(e.at + (x.offset ?? 0)), srcIn: 0, gain: x.gain ?? 0 });
+  }
 
   return {
-    duration: doc.duration, scenes, voice: voicePieces, clips, music, effects, buses, levelsBefore,
+    duration: doc.duration, scenes, voice: voicePieces, clips, music, effects, mutedEffects, buses, levelsBefore,
     duck: edit?.duck ?? { ...DEFAULT_DUCK, on: cutEdited },
     edited: cutEdited,
     versions: { voice: voice?.built, sound: sound?.built },

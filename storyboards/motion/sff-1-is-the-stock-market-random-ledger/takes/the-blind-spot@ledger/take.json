@@ -1,0 +1,43 @@
+{
+ "$name": "the-blind-spot@ledger",
+ "scene": "the-blind-spot",
+ "length": 62.646,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight on the page.","at":{"x":0,"y":0,"z":0}},
+  {"params":{},"id":"paper","type":"paper","about":"Cream graph paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"rows":[["Volatility","cobalt","15.8%","none"],["Average return","ink","9.4%","none"],["Compound return","ink","8.2%","none"],["Beta","ink","0.92","none"],["Sharpe ratio","ink","0.54","none"],["Max drawdown","crimson","−34.2%","none"],["Value at risk","crimson","−2.3%","none"]],"w":820,"rowH":84,"size":40,"title":"Global Equity Fund · fact sheet","pick":0},"id":"sheet","type":"table","about":"The fund’s fact sheet; volatility picked, later the worst drop.","at":{"x":-320,"y":0,"z":20,"a":1,"rot":0,"sc":1},"means":"the fact sheet’s volatility"},
+  {"params":{"text":"÷ 16","size":120,"tone":"cobalt"},"id":"div","type":"bignum","about":"What to do with it.","at":{"x":450,"y":0,"z":-270,"a":1,"rot":0,"sc":1},"means":"divide by sixteen"},
+  {"params":{"text":"≈ 1% a day","size":86,"tone":"ink"},"id":"day","type":"bignum","about":"What comes out.","at":{"x":450,"y":0,"z":-120,"a":1,"rot":0,"sc":1},"means":"about 1% on an ordinary day"},
+  {"params":{"kind":"calm","n":60,"w":560,"h":190,"rules":0,"axis":"no","tone":"slate","dot":"yes","lw":5},"id":"tues","type":"linechart","about":"Ordinary days, staying inside the band.","at":{"x":450,"y":0,"z":170,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":600,"text":"+1%","tone":"cobalt"},"id":"up1","type":"level","about":"One percent up.","at":{"x":450,"y":0,"z":70,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":600,"text":"","tone":"cobalt"},"id":"dn1","type":"level","about":"One percent down.","at":{"x":450,"y":0,"z":270,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"−1%","size":22,"tone":"cobalt"},"id":"dnName","type":"label","about":"Its name.","at":{"x":150,"y":0,"z":298,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":1360,"bellH":190,"marks":[[1,"an ordinary day","cobalt",250],[24.6,"Oct 1987","crimson",330]]},"id":"ruler","type":"ruler","about":"The sigma ruler: the coin’s bell at its near end, October 1987 far beyond it.","at":{"x":0,"y":0,"z":170,"a":1,"rot":0,"sc":1},"means":"the coin model has no October 1987 inside it"},
+  {"params":{"glyph":"H","back":"T","r":84},"id":"coin","type":"coin","about":"The coin model, baked into the number.","at":{"x":-470,"y":0,"z":-250,"a":1,"rot":0,"sc":1},"means":"the coin model"},
+  {"params":{"text":"inside the number: the coin model","size":30,"weight":500},"id":"inside","type":"label","about":"What is baked in.","at":{"x":-360,"y":0,"z":-250,"a":1,"rot":0,"sc":1}},
+  {"params":{"rows":[["Volatility","cobalt","15.8%","none"],["Average return","ink","9.4%","none"],["Compound return","ink","8.2%","none"],["Beta","ink","0.92","none"],["Sharpe ratio","ink","0.54","none"],["Max drawdown","crimson","−34.2%","none"],["Value at risk","crimson","−2.3%","none"]],"w":900,"rowH":84,"size":42,"title":"Global Equity Fund · fact sheet","pick":0},"id":"sheet2","type":"table","about":"The fact sheet again; the pick moves from volatility to the worst drop.","at":{"x":-200,"y":0,"z":20,"a":1,"rot":0,"sc":1},"means":"read volatility against the worst drop"},
+  {"params":{"value":"history","label":"not a bell curve","tone":"crimson","size":64,"from":"right"},"id":"hist","type":"callout","about":"Where that row comes from.","at":{"x":530,"y":0,"z":146,"a":1,"rot":0,"sc":1},"means":"that number comes from history"},
+  {"params":{"kind":"calmstorm","n":90,"w":1320,"h":520,"rules":5,"axis":"no","lw":6},"id":"storms","type":"linechart","about":"A calm stretch that turns into a storm.","at":{"x":0,"y":0,"z":30,"a":1,"rot":0,"sc":1},"means":"calm promises nothing: wild days cluster"},
+  {"params":{"text":"Next · episode 2","size":38,"bar":"cobalt","tone":"cobalt"},"id":"next","type":"label","about":"What comes next.","at":{"x":-670,"y":0,"z":-340,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"$100 +50% −50% = $75","mark":"","size":104},"id":"sumNext","type":"equation","about":"Episode 2’s sum.","at":{"x":0,"y":0,"z":-120,"a":1,"rot":0,"sc":1},"means":"+50% then −50% does not get you back"},
+  {"params":{"text":"The hidden tax\non every investment","size":104,"w":1340,"bar":"crimson"},"id":"tax","type":"headline","about":"Episode 2’s subject.","at":{"x":0,"y":0,"z":170,"a":1,"rot":0,"sc":1},"means":"the tax volatility charges"},
+  {"params":{"text":"Thanks for\nwatching","size":120,"w":760,"bar":"cobalt"},"id":"thanks","type":"headline","about":"Thanks.","at":{"x":-300,"y":0,"z":-150,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"sub","type":"subscribe","about":"The subscribe button, pressed; its bell rings.","at":{"x":-455,"y":0,"z":190,"a":1,"rot":0,"sc":1},"means":"subscribe"},
+  {"params":{"w":620,"h":350},"id":"card","type":"panel","about":"Where YouTube’s card for the next video goes.","at":{"x":410,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,8.445],"ids":["sheet"],"why":"the fact sheet’s volatility: 15.8% a year"},
+  {"at":[8.445,13.208],"ids":["div","day"],"why":"divide by sixteen: about 1% on an ordinary day"},
+  {"at":[13.208,18.534],"ids":["tues","up1","dn1"],"why":"a useful ruler for an ordinary day"},
+  {"at":[18.534,23.582],"ids":["ruler"],"why":"it cannot tell you how bad the worst days get"},
+  {"at":[23.582,28.969],"ids":["coin","ruler"],"why":"the coin model has no October 1987 inside it"},
+  {"at":[28.969,38.005],"ids":["sheet2"],"why":"never read it alone: check it against the worst drop"},
+  {"at":[38.005,43.254],"ids":["storms"],"why":"calm stretches promise nothing: wild days come in clusters"},
+  {"at":[43.254,54.14],"ids":["sumNext","tax"],"why":"next: why +50% and −50% don’t cancel, and volatility’s hidden tax"},
+  {"at":[54.14,62.646],"ids":["thanks","sub"],"why":"thanks; subscribe"}
+ ],
+ "made": {"by":"hand","at":1796756906552,"notes":"Episode 1 in Ledger: how to read the number, and what comes next."},
+ "dim": "3d"
+}

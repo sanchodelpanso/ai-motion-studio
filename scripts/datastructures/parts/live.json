@@ -1,0 +1,4 @@
+{ "about": "The restaged data-structures stage (One app, breaking) from its spec: a list of states, each a list of elements. A world that pulls back (view) holds slots, name blocks that hop, a hash table being flooded, a wall of ten thousand cells; the phone, the dial, the counters stay in the frame. The channel b moves from one state to the next: shared elements glide, new ones draw on, gone ones fade.",
+  "size": [1600, 900], "params": { "spec": "{}" },
+  "channels": { "b": { "about": "where the take is: a whole number is a state, between two the move from one to the next", "min": 0, "max": 200, "default": 0 },
+    "t": { "about": "the take's time in seconds: running counters and the spinner read it", "min": 0, "max": 600, "default": 0 } } }

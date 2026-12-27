@@ -1,0 +1,13 @@
+{"id":"ground-dark-m1","target":"ground","verb":"keys","channel":"dark","keys":[[0,1]],"start":{"at":0},"length":28.703,"by":"hand","moment":"at-0"}
+{"id":"ground-mat-m2","target":"ground","verb":"keys","channel":"mat","keys":[[0,1]],"start":{"at":0},"length":28.703,"by":"hand","moment":"at-0"}
+{"id":"camera-orbit-m3","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[0,0,0,0,90,2117.1,24]],[1,[0,0,0,0,90,2080,24],"linear"]],"start":{"at":0},"length":28.703,"by":"hand","moment":"at-0"}
+{"id":"it-rise-m4","target":"it","verb":"keys","channel":"rise","keys":[[0,0],[0.010452,0],[0.055743,1,"linear"]],"start":{"at":0},"length":28.703,"by":"hand","moment":"at-0"}
+{"id":"it-size-m5","target":"it","verb":"keys","channel":"size","keys":[[0,0],[0.121938,0],[0.139358,1,"eout"]],"start":{"at":0},"length":28.703,"by":"hand","moment":"at-0"}
+{"id":"it-one-m6","target":"it","verb":"keys","channel":"one","keys":[[0,0],[0.2822,0],[0.29962,1,"eout"]],"start":{"at":0},"length":28.703,"by":"hand","moment":"at-0"}
+{"id":"it-note-m7","target":"it","verb":"keys","channel":"note","keys":[[0,0],[0.330976,0],[0.355364,1,"eout"]],"start":{"at":0},"length":28.703,"by":"hand","moment":"at-0"}
+{"id":"it-back-m8","target":"it","verb":"keys","channel":"back","keys":[[0,0],[0.365815,0],[0.393687,1,"linear"]],"start":{"at":0},"length":28.703,"by":"hand","moment":"at-0"}
+{"id":"it-span-m9","target":"it","verb":"keys","channel":"span","keys":[[0,0],[0.411107,0],[0.445946,1,"linear"]],"start":{"at":0},"length":28.703,"by":"hand","moment":"at-0"}
+{"id":"it-max-m10","target":"it","verb":"keys","channel":"max","keys":[[0,0],[0.494722,0],[0.515626,1,"linear"]],"start":{"at":0},"length":28.703,"by":"hand","moment":"at-0"}
+{"id":"it-many-m11","target":"it","verb":"keys","channel":"many","keys":[[0,0],[0.567885,0],[0.627112,1,"linear"]],"start":{"at":0},"length":28.703,"by":"hand","moment":"at-0"}
+{"id":"it-code-m12","target":"it","verb":"keys","channel":"code","keys":[[0,0],[0.710727,0],[0.76647,1,"linear"]],"start":{"at":0},"length":28.703,"by":"hand","moment":"at-0"}
+{"id":"it-result-m13","target":"it","verb":"keys","channel":"result","keys":[[0,0],[0.877957,0],[0.905829,1,"eout"]],"start":{"at":0},"length":28.703,"by":"hand","moment":"at-0"}

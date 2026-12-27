@@ -1,0 +1,2909 @@
+{
+ "version": 1,
+ "id": "transformers-apart",
+ "title": "I Took an AI Apart, One Piece at a Time",
+ "kicker": "A real model (Llama 3) finishes one sentence; we look at how each part works, then take it out and read what it writes",
+ "lede": "Llama 3 finishes \"The Eiffel Tower is in the city of\" with Paris, 98% sure. How it gets there, one part at a time: tokens, positions in a space of meaning, attention, word order, the MLP, the layers and the training. After each explanation the part comes out, and what the model writes without it confirms what it was for.",
+ "source": "Written by hand on 2026-12-22 from docs/transformers-apart/script-v2.md (pitch: summary.md, measurements: results.md). Second remake-strategy video. v2 explains every part before taking it out.",
+ "duration": 918.955,
+ "legend": [],
+ "categories": {
+  "hook": {
+   "label": "One part out",
+   "color": "#B5483A"
+  },
+  "job": {
+   "label": "What it does",
+   "color": "#6F7780"
+  },
+  "space": {
+   "label": "Words as places",
+   "color": "#46A074"
+  },
+  "answer": {
+   "label": "The answer",
+   "color": "#6F7780"
+  },
+  "attention": {
+   "label": "How attention works",
+   "color": "#4E7FBA"
+  },
+  "attention-out": {
+   "label": "Attention taken out",
+   "color": "#4E7FBA"
+  },
+  "order": {
+   "label": "Word order",
+   "color": "#EDB44F"
+  },
+  "mlp": {
+   "label": "The MLP",
+   "color": "#46A074"
+  },
+  "layers": {
+   "label": "The layers",
+   "color": "#5E6B7A"
+  },
+  "learned": {
+   "label": "Where the numbers come from",
+   "color": "#8E8E93"
+  },
+  "close": {
+   "label": "Back together",
+   "color": "#B5483A"
+  }
+ },
+ "chapters": [
+  {
+   "id": "hook",
+   "name": "One part out",
+   "title": "One part out"
+  },
+  {
+   "id": "job",
+   "name": "What it does",
+   "title": "What it does"
+  },
+  {
+   "id": "space",
+   "name": "Words as places",
+   "title": "Words as places"
+  },
+  {
+   "id": "answer",
+   "name": "The answer",
+   "title": "The answer"
+  },
+  {
+   "id": "attention",
+   "name": "How attention works",
+   "title": "How attention works"
+  },
+  {
+   "id": "attention-out",
+   "name": "Attention taken out",
+   "title": "Attention taken out"
+  },
+  {
+   "id": "order",
+   "name": "Word order",
+   "title": "Word order"
+  },
+  {
+   "id": "mlp",
+   "name": "The MLP",
+   "title": "The MLP"
+  },
+  {
+   "id": "layers",
+   "name": "The layers",
+   "title": "The layers"
+  },
+  {
+   "id": "learned",
+   "name": "Where the numbers come from",
+   "title": "Where the numbers come from"
+  },
+  {
+   "id": "close",
+   "name": "Back together",
+   "title": "Back together"
+  }
+ ],
+ "scenes": [
+  {
+   "id": "one-part-out",
+   "title": "The same eight words, one part missing",
+   "short": "One part out",
+   "start": 0,
+   "end": 29.387,
+   "category": "hook",
+   "chapter": "hook",
+   "hero": true,
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Opens the video"
+   },
+   "narration": [
+    {
+     "id": "p0101",
+     "say": "This is a real AI, running on our own computer. We give it eight words, \"The Eiffel Tower is in the city of\", and it answers Paris, ninety-eight percent sure."
+    },
+    {
+     "id": "p0102",
+     "say": "Now we switch off one part inside it and give it the same eight words, and it answers \"the, the, to the\"."
+    },
+    {
+     "id": "p0103",
+     "say": "So we take this AI apart. We look at how each part works, then we pull it out and see what breaks, and by the end you know what happens inside ChatGPT between your question and its answer."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"eight\": The sentence is typed. The machine lights up from the bottom to the top.",
+    "5.0s On \"Paris\": The scoreboard shows one tall bar: Paris 98%.",
+    "10.2s On \"switch\": One band in every layer goes dark, all 32 at once.",
+    "13.8s On \"answers\": The answer: \"the. The to the. The to\". The Paris bar is grey.",
+    "17.6s On \"part\": The machine's parts light in turn, bottom to top.",
+    "23.3s On \"question\": A chat question goes in at the bottom of the machine and an answer comes out at the top."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"eight\": The sentence is typed. The machine lights up from the bottom to the top.",
+     {
+      "part": "p0101"
+     }
+    ],
+    [
+     5.01,
+     "On \"Paris\": The scoreboard shows one tall bar: Paris 98%.",
+     {
+      "part": "p0101"
+     }
+    ],
+    [
+     10.2,
+     "On \"switch\": One band in every layer goes dark, all 32 at once.",
+     {
+      "part": "p0102"
+     }
+    ],
+    [
+     13.8,
+     "On \"answers\": The answer: \"the. The to the. The to\". The Paris bar is grey.",
+     {
+      "part": "p0102"
+     }
+    ],
+    [
+     17.58,
+     "On \"part\": The machine's parts light in turn, bottom to top.",
+     {
+      "part": "p0103"
+     }
+    ],
+    [
+     23.309,
+     "On \"question\": A chat question goes in at the bottom of the machine and an answer comes out at the top.",
+     {
+      "part": "p0103"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "Paris 98%",
+    "the. The to the. The to"
+   ],
+   "composition": "",
+   "purpose": "The title's claim in the first 20 seconds: a real model answers Paris, one part is switched off, and it breaks. Then the promise.",
+   "assumes": [],
+   "establishes": [],
+   "link": "First, what does it do at all?",
+   "keep": [
+    "The same sentence, the same machine and the same scoreboard are on screen in every scene"
+   ],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0101\",\"say\":\"This is a real AI, running on our own computer. We give it eight words, \\\"The Eiffel Tower is in the city of\\\", and it answers Paris, ninety-eight percent sure.\"},{\"id\":\"p0102\",\"say\":\"Now we switch off one part inside it and give it the same eight words, and it answers \\\"the, the, to the\\\".\"},{\"id\":\"p0103\",\"say\":\"So we take this AI apart. We look at how each part works, then we pull it out and see what breaks, and by the end you know what happens inside ChatGPT between your question and its answer.\"}]",
+    "duration": 29.387,
+    "parts": [
+     {
+      "id": "p0101",
+      "start": 0,
+      "end": 10.02
+     },
+     {
+      "id": "p0102",
+      "start": 10.2,
+      "end": 17.4
+     },
+     {
+      "id": "p0103",
+      "start": 17.58,
+      "end": 29.037
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "next-piece",
+   "title": "One piece at a time",
+   "short": "Next piece",
+   "start": 29.387,
+   "end": 64.633,
+   "category": "job",
+   "chapter": "job",
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p0201",
+     "say": "What this AI does is simpler than it looks. It reads the text so far and predicts the next piece. Then it adds that piece to the text, reads the whole thing again, and predicts the one after it."
+    },
+    {
+     "id": "p0202",
+     "say": "ChatGPT works the same way. Your question is the text so far, and the answer is what gets added to it, one piece at a time, until the piece it picks is the one that means stop."
+    },
+    {
+     "id": "p0203",
+     "say": "So everything it writes, a poem, a recipe or a line of code, comes out of one prediction made over and over, and this video is about how that prediction gets so good."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"reads\": The sentence runs into a closed box, the machine seen as one block.",
+    "6.0s On \"adds\": \"Paris\" comes out and lands at the end of the sentence, and the longer sentence runs in again; then \",\", \"France\".",
+    "12.2s On \"question\": A chat: the question is one line of text, and the answer grows behind it piece by piece in the same line.",
+    "18.3s On \"stop\": A last piece, a stop mark, ends it.",
+    "24.5s On \"poem\": Three pages grow side by side, piece by piece, out of the same box."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"reads\": The sentence runs into a closed box, the machine seen as one block.",
+     {
+      "part": "p0201"
+     }
+    ],
+    [
+     6.019,
+     "On \"adds\": \"Paris\" comes out and lands at the end of the sentence, and the longer sentence runs in again; then \",\", \"France\".",
+     {
+      "part": "p0201"
+     }
+    ],
+    [
+     12.217,
+     "On \"question\": A chat: the question is one line of text, and the answer grows behind it piece by piece in the same line.",
+     {
+      "part": "p0202"
+     }
+    ],
+    [
+     18.262,
+     "On \"stop\": A last piece, a stop mark, ends it.",
+     {
+      "part": "p0202"
+     }
+    ],
+    [
+     24.487,
+     "On \"poem\": Three pages grow side by side, piece by piece, out of the same box.",
+     {
+      "part": "p0203"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "Paris",
+    ",",
+    "France"
+   ],
+   "composition": "",
+   "purpose": "The whole job in plain words: predict the next piece, add it, repeat. A chat answer is that loop. Tokens and the dictionary.",
+   "assumes": [],
+   "establishes": [],
+   "link": "What are we opening?",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0201\",\"say\":\"What this AI does is simpler than it looks. It reads the text so far and predicts the next piece. Then it adds that piece to the text, reads the whole thing again, and predicts the one after it.\"},{\"id\":\"p0202\",\"say\":\"ChatGPT works the same way. Your question is the text so far, and the answer is what gets added to it, one piece at a time, until the piece it picks is the one that means stop.\"},{\"id\":\"p0203\",\"say\":\"So everything it writes, a poem, a recipe or a line of code, comes out of one prediction made over and over, and this video is about how that prediction gets so good.\"}]",
+    "duration": 35.246,
+    "parts": [
+     {
+      "id": "p0201",
+      "start": 0,
+      "end": 12.037
+     },
+     {
+      "id": "p0202",
+      "start": 12.217,
+      "end": 24.307
+     },
+     {
+      "id": "p0203",
+      "start": 24.487,
+      "end": 34.896
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "eight-billion-numbers",
+   "title": "What is in the file",
+   "short": "8 billion numbers",
+   "start": 64.633,
+   "end": 95.686,
+   "category": "job",
+   "chapter": "job",
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p0301",
+     "say": "The AI we open is Llama 3. Meta releases it in April 2024 for anyone to download, and that's why we can take it apart. The insides of ChatGPT and Gemini are secret, but they're built from the same handful of parts."
+    },
+    {
+     "id": "p0302",
+     "say": "What we download is eight billion numbers. Think of them as dials. The words go in as numbers, those get multiplied by the dials again and again, and a guess comes out. There are no grammar rules in there and no list of facts about Paris, only settings."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"Llama\": The Meta logo and Llama 3 with its date.",
+    "7.4s On \"ChatGPT\": The ChatGPT and Gemini marks on closed boxes beside it.",
+    "15.0s On \"eight\": A counter to 8,030,000,000 over a wall of numbers.",
+    "22.9s On \"dials\": The numbers turn into a field of dials, each set to its own angle."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"Llama\": The Meta logo and Llama 3 with its date.",
+     {
+      "part": "p0301"
+     }
+    ],
+    [
+     7.41,
+     "On \"ChatGPT\": The ChatGPT and Gemini marks on closed boxes beside it.",
+     {
+      "part": "p0301"
+     }
+    ],
+    [
+     15,
+     "On \"eight\": A counter to 8,030,000,000 over a wall of numbers.",
+     {
+      "part": "p0302"
+     }
+    ],
+    [
+     22.851,
+     "On \"dials\": The numbers turn into a field of dials, each set to its own angle.",
+     {
+      "part": "p0302"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "Meta Llama 3",
+    "8,030,000,000"
+   ],
+   "composition": "",
+   "purpose": "What the model is: a file of numbers, no rules, no facts list.",
+   "assumes": [],
+   "establishes": [],
+   "link": "How does a word become numbers?",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0301\",\"say\":\"The AI we open is Llama 3. Meta releases it in April 2024 for anyone to download, and that's why we can take it apart. The insides of ChatGPT and Gemini are secret, but they're built from the same handful of parts.\"},{\"id\":\"p0302\",\"say\":\"What we download is eight billion numbers. Think of them as dials. The words go in as numbers, those get multiplied by the dials again and again, and a guess comes out. There are no grammar rules in there and no list of facts about Paris, only settings.\"}]",
+    "duration": 31.053,
+    "parts": [
+     {
+      "id": "p0301",
+      "start": 0,
+      "end": 14.82
+     },
+     {
+      "id": "p0302",
+      "start": 15,
+      "end": 30.703
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "ten-tokens",
+   "title": "Eight words, ten pieces",
+   "short": "Ten tokens",
+   "start": 95.686,
+   "end": 130.163,
+   "category": "space",
+   "chapter": "space",
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p0401",
+     "say": "Before the model can use our sentence, it's cut into pieces called tokens. The model has a fixed dictionary of 128,256 of them. Common words are in there whole, but Eiffel isn't, so it's put together from three pieces: \"E\", \"iff\" and \"el\"."
+    },
+    {
+     "id": "p0402",
+     "say": "Keep an eye on \"el\", the last piece of Eiffel, because it matters later. And with that, our eight words are ten tokens."
+    },
+    {
+     "id": "p0403",
+     "say": "But a computer can't do anything with a word. In the dictionary, \"Tower\" is just entry number 22,703, and that number says nothing about towers."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"dictionary\": A long list of tokens with their numbers rolls by.",
+    "8.3s On \"three\": \"Eiffel\" breaks into \"E\", \"iff\", \"el\".",
+    "16.8s On \"el\": The \"el\" chip is marked.",
+    "20.5s On \"ten\": Ten chips, counted.",
+    "24.4s On \"entry\": The chip \"Tower\" turns into its number, 22,703."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"dictionary\": A long list of tokens with their numbers rolls by.",
+     {
+      "part": "p0401"
+     }
+    ],
+    [
+     8.321,
+     "On \"three\": \"Eiffel\" breaks into \"E\", \"iff\", \"el\".",
+     {
+      "part": "p0401"
+     }
+    ],
+    [
+     16.822,
+     "On \"el\": The \"el\" chip is marked.",
+     {
+      "part": "p0402"
+     }
+    ],
+    [
+     20.512,
+     "On \"ten\": Ten chips, counted.",
+     {
+      "part": "p0402"
+     }
+    ],
+    [
+     24.382,
+     "On \"entry\": The chip \"Tower\" turns into its number, 22,703.",
+     {
+      "part": "p0403"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "128,256",
+    "the ten tokens",
+    "22,703"
+   ],
+   "composition": "",
+   "purpose": "The sentence as the model gets it: pieces from a fixed dictionary, each only a number. \"el\" is planted.",
+   "assumes": [],
+   "establishes": [],
+   "link": "What can a number say about a word?",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0401\",\"say\":\"Before the model can use our sentence, it's cut into pieces called tokens. The model has a fixed dictionary of 128,256 of them. Common words are in there whole, but Eiffel isn't, so it's put together from three pieces: \\\"E\\\", \\\"iff\\\" and \\\"el\\\".\"},{\"id\":\"p0402\",\"say\":\"Keep an eye on \\\"el\\\", the last piece of Eiffel, because it matters later. And with that, our eight words are ten tokens.\"},{\"id\":\"p0403\",\"say\":\"But a computer can't do anything with a word. In the dictionary, \\\"Tower\\\" is just entry number 22,703, and that number says nothing about towers.\"}]",
+    "duration": 34.477,
+    "parts": [
+     {
+      "id": "p0401",
+      "start": 0,
+      "end": 16.642
+     },
+     {
+      "id": "p0402",
+      "start": 16.822,
+      "end": 24.202
+     },
+     {
+      "id": "p0403",
+      "start": 24.382,
+      "end": 34.127
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "place-in-space",
+   "title": "Where a word sits",
+   "short": "A place in space",
+   "start": 130.163,
+   "end": 170.315,
+   "category": "space",
+   "chapter": "space",
+   "hero": true,
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p0501",
+     "say": "So the model swaps every token for a list of 4,096 numbers, and that list works like a position. Two numbers put a city on a map, how far north and how far east. A token gets 4,096 of them, so it has a place in a space with 4,096 directions."
+    },
+    {
+     "id": "p0502",
+     "say": "In that space, tokens that are used in similar ways sit close together. Paris is near London and Rome, and tower is near castle and bridge."
+    },
+    {
+     "id": "p0503",
+     "say": "And the directions mean something too. In 2013, researchers at Google take the position of Paris, go back by France and forward by Italy, and they land right next to Rome."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"list\": The number is swapped for a tall list of numbers.",
+    "6.0s On \"map\": Two numbers place a dot on a flat map: Paris, 48.9 and 2.4.",
+    "12.0s On \"space\": The map becomes a space of points.",
+    "18.2s On \"London\": Clusters: cities together, buildings together.",
+    "28.7s On \"France\": An arrow from France to Paris is picked up and set down on Italy. Its tip lands beside Rome."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"list\": The number is swapped for a tall list of numbers.",
+     {
+      "part": "p0501"
+     }
+    ],
+    [
+     6.02,
+     "On \"map\": Two numbers place a dot on a flat map: Paris, 48.9 and 2.4.",
+     {
+      "part": "p0501"
+     }
+    ],
+    [
+     12.041,
+     "On \"space\": The map becomes a space of points.",
+     {
+      "part": "p0501"
+     }
+    ],
+    [
+     18.241,
+     "On \"London\": Clusters: cities together, buildings together.",
+     {
+      "part": "p0502"
+     }
+    ],
+    [
+     28.662,
+     "On \"France\": An arrow from France to Paris is picked up and set down on Italy. Its tip lands beside Rome.",
+     {
+      "part": "p0503"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "4,096",
+    "48.9",
+    "2.4",
+    "Paris − France + Italy"
+   ],
+   "composition": "",
+   "purpose": "What a list of numbers means: a position. Near = used alike; directions carry meaning.",
+   "assumes": [],
+   "establishes": [],
+   "link": "But the same word starts at the same place everywhere.",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0501\",\"say\":\"So the model swaps every token for a list of 4,096 numbers, and that list works like a position. Two numbers put a city on a map, how far north and how far east. A token gets 4,096 of them, so it has a place in a space with 4,096 directions.\"},{\"id\":\"p0502\",\"say\":\"In that space, tokens that are used in similar ways sit close together. Paris is near London and Rome, and tower is near castle and bridge.\"},{\"id\":\"p0503\",\"say\":\"And the directions mean something too. In 2013, researchers at Google take the position of Paris, go back by France and forward by Italy, and they land right next to Rome.\"}]",
+    "duration": 40.152,
+    "parts": [
+     {
+      "id": "p0501",
+      "start": 0,
+      "end": 18.061
+     },
+     {
+      "id": "p0502",
+      "start": 18.241,
+      "end": 28.482
+     },
+     {
+      "id": "p0503",
+      "start": 28.662,
+      "end": 39.802
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "same-tower",
+   "title": "The same list in every sentence",
+   "short": "The same Tower",
+   "start": 170.315,
+   "end": 213.695,
+   "category": "space",
+   "chapter": "space",
+   "hero": true,
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p0601",
+     "say": "But read only the word \"Tower\". It could be the one in Paris, the one that leans in Pisa, or the computer under your desk. And the model starts just as blind, because \"Tower\" gets the same 4,096 numbers in every sentence."
+    },
+    {
+     "id": "p0602",
+     "say": "This is the problem that the rest of the machine solves. It has to move that position, a little at a time, until it means the Eiffel Tower and nothing else. And it does that for all ten tokens at once."
+    },
+    {
+     "id": "p0603",
+     "say": "It happens thirty-two times over, and each round is called a layer. A layer does two things. First the tokens look at each other, and that's called attention. Then each token, on its own, goes through a part called the MLP, where the model adds what it knows."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"Paris\": Three meanings around one dot: the Eiffel Tower, Pisa, a computer.",
+    "7.2s On \"same\": Three sentences, one under another, each \"Tower\" with an identical list, all pointing at one dot.",
+    "14.6s On \"move\": The dot travels in small steps from \"any tower\" to a place of its own.",
+    "26.7s On \"thirty-two\": The ten lists enter the machine; 32 layers in frame.",
+    "32.2s On \"attention\": One layer opens: lines between the columns in the lower band.",
+    "37.6s On \"MLP\": Its upper band: a block over each column, no lines between them."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"Paris\": Three meanings around one dot: the Eiffel Tower, Pisa, a computer.",
+     {
+      "part": "p0601"
+     }
+    ],
+    [
+     7.213,
+     "On \"same\": Three sentences, one under another, each \"Tower\" with an identical list, all pointing at one dot.",
+     {
+      "part": "p0601"
+     }
+    ],
+    [
+     14.607,
+     "On \"move\": The dot travels in small steps from \"any tower\" to a place of its own.",
+     {
+      "part": "p0602"
+     }
+    ],
+    [
+     26.726,
+     "On \"thirty-two\": The ten lists enter the machine; 32 layers in frame.",
+     {
+      "part": "p0603"
+     }
+    ],
+    [
+     32.161,
+     "On \"attention\": One layer opens: lines between the columns in the lower band.",
+     {
+      "part": "p0603"
+     }
+    ],
+    [
+     37.595,
+     "On \"MLP\": Its upper band: a block over each column, no lines between them.",
+     {
+      "part": "p0603"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "32 layers",
+    "attention",
+    "MLP"
+   ],
+   "composition": "",
+   "purpose": "The problem the whole machine solves: every token has to be moved until it means what it means here. 32 layers, two parts.",
+   "assumes": [],
+   "establishes": [],
+   "link": "And what comes out of the top?",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0601\",\"say\":\"But read only the word \\\"Tower\\\". It could be the one in Paris, the one that leans in Pisa, or the computer under your desk. And the model starts just as blind, because \\\"Tower\\\" gets the same 4,096 numbers in every sentence.\"},{\"id\":\"p0602\",\"say\":\"This is the problem that the rest of the machine solves. It has to move that position, a little at a time, until it means the Eiffel Tower and nothing else. And it does that for all ten tokens at once.\"},{\"id\":\"p0603\",\"say\":\"It happens thirty-two times over, and each round is called a layer. A layer does two things. First the tokens look at each other, and that's called attention. Then each token, on its own, goes through a part called the MLP, where the model adds what it knows.\"}]",
+    "duration": 43.38,
+    "parts": [
+     {
+      "id": "p0601",
+      "start": 0,
+      "end": 14.427
+     },
+     {
+      "id": "p0602",
+      "start": 14.607,
+      "end": 26.546
+     },
+     {
+      "id": "p0603",
+      "start": 26.726,
+      "end": 43.03
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "one-token-out",
+   "title": "A score for every token",
+   "short": "One token out",
+   "start": 213.695,
+   "end": 260.157,
+   "category": "answer",
+   "chapter": "answer",
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p0701",
+     "say": "After the last layer, the model takes only one of the ten lists, the last one, for the word \"of\". By now it isn't about \"of\" anymore. It has become a description of what should come next."
+    },
+    {
+     "id": "p0702",
+     "say": "The model holds it against every token in the dictionary, all 128,256, and gives each one a score for how well it fits. Then the scores become percentages that add up to a hundred, and Paris gets ninety-eight."
+    },
+    {
+     "id": "p0703",
+     "pause": "the picture holds, with no words",
+     "seconds": 1
+    },
+    {
+     "id": "p0704",
+     "say": "A chatbot leaves a little room for chance here. A token with ten percent gets picked one time in ten, and that's why the same question can get you two different answers."
+    },
+    {
+     "id": "p0705",
+     "say": "So that's the whole trip, and now we open the parts one at a time. We start with attention, the part that we switch off in the opening."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"last\": The last list lifts out of the top; the other nine dim.",
+    "13.3s On \"score\": The scoreboard fills with a field of bars.",
+    "21.0s On \"Paris\": One bar stands: Paris 98%.",
+    "29.7s On \"chance\": Another prompt, its top tokens as slices of a wheel; two spins, two answers.",
+    "39.2s On \"attention\": The switches appear beside the parts, all on; attention is marked."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"last\": The last list lifts out of the top; the other nine dim.",
+     {
+      "part": "p0701"
+     }
+    ],
+    [
+     13.323,
+     "On \"score\": The scoreboard fills with a field of bars.",
+     {
+      "part": "p0702"
+     }
+    ],
+    [
+     21.006,
+     "On \"Paris\": One bar stands: Paris 98%.",
+     {
+      "part": "p0702"
+     }
+    ],
+    [
+     29.69,
+     "On \"chance\": Another prompt, its top tokens as slices of a wheel; two spins, two answers.",
+     {
+      "part": "p0704"
+     }
+    ],
+    [
+     39.246,
+     "On \"attention\": The switches appear beside the parts, all on; attention is marked.",
+     {
+      "part": "p0705"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "128,256",
+    "Paris 98%"
+   ],
+   "composition": "",
+   "purpose": "Scores, percentages, the pick, chance, the loop.",
+   "assumes": [],
+   "establishes": [],
+   "link": "Now the parts, one at a time.",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0701\",\"say\":\"After the last layer, the model takes only one of the ten lists, the last one, for the word \\\"of\\\". By now it isn't about \\\"of\\\" anymore. It has become a description of what should come next.\"},{\"id\":\"p0702\",\"say\":\"The model holds it against every token in the dictionary, all 128,256, and gives each one a score for how well it fits. Then the scores become percentages that add up to a hundred, and Paris gets ninety-eight.\"},{\"id\":\"p0703\",\"pause\":\"the picture holds, with no words\",\"seconds\":1},{\"id\":\"p0704\",\"say\":\"A chatbot leaves a little room for chance here. A token with ten percent gets picked one time in ten, and that's why the same question can get you two different answers.\"},{\"id\":\"p0705\",\"say\":\"So that's the whole trip, and now we open the parts one at a time. We start with attention, the part that we switch off in the opening.\"}]",
+    "duration": 46.462,
+    "parts": [
+     {
+      "id": "p0701",
+      "start": 0,
+      "end": 13.143
+     },
+     {
+      "id": "p0702",
+      "start": 13.323,
+      "end": 28.69
+     },
+     {
+      "id": "p0703",
+      "start": 28.69,
+      "end": 29.69
+     },
+     {
+      "id": "p0704",
+      "start": 29.69,
+      "end": 39.066
+     },
+     {
+      "id": "p0705",
+      "start": 39.246,
+      "end": 46.112
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "asking-around",
+   "title": "A question and a label",
+   "short": "A question, a label",
+   "start": 260.157,
+   "end": 308.667,
+   "category": "attention",
+   "chapter": "attention",
+   "hero": true,
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p0801",
+     "say": "Take the token \"Tower\". To become the Eiffel Tower, it needs the name that stands in front of it, and attention is how it finds it."
+    },
+    {
+     "id": "p0802",
+     "say": "Every token puts out a question. The one from \"Tower\" asks: which name comes right before me? Engineers call this the query."
+    },
+    {
+     "id": "p0803",
+     "say": "Every token also wears a label that says what it has to offer, and that's called the key. \"el\" says: I'm the end of a name. \"The\" says: I'm only an article."
+    },
+    {
+     "id": "p0804",
+     "say": "Then the model checks how well each label fits the question. \"el\" fits, and \"The\" hardly does."
+    },
+    {
+     "id": "p0805",
+     "say": "The check itself is plain arithmetic. A question and a label are both short lists of numbers. Multiply them, number by number, and add it all up, and if the two lists point the same way, the total is big."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"Tower\": The Tower column steps forward, the earlier four beside it.",
+    "7.1s On \"question\": A query card leaves Tower's list.",
+    "15.8s On \"label\": A key card on each of \"The\", \"E\", \"iff\", \"el\".",
+    "26.9s On \"fits\": Tower's card is held against each label: el lights, The stays dark.",
+    "34.1s On \"Multiply\": Four numbers of the query against four of a key, the products, the sum: big for \"el\", near zero for \"The\"."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"Tower\": The Tower column steps forward, the earlier four beside it.",
+     {
+      "part": "p0801"
+     }
+    ],
+    [
+     7.11,
+     "On \"question\": A query card leaves Tower's list.",
+     {
+      "part": "p0802"
+     }
+    ],
+    [
+     15.836,
+     "On \"label\": A key card on each of \"The\", \"E\", \"iff\", \"el\".",
+     {
+      "part": "p0803"
+     }
+    ],
+    [
+     26.932,
+     "On \"fits\": Tower's card is held against each label: el lights, The stays dark.",
+     {
+      "part": "p0804"
+     }
+    ],
+    [
+     34.102,
+     "On \"Multiply\": Four numbers of the query against four of a key, the products, the sum: big for \"el\", near zero for \"The\".",
+     {
+      "part": "p0805"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "query",
+    "key",
+    "the products and the sums"
+   ],
+   "composition": "",
+   "purpose": "Attention, step one: query and key, and how they are compared.",
+   "assumes": [],
+   "establishes": [],
+   "link": "Scores become shares.",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0801\",\"say\":\"Take the token \\\"Tower\\\". To become the Eiffel Tower, it needs the name that stands in front of it, and attention is how it finds it.\"},{\"id\":\"p0802\",\"say\":\"Every token puts out a question. The one from \\\"Tower\\\" asks: which name comes right before me? Engineers call this the query.\"},{\"id\":\"p0803\",\"say\":\"Every token also wears a label that says what it has to offer, and that's called the key. \\\"el\\\" says: I'm the end of a name. \\\"The\\\" says: I'm only an article.\"},{\"id\":\"p0804\",\"say\":\"Then the model checks how well each label fits the question. \\\"el\\\" fits, and \\\"The\\\" hardly does.\"},{\"id\":\"p0805\",\"say\":\"The check itself is plain arithmetic. A question and a label are both short lists of numbers. Multiply them, number by number, and add it all up, and if the two lists point the same way, the total is big.\"}]",
+    "duration": 48.51,
+    "parts": [
+     {
+      "id": "p0801",
+      "start": 0,
+      "end": 6.93
+     },
+     {
+      "id": "p0802",
+      "start": 7.11,
+      "end": 15.656
+     },
+     {
+      "id": "p0803",
+      "start": 15.836,
+      "end": 26.752
+     },
+     {
+      "id": "p0804",
+      "start": 26.932,
+      "end": 33.922
+     },
+     {
+      "id": "p0805",
+      "start": 34.102,
+      "end": 48.16
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "taking-a-share",
+   "title": "Percentages, then a blend",
+   "short": "Taking a share",
+   "start": 308.667,
+   "end": 355.957,
+   "category": "attention",
+   "chapter": "attention",
+   "hero": true,
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p0901",
+     "say": "So \"Tower\" has a score for every token before it, and the scores become percentages that add up to a hundred. In a real example from the first layer, seventy-five percent goes to \"el\"."
+    },
+    {
+     "id": "p0902",
+     "say": "Now \"el\" hands something over. It's a third list, called the value, with the information that it passes on. \"Tower\" takes seventy-five percent of that one, a little from each of the others, and adds it all to its own numbers."
+    },
+    {
+     "id": "p0903",
+     "say": "And that moves it. A moment ago it could be any tower, and now its position leans toward a tower with a name."
+    },
+    {
+     "id": "p0904",
+     "say": "The name comes in pieces, though, so one round isn't enough. While \"Tower\" looks at \"el\", \"el\" is busy with \"iff\", the piece before it, and gives it ninety-eight percent. So in the next layer, when \"Tower\" looks at \"el\" again, there's more of the name to take."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"percentages\": The score bars become shares of 100; el 75%.",
+    "11.5s On \"value\": A value list leaves each token, cut to the size of its share, and they stack onto Tower's list.",
+    "24.4s On \"moves\": In the space, the Tower dot moves toward the named towers.",
+    "31.6s On \"busy\": el ← iff 98% in the first layer; one layer up, Tower ← el again, the value now richer."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"percentages\": The score bars become shares of 100; el 75%.",
+     {
+      "part": "p0901"
+     }
+    ],
+    [
+     11.499,
+     "On \"value\": A value list leaves each token, cut to the size of its share, and they stack onto Tower's list.",
+     {
+      "part": "p0902"
+     }
+    ],
+    [
+     24.417,
+     "On \"moves\": In the space, the Tower dot moves toward the named towers.",
+     {
+      "part": "p0903"
+     }
+    ],
+    [
+     31.6,
+     "On \"busy\": el ← iff 98% in the first layer; one layer up, Tower ← el again, the value now richer.",
+     {
+      "part": "p0904"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "75%",
+    "value",
+    "98%"
+   ],
+   "composition": "",
+   "purpose": "Attention, step two: percentages, values, the blend; why one round is not enough.",
+   "assumes": [],
+   "establishes": [],
+   "link": "Who may look at whom?",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p0901\",\"say\":\"So \\\"Tower\\\" has a score for every token before it, and the scores become percentages that add up to a hundred. In a real example from the first layer, seventy-five percent goes to \\\"el\\\".\"},{\"id\":\"p0902\",\"say\":\"Now \\\"el\\\" hands something over. It's a third list, called the value, with the information that it passes on. \\\"Tower\\\" takes seventy-five percent of that one, a little from each of the others, and adds it all to its own numbers.\"},{\"id\":\"p0903\",\"say\":\"And that moves it. A moment ago it could be any tower, and now its position leans toward a tower with a name.\"},{\"id\":\"p0904\",\"say\":\"The name comes in pieces, though, so one round isn't enough. While \\\"Tower\\\" looks at \\\"el\\\", \\\"el\\\" is busy with \\\"iff\\\", the piece before it, and gives it ninety-eight percent. So in the next layer, when \\\"Tower\\\" looks at \\\"el\\\" again, there's more of the name to take.\"}]",
+    "duration": 47.29,
+    "parts": [
+     {
+      "id": "p0901",
+      "start": 0,
+      "end": 11.319
+     },
+     {
+      "id": "p0902",
+      "start": 11.499,
+      "end": 24.237
+     },
+     {
+      "id": "p0903",
+      "start": 24.417,
+      "end": 31.42
+     },
+     {
+      "id": "p0904",
+      "start": 31.6,
+      "end": 46.94
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "only-back",
+   "title": "Never ahead",
+   "short": "Only back",
+   "start": 355.957,
+   "end": 398.176,
+   "category": "attention",
+   "chapter": "attention",
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p1001",
+     "say": "There is one strict rule. A token can look back, but never ahead, because while the model is writing, the tokens ahead don't exist yet. So only the last token can see the whole sentence, and that's why the answer is read from the word \"of\"."
+    },
+    {
+     "id": "p1002",
+     "say": "It's also why long chats are expensive. Every token looks at every token before it. Ten tokens make forty-five looks, and when the text gets twice as long, there are four times as many."
+    },
+    {
+     "id": "p1003",
+     "say": "At some point it has to stop. This model holds 8,192 tokens at once, and that limit is called the context window. Whatever no longer fits gets left out, and that's why a very long chat forgets how it started."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"ahead\": A line from \"Tower\" to the right stops at once. Lines back are drawn.",
+    "7.8s On \"last\": \"of\" has lines to all nine.",
+    "15.8s On \"forty-five\": A triangle of cells, one per look: 45. It grows to twenty tokens: 190.",
+    "27.4s On \"window\": A window over a long chat; the first messages slide out of it and go dark."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"ahead\": A line from \"Tower\" to the right stops at once. Lines back are drawn.",
+     {
+      "part": "p1001"
+     }
+    ],
+    [
+     7.829,
+     "On \"last\": \"of\" has lines to all nine.",
+     {
+      "part": "p1001"
+     }
+    ],
+    [
+     15.838,
+     "On \"forty-five\": A triangle of cells, one per look: 45. It grows to twenty tokens: 190.",
+     {
+      "part": "p1002"
+     }
+    ],
+    [
+     27.359,
+     "On \"window\": A window over a long chat; the first messages slide out of it and go dark.",
+     {
+      "part": "p1003"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "45",
+    "190",
+    "8,192 tokens"
+   ],
+   "composition": "",
+   "purpose": "Never ahead; why the last token carries the answer; the cost of long texts; the context window.",
+   "assumes": [],
+   "establishes": [],
+   "link": "One question is not enough.",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p1001\",\"say\":\"There is one strict rule. A token can look back, but never ahead, because while the model is writing, the tokens ahead don't exist yet. So only the last token can see the whole sentence, and that's why the answer is read from the word \\\"of\\\".\"},{\"id\":\"p1002\",\"say\":\"It's also why long chats are expensive. Every token looks at every token before it. Ten tokens make forty-five looks, and when the text gets twice as long, there are four times as many.\"},{\"id\":\"p1003\",\"say\":\"At some point it has to stop. This model holds 8,192 tokens at once, and that limit is called the context window. Whatever no longer fits gets left out, and that's why a very long chat forgets how it started.\"}]",
+    "duration": 42.219,
+    "parts": [
+     {
+      "id": "p1001",
+      "start": 0,
+      "end": 15.658
+     },
+     {
+      "id": "p1002",
+      "start": 15.838,
+      "end": 27.179
+     },
+     {
+      "id": "p1003",
+      "start": 27.359,
+      "end": 41.869
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "thousand-heads",
+   "title": "Thirty-two at once",
+   "short": "1,024 heads",
+   "start": 398.176,
+   "end": 438.627,
+   "category": "attention",
+   "chapter": "attention",
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p1101",
+     "say": "One question per token isn't enough, though. \"Tower\" looks for its name, but a verb looks for who is acting, and a word like \"it\" looks for the thing it stands for. So every layer runs thirty-two of these searches side by side, and each one is called a head."
+    },
+    {
+     "id": "p1102",
+     "say": "Thirty-two heads in thirty-two layers make 1,024. Nobody tells them what to look for, but some of them end up with a clear job. Head two in the first layer is where \"el\" looks at \"iff\"."
+    },
+    {
+     "id": "p1103",
+     "say": "And they share the work. We switch off a quarter of the heads in every layer, picked at random, and the first word is still Paris. We leave only eight out of thirty-two, and even that is gone."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"thirty-two\": One attention band opens into 32 panels, each with its own pattern of lines.",
+    "16.3s On \"make\": The whole machine as 32 × 32 cells, counted: 1,024.",
+    "22.2s On \"two\": One cell, layer 1 head 2, opens: el ← iff 98%.",
+    "28.2s On \"half\": Half of the cells go dark at random: \"Paris\". Then all but a quarter: \"the . (\"."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"thirty-two\": One attention band opens into 32 panels, each with its own pattern of lines.",
+     {
+      "part": "p1101"
+     }
+    ],
+    [
+     16.336,
+     "On \"make\": The whole machine as 32 × 32 cells, counted: 1,024.",
+     {
+      "part": "p1102"
+     }
+    ],
+    [
+     22.17,
+     "On \"two\": One cell, layer 1 head 2, opens: el ← iff 98%.",
+     {
+      "part": "p1102"
+     }
+    ],
+    [
+     28.184,
+     "On \"half\": Half of the cells go dark at random: \"Paris\". Then all but a quarter: \"the . (\".",
+     {
+      "part": "p1103"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "32 heads",
+    "32 layers",
+    "1,024",
+    "Paris, the city",
+    "the . ("
+   ],
+   "composition": "",
+   "purpose": "The same thing 32 times side by side in every layer, each looking for something else.",
+   "assumes": [],
+   "establishes": [],
+   "link": "Now we know what to expect without it.",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p1101\",\"say\":\"One question per token isn't enough, though. \\\"Tower\\\" looks for its name, but a verb looks for who is acting, and a word like \\\"it\\\" looks for the thing it stands for. So every layer runs thirty-two of these searches side by side, and each one is called a head.\"},{\"id\":\"p1102\",\"say\":\"Thirty-two heads in thirty-two layers make 1,024. Nobody tells them what to look for, but some of them end up with a clear job. Head two in the first layer is where \\\"el\\\" looks at \\\"iff\\\".\"},{\"id\":\"p1103\",\"say\":\"And they share the work. We switch off a quarter of the heads in every layer, picked at random, and the first word is still Paris. We leave only eight out of thirty-two, and even that is gone.\"}]",
+    "duration": 40.451,
+    "parts": [
+     {
+      "id": "p1101",
+      "start": 0,
+      "end": 16.156
+     },
+     {
+      "id": "p1102",
+      "start": 16.336,
+      "end": 28.004
+     },
+     {
+      "id": "p1103",
+      "start": 28.184,
+      "end": 40.101
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "attention-off",
+   "title": "Every token alone",
+   "short": "Attention off",
+   "start": 438.627,
+   "end": 471.119,
+   "category": "attention-out",
+   "chapter": "attention-out",
+   "hero": true,
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p1201",
+     "say": "Now we take attention out completely. We switch it off in all thirty-two layers, and we leave everything else running."
+    },
+    {
+     "id": "p1202",
+     "say": "It answers \"the, the, to the\", and now any sentence that ends in the word \"of\" gets exactly this answer. \"A cup of\" gets it, and \"the capital of\" gets it too."
+    },
+    {
+     "id": "p1203",
+     "pause": "the picture holds, with no words",
+     "seconds": 1
+    },
+    {
+     "id": "p1204",
+     "say": "Because without attention, every token is alone. \"Of\" can't ask anyone about a tower, so for the model, the whole sentence is only the word \"of\"."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"off\": The attention band goes dark in all 32 layers.",
+    "7.1s On \"answers\": \"the. The to the. The to\".",
+    "14.3s On \"cup\": Two more sentences, the same answer behind each.",
+    "22.6s On \"alone\": Every column in its own lane. The reach from \"of\" stops."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"off\": The attention band goes dark in all 32 layers.",
+     {
+      "part": "p1201"
+     }
+    ],
+    [
+     7.06,
+     "On \"answers\": \"the. The to the. The to\".",
+     {
+      "part": "p1202"
+     }
+    ],
+    [
+     14.331,
+     "On \"cup\": Two more sentences, the same answer behind each.",
+     {
+      "part": "p1202"
+     }
+    ],
+    [
+     22.601,
+     "On \"alone\": Every column in its own lane. The reach from \"of\" stops.",
+     {
+      "part": "p1204"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "the. The to the. The to (three times)"
+   ],
+   "composition": "",
+   "purpose": "The cut that confirms it: every token alone, so any sentence ending in \"of\" gets one answer.",
+   "assumes": [],
+   "establishes": [],
+   "link": "A smaller cut shows what it carries.",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p1201\",\"say\":\"Now we take attention out completely. We switch it off in all thirty-two layers, and we leave everything else running.\"},{\"id\":\"p1202\",\"say\":\"It answers \\\"the, the, to the\\\", and now any sentence that ends in the word \\\"of\\\" gets exactly this answer. \\\"A cup of\\\" gets it, and \\\"the capital of\\\" gets it too.\"},{\"id\":\"p1203\",\"pause\":\"the picture holds, with no words\",\"seconds\":1},{\"id\":\"p1204\",\"say\":\"Because without attention, every token is alone. \\\"Of\\\" can't ask anyone about a tower, so for the model, the whole sentence is only the word \\\"of\\\".\"}]",
+    "duration": 32.492,
+    "parts": [
+     {
+      "id": "p1201",
+      "start": 0,
+      "end": 6.88
+     },
+     {
+      "id": "p1202",
+      "start": 7.06,
+      "end": 21.601
+     },
+     {
+      "id": "p1203",
+      "start": 21.601,
+      "end": 22.601
+     },
+     {
+      "id": "p1204",
+      "start": 22.601,
+      "end": 32.142
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "hide-eiffel",
+   "title": "How it makes things up",
+   "short": "Hide Eiffel",
+   "start": 471.119,
+   "end": 517.356,
+   "category": "attention-out",
+   "chapter": "attention-out",
+   "hero": true,
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p1301",
+     "say": "A smaller cut is even more interesting. We leave attention on, but we hide the three pieces of Eiffel, so that no later token can look at them."
+    },
+    {
+     "id": "p1302",
+     "say": "The model still reads \"Tower\", and it still reads \"in the city of\", so it still answers with a city. But now no city gets even two percent, and the one it writes is Girona, in Spain."
+    },
+    {
+     "id": "p1303",
+     "pause": "the picture holds, with no words",
+     "seconds": 1
+    },
+    {
+     "id": "p1304",
+     "say": "And look at how it writes it. \"Girona, Spain. It is\". It sounds exactly as sure as it does about Paris, because the text looks the same whether the winner has two percent or ninety-eight."
+    },
+    {
+     "id": "p1305",
+     "say": "That's a hallucination. We force it here by hiding a word, and in a real chat it's a fact that the model never learned well. Either way it has to pick a token, and you never see the percentage behind it."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"hide\": The three chips go behind a screen. Every line that reached them is cut.",
+    "8.9s On \"percent\": The Paris bar falls; a flat field, the best 1.6%.",
+    "14.7s On \"Girona\": The answer line types \"Girona, Spain. It is\".",
+    "21.4s On \"same\": Two answers under each other in the same type; their scores beside them: 98% and 1.6%.",
+    "34.4s On \"never\": The scores are covered. Two chat bubbles that look the same."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"hide\": The three chips go behind a screen. Every line that reached them is cut.",
+     {
+      "part": "p1301"
+     }
+    ],
+    [
+     8.944,
+     "On \"percent\": The Paris bar falls; a flat field, the best 1.6%.",
+     {
+      "part": "p1302"
+     }
+    ],
+    [
+     14.665,
+     "On \"Girona\": The answer line types \"Girona, Spain. It is\".",
+     {
+      "part": "p1302"
+     }
+    ],
+    [
+     21.387,
+     "On \"same\": Two answers under each other in the same type; their scores beside them: 98% and 1.6%.",
+     {
+      "part": "p1304"
+     }
+    ],
+    [
+     34.367,
+     "On \"never\": The scores are covered. Two chat bubbles that look the same.",
+     {
+      "part": "p1305"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "1.6%",
+    "98%",
+    "Girona, Spain. It is",
+    "Paris, France. It is"
+   ],
+   "composition": "",
+   "purpose": "One word hidden: the model names a wrong city as calmly as the right one. What a hallucination is.",
+   "assumes": [],
+   "establishes": [],
+   "link": "One thing is still missing: order.",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p1301\",\"say\":\"A smaller cut is even more interesting. We leave attention on, but we hide the three pieces of Eiffel, so that no later token can look at them.\"},{\"id\":\"p1302\",\"say\":\"The model still reads \\\"Tower\\\", and it still reads \\\"in the city of\\\", so it still answers with a city. But now no city gets even two percent, and the one it writes is Girona, in Spain.\"},{\"id\":\"p1303\",\"pause\":\"the picture holds, with no words\",\"seconds\":1},{\"id\":\"p1304\",\"say\":\"And look at how it writes it. \\\"Girona, Spain. It is\\\". It sounds exactly as sure as it does about Paris, because the text looks the same whether the winner has two percent or ninety-eight.\"},{\"id\":\"p1305\",\"say\":\"That's a hallucination. We force it here by hiding a word, and in a real chat it's a fact that the model never learned well. Either way it has to pick a token, and you never see the percentage behind it.\"}]",
+    "duration": 46.237,
+    "parts": [
+     {
+      "id": "p1301",
+      "start": 0,
+      "end": 8.764
+     },
+     {
+      "id": "p1302",
+      "start": 8.944,
+      "end": 20.387
+     },
+     {
+      "id": "p1303",
+      "start": 20.387,
+      "end": 21.387
+     },
+     {
+      "id": "p1304",
+      "start": 21.387,
+      "end": 34.187
+     },
+     {
+      "id": "p1305",
+      "start": 34.367,
+      "end": 45.887
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "order-off",
+   "title": "Near and far",
+   "short": "Order off",
+   "start": 517.356,
+   "end": 557.125,
+   "category": "order",
+   "chapter": "order",
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p1401",
+     "say": "One thing is still missing. A question and a label don't say where a token stands. So \"Tower\" can find a name, but it can't tell if that name is right next to it or a whole page back."
+    },
+    {
+     "id": "p1402",
+     "say": "The fix is to stamp the place onto both of them. Llama turns every question and every label by an angle, a little more for each step along the line, so the further apart two tokens are, the more their angles differ."
+    },
+    {
+     "id": "p1403",
+     "say": "Now \"Tower\" can ask for the name right before it, and get that one and not another."
+    },
+    {
+     "id": "p1404",
+     "say": "We switch that off, and for attention all ten tokens stand in the same place. The words are all still there, and the model writes \"the States, States, States\"."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"next\": The same label twice, once beside Tower and once far back: the same score.",
+    "11.2s On \"angle\": Each token gets a dial; the hand turns further at every step. The gap between two hands is the distance.",
+    "23.5s On \"before\": The near label fits, the far one no longer does.",
+    "28.6s On \"off\": All dials snap to one angle.",
+    "34.0s On \"writes\": \"the States States States States\"."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"next\": The same label twice, once beside Tower and once far back: the same score.",
+     {
+      "part": "p1401"
+     }
+    ],
+    [
+     11.166,
+     "On \"angle\": Each token gets a dial; the hand turns further at every step. The gap between two hands is the distance.",
+     {
+      "part": "p1402"
+     }
+    ],
+    [
+     23.466,
+     "On \"before\": The near label fits, the far one no longer does.",
+     {
+      "part": "p1403"
+     }
+    ],
+    [
+     28.56,
+     "On \"off\": All dials snap to one angle.",
+     {
+      "part": "p1404"
+     }
+    ],
+    [
+     33.99,
+     "On \"writes\": \"the States States States States\".",
+     {
+      "part": "p1404"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "the States States States States"
+   ],
+   "composition": "",
+   "purpose": "Why order has to be added, how a turn does it, and what breaks without it.",
+   "assumes": [],
+   "establishes": [],
+   "link": "Attention only moves what is there.",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p1401\",\"say\":\"One thing is still missing. A question and a label don't say where a token stands. So \\\"Tower\\\" can find a name, but it can't tell if that name is right next to it or a whole page back.\"},{\"id\":\"p1402\",\"say\":\"The fix is to stamp the place onto both of them. Llama turns every question and every label by an angle, a little more for each step along the line, so the further apart two tokens are, the more their angles differ.\"},{\"id\":\"p1403\",\"say\":\"Now \\\"Tower\\\" can ask for the name right before it, and get that one and not another.\"},{\"id\":\"p1404\",\"say\":\"We switch that off, and for attention all ten tokens stand in the same place. The words are all still there, and the model writes \\\"the States, States, States\\\".\"}]",
+    "duration": 39.769,
+    "parts": [
+     {
+      "id": "p1401",
+      "start": 0,
+      "end": 10.986
+     },
+     {
+      "id": "p1402",
+      "start": 11.166,
+      "end": 23.286
+     },
+     {
+      "id": "p1403",
+      "start": 23.466,
+      "end": 28.38
+     },
+     {
+      "id": "p1404",
+      "start": 28.56,
+      "end": 39.419
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "mlp-inside",
+   "title": "Where a fact comes from",
+   "short": "Inside the MLP",
+   "start": 557.125,
+   "end": 606.011,
+   "category": "mlp",
+   "chapter": "mlp",
+   "hero": true,
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p1501",
+     "say": "The word Paris isn't in our sentence, so no token can hand it over. It has to come from the model itself, and most of what it knows sits in the second part of every layer, the MLP."
+    },
+    {
+     "id": "p1502",
+     "say": "The MLP takes one token at a time and checks it for things that it recognizes. It has 14,336 of these checks, and each one is looking for something, like a landmark, or a place in Europe, or the Eiffel Tower."
+    },
+    {
+     "id": "p1503",
+     "say": "And every check that finds what it's looking for adds a push of its own. So once \"Tower\" means the Eiffel Tower, a few of them answer, and together they push its position toward Paris."
+    },
+    {
+     "id": "p1504",
+     "say": "Nobody writes these checks, and in the real model one fact is spread over many of them. But this is where most of the model is. Seven out of every ten of its numbers are in here."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"sentence\": The ten chips are searched one by one. None is Paris.",
+    "12.0s On \"checks\": Tower's list goes into its block: a tall rack of checks with lamps, 14,336.",
+    "26.3s On \"finds\": Three lamps light; each adds a push; in the space the dot moves toward Paris.",
+    "37.2s On \"Seven\": The 8 billion numbers as ten blocks: seven MLP, the rest attention and the dictionary."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"sentence\": The ten chips are searched one by one. None is Paris.",
+     {
+      "part": "p1501"
+     }
+    ],
+    [
+     12.009,
+     "On \"checks\": Tower's list goes into its block: a tall rack of checks with lamps, 14,336.",
+     {
+      "part": "p1502"
+     }
+    ],
+    [
+     26.334,
+     "On \"finds\": Three lamps light; each adds a push; in the space the dot moves toward Paris.",
+     {
+      "part": "p1503"
+     }
+    ],
+    [
+     37.218,
+     "On \"Seven\": The 8 billion numbers as ten blocks: seven MLP, the rest attention and the dictionary.",
+     {
+      "part": "p1504"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "14,336",
+    "landmark",
+    "in Europe",
+    "Eiffel Tower"
+   ],
+   "composition": "",
+   "purpose": "Where a fact comes from: thousands of patterns, each adding its own list when it matches.",
+   "assumes": [],
+   "establishes": [],
+   "link": "So we take them out.",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p1501\",\"say\":\"The word Paris isn't in our sentence, so no token can hand it over. It has to come from the model itself, and most of what it knows sits in the second part of every layer, the MLP.\"},{\"id\":\"p1502\",\"say\":\"The MLP takes one token at a time and checks it for things that it recognizes. It has 14,336 of these checks, and each one is looking for something, like a landmark, or a place in Europe, or the Eiffel Tower.\"},{\"id\":\"p1503\",\"say\":\"And every check that finds what it's looking for adds a push of its own. So once \\\"Tower\\\" means the Eiffel Tower, a few of them answer, and together they push its position toward Paris.\"},{\"id\":\"p1504\",\"say\":\"Nobody writes these checks, and in the real model one fact is spread over many of them. But this is where most of the model is. Seven out of every ten of its numbers are in here.\"}]",
+    "duration": 48.886,
+    "parts": [
+     {
+      "id": "p1501",
+      "start": 0,
+      "end": 11.829
+     },
+     {
+      "id": "p1502",
+      "start": 12.009,
+      "end": 26.154
+     },
+     {
+      "id": "p1503",
+      "start": 26.334,
+      "end": 37.038
+     },
+     {
+      "id": "p1504",
+      "start": 37.218,
+      "end": 48.536
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "where-paris-lives",
+   "title": "Four tokens, eight layers",
+   "short": "Where Paris lives",
+   "start": 606.011,
+   "end": 655.119,
+   "category": "mlp",
+   "chapter": "mlp",
+   "hero": true,
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p1601",
+     "say": "If that's true, then taking the MLP out has to cost us the fact. We start with all of them, and the model writes \"two oh two, two oh two, two oh two\". That breaks far more than one fact, so we cut more carefully."
+    },
+    {
+     "id": "p1602",
+     "say": "We switch the MLP off in only the first eight layers, and only for the four tokens that spell Eiffel Tower. Everything else keeps running. And Paris drops from ninety-eight percent to one."
+    },
+    {
+     "id": "p1603",
+     "pause": "the picture holds, with no words",
+     "seconds": 1
+    },
+    {
+     "id": "p1604",
+     "say": "Then we put those back, and switch off the same four tokens in the last sixteen layers instead. Paris stays at ninety-eight."
+    },
+    {
+     "id": "p1605",
+     "say": "So we've found the place. In the early layers, right on the words Eiffel Tower, the model adds what it knows about the tower. From there, attention passes it on through the rest of the sentence, up to the word \"of\"."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"all\": Every MLP band goes dark. The answer: 202202202202.",
+    "14.5s On \"first\": A small dark patch: 4 columns × 8 layers at the bottom left.",
+    "20.2s On \"drops\": Paris 98% → 1%.",
+    "26.8s On \"instead\": The patch moves up to layers 17–32. Paris 98%.",
+    "35.2s On \"adds\": The low blocks over the four tokens light, then lines pass on to \"is in the city of\"."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"all\": Every MLP band goes dark. The answer: 202202202202.",
+     {
+      "part": "p1601"
+     }
+    ],
+    [
+     14.473,
+     "On \"first\": A small dark patch: 4 columns × 8 layers at the bottom left.",
+     {
+      "part": "p1602"
+     }
+    ],
+    [
+     20.153,
+     "On \"drops\": Paris 98% → 1%.",
+     {
+      "part": "p1602"
+     }
+    ],
+    [
+     26.833,
+     "On \"instead\": The patch moves up to layers 17–32. Paris 98%.",
+     {
+      "part": "p1604"
+     }
+    ],
+    [
+     35.249,
+     "On \"adds\": The low blocks over the four tokens light, then lines pass on to \"is in the city of\".",
+     {
+      "part": "p1605"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "202202202202",
+    "Paris 98% → 1% → 98%"
+   ],
+   "composition": "",
+   "purpose": "The blunt cut, then the precise one: the fact is added early, on the tokens of Eiffel Tower.",
+   "assumes": [],
+   "establishes": [],
+   "link": "That leaves the layers.",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p1601\",\"say\":\"If that's true, then taking the MLP out has to cost us the fact. We start with all of them, and the model writes \\\"two oh two, two oh two, two oh two\\\". That breaks far more than one fact, so we cut more carefully.\"},{\"id\":\"p1602\",\"say\":\"We switch the MLP off in only the first eight layers, and only for the four tokens that spell Eiffel Tower. Everything else keeps running. And Paris drops from ninety-eight percent to one.\"},{\"id\":\"p1603\",\"pause\":\"the picture holds, with no words\",\"seconds\":1},{\"id\":\"p1604\",\"say\":\"Then we put those back, and switch off the same four tokens in the last sixteen layers instead. Paris stays at ninety-eight.\"},{\"id\":\"p1605\",\"say\":\"So we've found the place. In the early layers, right on the words Eiffel Tower, the model adds what it knows about the tower. From there, attention passes it on through the rest of the sentence, up to the word \\\"of\\\".\"}]",
+    "duration": 49.108,
+    "parts": [
+     {
+      "id": "p1601",
+      "start": 0,
+      "end": 14.293
+     },
+     {
+      "id": "p1602",
+      "start": 14.473,
+      "end": 25.833
+     },
+     {
+      "id": "p1603",
+      "start": 25.833,
+      "end": 26.833
+     },
+     {
+      "id": "p1604",
+      "start": 26.833,
+      "end": 35.069
+     },
+     {
+      "id": "p1605",
+      "start": 35.249,
+      "end": 48.758
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "stop-early",
+   "title": "The answer arrives late",
+   "short": "Stop early",
+   "start": 655.119,
+   "end": 688.203,
+   "category": "layers",
+   "chapter": "layers",
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p1701",
+     "say": "We can even watch the answer arrive. Every layer only adds to the lists, so we can stop after any of them and ask what the model would say if that layer were the last."
+    },
+    {
+     "id": "p1702",
+     "say": "Halfway up, after layer sixteen, Paris isn't even in its top three. At layer eighteen it shows up with two percent, at layer twenty it has sixteen, and one layer later it has seventy-one."
+    },
+    {
+     "id": "p1703",
+     "say": "By the top it's ninety-eight. So the facts go in early, but they sit on the words Eiffel Tower, and it takes until the second half for them to reach \"of\" and turn into an answer."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"stop\": A marker slides up the layers; the scoreboard follows it.",
+    "10.2s On \"sixteen\": Layer 16: no Paris bar.",
+    "16.4s On \"eighteen\": Paris 2%, then 16%, then 71%.",
+    "22.7s On \"ninety-eight\": 98%; the curve of Paris over all 32 layers stays."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"stop\": A marker slides up the layers; the scoreboard follows it.",
+     {
+      "part": "p1701"
+     }
+    ],
+    [
+     10.221,
+     "On \"sixteen\": Layer 16: no Paris bar.",
+     {
+      "part": "p1702"
+     }
+    ],
+    [
+     16.369,
+     "On \"eighteen\": Paris 2%, then 16%, then 71%.",
+     {
+      "part": "p1702"
+     }
+    ],
+    [
+     22.696,
+     "On \"ninety-eight\": 98%; the curve of Paris over all 32 layers stays.",
+     {
+      "part": "p1703"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "layer 16",
+    "18",
+    "20",
+    "21",
+    "32",
+    "Paris 2%",
+    "16%",
+    "71%",
+    "98%"
+   ],
+   "composition": "",
+   "purpose": "Reading the answer after each layer: nothing for half the machine, then Paris within four layers.",
+   "assumes": [],
+   "establishes": [],
+   "link": "So which layers can go?",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p1701\",\"say\":\"We can even watch the answer arrive. Every layer only adds to the lists, so we can stop after any of them and ask what the model would say if that layer were the last.\"},{\"id\":\"p1702\",\"say\":\"Halfway up, after layer sixteen, Paris isn't even in its top three. At layer eighteen it shows up with two percent, at layer twenty it has sixteen, and one layer later it has seventy-one.\"},{\"id\":\"p1703\",\"say\":\"By the top it's ninety-eight. So the facts go in early, but they sit on the words Eiffel Tower, and it takes until the second half for them to reach \\\"of\\\" and turn into an answer.\"}]",
+    "duration": 33.084,
+    "parts": [
+     {
+      "id": "p1701",
+      "start": 0,
+      "end": 10.041
+     },
+     {
+      "id": "p1702",
+      "start": 10.221,
+      "end": 22.516
+     },
+     {
+      "id": "p1703",
+      "start": 22.696,
+      "end": 32.734
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "spare-parts",
+   "title": "Which layers can go",
+   "short": "Spare parts",
+   "start": 688.203,
+   "end": 729.322,
+   "category": "layers",
+   "chapter": "layers",
+   "hero": true,
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p1801",
+     "say": "So let's pull out a whole layer. We remove layer twelve and let layer eleven feed straight into thirteen, and it still answers Paris, with ninety-five percent."
+    },
+    {
+     "id": "p1802",
+     "say": "We can remove any single layer above the second, and it still says Paris. We can even take out eight in a row, nine to sixteen, and it writes \"Paris, France\"."
+    },
+    {
+     "id": "p1803",
+     "say": "That works because each layer only adds to the lists. Skip one, and everything that the earlier layers wrote is still there for the next."
+    },
+    {
+     "id": "p1804",
+     "say": "But pull out layer one or layer two, and Paris falls to zero. Everything above is built on what those two write, and no later layer does their job again."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"twelve\": Layer 12 slides out; the gap closes. Paris 95%.",
+    "10.1s On \"any\": The gap runs up the stack; the bar stays tall.",
+    "15.8s On \"eight\": Layers 9–16 slide out: \"Paris, France\".",
+    "21.7s On \"adds\": A list drawn as a stack of small additions; one is taken out and the rest stay.",
+    "30.9s On \"one\": Layer 1 slides out: Paris 0%."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"twelve\": Layer 12 slides out; the gap closes. Paris 95%.",
+     {
+      "part": "p1801"
+     }
+    ],
+    [
+     10.089,
+     "On \"any\": The gap runs up the stack; the bar stays tall.",
+     {
+      "part": "p1802"
+     }
+    ],
+    [
+     15.82,
+     "On \"eight\": Layers 9–16 slide out: \"Paris, France\".",
+     {
+      "part": "p1802"
+     }
+    ],
+    [
+     21.73,
+     "On \"adds\": A list drawn as a stack of small additions; one is taken out and the rest stay.",
+     {
+      "part": "p1803"
+     }
+    ],
+    [
+     30.946,
+     "On \"one\": Layer 1 slides out: Paris 0%.",
+     {
+      "part": "p1804"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "95%",
+    "Paris, France",
+    "0%"
+   ],
+   "composition": "",
+   "purpose": "Any layer above the second can go, because each adds only a small push. The first two cannot.",
+   "assumes": [],
+   "establishes": [],
+   "link": "Where do the numbers come from?",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p1801\",\"say\":\"So let's pull out a whole layer. We remove layer twelve and let layer eleven feed straight into thirteen, and it still answers Paris, with ninety-five percent.\"},{\"id\":\"p1802\",\"say\":\"We can remove any single layer above the second, and it still says Paris. We can even take out eight in a row, nine to sixteen, and it writes \\\"Paris, France\\\".\"},{\"id\":\"p1803\",\"say\":\"That works because each layer only adds to the lists. Skip one, and everything that the earlier layers wrote is still there for the next.\"},{\"id\":\"p1804\",\"say\":\"But pull out layer one or layer two, and Paris falls to zero. Everything above is built on what those two write, and no later layer does their job again.\"}]",
+    "duration": 41.119,
+    "parts": [
+     {
+      "id": "p1801",
+      "start": 0,
+      "end": 9.909
+     },
+     {
+      "id": "p1802",
+      "start": 10.089,
+      "end": 21.55
+     },
+     {
+      "id": "p1803",
+      "start": 21.73,
+      "end": 30.766
+     },
+     {
+      "id": "p1804",
+      "start": 30.946,
+      "end": 40.769
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "guess-and-correct",
+   "title": "Fifteen trillion corrections",
+   "short": "Guess and correct",
+   "start": 729.322,
+   "end": 792.308,
+   "category": "learned",
+   "chapter": "learned",
+   "hero": true,
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p1901",
+     "say": "All this time we use eight billion dials that happen to be set right. At the start they're random, and this same machine gives Paris the same chance as every other token, one in 128,256."
+    },
+    {
+     "id": "p1902",
+     "say": "Then the training begins. The model reads a piece of real text with the next token covered, and it guesses. Then the cover comes off, and the distance between the guess and the truth becomes one number, called the loss."
+    },
+    {
+     "id": "p1903",
+     "say": "And now comes the clever part. For every one of the eight billion dials, the machine works out which way to turn it, a hair up or a hair down, to make that loss a little smaller. It turns them all at once, and takes the next piece of text."
+    },
+    {
+     "id": "p1904",
+     "say": "It does this over fifteen trillion tokens. A person who reads day and night needs eighty-five thousand years for that. And because knowing where the tower stands makes the guesses better, the fact slowly settles into the dials."
+    },
+    {
+     "id": "p1905",
+     "say": "The questions, the labels, the heads and the checks in the MLP all come out of this. Nobody writes a single one of them."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"random\": The field of dials, all at random angles; the scoreboard flat.",
+    "13.8s On \"covered\": The sentence with its last token covered; the guess; the cover lifts: Paris. The gap is the loss.",
+    "27.3s On \"turn\": Each dial gets a small arrow, up or down; all turn a hair; the Paris bar grows a little, the loss drops.",
+    "41.4s On \"fifteen\": Text streams by, the loss curve falls, the counter runs to 15,000,000,000,000.",
+    "55.3s On \"questions\": Query, key, head and checks stand in the machine again."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"random\": The field of dials, all at random angles; the scoreboard flat.",
+     {
+      "part": "p1901"
+     }
+    ],
+    [
+     13.801,
+     "On \"covered\": The sentence with its last token covered; the guess; the cover lifts: Paris. The gap is the loss.",
+     {
+      "part": "p1902"
+     }
+    ],
+    [
+     27.26,
+     "On \"turn\": Each dial gets a small arrow, up or down; all turn a hair; the Paris bar grows a little, the loss drops.",
+     {
+      "part": "p1903"
+     }
+    ],
+    [
+     41.393,
+     "On \"fifteen\": Text streams by, the loss curve falls, the counter runs to 15,000,000,000,000.",
+     {
+      "part": "p1904"
+     }
+    ],
+    [
+     55.346,
+     "On \"questions\": Query, key, head and checks stand in the machine again.",
+     {
+      "part": "p1905"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "1 in 128,256",
+    "loss",
+    "15,000,000,000,000 tokens",
+    "85,000 years"
+   ],
+   "composition": "",
+   "purpose": "Training, step by step on our sentence: guess, loss, every number turned a hair, repeat.",
+   "assumes": [],
+   "establishes": [],
+   "link": "It still only continues text.",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p1901\",\"say\":\"All this time we use eight billion dials that happen to be set right. At the start they're random, and this same machine gives Paris the same chance as every other token, one in 128,256.\"},{\"id\":\"p1902\",\"say\":\"Then the training begins. The model reads a piece of real text with the next token covered, and it guesses. Then the cover comes off, and the distance between the guess and the truth becomes one number, called the loss.\"},{\"id\":\"p1903\",\"say\":\"And now comes the clever part. For every one of the eight billion dials, the machine works out which way to turn it, a hair up or a hair down, to make that loss a little smaller. It turns them all at once, and takes the next piece of text.\"},{\"id\":\"p1904\",\"say\":\"It does this over fifteen trillion tokens. A person who reads day and night needs eighty-five thousand years for that. And because knowing where the tower stands makes the guesses better, the fact slowly settles into the dials.\"},{\"id\":\"p1905\",\"say\":\"The questions, the labels, the heads and the checks in the MLP all come out of this. Nobody writes a single one of them.\"}]",
+    "duration": 62.986,
+    "parts": [
+     {
+      "id": "p1901",
+      "start": 0,
+      "end": 13.621
+     },
+     {
+      "id": "p1902",
+      "start": 13.801,
+      "end": 27.08
+     },
+     {
+      "id": "p1903",
+      "start": 27.26,
+      "end": 41.213
+     },
+     {
+      "id": "p1904",
+      "start": 41.393,
+      "end": 55.166
+     },
+     {
+      "id": "p1905",
+      "start": 55.346,
+      "end": 62.636
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "into-an-assistant",
+   "title": "From text to answers",
+   "short": "Into an assistant",
+   "start": 792.308,
+   "end": 821.573,
+   "category": "learned",
+   "chapter": "learned",
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p2001",
+     "say": "At this point the model only continues text. OpenAI shows it with an early GPT-3. They ask it to explain the moon landing to a six-year-old, and it writes \"Explain the theory of gravity to a six-year-old\", because on a page of exercises, that's what comes next."
+    },
+    {
+     "id": "p2002",
+     "say": "So there's a second, much shorter training. People write good answers, and they rank the model's own answers from best to worst, and the same small turns of the dials push it toward the ones that people prefer. That's the step that makes it a chatbot."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"moon\": The prompt; the raw model's continuation: more prompts.",
+    "15.7s On \"rank\": Four answers get ranks; the dials turn.",
+    "22.3s On \"chatbot\": The same prompt now gets an answer."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"moon\": The prompt; the raw model's continuation: more prompts.",
+     {
+      "part": "p2001"
+     }
+    ],
+    [
+     15.654,
+     "On \"rank\": Four answers get ranks; the dials turn.",
+     {
+      "part": "p2002"
+     }
+    ],
+    [
+     22.284,
+     "On \"chatbot\": The same prompt now gets an answer.",
+     {
+      "part": "p2002"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "the prompt and both real answers"
+   ],
+   "composition": "",
+   "purpose": "From text predictor to chatbot: written answers and ranked answers.",
+   "assumes": [],
+   "establishes": [],
+   "link": "Who drew the frame?",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p2001\",\"say\":\"At this point the model only continues text. OpenAI shows it with an early GPT-3. They ask it to explain the moon landing to a six-year-old, and it writes \\\"Explain the theory of gravity to a six-year-old\\\", because on a page of exercises, that's what comes next.\"},{\"id\":\"p2002\",\"say\":\"So there's a second, much shorter training. People write good answers, and they rank the model's own answers from best to worst, and the same small turns of the dials push it toward the ones that people prefer. That's the step that makes it a chatbot.\"}]",
+    "duration": 29.265,
+    "parts": [
+     {
+      "id": "p2001",
+      "start": 0,
+      "end": 15.474
+     },
+     {
+      "id": "p2002",
+      "start": 15.654,
+      "end": 28.915
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "who-designed-it",
+   "title": "The layout",
+   "short": "Who designed it",
+   "start": 821.573,
+   "end": 868.752,
+   "category": "learned",
+   "chapter": "learned",
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p2101",
+     "say": "What people do design is the layout, the layers with attention and an MLP in each. Before that, a model reads one word at a time and squeezes everything into one running summary. By the end of a long text the beginning has faded, and every word has to wait for the one before it."
+    },
+    {
+     "id": "p2102",
+     "say": "In 2014, Dzmitry Bahdanau and two colleagues let a model look straight back at any word, and they call it attention. In 2017, eight researchers at Google build a model around it that no longer reads word by word. They call it the transformer, and that's the T in ChatGPT."
+    },
+    {
+     "id": "p2103",
+     "say": "And since the words no longer wait for each other, a graphics chip can train on all of them at once. That's what lets people build these models a thousand times bigger, and with size they keep getting better."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"summary\": A chain of boxes passing one small list along; its first entries fade.",
+    "16.8s On \"attention\": Lines straight back to every word. The two papers' names, the eight authors.",
+    "35.3s On \"once\": Tokens go through a chip one after another, then all at once."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"summary\": A chain of boxes passing one small list along; its first entries fade.",
+     {
+      "part": "p2101"
+     }
+    ],
+    [
+     16.811,
+     "On \"attention\": Lines straight back to every word. The two papers' names, the eight authors.",
+     {
+      "part": "p2102"
+     }
+    ],
+    [
+     35.341,
+     "On \"once\": Tokens go through a chip one after another, then all at once.",
+     {
+      "part": "p2103"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "2014",
+    "2017",
+    "Attention Is All You Need",
+    "the eight authors"
+   ],
+   "composition": "",
+   "purpose": "What came before, who changed it (2014, 2017), and why it won: everything at once on a graphics chip.",
+   "assumes": [],
+   "establishes": [],
+   "link": "So we put everything back.",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p2101\",\"say\":\"What people do design is the layout, the layers with attention and an MLP in each. Before that, a model reads one word at a time and squeezes everything into one running summary. By the end of a long text the beginning has faded, and every word has to wait for the one before it.\"},{\"id\":\"p2102\",\"say\":\"In 2014, Dzmitry Bahdanau and two colleagues let a model look straight back at any word, and they call it attention. In 2017, eight researchers at Google build a model around it that no longer reads word by word. They call it the transformer, and that's the T in ChatGPT.\"},{\"id\":\"p2103\",\"say\":\"And since the words no longer wait for each other, a graphics chip can train on all of them at once. That's what lets people build these models a thousand times bigger, and with size they keep getting better.\"}]",
+    "duration": 47.179,
+    "parts": [
+     {
+      "id": "p2101",
+      "start": 0,
+      "end": 16.631
+     },
+     {
+      "id": "p2102",
+      "start": 16.811,
+      "end": 35.161
+     },
+     {
+      "id": "p2103",
+      "start": 35.341,
+      "end": 46.829
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "back-together",
+   "title": "The sentence, one last time",
+   "short": "Back together",
+   "start": 868.752,
+   "end": 904.356,
+   "category": "close",
+   "chapter": "close",
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p2201",
+     "say": "So now we put everything back and send the sentence through one last time. Eight words become ten tokens, and each token becomes a position in a space of meaning."
+    },
+    {
+     "id": "p2202",
+     "say": "In the early layers, attention joins the pieces of Eiffel to Tower, and the MLP recognizes it and adds what the model knows. Then attention passes that along, token by token, to the end of the sentence."
+    },
+    {
+     "id": "p2203",
+     "say": "And around layer twenty, the list for \"of\" turns into a description that fits one token out of 128,256 better than all the others. Paris, ninety-eight percent."
+    }
+   ],
+   "visuals": [
+    "0.0s On \"back\": Every part lights again.",
+    "9.6s On \"joins\": E, iff, el, Tower linked in the low layers.",
+    "14.0s On \"recognizes\": The checks over the four tokens light.",
+    "18.3s On \"passes\": The path to \"of\".",
+    "22.9s On \"twenty\": The curve climbs; the scoreboard: Paris 98%."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"back\": Every part lights again.",
+     {
+      "part": "p2201"
+     }
+    ],
+    [
+     9.57,
+     "On \"joins\": E, iff, el, Tower linked in the low layers.",
+     {
+      "part": "p2202"
+     }
+    ],
+    [
+     13.956,
+     "On \"recognizes\": The checks over the four tokens light.",
+     {
+      "part": "p2202"
+     }
+    ],
+    [
+     18.343,
+     "On \"passes\": The path to \"of\".",
+     {
+      "part": "p2202"
+     }
+    ],
+    [
+     22.909,
+     "On \"twenty\": The curve climbs; the scoreboard: Paris 98%.",
+     {
+      "part": "p2203"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "Paris 98%"
+   ],
+   "composition": "",
+   "purpose": "The recap as one last trip of the same sentence, each part now understood.",
+   "assumes": [],
+   "establishes": [],
+   "link": "And the chatbots you use?",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p2201\",\"say\":\"So now we put everything back and send the sentence through one last time. Eight words become ten tokens, and each token becomes a position in a space of meaning.\"},{\"id\":\"p2202\",\"say\":\"In the early layers, attention joins the pieces of Eiffel to Tower, and the MLP recognizes it and adds what the model knows. Then attention passes that along, token by token, to the end of the sentence.\"},{\"id\":\"p2203\",\"say\":\"And around layer twenty, the list for \\\"of\\\" turns into a description that fits one token out of 128,256 better than all the others. Paris, ninety-eight percent.\"}]",
+    "duration": 35.604,
+    "parts": [
+     {
+      "id": "p2201",
+      "start": 0,
+      "end": 9.39
+     },
+     {
+      "id": "p2202",
+      "start": 9.57,
+      "end": 22.729
+     },
+     {
+      "id": "p2203",
+      "start": 22.909,
+      "end": 35.254
+     }
+    ]
+   },
+   "visualClocks": []
+  },
+  {
+   "id": "the-close",
+   "title": "One trip per token",
+   "short": "One trip per token",
+   "start": 904.356,
+   "end": 918.955,
+   "category": "close",
+   "chapter": "close",
+   "camera": {
+    "shot": "The machine diagram: tokens, 32 layers, scoreboard, answer line",
+    "angle": "Front-on",
+    "move": "Pans and zooms on the machine",
+    "transition": "Continues from the scene before"
+   },
+   "narration": [
+    {
+     "id": "p2301",
+     "say": "That's what runs when you send ChatGPT a question. It's a bigger machine with the same parts, and it makes this whole trip once for every token of the answer."
+    },
+    {
+     "id": "p2302",
+     "pause": "the picture holds, with no words",
+     "seconds": 6
+    }
+   ],
+   "visuals": [
+    "0.0s On \"question\": The chat from S02 over the open machine; every token of the answer is one pulse."
+   ],
+   "beats": [
+    [
+     0,
+     "On \"question\": The chat from S02 over the open machine; every token of the answer is one pulse.",
+     {
+      "part": "p2301"
+     }
+    ]
+   ],
+   "motion": [],
+   "onScreen": [
+    "Paris, France. It is one of the most"
+   ],
+   "composition": "",
+   "purpose": "The payoff: this is what runs when you send ChatGPT a question.",
+   "assumes": [],
+   "establishes": [],
+   "link": "",
+   "keep": [],
+   "thumb": 0.5,
+   "voiceTiming": {
+    "signature": "[{\"id\":\"p2301\",\"say\":\"That's what runs when you send ChatGPT a question. It's a bigger machine with the same parts, and it makes this whole trip once for every token of the answer.\"},{\"id\":\"p2302\",\"pause\":\"the picture holds, with no words\",\"seconds\":6}]",
+    "duration": 14.599,
+    "parts": [
+     {
+      "id": "p2301",
+      "start": 0,
+      "end": 8.599
+     },
+     {
+      "id": "p2302",
+      "start": 8.599,
+      "end": 14.599
+     }
+    ]
+   },
+   "visualClocks": []
+  }
+ ],
+ "voice": {
+  "engine": "voicestudio",
+  "model": "voxcpm2",
+  "voice": "26df0f64",
+  "speed": 1,
+  "numbers": true,
+  "source": "narration",
+  "script": ""
+ },
+ "stage": {
+  "scenes": [
+   "one-part-out",
+   "next-piece",
+   "eight-billion-numbers",
+   "ten-tokens",
+   "place-in-space",
+   "same-tower",
+   "one-token-out",
+   "asking-around",
+   "taking-a-share",
+   "only-back",
+   "thousand-heads",
+   "attention-off",
+   "hide-eiffel",
+   "order-off",
+   "mlp-inside",
+   "where-paris-lives",
+   "stop-early",
+   "spare-parts",
+   "guess-and-correct",
+   "into-an-assistant",
+   "who-designed-it",
+   "back-together",
+   "the-close"
+  ],
+  "takes": [
+   {
+    "id": "schematic",
+    "label": "Schematic",
+    "src": "/scripts/transformers-apart/stage/index.html"
+   }
+  ]
+ },
+ "edit": {
+  "version": 1,
+  "music": [
+   {
+    "id": "foley",
+    "asset": "music/stage-foley.mp3",
+    "start": 0,
+    "end": 918.955,
+    "srcIn": 0,
+    "fadeIn": 0,
+    "fadeOut": 0,
+    "duck": false,
+    "gain": 4.9
+   }
+  ],
+  "clips": {
+   "one-part-out__p0101": {
+    "gain": 0.9
+   },
+   "one-part-out__p0102": {
+    "gain": 0.4
+   },
+   "one-part-out__p0103": {
+    "gain": 0.4
+   },
+   "next-piece__p0201": {
+    "gain": 0.7
+   },
+   "next-piece__p0202": {
+    "gain": 0.7
+   },
+   "next-piece__p0203": {
+    "gain": 0.4
+   },
+   "eight-billion-numbers__p0301": {
+    "gain": 0.3
+   },
+   "eight-billion-numbers__p0302": {
+    "gain": 0.5
+   },
+   "ten-tokens__p0401": {
+    "gain": 0.4
+   },
+   "ten-tokens__p0402": {
+    "gain": 1.6
+   },
+   "ten-tokens__p0403": {
+    "gain": 1.2
+   },
+   "place-in-space__p0501": {
+    "gain": 0.4
+   },
+   "place-in-space__p0502": {
+    "gain": 0.4
+   },
+   "place-in-space__p0503": {
+    "gain": 0.5
+   },
+   "same-tower__p0601": {
+    "gain": 0.7
+   },
+   "same-tower__p0602": {
+    "gain": 1.5
+   },
+   "same-tower__p0603": {
+    "gain": 0.8
+   },
+   "one-token-out__p0701": {
+    "gain": 0.9
+   },
+   "one-token-out__p0702": {
+    "gain": 0.7
+   },
+   "one-token-out__p0704": {
+    "gain": 0.7
+   },
+   "one-token-out__p0705": {
+    "gain": 1.1
+   },
+   "asking-around__p0801": {
+    "gain": 0.5
+   },
+   "asking-around__p0802": {
+    "gain": 0.6
+   },
+   "asking-around__p0803": {
+    "gain": 0.3
+   },
+   "asking-around__p0804": {
+    "gain": 0.8
+   },
+   "asking-around__p0805": {
+    "gain": 0.5
+   },
+   "taking-a-share__p0901": {
+    "gain": 0.9
+   },
+   "taking-a-share__p0902": {
+    "gain": 0.5
+   },
+   "taking-a-share__p0903": {
+    "gain": 0.7
+   },
+   "taking-a-share__p0904": {
+    "gain": 0.2
+   },
+   "only-back__p1001": {
+    "gain": -0.1
+   },
+   "only-back__p1002": {
+    "gain": 0.8
+   },
+   "only-back__p1003": {
+    "gain": 0.4
+   },
+   "thousand-heads__p1101": {
+    "gain": 0.4
+   },
+   "thousand-heads__p1102": {
+    "gain": 1.3
+   },
+   "thousand-heads__p1103": {
+    "gain": 0.4
+   },
+   "attention-off__p1201": {
+    "gain": 0.7
+   },
+   "attention-off__p1202": {
+    "gain": -0.4
+   },
+   "attention-off__p1204": {
+    "gain": 1.2
+   },
+   "hide-eiffel__p1301": {
+    "gain": 0
+   },
+   "hide-eiffel__p1302": {
+    "gain": -0.2
+   },
+   "hide-eiffel__p1304": {
+    "gain": 1
+   },
+   "hide-eiffel__p1305": {
+    "gain": 0.6
+   },
+   "order-off__p1401": {
+    "gain": 1.2
+   },
+   "order-off__p1402": {
+    "gain": 0.8
+   },
+   "order-off__p1403": {
+    "gain": 0.6
+   },
+   "order-off__p1404": {
+    "gain": -0.2
+   },
+   "mlp-inside__p1501": {
+    "gain": 0.9
+   },
+   "mlp-inside__p1502": {
+    "gain": -0.2
+   },
+   "mlp-inside__p1503": {
+    "gain": 0.8
+   },
+   "mlp-inside__p1504": {
+    "gain": 0.5
+   },
+   "where-paris-lives__p1601": {
+    "gain": -0.1
+   },
+   "where-paris-lives__p1602": {
+    "gain": 1
+   },
+   "where-paris-lives__p1604": {
+    "gain": 0.7
+   },
+   "where-paris-lives__p1605": {
+    "gain": 1.2
+   },
+   "stop-early__p1701": {
+    "gain": 1.1
+   },
+   "stop-early__p1702": {
+    "gain": 0.8
+   },
+   "stop-early__p1703": {
+    "gain": 1.1
+   },
+   "spare-parts__p1801": {
+    "gain": 0.7
+   },
+   "spare-parts__p1802": {
+    "gain": 0.4
+   },
+   "spare-parts__p1803": {
+    "gain": 0.3
+   },
+   "spare-parts__p1804": {
+    "gain": 0.3
+   },
+   "guess-and-correct__p1901": {
+    "gain": -0.1
+   },
+   "guess-and-correct__p1902": {
+    "gain": 0.8
+   },
+   "guess-and-correct__p1903": {
+    "gain": 0.9
+   },
+   "guess-and-correct__p1904": {
+    "gain": 0.3
+   },
+   "guess-and-correct__p1905": {
+    "gain": 1.4
+   },
+   "into-an-assistant__p2001": {
+    "gain": -0.3
+   },
+   "into-an-assistant__p2002": {
+    "gain": 1
+   },
+   "who-designed-it__p2101": {
+    "gain": 0.4
+   },
+   "who-designed-it__p2102": {
+    "gain": -0.6
+   },
+   "who-designed-it__p2103": {
+    "gain": 1.4
+   },
+   "back-together__p2201": {
+    "gain": 0.2
+   },
+   "back-together__p2202": {
+    "gain": 1
+   },
+   "back-together__p2203": {
+    "gain": 0.7
+   },
+   "the-close__p2301": {
+    "gain": 0.2
+   }
+  }
+ }
+}

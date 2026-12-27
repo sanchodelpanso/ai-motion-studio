@@ -1,0 +1,21 @@
+{
+ "$name": "pile",
+ "about": "The pile: 100 small houses, one per percentile of buyer − renter, stacked two wide on a cardboard ruler with $0 in the middle (equal-width bins); blue left, amber right, grey = lost the home.",
+ "size": [2300,900],
+ "params": {
+  "group": {"kind":"text","default":"history","about":"history or dial (RVB.piles)"},
+  "keys": {"kind":"list","default":null,"about":"which piles, in order"},
+  "titles": {"kind":"list","default":[],"about":"the title plate per pile"},
+  "titleAt": {"kind":"number","default":-0.34,"about":"the title plate along the ruler"}
+ },
+ "channels": {
+  "drop": {"kind":"number","default":1,"about":"the houses fall in, 0 → 1"},
+  "i": {
+   "kind": "number",
+   "default": 0,
+   "about": "which pile; between whole values each house slides to its place in the next"
+  }
+ },
+ "code": {"file":"parts/pile/pile.js"},
+ "made": {"by":"hand","at":1797202154173}
+}

@@ -4,6 +4,7 @@
 // round comes; wrong, it shakes and says to listen again. Building: the blunt way of asking is shown struck through,
 // and the polite one is built from word tiles (a few that do not belong among them); right, its line is heard and
 // lights word by word on the tiles.
+import { setTimeout, clearTimeout } from './clock.ts';
 import { esc, h } from './tools.ts';
 import type { Lesson, State, Step } from './types.ts';
 import type { Voice } from './voice.ts';
@@ -154,7 +155,7 @@ export class StepGames {
       part?.classList.add('hit'); if (/silent/i.test(r.prompt)) part?.classList.add('silent');
       this.on.award(10, b);
       this.voice?.play(this.line());
-      this.timer = window.setTimeout(() => { this.at++; this.showRound(); if (this.at >= this.step.rounds!.length) this.on.gamesDone(); else this.hear(); }, 1700);
+      this.timer = setTimeout(() => { this.at++; this.showRound(); if (this.at >= this.step.rounds!.length) this.on.gamesDone(); else this.hear(); }, 1700);
     } else {
       b.classList.remove('wrong'); void b.offsetWidth; b.classList.add('wrong');
       say.className = 'gsay no'; say.innerHTML = `<b>Not that one.</b> Listen again and try another.`;
@@ -207,7 +208,7 @@ export class StepGames {
     say.className = 'gsay ok'; say.innerHTML = `<b>Polite!</b> ${rich(b.note ?? '')}`;
     this.on.award(20, line);
     const times = this.voice?.wordTimes(b.audio) ?? [];
-    const go = () => { this.timer = window.setTimeout(() => { this.at++; this.showBuild(); if (this.at >= this.step.build!.length) this.on.gamesDone(); }, 900); };
+    const go = () => { this.timer = setTimeout(() => { this.at++; this.showBuild(); if (this.at >= this.step.build!.length) this.on.gamesDone(); }, 900); };
     if (!this.voice) { go(); return; }
     this.voice.play(b.audio, { tick: t => tiles.forEach((el, i) => { const w = times[i]; el.classList.toggle('lit', !!w && t >= w[0] - .03 && t < w[1] + .1); }), end: () => { tiles.forEach(el => el.classList.remove('lit')); go(); } });
   }

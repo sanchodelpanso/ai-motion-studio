@@ -6,6 +6,7 @@
 // ?step=dial&aperture=f/11); fresh (ignore saved progress); reduced-motion (as if the system asked for less motion).
 // For the studio's Lesson workspace: jump() opens any step in any state, where says where the learner is, and
 // describeAt() names what is under a point.
+import { lessonClock, performance, setTimeout, setInterval, clearTimeout, clearInterval, requestAnimationFrame, cancelAnimationFrame } from './clock.ts';
 import { flightPath } from './explore.ts';
 import { Stage, type StageModule } from './stage.ts';
 import { Sound } from './sound.ts';
@@ -58,6 +59,11 @@ async function fontsReady() {
   await Promise.race([wait, new Promise(r => setTimeout(r, 1500))]);
 }
 
+/** The most pictures a second the player draws (a 120 Hz display asks for twice as many). */
+const LIVE = 60;
+/** How long after the last change a part may still be moving by itself (ms): the loops keep being drawn that long whatever shows. */
+const SETTLING = 4000;
+
 export class LessonPlayer extends HTMLElement {
   lesson: Lesson | null = null;
   state!: State;
@@ -73,11 +79,27 @@ export class LessonPlayer extends HTMLElement {
 
   private t = 0;
   private target = 0;
+  /** How the step on screen came to be, to play it again: from which step, in what state, when (the lesson's clock). */
+  private entry: { from: number; to: number; dir: number; restoring: boolean; state: State; at: number } | null = null;
+  /** What turned a knob since, each at its time from the step's start: played again with it. */
+  private moves: { at: number; knob: string; index: number; source: 'input' | 'set' }[] = [];
+  /** Those still to come in a step being played again (timers of the lesson's clock). */
+  private again: number[] = [];
+  /** The step being played again (the studio's seek back): what it reports is not the learner's doing. */
+  replaying = false;
   private speed = 1;
   private shown: Record<string, number> = {};
   private springs = new Map<string, { from: number; to: number; start: number; dur: number; ease: (x: number) => number }>();
   private dragging = new Set<string>();
   private queued = 0;
+  /** When the picture was last drawn, and when anything but a loop last moved it or asked for it (the lesson's clock). */
+  private drawnAt = -1e9;
+  private stirred = 0;
+  /** Every frame asked for is drawn (a recording, taken a frame at a time); else no more than LIVE a second. */
+  everyFrame = false;
+  /** Since when the player rests (rest()); null while it does not. */
+  private restedAt: number | null = null;
+  private loopsShow: { at: number; step: string; show: boolean } | null = null;
   private last = 0;
   private pending = false;
   private onScreen = true;
@@ -277,7 +299,7 @@ export class LessonPlayer extends HTMLElement {
       if (on && !was && this.pending) { this.pending = false; this.invalidate(); }
     });
     io.observe(this);
-    this.observers.push(resize, io);
+    this.observers.push(resize, io, { disconnect: lessonClock.listen(() => this.invalidate()) });
     this.fit();
     const i = this.index();
     if (this.restoredFrom === 'fresh') { this.t = 0; this.show(i, 1, false); this.moveTo(lesson.steps[i].at, false); }
@@ -352,6 +374,7 @@ export class LessonPlayer extends HTMLElement {
 
   private show(index: number, dir: number, restoring: boolean) {
     const L = this.lesson!, step = L.steps[index];
+    if (!this.replaying) { this.entry = { from: this.index(), to: index, dir, restoring, state: structuredClone(this.state), at: performance.now() }; this.moves = []; this.forget(); }
     this.state.step = step.id;
     this.orbit = freshLook();
     // a form left open belongs to the view it was opened from
@@ -387,7 +410,7 @@ export class LessonPlayer extends HTMLElement {
     this.ui!.setPins(this.pinsShown(step));
     // the header: the story's time, the ticket earned, the points; the ending's confetti
     this.ui!.hud.setClock(step.clock); this.ui!.hud.setTicket(this.state.facts); this.ui!.hud.setScore(this.state.score ?? 0, this.state.streak ?? 0);
-    if (step.end && step.confetti) window.setTimeout(() => this.ui?.confetti(this.reduced()), 900);
+    if (step.end && step.confetti) setTimeout(() => this.ui?.confetti(this.reduced()), 900);
     this.ui!.nav(index, this.state, this.reach());
     if (!passed && step.goal?.kind === 'visited') this.ui!.progress(this.visitedText(step));
     if (!passed && step.goal?.kind === 'find') { const it = this.findItem(step); if (it) { this.ui!.prompt(`Find the ${L.pins![it.pin].text}.`); this.ui!.progress(`${(this.state.found?.[step.id] ?? []).length} of ${step.goal.items.length}`); } }
@@ -454,7 +477,7 @@ export class LessonPlayer extends HTMLElement {
     this.ui!.progress(`${list.length} of ${g.items.length}`);
     this.ui!.announce(`Found the ${pin.text}. Now find the ${L.pins![next.pin].text}.`, true);
     // the next word once this one has been said
-    this.findTimer = window.setTimeout(() => this.sayFindWord(), ((item.audio && L.audio?.[item.audio]?.seconds) || .6) * 1000 + 500);
+    this.findTimer = setTimeout(() => this.sayFindWord(), ((item.audio && L.audio?.[item.audio]?.seconds) || .6) * 1000 + 500);
     this.save();
   }
   /** A phrase heard to its end: counted, and a listening task judged. */
@@ -477,6 +500,11 @@ export class LessonPlayer extends HTMLElement {
   private go(index: number, focus: boolean) {
     const L = this.lesson!, from = this.index();
     if (index === from || index < 0 || index >= L.steps.length || index > this.reach()) return;
+    this.cross(from, index);
+    if (focus) requestAnimationFrame(() => this.ui?.focusControl());
+  }
+  private cross(from: number, index: number) {
+    const L = this.lesson!;
     // an explore lesson: a journey's next leg plays (the take moves the camera and the truck); anywhere else, the camera flies
     const travel = this.explore && !!L.steps[index].travel && L.steps[index].track === L.steps[from].track && this.trackNext() === index;
     // a place apart from the map (a studio) is reached by a dissolve, never a flight across the world
@@ -492,7 +520,6 @@ export class LessonPlayer extends HTMLElement {
     this.show(index, index > from ? 1 : -1, false);
     if (dissolve) { this.flight = null; this.ui!.freeze(); this.t = this.target = L.steps[index].at; this.dissolving = true; this.invalidate(); }
     else if (this.explore && !travel) this.fly(L.steps[index].at); else this.moveTo(L.steps[index].at, !this.explore);
-    if (focus) requestAnimationFrame(() => this.ui?.focusControl());
   }
 
   /**
@@ -533,6 +560,7 @@ export class LessonPlayer extends HTMLElement {
     index = Math.max(0, Math.min(n - 1, Math.round(index)));
     const prev = this.state.knobs[name] ?? 0;
     if (source === 'input' && index === prev) return;
+    if (source === 'input' && !this.replaying) this.note(name, index, source);
     this.state.knobs[name] = index;
     const to = index / (n - 1), from = this.shown[name] ?? to;
     const less = this.reduced();
@@ -588,14 +616,14 @@ export class LessonPlayer extends HTMLElement {
     const g = step.goal as Extract<Goal, { kind: 'total' }>, wait = Math.max(...Object.keys(g.parts).map(k => this.lesson!.knobs[k]?.ms ?? 180));
     this.ui!.progress(this.totalText(g));
     clearTimeout(this.holdTimer);
-    this.holdTimer = window.setTimeout(() => { if (this.step() === step && this.totalOf(g) <= g.atMost + 1e-9) this.pass(step); }, wait + 150);
+    this.holdTimer = setTimeout(() => { if (this.step() === step && this.totalOf(g) <= g.atMost + 1e-9) this.pass(step); }, wait + 150);
   }
   /** A knob's task is judged once the value has stayed put for its hold: passing through the answer does not count. */
   private armHold() {
     const step = this.step(), g = step.goal;
     if (!g || (g.kind !== 'equals' && g.kind !== 'range') || g.capture || this.state.passed.includes(step.id)) return;
     clearTimeout(this.holdTimer);
-    this.holdTimer = window.setTimeout(() => this.settle(step, false), (g.hold ?? .4) * 1000);
+    this.holdTimer = setTimeout(() => this.settle(step, false), (g.hold ?? .4) * 1000);
   }
   /**
    * A knob's task judged: after its hold (a wrong stop is an attempt only once the hand has let go, and only once for
@@ -835,16 +863,47 @@ export class LessonPlayer extends HTMLElement {
   invalidate() {
     if (!this.stage || this.queued) return;
     if (!this.onScreen) { this.pending = true; return; }
-    this.last = performance.now();
+    this.last = this.stirred = performance.now();
     this.queued = requestAnimationFrame(this.tick);
+  }
+  /** The loop's own next frame: what only loops, not asked for by anything that changed. */
+  private loopOn = () => {
+    this.later = 0;
+    if (this.queued || !this.stage) return;
+    if (!this.onScreen) { this.pending = true; return; }
+    this.queued = requestAnimationFrame(this.tick);
+  };
+  /**
+   * What only loops (traffic, a drift) held still while nobody looks (the studio: its window is not the one in use, or
+   * nothing has been touched a while), from where it was when let go. Anything the learner does is drawn as ever.
+   */
+  rest(on: boolean) {
+    if (on === (this.restedAt !== null)) return;
+    if (on) { this.restedAt = performance.now(); clearTimeout(this.later); this.later = 0; return; }
+    const held = performance.now() - this.restedAt!;
+    this.restedAt = null;
+    for (const [name, p] of this.playing) if (this.loops(name)) p.start += held;
+    this.invalidate();
+  }
+  private loops(name: string) { return !!this.lesson?.moves?.[name]?.loop || !!this.lesson?.ambient?.includes(name); }
+  /** Whether a loop that plays can change the picture from where the camera stands (looked at once a second). */
+  private loopsSeen(now: number): boolean {
+    const step = this.state!.step;
+    if (this.loopsShow && this.loopsShow.step === step && now - this.loopsShow.at < 1000) return this.loopsShow.show;
+    const show = [...this.playing.keys()].some(n => this.loops(n) && (this.lesson!.moves?.[n]?.drives ?? []).some(d => { const [node, ch] = d.split('.'); return this.stage!.shows(node, ch); }));
+    this.loopsShow = { at: now, step, show };
+    return show;
   }
   private tick = (now: number) => {
     this.queued = 0;
     if (!this.stage || !this.lesson) return;
     if (!this.onScreen) { this.pending = true; return; }
+    // a 120 Hz display asks twice as often as anything here needs: the frame waits for the next one
+    if (!this.everyFrame && lessonClock.running && now - this.drawnAt < 1000 / LIVE - 3 && now >= this.drawnAt) { this.queued = requestAnimationFrame(this.tick); return; }
+    this.drawnAt = now;
     const dt = Math.min(.05, Math.max(0, (now - this.last) / 1000));
     this.last = now;
-    let busy = false;
+    let busy = false, turning = false;
     if (this.t !== this.target) {
       const d = this.target - this.t, step = dt * this.speed;
       this.t = Math.abs(d) <= step ? this.target : this.t + Math.sign(d) * step;
@@ -868,7 +927,7 @@ export class LessonPlayer extends HTMLElement {
     if ((ob || lk) && !this.flight && this.t === this.target) {
       const O = this.orbit;
       if (O.ease) { const k = Math.min(1, (now - O.ease.start) / 900); O.yaw = O.ease.from + (O.ease.to - O.ease.from) * EASE_IO(k); if (k >= 1) O.ease = null; busy = true; }
-      else if (ob && !O.drag && ob.idle && now - O.still > 3500 && !this.reduced()) { O.phase = (O.phase ?? 0) + dt; O.yaw = (O.sway ?? 0) + ob.idle * Math.sin(O.phase * .32); busy = true; }
+      else if (ob && !O.drag && ob.idle && now - O.still > 3500 && !this.reduced() && this.restedAt === null) { O.phase = (O.phase ?? 0) + dt; O.yaw = (O.sway ?? 0) + ob.idle * Math.sin(O.phase * .32); turning = true; }
       O.base ??= this.stage.viewAt(this.step().at)?.view3d ?? null;
       if (O.base && (O.yaw || O.zoom !== 1 || O.pan[0] || O.pan[1])) view = { view3d: this.looked(O.base) };
     }
@@ -905,9 +964,17 @@ export class LessonPlayer extends HTMLElement {
     // what is drawn from a still camera (a comparison's other picture) once it rests, or the canvas changed size
     if (resting && (!this.resting || this.compareDue)) { this.compareDue = false; ui.tools?.rested(); }
     this.resting = resting;
-    if (busy) this.queued = requestAnimationFrame(this.tick);
-    // only the ambient moves (traffic on a map): about 30 frames a second
-    else if (ambient && !this.later) this.later = window.setTimeout(() => { this.later = 0; this.invalidate(); }, 26);
+    // the lesson's clock held still (the studio's pause): what moves is where it was, drawn again when the clock goes on
+    if (!lessonClock.running && !lessonClock.seeking) return;
+    // (something drawn above may have asked for the next frame already: a second one beside it never ended, and a lesson
+    // came to draw each frame two, three, four times over, one more a step opened)
+    if (busy) { this.stirred = now; this.queued ||= requestAnimationFrame(this.tick); }
+    // only loops move (traffic on a map, a drift): about 30 frames a second, while any of it shows; else a frame a second,
+    // once what a part moves by itself after a change (a drop, a wash) has had time to end
+    else if ((ambient || turning) && !this.later && this.restedAt === null) {
+      const idle = !turning && now - this.stirred > SETTLING && !this.loopsSeen(now);
+      this.later = setTimeout(this.loopOn, this.everyFrame ? 1 : idle ? 1000 : 26);
+    }
   };
 
   /**
@@ -915,6 +982,7 @@ export class LessonPlayer extends HTMLElement {
    * letting-go one fading out over 0.4 s, those of one channel added up); `stops` puts knobs at other values (0 → 1).
    */
   private ownedNow(now: number, stops: Record<string, number> = {}, plain = false): { owned: [string, string, number][]; moving: boolean; ambient: boolean } {
+    const at = this.restedAt ?? now;
     const L = this.lesson!, owned: [string, string, number][] = [], sums = new Map<string, number>();
     for (const [name, k] of Object.entries(L.knobs)) for (const d of k.drives) { const [node, ch] = d.split('.'); owned.push([node, ch, stops[name] ?? this.shown[name] ?? 0]); }
     for (const m of Object.values(L.moves ?? {})) for (const d of m.drives) sums.set(d, 0);
@@ -922,7 +990,7 @@ export class LessonPlayer extends HTMLElement {
     const always = new Set(L.ambient ?? []);
     for (const [name, p] of this.playing) {
       const m = L.moves?.[name], end = m?.keys.at(-1)?.[0] ?? 0;
-      let t = (now - p.start) / 1000;
+      let t = ((this.loops(name) ? at : now) - p.start) / 1000;
       // a move that holds stays at its last value until the step changes
       if (!m || (!m.loop && !m.hold && t >= end)) { this.playing.delete(name); continue; }
       const held = !!m.hold && !m.loop && t >= end && p.fading === undefined;
@@ -931,7 +999,7 @@ export class LessonPlayer extends HTMLElement {
       let v = keysAt(m.keys, t);
       if (p.fading !== undefined) { const f = 1 - (now - p.fading) / 400; if (f <= 0) { this.playing.delete(name); continue; } v *= f; }
       for (const d of m.drives) sums.set(d, (sums.get(d) ?? 0) + v);
-      if (always.has(name) && p.fading === undefined) ambient = true; else if (!held) moving = true;
+      if ((always.has(name) || m.loop) && p.fading === undefined) ambient = true; else if (!held) moving = true;
     }
     for (const [d, v] of sums) { const [node, ch] = d.split('.'); owned.push([node, ch, v]); }
     if (this.hoverCh) owned.push(this.hoverCh);
@@ -1105,10 +1173,69 @@ export class LessonPlayer extends HTMLElement {
     this.credit(this.state, i);
     const from = this.index();
     if (i !== from) { this.show(i, i > from ? 1 : -1, false); if (this.stage) { if (this.explore) this.fly(L.steps[i].at); else this.moveTo(L.steps[i].at, true); } }
-    for (const [n, v] of Object.entries(knobs)) { const j = L.knobs[n]?.stops.indexOf(v) ?? -1; if (j >= 0) this.setKnob(n, j, 'set'); }
+    for (const [n, v] of Object.entries(knobs)) { const j = L.knobs[n]?.stops.indexOf(v) ?? -1; if (j >= 0) { this.note(n, j, 'set'); this.setKnob(n, j, 'set'); } }
     this.ui.nav(this.index(), this.state, this.reach());
     this.save();
     return true;
+  }
+
+  private forget() { this.again.forEach(clearTimeout); this.again = []; }
+  private note(knob: string, index: number, source: 'input' | 'set') {
+    if (!this.entry) return;
+    // a knob turned anew: what was still to come of the last playing is dropped
+    this.forget();
+    const at = performance.now() - this.entry.at;
+    this.moves = [...this.moves.filter(m => m.at <= at), { at, knob, index, source }];
+  }
+
+  /** How long the step on screen has played (ms of the lesson's clock). */
+  get elapsed(): number { return this.entry ? performance.now() - this.entry.at : 0; }
+
+  /**
+   * The step on screen at `ms` from its start, held there: played on to it, or for an earlier moment played again from
+   * the step before it, with each knob turned again when it was (whether that is then sought or played to). For the
+   * studio, which holds the lesson's clock (clock.ts); what a click other than on a knob did is not played again.
+   */
+  async seek(ms: number) {
+    if (!this.entry || !this.stage || lessonClock.seeking) return;
+    let at = this.elapsed;
+    if (ms < at - 1) { lessonClock.pause(); this.rewind(); at = 0; }
+    await lessonClock.skip(Math.max(0, ms - at));
+  }
+
+  /** The step on screen taken back to its start: stood on the step it came from, then gone to again. */
+  private rewind() {
+    const e = this.entry!, L = this.lesson!;
+    this.replaying = true;
+    try {
+      cancelAnimationFrame(this.queued); this.queued = 0;
+      clearTimeout(this.later); this.later = 0;
+      this.tourStop(); this.forget();
+      this.flight = null; this.dissolving = false; this.ring = null;
+      this.springs.clear(); this.playing.clear();
+      this.state = structuredClone(e.state);
+      for (const [name, k] of Object.entries(L.knobs)) { const j = this.state.knobs[name] ?? 0; this.shown[name] = j / (k.stops.length - 1); this.ui!.setKnob(name, j); }
+      const travels = e.from !== e.to, first = travels ? e.from : e.to;
+      this.t = this.target = !travels && !e.restoring ? 0 : L.steps[first].at;
+      if (travels) {
+        this.show(first, 1, true);
+        this.talkDue = false;
+        // drawn once, so a flight leaves from where this step's camera stands
+        this.stage!.draw(this.t, this.ownedNow(performance.now()).owned);
+        this.cross(first, e.to);
+      } else {
+        this.show(e.to, e.dir, e.restoring);
+        if (!e.restoring) this.moveTo(L.steps[e.to].at, false);
+      }
+      this.play(L.ambient ?? []);
+      this.invalidate();
+    } finally { this.replaying = false; }
+    e.at = performance.now();
+    this.again = this.moves.map(m => setTimeout(() => {
+      const was = this.replaying;
+      this.replaying = true;
+      try { this.setKnob(m.knob, m.index, m.source); } finally { this.replaying = was; }
+    }, m.at));
   }
 
   /**
@@ -1204,7 +1331,7 @@ export class LessonPlayer extends HTMLElement {
     if (!this.lesson?.tour?.length || !this.ui?.atlas) return;
     this.tourStop();
     this.ui?.atlas?.closeQuote();
-    this.tourRun = { i: -1, t0: 0, el: 0, paused: false, timer: window.setInterval(() => this.tourTick(), 120), spotT: 0 };
+    this.tourRun = { i: -1, t0: 0, el: 0, paused: false, timer: setInterval(() => this.tourTick(), 120), spotT: 0 };
     this.tourNext();
   }
   private tourNext() {
@@ -1220,7 +1347,7 @@ export class LessonPlayer extends HTMLElement {
     if (it.play && L.moves?.[it.play]) { const idle = L.steps[i]?.idle; if (idle) this.playing.delete(idle); this.play([it.play]); this.tourMove = it.play; }
     tr.t0 = performance.now(); tr.el = 0; tr.paused = false;
     clearTimeout(tr.spotT);
-    if (it.spot) tr.spotT = window.setTimeout(() => this.ui?.atlas?.openSpot(it.spot!), 2600);
+    if (it.spot) tr.spotT = setTimeout(() => this.ui?.atlas?.openSpot(it.spot!), 2600);
     if (it.quote) this.ui?.atlas?.quote(this.contextNow());
     this.emit('view', { tour: tr.i + 1, step: it.step });
     this.tourDraw();

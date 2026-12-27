@@ -1,0 +1,9 @@
+{
+ "$name": "shutter",
+ "about": "The shutter that closes the bank (a Blender model: a box, two rails, twelve slats). down (0 → 1): the curtain runs down out of the box.",
+ "size": [700,380],
+ "params": {"src":{"kind":"text","default":"","about":"models/….glb"}},
+ "channels": {"down":{"kind":"number","default":0,"about":"closed, 0 → 1"}},
+ "code": {"file":"parts/shutter/shutter.js"},
+ "made": {"by":"hand","at":1796290070475}
+}

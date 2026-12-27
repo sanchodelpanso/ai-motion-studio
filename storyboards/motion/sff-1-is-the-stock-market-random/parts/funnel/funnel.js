@@ -16,7 +16,7 @@ function draw(c, p, ch, x) {
     const by = y0 + 158, hw = 70;
     c.save(); c.globalAlpha *= bl; c.beginPath(); for (let u = -1; u <= 1.0001; u += .02) { const X = cx + u * hw, Y = by - 52 * Math.exp(-u * u * 7); u === -1 ? c.moveTo(X, Y) : c.lineTo(X, Y); } c.lineTo(cx + hw, by); c.lineTo(cx - hw, by); c.closePath();
     c.fillStyle = P.cobaltPale; c.fill(); c.strokeStyle = cob; c.lineWidth = 2.6; c.stroke(); c.restore();
-    caps(c, p.caption || 'Almost any pushes · the same bell', cx, by + 24, { size: 14, col: P.inkSoft, align: 'center', track: 2.5, w: 700, a: bl });
+    if (p.caption) caps(c, p.caption, cx, by + 24, { size: 14, col: P.inkSoft, align: 'center', track: 2.5, w: 700, a: bl });
   }
   c.restore();
 }

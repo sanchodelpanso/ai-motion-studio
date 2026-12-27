@@ -1,0 +1,30 @@
+{
+ "$name": "the-promise@cb",
+ "scene": "the-promise",
+ "length": 25.293,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The table.","params":{"cx":-1782},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{"ym":2026.5},"id":"city-sf","type":"city","about":"sf's start districts.","at":{"x":-6000,"y":0,"z":0},"params":{"metro":"sf","built":true,"skip":""}},
+  {"ch":{"ym":2026.5},"id":"city-dallas","type":"city","about":"dallas's start districts.","at":{"x":-3000,"y":0,"z":0},"params":{"metro":"dallas","built":true,"skip":""}},
+  {"ch":{"ym":2026.5},"id":"city-detroit","type":"city","about":"detroit's start districts.","at":{"x":0,"y":0,"z":0},"params":{"metro":"detroit","built":true,"skip":"2006-03"}},
+  {"ch":{"m":0,"cards":0},"id":"pair-detroit-2006","type":"pair","about":"The pair detroit-2006.","at":{"x":1218,"y":0,"z":650},"params":{"hero":"detroit-2006","house":"/scenes/models/rvb-house-71b01461.glb"}},
+  {"ch":{},"id":"b2006","type":"block","about":"2006 starts at year 10.","at":{"x":3600,"y":0,"z":700},"params":{"list":"det2006y10","lines":["2006 START","YEAR 10"]}},
+  {"ch":{},"id":"b2012","type":"block","about":"2012 starts at year 10.","at":{"x":4620,"y":0,"z":700},"params":{"list":"det2012y10","lines":["2012 START","YEAR 10"]}},
+  {"ch":{"up":0},"id":"name-sf","type":"plate","about":"SAN FRANCISCO","at":{"x":-4782,"y":0,"z":1400},"params":{"lines":["SAN FRANCISCO"],"w":1500,"h":330,"lean":0.5}},
+  {"ch":{"up":0},"id":"name-dallas","type":"plate","about":"DALLAS","at":{"x":-1782,"y":0,"z":1400},"params":{"lines":["DALLAS"],"w":1500,"h":330,"lean":0.5}},
+  {"ch":{"up":0},"id":"name-detroit","type":"plate","about":"DETROIT","at":{"x":1218,"y":0,"z":1400},"params":{"lines":["DETROIT"],"w":1500,"h":330,"lean":0.5}},
+  {"ch":{"up":0},"id":"seven","type":"plate","about":"7 IN 10 · RENTER AHEAD · YEAR 30","at":{"x":1218,"y":0,"z":1650},"params":{"lines":["7 IN 10","RENTER AHEAD · YEAR 30"],"w":400,"h":150}},
+  {"ch":{"up":0,"face":1},"id":"three0","type":"plate","about":"WHEN YOU START","at":{"x":778,"y":0,"z":1350},"params":{"lines":["WHEN YOU START"],"w":400,"h":110}},
+  {"ch":{"up":0,"face":1},"id":"three1","type":"plate","about":"WHETHER YOU STAY","at":{"x":1218,"y":0,"z":1350},"params":{"lines":["WHETHER YOU STAY"],"w":400,"h":110}},
+  {"ch":{"up":0,"face":0},"id":"three2","type":"plate","about":"THE DOWN PAYMENT","at":{"x":1658,"y":0,"z":1350},"params":{"lines":["THE DOWN PAYMENT"],"w":400,"h":110}},
+  {"ch":{},"id":"camera","type":"camera","about":"The camera.","params":{"orbit":[4100,40,760,0,31,2500,30]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797204946065,
+  "notes": "The promise: the three cities (pack/<metro>-city.json, 2026) and the year-30 share (stage2.pooled)."
+ }
+}

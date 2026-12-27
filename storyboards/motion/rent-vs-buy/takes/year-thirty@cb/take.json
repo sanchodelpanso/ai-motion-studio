@@ -1,0 +1,16 @@
+{
+ "$name": "year-thirty@cb",
+ "scene": "year-thirty",
+ "length": 8.774,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The table.","params":{"cx":-1782},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{"ym":2026.5},"id":"city-detroit","type":"city","about":"detroit's start districts.","at":{"x":0,"y":0,"z":0},"params":{"metro":"detroit","built":true,"skip":""}},
+  {"ch":{"i":0},"id":"pile","type":"pile","about":"Buyer minus renter, 100 pairs.","at":{"x":1218,"y":0,"z":2600},"params":{"group":"history","keys":["y10","y30"],"titles":["YEAR 10","YEAR 30"],"titleAt":-0.26}},
+  {"ch":{"up":0},"id":"today","type":"plate","about":"2 IN 10 · BUYING TODAY · YEAR 30","at":{"x":1818,"y":0,"z":3080},"params":{"lines":["2 IN 10","BUYING TODAY · YEAR 30"],"w":420,"h":130}},
+  {"ch":{},"id":"camera","type":"camera","about":"The camera.","params":{"orbit":[1218,300,2600,0,15,2450,30]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1797204946066,"notes":"Year 30 (stage2.pooled 0.288 exact; buying today 0.223)."}
+}

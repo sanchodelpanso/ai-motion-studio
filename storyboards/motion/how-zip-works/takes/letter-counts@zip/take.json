@@ -1,0 +1,20 @@
+{
+ "$name": "letter-counts@zip",
+ "scene": "letter-counts",
+ "length": 14.804,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,2,0,90,2075.6,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"s07","about":"The tape winds up and goes; letter stacks e t o a z; eight bits under each; 12.7% and 0.07%.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.467],"ids":["it"],"why":"lights on: single letters"},
+  {"at":[3.467,8.198],"ids":["it"],"why":"eight bits for every character"},
+  {"at":[8.198,12.108],"ids":["it"],"why":"e: 12.7%, z: 0.07%"},
+  {"at":[12.108,14.804],"ids":["it"],"why":"why pay the same for both?"}
+ ],
+ "made": {"by":"hand","at":1796597053507,"notes":"SC 07 staged by hand (scripts/zip/takes/07-letter-counts.mjs)."},
+ "dim": "3d"
+}

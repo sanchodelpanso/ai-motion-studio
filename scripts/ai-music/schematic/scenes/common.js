@@ -4,9 +4,11 @@ import { C, g, clamp, lerp, win, E, alpha, at, text, label, tag, card, chip, lin
 export const PROMPT = ['a', '90s', 'grunge', 'lullaby', 'about', 'a', 'robot', 'falling', 'asleep'];
 export const SONG = 155.06;                      // the Gemini take's length in seconds ("Under Iron Skies")
 export const CHORUS1 = 58.55, CHORUS2 = 125.55;  // where the two excerpts the video plays start in the song
-export const CUE1 = 10.739, CUE2 = 661.034;      // when they start on the video's clock (the board's music cues; make-sound.mjs prints them)
+export const CUE1 = 10.739, CUE2 = 670.991;      // when they start on the video's clock (the board's music cues; make-sound.mjs prints them)
+// chapter 2's two excerpts, alone in their pauses: one half-second note, and 2.4 s of the chorus
+export const NOTE_AT = 92.1, HOOK_AT = 102.539;
 // the three audio demos (make-sound.mjs): table 1 alone (3.5 s), table 1 crossfading into all four tables (5 s), static clearing into melody (2 s)
-export const DEMO_ROUGH = 209.318, DEMO_FULL = 246.722, DEMO_NOISE = 687.118;
+export const DEMO_ROUGH = 216.185, DEMO_FULL = 253.589, DEMO_NOISE = 697.695;
 
 /** Deterministic pseudo-random in [0, 1) for an integer seed. */
 export const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };

@@ -1,0 +1,24 @@
+# The well under Moscow: an oak rim in the porcelain, charcoal walls, a brass gear train, a track across, four post shoes.
+# Origin = Moscow, 1 unit = 1 km, z 0 = the sea, the land's top at 40. The stage turns gear_a..e (centres in ../m41p-gears.json).
+_hx = [(156.0,0.0),(78.0,135.1),(-78.0,135.1),(-156.0,0.0),(-78.0,-135.1),(78.0,-135.1)]
+_in = [(146.0,0.0),(73.0,126.4),(-73.0,126.4),(-146.0,0.0),(-73.0,-126.4),(73.0,-126.4)]
+_fl = [(138.0,0.0),(69.0,119.5),(-69.0,119.5),(-138.0,0.0),(-69.0,-119.5),(69.0,-119.5)]
+rim = extrude2d(_hx, 4, 41) | cut(extrude2d(_in, -20, 90)) | mat("oak", color=(0.76,0.62,0.45), roughness=0.62)
+well = extrude2d([(155.0,0.0),(77.5,134.2),(-77.5,134.2),(-155.0,0.0),(-77.5,-134.2),(77.5,-134.2)], -84, 10) | cut(extrude2d(_fl, -66, 60)) | mat("coal", color=(0.17,0.175,0.185), metallic=0.25, roughness=0.6)
+_pad = [cyl(22, 10, at=(x, y, -62)) for (x,y) in [(-112, -34), (112, -34), (-62, 92), (62, 92)]]
+pads = union(_pad) | mat("coal2", color=(0.24,0.245,0.255), metallic=0.3, roughness=0.55)
+_shoe = revolve([(0,-58),(15,-58),(15,-53),(9.5,-50),(9.5,-44),(0,-44)], segs=36)
+shoes = union([_shoe | move(x, y, 0) for (x,y) in [(-112, -34), (112, -34), (-62, 92), (62, 92)]]) | mat("brass", color=(0.74,0.58,0.33), metallic=0.85, roughness=0.38)
+gear_a = gear(32, m=3.2, h=13, bore=7) | cut([cyl(13.8, 40, at=(28.7*cos(i*1.04720), 28.7*sin(i*1.04720), 0)) for i in range(6)]) | add(pipe(12.3, 6.9, 21)) | move(-60.00, 34.00, -34) | pivot((-60.00, 34.00, 0)) | mat("brass", color=(0.74,0.58,0.33), metallic=0.85, roughness=0.38)
+gear_b = gear(14, m=3.2, h=16, bore=6) | move(8.87, 8.03, -34) | pivot((8.87, 8.03, 0)) | mat("iron", color=(0.30,0.31,0.33), metallic=0.5, roughness=0.5)
+gear_c = gear(30, m=3.2, h=13, bore=7) | cut([cyl(13.0, 40, at=(26.9*cos(i*1.04720), 26.9*sin(i*1.04720), 0)) for i in range(6)]) | add(pipe(11.5, 6.9, 21)) | move(54.00, -46.00, -34) | pivot((54.00, -46.00, 0)) | mat("brass", color=(0.74,0.58,0.33), metallic=0.85, roughness=0.38)
+gear_d = gear(12, m=3.2, h=15, bore=5) | move(79.17, 16.31, -34) | pivot((79.17, 16.31, 0)) | mat("iron", color=(0.30,0.31,0.33), metallic=0.5, roughness=0.5)
+gear_e = gear(12, m=3.2, h=15, bore=5) | move(-86.37, -31.27, -34) | pivot((-86.37, -31.27, 0)) | mat("brass", color=(0.74,0.58,0.33), metallic=0.85, roughness=0.38)
+axles = union([cyl(6, 46, at=(x, y, -42)) for (x,y) in [(-60, 34), (8.87, 8.03), (54, -46), (79.17, 16.31), (-86.37, -31.27)]]) | mat("iron", color=(0.30,0.31,0.33), metallic=0.5, roughness=0.5)
+_bed = box(268, 17, 4, at=(0,0,0))
+_sl = [box(4.5, 24, 3, at=(-126 + 12*i, 0, 3)) for i in range(22)]
+bed = _bed | rot(0,0,27) | move(0,0,-8) | mat("coal2", color=(0.24,0.245,0.255), metallic=0.3, roughness=0.55)
+sleepers = union(_sl) | rot(0,0,27) | move(0,0,-8) | mat("sleeper", color=(0.46,0.40,0.33), roughness=0.8)
+_ra = [box(268, 2.4, 3.4, at=(0, s*6.5, 6)) for s in [-1,1]]
+rails = union(_ra) | rot(0,0,27) | move(0,0,-8) | mat("iron", color=(0.30,0.31,0.33), metallic=0.5, roughness=0.5)
+nut = revolve([(0,-66),(24,-66),(24,-56),(17,-50),(17,-42),(0,-42)], segs=40) | cut(cyl(10.5, 90, at=(0,0,0))) | move(0,62,0) | mat("iron", color=(0.30,0.31,0.33), metallic=0.5, roughness=0.5)

@@ -504,13 +504,17 @@ export interface Step {
   target?: { stop: string; label?: string; caption?: string; /** a knob of two stops that lays the reference over the live picture, half through */ ghost?: string };
   /**
    * A camera lesson's live checks beside the task: each holds while the reticles it names are as wanted (`reticles`: their
-   * labels) or the exposure stays within `ev` stops of balanced; `ok` and `no` are its words either way ({ev}: the exposure now).
+   * labels), the exposure stays within `ev` stops of balanced, or (`sweep`) the step's spinning thing turns no further than
+   * its `sweep.max` while the shutter is open; `ok` and `no` are its words either way ({ev}: the exposure now; {shutter}:
+   * the shutter speed; {deg}: the angle turned); `miss` is its sentence after a capture it failed, in place of `no`.
    */
-  checks?: { label: string; reticles?: string[]; ev?: [number, number]; ok: string; no: string; under?: string; over?: string }[];
+  checks?: { label: string; reticles?: string[]; ev?: [number, number]; sweep?: boolean; miss?: string; ok: string; no: string; under?: string; over?: string }[];
+  /** A camera lesson's shutter dial in the panel: how far a thing that spins `turns` times a second turns while the shutter is open, drawn with its `blades`; frozen up to `max` degrees. */
+  sweep?: { turns: number; max: number; blades?: number; name?: string };
   /** A camera lesson's filmstrip in the panel: the keepers captured so far. */
   film?: boolean;
   /** A camera lesson's portfolio: the learner's keepers under the picture, two of them compared across a divider; `fill`: shots it makes itself for a step never captured (its id, the stop, a label). */
-  portfolio?: { labels?: Record<string, string>; fill?: { step: string; stop: string }[]; /** each step's view by name: two photos of one view are wiped across each other, two of different views stand side by side */ views?: Record<string, string> };
+  portfolio?: { labels?: Record<string, string>; fill?: { step: string; stop: string; /** what it is focused on (mm), where the step opens focused elsewhere */ focus?: number }[]; /** each step's view by name: two photos of one view are wiped across each other, two of different views stand side by side */ views?: Record<string, string> };
   /** A camera lesson's second line under the task: what to try next, not needed to pass. */
   also?: string;
   /** Words under a pin-less step's dock (a camera lesson's strip): a line shown where a scale would be. */

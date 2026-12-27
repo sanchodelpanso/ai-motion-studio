@@ -1,0 +1,25 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {"$files":"parts/*/part.json","order":["strip","hud","picture","ds"]},
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["ten@still","the-box@still","ten-thousand@still","find-a-name@still","in-order@still","as-you-type@still","who-follows-whom@still","the-busy-million@still","the-wall@still","writes@still","free@still","how-many@still","back-to-ten@still","ten@dry","the-box@dry","ten-thousand@dry","find-a-name@dry","in-order@dry","as-you-type@dry","who-follows-whom@dry","the-busy-million@dry","the-wall@dry","writes@dry","free@dry","how-many@dry","back-to-ten@dry","the-box@ds","ten@ds","ten-thousand@ds","find-a-name@ds","in-order@ds","as-you-type@ds","who-follows-whom@ds","the-busy-million@ds","the-wall@ds","writes@ds","free@ds","how-many@ds","back-to-ten@ds"]
+ },
+ "look": {"library":"pencil","version":"v1","dim":"3d","system":{"id":"pencil","theme":"every-x"}},
+ "play": {
+  "ten": "ten@ds",
+  "the-box": "the-box@ds",
+  "ten-thousand": "ten-thousand@ds",
+  "find-a-name": "find-a-name@ds",
+  "in-order": "in-order@ds",
+  "as-you-type": "as-you-type@ds",
+  "who-follows-whom": "who-follows-whom@ds",
+  "the-busy-million": "the-busy-million@ds",
+  "the-wall": "the-wall@ds",
+  "writes": "writes@ds",
+  "free": "free@ds",
+  "how-many": "how-many@ds",
+  "back-to-ten": "back-to-ten@ds"
+ }
+}

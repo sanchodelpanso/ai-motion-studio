@@ -17,7 +17,7 @@ import { readStoryboard, updateStoryboard } from './storyboard-store.ts';
 import { boardVoiceDir, readVoiceManifest, voiceJobStatus } from './voice.ts';
 import { takeFiles, type TakeOf } from './voice-eleven.ts';
 import { resyncBoard } from './voice-sync.ts';
-import { decodeWav, encodeWav } from './wav.ts';
+import { decodeWav, encodeWav, mixClips } from './wav.ts';
 import { fail } from './http.ts';
 
 /** Whether edits can move or change the voice: anything but the music, the effects and their levels. */
@@ -75,6 +75,37 @@ async function commit(board: string, change: (doc: StoryboardDoc) => StoryboardD
 }
 
 /**
+ * The voice-over's clips changed in place, as long as before (noise taken out): `change` says what the manifest keeps of
+ * it, and the track is mixed again as it was mixed last, by the cut or by the voice run. The board is not written.
+ * In the cut's queue, so an edit saved meanwhile and this do not write over each other.
+ */
+export function remixVoice(board: string, dir: string, change: (voice: VoiceManifest) => VoiceManifest): Promise<VoiceManifest> {
+  const run = (queues.get(board) ?? Promise.resolve()).catch(() => undefined).then(async () => {
+    const before = await readVoiceManifest(dir);
+    if (!before) throw fail(404, 'There is no voice-over to change.');
+    const own = dir === boardVoiceDir(board);
+    const voice = change(before), track = voice.track;
+    if (track) {
+      const program = own && voice.mixed ? resolveProgram(await readStoryboard(board), { voice: { ...voice, track } }) : null;
+      const mixed = async () => {
+        const was = decodeWav(await readFile(path.join(dir, track)));
+        return mixClips(await Promise.all(voice.clips.map(async c => ({ pcm: decodeWav(await readFile(path.join(dir, path.basename(c.file)))), start: c.start }))), was.samples.length / was.rate);
+      };
+      const pcm = program?.voice.length ? await mixVoice(program, dir) : await mixed();
+      await writeFile(path.join(dir, `${track}.tmp`), encodeWav(pcm));
+      await rename(path.join(dir, `${track}.tmp`), path.join(dir, track));
+    }
+    const now = Date.now(), manifest: VoiceManifest = { ...voice, built: now, ...(voice.mixed && { mixed: now }) };
+    await writeFile(path.join(dir, 'manifest.json.tmp'), `${JSON.stringify(manifest, null, 2)}\n`);
+    await rename(path.join(dir, 'manifest.json.tmp'), path.join(dir, 'manifest.json'));
+    return manifest;
+  });
+  queues.set(board, run);
+  run.finally(() => { if (queues.get(board) === run) queues.delete(board); }).catch(() => undefined);
+  return run;
+}
+
+/**
  * Each ElevenLabs clip playing the take its edit picks, copied in from the cache; with no pick, the take its voice run
  * spoke (so undoing a pick puts the audio back too). The same manifest when none moves.
  */
@@ -94,7 +125,7 @@ async function useTakes(dir: string, doc: StoryboardDoc, voice: VoiceManifest): 
     if (existsSync(from.align)) await copyFile(from.align, align); else await rm(align, { force: true });
     const pcm = decodeWav(await readFile(wav));
     moved = true;
-    const { silences: _, ...rest } = c;
+    const { silences: _, cleaned: __, ...rest } = c;
     // A manifest from before `spoken` was kept: the take playing before the first pick is the spoken one.
     return { ...rest, take: want, spoken: c.spoken ?? c.take ?? 0, seconds: +(pcm.samples.length / pcm.rate).toFixed(3), aligned: existsSync(from.align) };
   }));

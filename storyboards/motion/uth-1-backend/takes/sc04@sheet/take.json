@@ -1,0 +1,27 @@
+{
+ "$name": "sc04@sheet",
+ "scene": "the-request",
+ "length": 14.654,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[-42.3,123.3,-3.2,26,32,2641,16.1,0]},"about":"Rig 02, the macro (85 mm): the phone and the card that leaves it.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"rain":false},"about":"The studio: its lights, lens and weather.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-phone-mx6uhubo.glb","kind":"round","id":"4821"},"about":"The round rider's phone.","id":"phone","type":"phone","at":{"x":-315,"y":0,"z":-20,"a":1,"rot":0.28,"rx":0,"rz":0,"sc":2.2}},
+  {"params":{"src":"models/uth-ticket-mx7csdvs.glb","skin":"{\"ceramic\":\"glass\"}","w":160,"d":100,"y":10.3,"text":"POST /rides|from: 52.517, 13.389|rider: 4821","px":8,"pxs":"11.5|8|8","cols":"ink|inkSoft|ink","align":"left","pad":13,"lead":2.3},"about":"The request: a few hundred bytes.","id":"req","type":"slate","at":{"x":-315,"y":105,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":0.2}},
+  {"params":{"pts":"[[190,-270],[1230,-270]]","col":"inkFaint","lw":2.2,"dash":12,"gap":12,"head":false},"about":"A lane of the river.","id":"lane0","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"pts":"[[190,-135],[1230,-135]]","col":"inkFaint","lw":2.2,"dash":12,"gap":12,"head":false},"about":"A lane of the river.","id":"lane1","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"pts":"[[190,0],[1230,0]]","col":"inkFaint","lw":2.2,"dash":12,"gap":12,"head":false},"about":"A lane of the river.","id":"lane2","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"pts":"[[190,135],[1230,135]]","col":"inkFaint","lw":2.2,"dash":12,"gap":12,"head":false},"about":"A lane of the river.","id":"lane3","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"pts":"[[190,270],[1230,270]]","col":"inkFaint","lw":2.2,"dash":12,"gap":12,"head":false},"about":"A lane of the river.","id":"lane4","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-card-mx6ui4fv.glb","n":14,"mode":"river","print":"request","w":1040,"d":270,"lanes":2,"seed":6},"about":"Everything else anyone sent in that moment.","id":"riverA","type":"crowd","at":{"x":710,"y":0,"z":-202.5,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-card-mx6ui4fv.glb","n":14,"mode":"river","print":"request","w":1040,"d":270,"lanes":2,"seed":9},"about":"Everything else anyone sent in that moment.","id":"riverB","type":"crowd","at":{"x":710,"y":0,"z":202.5,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["the-request"],
+ "made": {
+  "by": "hand",
+  "at": 1796304908760,
+  "notes": "Scene 4 as the creator's reference (sheet 2 panel 4): the phone, the card of glass with its three lines, the river of cards."
+ }
+}

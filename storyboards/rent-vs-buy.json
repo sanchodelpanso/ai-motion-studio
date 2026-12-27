@@ -1,0 +1,1558 @@
+{
+  "version": 1,
+  "id": "rent-vs-buy",
+  "title": "Renting Beat Buying 7 Times in 10. Until We Changed One Number",
+  "kicker": "Thousands of buyer and renter pairs on fifty years of real prices, rents, rates and layoffs",
+  "lede": "Two identical households, one buys and one rents. At ten years it is a coin flip; at thirty the renter is ahead 7 times in 10. Three things decide it: the year you start, whether you stay put, and the down payment sitting in US shares. Take that money out of shares and the buyer wins.",
+  "source": "Written by hand on 2026-12-13 from docs/sandbox/rent-vs-buy/outline.md; figures from renders/sandbox/rent-vs-buy/stage4-seed20261213.",
+  "duration": 316.424,
+  "legend": [],
+  "categories": {
+    "hook": {
+      "label": "Same street",
+      "color": "#C9822F"
+    },
+    "bet": {
+      "label": "The bet",
+      "color": "#7C8C9A"
+    },
+    "normal": {
+      "label": "Year ten",
+      "color": "#B79A6B"
+    },
+    "break": {
+      "label": "Year thirty",
+      "color": "#8A5A3C"
+    },
+    "autopsy": {
+      "label": "What decides it",
+      "color": "#6E7F8C"
+    },
+    "twist": {
+      "label": "The down payment",
+      "color": "#C9822F"
+    }
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "name": "Same street",
+      "title": "Same street"
+    },
+    {
+      "id": "bet",
+      "name": "The bet",
+      "title": "The bet"
+    },
+    {
+      "id": "normal",
+      "name": "Year ten",
+      "title": "Year ten"
+    },
+    {
+      "id": "break",
+      "name": "Year thirty",
+      "title": "Year thirty"
+    },
+    {
+      "id": "autopsy",
+      "name": "What decides it",
+      "title": "What decides it"
+    },
+    {
+      "id": "twist",
+      "name": "The down payment",
+      "title": "The down payment"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "same-street",
+      "title": "Same street, same house",
+      "short": "Same street",
+      "start": 0,
+      "end": 16.363,
+      "category": "hook",
+      "chapter": "hook",
+      "hero": true,
+      "camera": {
+        "shot": "The two cardboard houses close, filling the frame",
+        "angle": "Front-on, eye level",
+        "move": "Slow push in",
+        "transition": "Opens the video"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "Detroit, March 2006. Two households with the same pay move into the same street, into the same house."
+        },
+        {
+          "id": "p0102",
+          "say": "One buys. One rents, next door."
+        },
+        {
+          "id": "p0103",
+          "say": "Two years later, the house is worth less than the loan. Ten years later, the buyer has to sell."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Detroit\": Two cardboard houses side by side, windows lit from inside. A card in front of each: WORTH $176K, OWES $141K and RENTING, SAVINGS $61K.",
+        "6.9s On \"buys\": The left house glows amber (owner), the right one blue (renter).",
+        "10.2s On \"less\": The years run. On the buyer's card WORTH falls under OWES and the amber window drops to a dim ember.",
+        "13.1s On \"sell\": In 2016 the left house goes grey and unlit: HOME LOST. The renter's window stays bright."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Detroit\": Two cardboard houses side by side, windows lit from inside. A card in front of each: WORTH $176K, OWES $141K and RENTING, SAVINGS $61K.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          6.915,
+          "On \"buys\": The left house glows amber (owner), the right one blue (renter).",
+          {
+            "part": "p0102"
+          }
+        ],
+        [
+          10.195,
+          "On \"less\": The years run. On the buyer's card WORTH falls under OWES and the amber window drops to a dim ember.",
+          {
+            "part": "p0103"
+          }
+        ],
+        [
+          13.104,
+          "On \"sell\": In 2016 the left house goes grey and unlit: HOME LOST. The renter's window stays bright.",
+          {
+            "part": "p0103"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "WORTH $176K",
+        "OWES $141K",
+        "SAVINGS $61K",
+        "HOME LOST"
+      ],
+      "composition": "",
+      "purpose": "A real simulated pair from the run (pack/heroes.json, detroit-2006), shown before any rule is explained.",
+      "assumes": [],
+      "establishes": [
+        "The pair",
+        "Amber = owner, blue = renter, unlit = lost the home"
+      ],
+      "link": "Start the same two households six years later.",
+      "keep": [
+        "The same two houses close the video"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0101\",\"say\":\"Detroit, March 2006. Two households with the same pay move into the same street, into the same house.\"},{\"id\":\"p0102\",\"say\":\"One buys. One rents, next door.\"},{\"id\":\"p0103\",\"say\":\"Two years later, the house is worth less than the loan. Ten years later, the buyer has to sell.\"}]",
+        "duration": 16.363,
+        "parts": [
+          {
+            "id": "p0101",
+            "start": 0,
+            "end": 6.735
+          },
+          {
+            "id": "p0102",
+            "start": 6.915,
+            "end": 10.015
+          },
+          {
+            "id": "p0103",
+            "start": 10.195,
+            "end": 16.013
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          12.32,
+          "the buyer's light sinks"
+        ],
+        [
+          15.57,
+          "the buyer's light goes out"
+        ]
+      ]
+    },
+    {
+      "id": "six-years-later",
+      "title": "Six years later",
+      "short": "Six years later",
+      "start": 16.363,
+      "end": 30.919,
+      "category": "hook",
+      "chapter": "hook",
+      "camera": {
+        "shot": "Two blocks of 96 small houses, one per pair",
+        "angle": "High three-quarter",
+        "move": "Slides from one block to the other",
+        "transition": "Travels from the pair"
+      },
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "Now start the same two households in 2012."
+        },
+        {
+          "id": "p0202",
+          "say": "Of 96 Detroit pairs that started in 2006, not one buyer was ahead after ten years. Of 96 that started in 2012, 94 were."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"2012\": The pair's windows brighten: a 2012 start, the house climbing.",
+        "3.6s On \"not\": A block of 96 houses on a plate 2006 · YEAR 10: every window blue (renter ahead).",
+        "8.9s On \"94\": A second block, 2012 · YEAR 10: all but two windows amber (buyer ahead)."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"2012\": The pair's windows brighten: a 2012 start, the house climbing.",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          3.646,
+          "On \"not\": A block of 96 houses on a plate 2006 · YEAR 10: every window blue (renter ahead).",
+          {
+            "part": "p0202"
+          }
+        ],
+        [
+          8.926,
+          "On \"94\": A second block, 2012 · YEAR 10: all but two windows amber (buyer ahead).",
+          {
+            "part": "p0202"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "2006 · YEAR 10",
+        "2012 · YEAR 10"
+      ],
+      "composition": "",
+      "purpose": "The start year alone flips the answer: summary stage2.side2006vs2012.detroit.cohort (0 and 0.979 of 96).",
+      "assumes": [],
+      "establishes": [
+        "A lit window in a block = who is ahead in that pair"
+      ],
+      "link": "Same city, same rules.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0201\",\"say\":\"Now start the same two households in 2012.\"},{\"id\":\"p0202\",\"say\":\"Of 96 Detroit pairs that started in 2006, not one buyer was ahead after ten years. Of 96 that started in 2012, 94 were.\"}]",
+        "duration": 14.556,
+        "parts": [
+          {
+            "id": "p0201",
+            "start": 0,
+            "end": 3.466
+          },
+          {
+            "id": "p0202",
+            "start": 3.646,
+            "end": 14.206
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          3.71,
+          "a block of houses rises"
+        ],
+        [
+          9.16,
+          "the second block rises"
+        ]
+      ]
+    },
+    {
+      "id": "the-promise",
+      "title": "Three things decide it",
+      "short": "The promise",
+      "start": 30.919,
+      "end": 56.212,
+      "category": "hook",
+      "chapter": "hook",
+      "camera": {
+        "shot": "Up and back over the whole Detroit city, then three tables",
+        "angle": "High",
+        "move": "Rising pull-back",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "Same city, same rules. The years you happen to live through can decide it."
+        },
+        {
+          "id": "p0302",
+          "say": "We ran these two households from every month since 1975, in three cities, plus ten thousand reshuffled futures."
+        },
+        {
+          "id": "p0303",
+          "say": "Over thirty years the renter came out ahead 7 times in 10. Then we changed one number, and it flipped."
+        },
+        {
+          "id": "p0304",
+          "say": "Three things decide who wins. The third is the one neither side talks about."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"years\": The camera lifts off the blocks: a whole cardboard city, one district per start year.",
+        "4.6s On \"three\": Three tables: SAN FRANCISCO, DALLAS, DETROIT, each a city of lit houses.",
+        "13.3s On \"7\": A cardboard plate: 7 IN 10.",
+        "19.9s On \"Three\": Three plates stand up in a row: WHEN YOU START, WHETHER YOU STAY, and a third turned face down."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"years\": The camera lifts off the blocks: a whole cardboard city, one district per start year.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          4.597,
+          "On \"three\": Three tables: SAN FRANCISCO, DALLAS, DETROIT, each a city of lit houses.",
+          {
+            "part": "p0302"
+          }
+        ],
+        [
+          13.299,
+          "On \"7\": A cardboard plate: 7 IN 10.",
+          {
+            "part": "p0303"
+          }
+        ],
+        [
+          19.855,
+          "On \"Three\": Three plates stand up in a row: WHEN YOU START, WHETHER YOU STAY, and a third turned face down.",
+          {
+            "part": "p0304"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "SAN FRANCISCO",
+        "DALLAS",
+        "DETROIT",
+        "7 IN 10",
+        "WHEN YOU START",
+        "WHETHER YOU STAY"
+      ],
+      "composition": "",
+      "purpose": "The promise and the title's claim before 0:45 (stage2.pooled y30: 0.288 exact, 0.304 reshuffled).",
+      "assumes": [],
+      "establishes": [
+        "Three cities",
+        "Three things decide it; the third is hidden"
+      ],
+      "link": "First, the spreadsheet everybody uses.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0301\",\"say\":\"Same city, same rules. The years you happen to live through can decide it.\"},{\"id\":\"p0302\",\"say\":\"We ran these two households from every month since 1975, in three cities, plus ten thousand reshuffled futures.\"},{\"id\":\"p0303\",\"say\":\"Over thirty years the renter came out ahead 7 times in 10. Then we changed one number, and it flipped.\"},{\"id\":\"p0304\",\"say\":\"Three things decide who wins. The third is the one neither side talks about.\"}]",
+        "duration": 25.293,
+        "parts": [
+          {
+            "id": "p0301",
+            "start": 0,
+            "end": 4.417
+          },
+          {
+            "id": "p0302",
+            "start": 4.597,
+            "end": 13.119
+          },
+          {
+            "id": "p0303",
+            "start": 13.299,
+            "end": 19.675
+          },
+          {
+            "id": "p0304",
+            "start": 19.855,
+            "end": 24.943
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          8.33,
+          "three plates stand up"
+        ]
+      ]
+    },
+    {
+      "id": "the-bet",
+      "title": "The bet",
+      "short": "The bet",
+      "start": 56.212,
+      "end": 85.006,
+      "category": "bet",
+      "chapter": "bet",
+      "camera": {
+        "shot": "The pair, with two cardboard ramps on the table behind them",
+        "angle": "Three-quarter",
+        "move": "Holds",
+        "transition": "Travels"
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "The usual spreadsheet gives the house a smooth 3 to 4 percent a year, and shares 10. Fed those numbers, our model matches it to within about 1 percent."
+        },
+        {
+          "id": "p0402",
+          "say": "Then we swap the smooth lines for 50 years of real prices, rents, mortgage rates and layoffs."
+        },
+        {
+          "id": "p0403",
+          "say": "Two rules for now. Both households earn the same, and lose the same jobs in the same months."
+        },
+        {
+          "id": "p0404",
+          "say": "The buyer puts 20 percent down. The renter puts that same money into an index fund, on day one."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"smooth\": Two smooth cardboard ramps rise behind the pair: HOUSE and SHARES.",
+        "4.6s On \"1\": A plate: WITHIN 1%.",
+        "9.4s On \"real\": The ramps snap into jagged cut-outs of the real history: Detroit home prices and US shares, after inflation.",
+        "15.9s On \"jobs\": Both houses dim together for a few months: the same job loss.",
+        "22.4s On \"20\": Plates in front of the houses: 20% DOWN and SAME MONEY IN SHARES."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"smooth\": Two smooth cardboard ramps rise behind the pair: HOUSE and SHARES.",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          4.629,
+          "On \"1\": A plate: WITHIN 1%.",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          9.439,
+          "On \"real\": The ramps snap into jagged cut-outs of the real history: Detroit home prices and US shares, after inflation.",
+          {
+            "part": "p0402"
+          }
+        ],
+        [
+          15.946,
+          "On \"jobs\": Both houses dim together for a few months: the same job loss.",
+          {
+            "part": "p0403"
+          }
+        ],
+        [
+          22.354,
+          "On \"20\": Plates in front of the houses: 20% DOWN and SAME MONEY IN SHARES.",
+          {
+            "part": "p0404"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "HOUSE",
+        "SHARES",
+        "WITHIN 1%",
+        "20% DOWN",
+        "SAME MONEY IN SHARES"
+      ],
+      "composition": "",
+      "purpose": "The stage 1 check (summary stage1.rows within 1.2%) and only the two rules needed to read the piles.",
+      "assumes": [],
+      "establishes": [
+        "20% down against the same money in shares"
+      ],
+      "link": "Run every pair for ten years.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0401\",\"say\":\"The usual spreadsheet gives the house a smooth 3 to 4 percent a year, and shares 10. Fed those numbers, our model matches it to within about 1 percent.\"},{\"id\":\"p0402\",\"say\":\"Then we swap the smooth lines for 50 years of real prices, rents, mortgage rates and layoffs.\"},{\"id\":\"p0403\",\"say\":\"Two rules for now. Both households earn the same, and lose the same jobs in the same months.\"},{\"id\":\"p0404\",\"say\":\"The buyer puts 20 percent down. The renter puts that same money into an index fund, on day one.\"}]",
+        "duration": 28.794,
+        "parts": [
+          {
+            "id": "p0401",
+            "start": 0,
+            "end": 9.259
+          },
+          {
+            "id": "p0402",
+            "start": 9.439,
+            "end": 15.766
+          },
+          {
+            "id": "p0403",
+            "start": 15.946,
+            "end": 22.174
+          },
+          {
+            "id": "p0404",
+            "start": 22.354,
+            "end": 28.444
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          12.34,
+          "the smooth ramps turn jagged"
+        ]
+      ]
+    },
+    {
+      "id": "coin-flip",
+      "title": "Year ten is a coin flip",
+      "short": "Coin flip",
+      "start": 85.006,
+      "end": 101.303,
+      "category": "normal",
+      "chapter": "normal",
+      "hero": true,
+      "camera": {
+        "shot": "The pile on its ruler, low and wide",
+        "angle": "Front-on",
+        "move": "Slow push in",
+        "transition": "Travels"
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "Run every pair for ten years. The buyer is ahead in 5 out of 10."
+        },
+        {
+          "id": "p0502",
+          "say": "In the real history, in the reshuffled history, and for someone buying today."
+        },
+        {
+          "id": "p0503",
+          "say": "Whichever side you are on, half the evidence agrees with you. That is why the argument never ends."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"ten\": One hundred small houses drop onto a ruler, BUYER MINUS RENTER, $0 in the middle: blue left, amber right, one hump on $0.",
+        "4.9s On \"history\": Plate on the ruler: YEAR 10. Three small tags settle: 52%, 51%, 51%.",
+        "9.9s On \"half\": The two halves light in turn, blue then amber."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"ten\": One hundred small houses drop onto a ruler, BUYER MINUS RENTER, $0 in the middle: blue left, amber right, one hump on $0.",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          4.945,
+          "On \"history\": Plate on the ruler: YEAR 10. Three small tags settle: 52%, 51%, 51%.",
+          {
+            "part": "p0502"
+          }
+        ],
+        [
+          9.933,
+          "On \"half\": The two halves light in turn, blue then amber.",
+          {
+            "part": "p0503"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "BUYER MINUS RENTER",
+        "YEAR 10",
+        "$0"
+      ],
+      "composition": "",
+      "purpose": "The false normal: stage2.pooled year 10 is 0.519 / 0.513 / 0.509.",
+      "assumes": [],
+      "establishes": [
+        "The pile: each house one pair, left = renter ahead, right = buyer ahead"
+      ],
+      "link": "Keep going.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0501\",\"say\":\"Run every pair for ten years. The buyer is ahead in 5 out of 10.\"},{\"id\":\"p0502\",\"say\":\"In the real history, in the reshuffled history, and for someone buying today.\"},{\"id\":\"p0503\",\"say\":\"Whichever side you are on, half the evidence agrees with you. That is why the argument never ends.\"}]",
+        "duration": 16.297,
+        "parts": [
+          {
+            "id": "p0501",
+            "start": 0,
+            "end": 4.765
+          },
+          {
+            "id": "p0502",
+            "start": 4.945,
+            "end": 9.753
+          },
+          {
+            "id": "p0503",
+            "start": 9.933,
+            "end": 15.947
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          1.15,
+          "a hundred houses drop onto the ruler"
+        ]
+      ]
+    },
+    {
+      "id": "year-thirty",
+      "title": "Year thirty",
+      "short": "Year thirty",
+      "start": 101.303,
+      "end": 110.077,
+      "category": "break",
+      "chapter": "break",
+      "camera": {
+        "shot": "The same pile",
+        "angle": "Front-on",
+        "move": "Holds, then eases back",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p0601",
+          "say": "Keep going to year 30, and the coin stops being fair."
+        },
+        {
+          "id": "p0602",
+          "say": "The buyer is ahead in only 3 out of 10. For someone buying today, 2 out of 10."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"30\": The plate turns YEAR 10 → YEAR 30; the houses slide left across $0.",
+        "3.4s On \"3\": Seven in ten houses stand left of $0.",
+        "5.9s On \"2\": The pile for buying today: further left still."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"30\": The plate turns YEAR 10 → YEAR 30; the houses slide left across $0.",
+          {
+            "part": "p0601"
+          }
+        ],
+        [
+          3.357,
+          "On \"3\": Seven in ten houses stand left of $0.",
+          {
+            "part": "p0602"
+          }
+        ],
+        [
+          5.891,
+          "On \"2\": The pile for buying today: further left still.",
+          {
+            "part": "p0602"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "YEAR 30"
+      ],
+      "composition": "",
+      "purpose": "stage2.pooled year 30: 0.288 exact, 0.304 reshuffled, 0.223 today.",
+      "assumes": [],
+      "establishes": [],
+      "link": "And the cities split.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0601\",\"say\":\"Keep going to year 30, and the coin stops being fair.\"},{\"id\":\"p0602\",\"say\":\"The buyer is ahead in only 3 out of 10. For someone buying today, 2 out of 10.\"}]",
+        "duration": 8.774,
+        "parts": [
+          {
+            "id": "p0601",
+            "start": 0,
+            "end": 3.177
+          },
+          {
+            "id": "p0602",
+            "start": 3.357,
+            "end": 8.424
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          0.82,
+          "the pile slides left"
+        ]
+      ]
+    },
+    {
+      "id": "three-cities",
+      "title": "The cities split",
+      "short": "Three cities",
+      "start": 110.077,
+      "end": 118.825,
+      "category": "break",
+      "chapter": "break",
+      "camera": {
+        "shot": "Three tables side by side, a block of 100 houses on each",
+        "angle": "High three-quarter",
+        "move": "Pans left to right",
+        "transition": "Travels"
+      },
+      "narration": [
+        {
+          "id": "p0701",
+          "say": "And the cities split. In San Francisco's real history, buyers still won 6 out of 10."
+        },
+        {
+          "id": "p0702",
+          "say": "In Detroit's, 1 in 100."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Francisco's\": Three blocks of 100 houses: SAN FRANCISCO, DALLAS, DETROIT · YEAR 30. San Francisco's mostly amber.",
+        "5.8s On \"1\": Detroit's block: one amber window in a hundred."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Francisco's\": Three blocks of 100 houses: SAN FRANCISCO, DALLAS, DETROIT · YEAR 30. San Francisco's mostly amber.",
+          {
+            "part": "p0701"
+          }
+        ],
+        [
+          5.762,
+          "On \"1\": Detroit's block: one amber window in a hundred.",
+          {
+            "part": "p0702"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "SAN FRANCISCO",
+        "DALLAS",
+        "DETROIT",
+        "YEAR 30"
+      ],
+      "composition": "",
+      "purpose": "stage2.pooled.perMetro, exact history, year 30: sf 0.624, dallas 0.218, detroit 0.012.",
+      "assumes": [],
+      "establishes": [],
+      "link": "Detroit shows how it goes wrong.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0701\",\"say\":\"And the cities split. In San Francisco's real history, buyers still won 6 out of 10.\"},{\"id\":\"p0702\",\"say\":\"In Detroit's, 1 in 100.\"}]",
+        "duration": 8.748,
+        "parts": [
+          {
+            "id": "p0701",
+            "start": 0,
+            "end": 5.582
+          },
+          {
+            "id": "p0702",
+            "start": 5.762,
+            "end": 8.398
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "detroit-dark",
+      "title": "Detroit goes dark",
+      "short": "Detroit dark",
+      "start": 118.825,
+      "end": 143.972,
+      "category": "break",
+      "chapter": "break",
+      "hero": true,
+      "camera": {
+        "shot": "Down into the Detroit city, then the pair again",
+        "angle": "High, coming down",
+        "move": "Descends",
+        "transition": "Travels"
+      },
+      "narration": [
+        {
+          "id": "p0801",
+          "say": "Detroit shows how it goes wrong on the way. By 2010, almost a third of its owners owed more than their house was worth."
+        },
+        {
+          "id": "p0802",
+          "say": "Of the buyers who started in 2007, one in seven lost the house to the bank. And our buyer from the start held on until 2016, then had to sell."
+        },
+        {
+          "id": "p0803",
+          "say": "Even that is an undercount: real owners fell behind on payments far more often than ours did."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"2010\": The calendar runs 2006 → 2010 over the city; amber windows in the 2005 to 2008 districts drop to ember. Plate: 2010.",
+        "8.4s On \"bank\": Some houses in the 2007 district go grey and unlit and stay so.",
+        "13.8s On \"2016\": Back to the pair: the buyer's card reads HOME LOST.",
+        "19.3s On \"undercount\": The camera holds on the dark houses."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"2010\": The calendar runs 2006 → 2010 over the city; amber windows in the 2005 to 2008 districts drop to ember. Plate: 2010.",
+          {
+            "part": "p0801"
+          }
+        ],
+        [
+          8.429,
+          "On \"bank\": Some houses in the 2007 district go grey and unlit and stay so.",
+          {
+            "part": "p0802"
+          }
+        ],
+        [
+          13.753,
+          "On \"2016\": Back to the pair: the buyer's card reads HOME LOST.",
+          {
+            "part": "p0802"
+          }
+        ],
+        [
+          19.258,
+          "On \"undercount\": The camera holds on the dark houses.",
+          {
+            "part": "p0803"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "2010",
+        "HOME LOST"
+      ],
+      "composition": "",
+      "purpose": "stage3.calendar.metros.detroit[2010].underwater 0.317; distressByStartYear.detroit[2007] foreclosure 0.146; hero detroit-2006 sold in month 120.",
+      "assumes": [],
+      "establishes": [],
+      "link": "So the first thing is the year you start.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0801\",\"say\":\"Detroit shows how it goes wrong on the way. By 2010, almost a third of its owners owed more than their house was worth.\"},{\"id\":\"p0802\",\"say\":\"Of the buyers who started in 2007, one in seven lost the house to the bank. And our buyer from the start held on until 2016, then had to sell.\"},{\"id\":\"p0803\",\"say\":\"Even that is an undercount: real owners fell behind on payments far more often than ours did.\"}]",
+        "duration": 25.147,
+        "parts": [
+          {
+            "id": "p0801",
+            "start": 0,
+            "end": 8.249
+          },
+          {
+            "id": "p0802",
+            "start": 8.429,
+            "end": 19.078
+          },
+          {
+            "id": "p0803",
+            "start": 19.258,
+            "end": 24.797
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          2.7,
+          "the city's lights sink to ember"
+        ]
+      ]
+    },
+    {
+      "id": "when-you-start",
+      "title": "The year you start",
+      "short": "When you start",
+      "start": 143.972,
+      "end": 158.316,
+      "category": "autopsy",
+      "chapter": "autopsy",
+      "camera": {
+        "shot": "A San Francisco pair",
+        "angle": "Front-on",
+        "move": "Slow push in",
+        "transition": "Travels"
+      },
+      "narration": [
+        {
+          "id": "p0901",
+          "say": "So the first thing is the year you start."
+        },
+        {
+          "id": "p0902",
+          "say": "In San Francisco, buyers who started in 2006 were ahead after five years 0 times in 10. Buyers who started in 2012, nearly every time."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"first\": The first plate, WHEN YOU START, stands up beside a San Francisco pair, bought November 2012.",
+        "2.3s On \"2012\": The buyer's card climbs: WORTH $552K → $1,052K, OWES $442K → $340K; the amber window brightens."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"first\": The first plate, WHEN YOU START, stands up beside a San Francisco pair, bought November 2012.",
+          {
+            "part": "p0901"
+          }
+        ],
+        [
+          2.314,
+          "On \"2012\": The buyer's card climbs: WORTH $552K → $1,052K, OWES $442K → $340K; the amber window brightens.",
+          {
+            "part": "p0902"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "WHEN YOU START",
+        "WORTH $552K",
+        "OWES $442K"
+      ],
+      "composition": "",
+      "purpose": "stage2.side2006vs2012.sf.cohort year 5: 0 and 0.99; hero sf-2012.",
+      "assumes": [],
+      "establishes": [],
+      "link": "The second is whether you stay put.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0901\",\"say\":\"So the first thing is the year you start.\"},{\"id\":\"p0902\",\"say\":\"In San Francisco, buyers who started in 2006 were ahead after five years 0 times in 10. Buyers who started in 2012, nearly every time.\"}]",
+        "duration": 14.344,
+        "parts": [
+          {
+            "id": "p0901",
+            "start": 0,
+            "end": 2.134
+          },
+          {
+            "id": "p0902",
+            "start": 2.314,
+            "end": 13.994
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "staying-put",
+      "title": "Whether you stay put",
+      "short": "Staying put",
+      "start": 158.316,
+      "end": 181.126,
+      "category": "autopsy",
+      "chapter": "autopsy",
+      "camera": {
+        "shot": "A street of buyers' houses",
+        "angle": "Three-quarter",
+        "move": "Tracks along the street",
+        "transition": "Travels"
+      },
+      "narration": [
+        {
+          "id": "p1001",
+          "say": "The second is whether you stay put. More than half of buyers sell at some point in 30 years, and a quarter sell within ten."
+        },
+        {
+          "id": "p1002",
+          "say": "Every sale costs 6 percent of the house, every purchase 3 percent more, and the loan starts again from month one."
+        },
+        {
+          "id": "p1003",
+          "say": "Buyers who never sold ended ahead 34 times in 100. Buyers who moved and bought again: 27."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"sell\": WHETHER YOU STAY stands up. Along a street, houses lift off their lots one after another and land on new ones.",
+        "7.7s On \"6\": Where each house stood, a toll plate drops: 6%. Where it lands, another: 3%.",
+        "14.6s On \"34\": Two tags: NEVER SOLD 34 IN 100 and MOVED 27 IN 100."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"sell\": WHETHER YOU STAY stands up. Along a street, houses lift off their lots one after another and land on new ones.",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          7.689,
+          "On \"6\": Where each house stood, a toll plate drops: 6%. Where it lands, another: 3%.",
+          {
+            "part": "p1002"
+          }
+        ],
+        [
+          14.589,
+          "On \"34\": Two tags: NEVER SOLD 34 IN 100 and MOVED 27 IN 100.",
+          {
+            "part": "p1003"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "WHETHER YOU STAY",
+        "6%",
+        "3%",
+        "NEVER SOLD 34 IN 100",
+        "MOVED 27 IN 100"
+      ],
+      "composition": "",
+      "purpose": "stage3.pooled.boot buyerSoldAny 0.564, within 10 years 0.266; forcedSplit.boot never sold 0.341, moved and sold, never split 0.270.",
+      "assumes": [],
+      "establishes": [],
+      "link": "The third is what the other money really does.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1001\",\"say\":\"The second is whether you stay put. More than half of buyers sell at some point in 30 years, and a quarter sell within ten.\"},{\"id\":\"p1002\",\"say\":\"Every sale costs 6 percent of the house, every purchase 3 percent more, and the loan starts again from month one.\"},{\"id\":\"p1003\",\"say\":\"Buyers who never sold ended ahead 34 times in 100. Buyers who moved and bought again: 27.\"}]",
+        "duration": 22.81,
+        "parts": [
+          {
+            "id": "p1001",
+            "start": 0,
+            "end": 7.509
+          },
+          {
+            "id": "p1002",
+            "start": 7.689,
+            "end": 14.409
+          },
+          {
+            "id": "p1003",
+            "start": 14.589,
+            "end": 22.46
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          3.34,
+          "a house lifts off and lands further along"
+        ]
+      ]
+    },
+    {
+      "id": "other-money",
+      "title": "What the other money really does",
+      "short": "Other money",
+      "start": 181.126,
+      "end": 217.969,
+      "category": "autopsy",
+      "chapter": "autopsy",
+      "camera": {
+        "shot": "A row of houses, each with a glass jar in front",
+        "angle": "Low three-quarter",
+        "move": "Slow track",
+        "transition": "Travels"
+      },
+      "narration": [
+        {
+          "id": "p1101",
+          "say": "The third is what the other money really does. The spreadsheet renter invests every spare dollar for 30 years. Real households do not: 44 in 100 invest none of it."
+        },
+        {
+          "id": "p1102",
+          "say": "With real habits instead, today's buyer goes from ahead 4 in 10 to 5 in 10 at year ten. And households that invest nothing are forced to sell their home four times as often."
+        },
+        {
+          "id": "p1103",
+          "say": "But by year 30 it barely matters. Even if nobody invests a dollar of the monthly surplus, the renter still wins 7 out of 10."
+        },
+        {
+          "id": "p1104",
+          "say": "So it is not the monthly savings. That leaves one thing."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"44\": In front of each house a glass jar. Each month a coin leaves the house: into the jar, or off the edge of the table. Plate: 44 IN 100 SAVE NONE.",
+        "12.1s On \"four\": The row splits: the no-jar houses go dark four times as often.",
+        "23.5s On \"7\": Every jar empties; the year-30 pile still stands left of $0. Plate: 7 IN 10.",
+        "32.5s On \"one\": The third plate turns face up, still blank."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"44\": In front of each house a glass jar. Each month a coin leaves the house: into the jar, or off the edge of the table. Plate: 44 IN 100 SAVE NONE.",
+          {
+            "part": "p1101"
+          }
+        ],
+        [
+          12.142,
+          "On \"four\": The row splits: the no-jar houses go dark four times as often.",
+          {
+            "part": "p1102"
+          }
+        ],
+        [
+          23.507,
+          "On \"7\": Every jar empties; the year-30 pile still stands left of $0. Plate: 7 IN 10.",
+          {
+            "part": "p1103"
+          }
+        ],
+        [
+          32.504,
+          "On \"one\": The third plate turns face up, still blank.",
+          {
+            "part": "p1104"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "44 IN 100 SAVE NONE",
+        "7 IN 10"
+      ],
+      "composition": "",
+      "purpose": "stage4.groups.boot (invests none 0.437, distress 0.102 vs 0.025); sweep.textbook.today[10] 0.402 vs pooled 0.509; stress[0].invest0 0.316 / 0.295 / 0.276.",
+      "assumes": [],
+      "establishes": [],
+      "link": "It is the down payment.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1101\",\"say\":\"The third is what the other money really does. The spreadsheet renter invests every spare dollar for 30 years. Real households do not: 44 in 100 invest none of it.\"},{\"id\":\"p1102\",\"say\":\"With real habits instead, today's buyer goes from ahead 4 in 10 to 5 in 10 at year ten. And households that invest nothing are forced to sell their home four times as often.\"},{\"id\":\"p1103\",\"say\":\"But by year 30 it barely matters. Even if nobody invests a dollar of the monthly surplus, the renter still wins 7 out of 10.\"},{\"id\":\"p1104\",\"say\":\"So it is not the monthly savings. That leaves one thing.\"}]",
+        "duration": 36.843,
+        "parts": [
+          {
+            "id": "p1101",
+            "start": 0,
+            "end": 11.962
+          },
+          {
+            "id": "p1102",
+            "start": 12.142,
+            "end": 23.327
+          },
+          {
+            "id": "p1103",
+            "start": 23.507,
+            "end": 32.324
+          },
+          {
+            "id": "p1104",
+            "start": 32.504,
+            "end": 36.493
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          4.79,
+          "coins drop into jars"
+        ]
+      ]
+    },
+    {
+      "id": "the-down-payment",
+      "title": "It was the down payment",
+      "short": "Down payment",
+      "start": 217.969,
+      "end": 258.871,
+      "category": "twist",
+      "chapter": "twist",
+      "hero": true,
+      "camera": {
+        "shot": "The year-30 pile with a cardboard dial beside it",
+        "angle": "Front-on",
+        "move": "Push in on the dial at each click",
+        "transition": "Travels"
+      },
+      "narration": [
+        {
+          "id": "p1201",
+          "say": "It is the down payment. On day one the renter put it into US shares, and from 1975 to 2026, US shares had one of the best half centuries any market has had."
+        },
+        {
+          "id": "p1202",
+          "say": "Turn that one number down. Make shares 2 percent a year worse, and in the real history the buyer wins 6 out of 10."
+        },
+        {
+          "id": "p1203",
+          "say": "A cautious mix, 60 percent shares and 40 percent bonds, and it is about even."
+        },
+        {
+          "id": "p1204",
+          "say": "Keep the down payment in a savings account instead, and the buyer wins close to 9 out of 10."
+        },
+        {
+          "id": "p1205",
+          "say": "That is for people who save the way people really save. A renter who also invests every spare dollar still holds the buyer to about 6 in 10."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"payment\": The third plate fills: THE DOWN PAYMENT. Beside the year-30 pile, a cardboard dial with three notches.",
+        "12.5s On \"worse\": Click: SHARES −2% A YEAR. The pile slides right across $0.",
+        "20.2s On \"even\": Click: 60 / 40. The pile sits on $0.",
+        "26.0s On \"savings\": Click: IN SAVINGS. The pile slides far right; nearly every window amber.",
+        "31.6s On \"spare\": A small tag under the dial: ALL SURPLUS INVESTED 6 IN 10."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"payment\": The third plate fills: THE DOWN PAYMENT. Beside the year-30 pile, a cardboard dial with three notches.",
+          {
+            "part": "p1201"
+          }
+        ],
+        [
+          12.528,
+          "On \"worse\": Click: SHARES −2% A YEAR. The pile slides right across $0.",
+          {
+            "part": "p1202"
+          }
+        ],
+        [
+          20.234,
+          "On \"even\": Click: 60 / 40. The pile sits on $0.",
+          {
+            "part": "p1203"
+          }
+        ],
+        [
+          25.994,
+          "On \"savings\": Click: IN SAVINGS. The pile slides far right; nearly every window amber.",
+          {
+            "part": "p1204"
+          }
+        ],
+        [
+          31.601,
+          "On \"spare\": A small tag under the dial: ALL SURPLUS INVESTED 6 IN 10.",
+          {
+            "part": "p1205"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "THE DOWN PAYMENT",
+        "SHARES −2% A YEAR",
+        "60 / 40",
+        "IN SAVINGS"
+      ],
+      "composition": "",
+      "purpose": "sweep.stress year 30, exact: 0.288 → 0.588 (−2%), 0.457 (60/40), 0.857 (savings); savings with all surplus invested 0.620.",
+      "assumes": [],
+      "establishes": [],
+      "link": "There is a second way to see it.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1201\",\"say\":\"It is the down payment. On day one the renter put it into US shares, and from 1975 to 2026, US shares had one of the best half centuries any market has had.\"},{\"id\":\"p1202\",\"say\":\"Turn that one number down. Make shares 2 percent a year worse, and in the real history the buyer wins 6 out of 10.\"},{\"id\":\"p1203\",\"say\":\"A cautious mix, 60 percent shares and 40 percent bonds, and it is about even.\"},{\"id\":\"p1204\",\"say\":\"Keep the down payment in a savings account instead, and the buyer wins close to 9 out of 10.\"},{\"id\":\"p1205\",\"say\":\"That is for people who save the way people really save. A renter who also invests every spare dollar still holds the buyer to about 6 in 10.\"}]",
+        "duration": 40.902,
+        "parts": [
+          {
+            "id": "p1201",
+            "start": 0,
+            "end": 12.348
+          },
+          {
+            "id": "p1202",
+            "start": 12.528,
+            "end": 20.054
+          },
+          {
+            "id": "p1203",
+            "start": 20.234,
+            "end": 25.814
+          },
+          {
+            "id": "p1204",
+            "start": 25.994,
+            "end": 31.421
+          },
+          {
+            "id": "p1205",
+            "start": 31.601,
+            "end": 40.552
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          15.77,
+          "the dial clicks"
+        ],
+        [
+          24.89,
+          "the dial clicks"
+        ],
+        [
+          27.02,
+          "the dial clicks"
+        ]
+      ]
+    },
+    {
+      "id": "ten-percent",
+      "title": "Ten percent down",
+      "short": "Ten percent",
+      "start": 258.871,
+      "end": 272.767,
+      "category": "twist",
+      "chapter": "twist",
+      "camera": {
+        "shot": "The pile and a second, smaller dial",
+        "angle": "Front-on",
+        "move": "Holds",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p1301",
+          "say": "There is a second way to see it. Put 10 percent down instead of 20, as many first-time buyers do, and the renter starts with half as much in shares."
+        },
+        {
+          "id": "p1302",
+          "say": "The buyer's chance at year 30 goes from 3 in 10 to nearly 5."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"half\": A smaller dial: DOWN PAYMENT 20% → 10%. The renter's plate SAME MONEY IN SHARES halves.",
+        "8.9s On \"5\": The year-30 pile slides back toward $0."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"half\": A smaller dial: DOWN PAYMENT 20% → 10%. The renter's plate SAME MONEY IN SHARES halves.",
+          {
+            "part": "p1301"
+          }
+        ],
+        [
+          8.865,
+          "On \"5\": The year-30 pile slides back toward $0.",
+          {
+            "part": "p1302"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "DOWN PAYMENT 20% → 10%"
+      ],
+      "composition": "",
+      "purpose": "sweep.sensitivity[downPct].lo year 30: 0.473 exact, 0.459 reshuffled, 0.368 today.",
+      "assumes": [],
+      "establishes": [],
+      "link": "For someone buying this year, the bar is higher.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1301\",\"say\":\"There is a second way to see it. Put 10 percent down instead of 20, as many first-time buyers do, and the renter starts with half as much in shares.\"},{\"id\":\"p1302\",\"say\":\"The buyer's chance at year 30 goes from 3 in 10 to nearly 5.\"}]",
+        "duration": 13.896,
+        "parts": [
+          {
+            "id": "p1301",
+            "start": 0,
+            "end": 8.685
+          },
+          {
+            "id": "p1302",
+            "start": 8.865,
+            "end": 13.546
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "buying-today",
+      "title": "Buying today",
+      "short": "Buying today",
+      "start": 272.767,
+      "end": 295.879,
+      "category": "twist",
+      "chapter": "twist",
+      "camera": {
+        "shot": "A Dallas pair bought today",
+        "angle": "Front-on",
+        "move": "Slow push in",
+        "transition": "Travels"
+      },
+      "narration": [
+        {
+          "id": "p1401",
+          "say": "For someone buying this year, the bar is higher. As history ran, the buyer wins 2 in 10. If shares do 2 percent a year worse, 4 in 10. Better than even only if shares do worse and the renter plays it safe too."
+        },
+        {
+          "id": "p1402",
+          "say": "So here is the rule. Buying beats renting when you would not have left that down payment in shares for 30 years anyway. Be honest about which one you are."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"year\": A Dallas pair, bought today at $401K: year 10, the buyer $65K ahead (amber brighter); year 30, $333K behind (blue brighter).",
+        "13.9s On \"rule\": The dial turns back to the first notch."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"year\": A Dallas pair, bought today at $401K: year 10, the buyer $65K ahead (amber brighter); year 30, $333K behind (blue brighter).",
+          {
+            "part": "p1401"
+          }
+        ],
+        [
+          13.949,
+          "On \"rule\": The dial turns back to the first notch.",
+          {
+            "part": "p1402"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "YEAR 10",
+        "YEAR 30"
+      ],
+      "composition": "",
+      "purpose": "stress, today, year 30: 0.223 / 0.444 / 0.401 / both 0.572; hero dallas-today (today's dollars).",
+      "assumes": [],
+      "establishes": [],
+      "link": "Net worth is all we counted.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1401\",\"say\":\"For someone buying this year, the bar is higher. As history ran, the buyer wins 2 in 10. If shares do 2 percent a year worse, 4 in 10. Better than even only if shares do worse and the renter plays it safe too.\"},{\"id\":\"p1402\",\"say\":\"So here is the rule. Buying beats renting when you would not have left that down payment in shares for 30 years anyway. Be honest about which one you are.\"}]",
+        "duration": 23.112,
+        "parts": [
+          {
+            "id": "p1401",
+            "start": 0,
+            "end": 13.769
+          },
+          {
+            "id": "p1402",
+            "start": 13.949,
+            "end": 22.762
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "not-in-the-pile",
+      "title": "What is not in the pile",
+      "short": "Not in the pile",
+      "start": 295.879,
+      "end": 316.424,
+      "category": "twist",
+      "chapter": "twist",
+      "hero": true,
+      "camera": {
+        "shot": "The Detroit pair from the opening, 2012 start",
+        "angle": "Front-on, eye level",
+        "move": "Slow pull back",
+        "transition": "Ends the video"
+      },
+      "narration": [
+        {
+          "id": "p1501",
+          "say": "Net worth is all we counted. Nobody can raise your rent or ask you to leave, the school stays the same, the walls are yours, and at 65 the housing bill is mostly gone."
+        },
+        {
+          "id": "p1502",
+          "say": "Those are real, and they are not in this pile. Which bet wins depends on years nobody can see yet. Now you know what each side is betting on."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"counted\": Back on the Detroit street, the two houses, both windows lit.",
+        "11.5s On \"years\": The camera pulls back over the whole lit city."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"counted\": Back on the Detroit street, the two houses, both windows lit.",
+          {
+            "part": "p1501"
+          }
+        ],
+        [
+          11.499,
+          "On \"years\": The camera pulls back over the whole lit city.",
+          {
+            "part": "p1502"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "What net worth leaves out, and the close on the opening pair.",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1501\",\"say\":\"Net worth is all we counted. Nobody can raise your rent or ask you to leave, the school stays the same, the walls are yours, and at 65 the housing bill is mostly gone.\"},{\"id\":\"p1502\",\"say\":\"Those are real, and they are not in this pile. Which bet wins depends on years nobody can see yet. Now you know what each side is betting on.\"}]",
+        "duration": 20.545,
+        "parts": [
+          {
+            "id": "p1501",
+            "start": 0,
+            "end": 11.319
+          },
+          {
+            "id": "p1502",
+            "start": 11.499,
+            "end": 20.195
+          }
+        ]
+      },
+      "visualClocks": []
+    }
+  ],
+  "voice": {
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "voice": "26df0f64",
+    "speed": 1,
+    "numbers": true,
+    "source": "narration",
+    "script": ""
+  }
+}

@@ -1,0 +1,6 @@
+# A box wagon, 30 long, its way = +x. Base (rail top) at z 0.
+body = box(27, 12.5, 12, z0=4.6) | bevel(all, 0.7, segs=2) | mat("wagon", color=(0.50,0.27,0.23), roughness=0.82)
+roof = cyl(9.2, 28, axis=x, segs=40) | intersect(box(40, 14, 5, at=(0,0,7.6))) | move(0,0,10.0) | mat("wagonroof", color=(0.60,0.57,0.52), roughness=0.85)
+frame = box(30, 8, 1.8, z0=3.2) | mat("iron", color=(0.22,0.22,0.23), roughness=0.7)
+_wh = [cyl(2.5, 10.6, axis=y, segs=20, at=(x,0,2.5)) for x in [-9.5,-5,5,9.5]]
+wheels = union(_wh) | mat("iron2", color=(0.22,0.22,0.23), roughness=0.7)

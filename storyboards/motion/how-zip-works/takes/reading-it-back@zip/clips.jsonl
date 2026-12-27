@@ -1,0 +1,14 @@
+{"id":"ground-dark-k1","target":"ground","verb":"keys","channel":"dark","keys":[[0,0]],"start":{"at":0},"length":9.93,"by":"hand","moment":"at-0"}
+{"id":"camera-orbit-k2","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[0,0,-4,0,90,2117.1,24]],[0.463243,[0,0,2,0,90,2117.1,24],"eio"],[0.735146,[0,0,2,0,90,2117.1,24],"linear"],[1,[0,0,2,0,90,2035,24],"linear"]],"start":{"at":0},"length":9.93,"by":"hand","moment":"at-0"}
+{"id":"it-rise-k3","target":"it","verb":"keys","channel":"rise","keys":[[0,0],[0.060423,1,"linear"]],"start":{"at":0},"length":9.93,"by":"hand","moment":"at-0"}
+{"id":"it-pointer-k4","target":"it","verb":"keys","channel":"pointer","keys":[[0,0],[0.030211,0],[0.060423,1,"linear"]],"start":{"at":0},"length":9.93,"by":"hand","moment":"at-0"}
+{"id":"it-walk-k5","target":"it","verb":"keys","channel":"walk","keys":[[0,0],[0.050352,0],[0.161128,13,"linear"],[0.166163,13],[0.196375,14,"eio"]],"start":{"at":0},"length":9.93,"by":"hand","moment":"at-0"}
+{"id":"it-hit-k6","target":"it","verb":"keys","channel":"hit","keys":[[0,0],[0.171198,0],[0.20141,1,"eout"]],"start":{"at":0},"length":9.93,"by":"hand","moment":"at-0"}
+{"id":"it-jump-k7","target":"it","verb":"keys","channel":"jump","keys":[[0,0],[0.226586,0],[0.292044,1,"linear"]],"start":{"at":0},"length":9.93,"by":"hand","moment":"at-0"}
+{"id":"it-copy-k8","target":"it","verb":"keys","channel":"copy","keys":[[0,0],[0.332326,0],[0.433031,5,"linear"]],"start":{"at":0},"length":9.93,"by":"hand","moment":"at-0"}
+{"id":"it-span-k9","target":"it","verb":"keys","channel":"span","keys":[[0,0],[0.342397,0],[0.387714,1,"eout"]],"start":{"at":0},"length":9.93,"by":"hand","moment":"at-0"}
+{"id":"it-ruler-k10","target":"it","verb":"keys","channel":"ruler","keys":[[0,0],[0.332326,0],[0.443102,1,"linear"]],"start":{"at":0},"length":9.93,"by":"hand","moment":"at-0"}
+{"id":"it-away-k11","target":"it","verb":"keys","channel":"away","keys":[[0,0],[0.463243,0],[0.543807,1,"linear"]],"start":{"at":0},"length":9.93,"by":"hand","moment":"at-0"}
+{"id":"it-ticks-k12","target":"it","verb":"keys","channel":"ticks","keys":[[0,0],[0.563948,0],[0.735146,18,"linear"]],"start":{"at":0},"length":9.93,"by":"hand","moment":"at-0"}
+{"id":"it-restore-k13","target":"it","verb":"keys","channel":"restore","keys":[[0,0],[0.740181,0],[0.805639,1,"eio"]],"start":{"at":0},"length":9.93,"by":"hand","moment":"at-0"}
+{"id":"it-lossless-k14","target":"it","verb":"keys","channel":"lossless","keys":[[0,0],[0.850957,0],[0.916415,1,"eout"]],"start":{"at":0},"length":9.93,"by":"hand","moment":"at-0"}

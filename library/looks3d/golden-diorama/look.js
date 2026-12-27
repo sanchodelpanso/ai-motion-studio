@@ -26,7 +26,8 @@ const P = {
 // clip: the scene light (after exposure) from which a highlight counts as clipped, for the zebra; lamp: the scene light
 // above which a thing is a light itself (a bulb, a lit window: always clipped, never striped); duskTint and duskKeep:
 // the blue hour's colour over the sunlit world, and the light (from, to) above which a lamp keeps its own.
-const TUNE = { studioBg: '#17181B', studioFog: .008, lamp: 3.4, exposure: .9, env: 1.35, sky: .8, fog: .00015, fogColor: '#3E2818', sat: 1.24, warm: .045, con: 1.22, vignette: .4, bokeh: 1.6, clip: 3.5, duskTint: [.3, .4, .74], duskKeep: [1.6, 5] };
+// studio…: the lens's own room (its backdrop, its light on the lens, its grade, its floor's grey, how much the floor mirrors).
+const TUNE = { studioBg: '#232427', studioFog: .008, studioEnv: 2.3, studioVignette: .12, studioSat: 1.06, studioWarm: 0, studioFloor: '#4A4B4E', mirror: 1, lamp: 3.4, exposure: .9, env: 1.35, sky: .8, fog: .00015, fogColor: '#3E2818', sat: 1.24, warm: .045, con: 1.22, vignette: .4, bokeh: 1.6, clip: 3.5, duskTint: [.3, .4, .74], duskKeep: [1.6, 5] };
 const FX = { on: false, blur: 0, focus: 0, band: .09, exposure: 1, coc: .024, blades: 0, round: .5, lights: [], lightColor: [1, .55, .2], zebra: 0, plane: 0, dusk: 0 };
 
 // ---- materials, each made once ----
@@ -122,19 +123,144 @@ function glossy(map, lightMap, intensity, o) {
   return m;
 }
 
-// ---- the studio the lens is lit by: dark, a soft top box, a cool fill, a warm streak from the sun's side ----
+// ---- the studio's floor: satin grey, lighter towards the camera, melting into the backdrop behind; it mirrors one part (`of`) softly ----
+// (drawn in the studio only, as anything marked userData.indoors; the mirror is the part alone, drawn from under the
+// floor into a picture of its own each studio frame)
+function studioFloor(of) {
+  const m = new THREE.ShaderMaterial({
+    uniforms: { tMirror: { value: null }, toMirror: { value: new THREE.Matrix4() }, bg: { value: new THREE.Color() }, floorCol: { value: new THREE.Color() }, k: { value: .5 }, eye: { value: new THREE.Vector3() }, px: { value: new THREE.Vector2(1, 1) } },
+    vertexShader: 'uniform mat4 toMirror; varying vec4 vM; varying vec3 vW; void main() { vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; vM = toMirror * w; gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: `uniform sampler2D tMirror; uniform vec3 bg; uniform vec3 floorCol; uniform float k; uniform vec3 eye; varying vec4 vM; varying vec3 vW;
+      void main() {
+        vec3 d = eye - vW; float l = length(d), up = d.y / l;
+        // the light pools on the near floor and dies away behind
+        vec3 col = mix(floorCol, bg, smoothstep(90.0, 560.0, l - 40.0));
+        vec2 uv = vM.xy / vM.w;
+        float spin = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) * 6.2831853;
+        vec4 acc = vec4(0.0);
+        // satin: the mirrored part spread, a little wider along the view than across it
+        for (int i = 0; i < 20; i++) { float r = sqrt((float(i) + .5) / 20.0) * .022, a = float(i) * 2.39996323 + spin; acc += textureLod(tMirror, uv + vec2(cos(a) * .8, sin(a) * 1.5) * r, 1.5); }
+        acc /= 20.0;
+        float f = k * mix(.55, 1.0, pow(1.0 - clamp(up, 0.0, 1.0), 2.0));
+        gl_FragColor = vec4(col * (1.0 - .82 * f * acc.a) + acc.rgb * f, 1.0);
+      }`,
+    depthWrite: false, fog: false, toneMapped: true,
+  });
+  const mesh = new THREE.Mesh(new THREE.CircleGeometry(2600, 96), m);
+  mesh.rotation.x = -Math.PI / 2; mesh.position.y = .05; mesh.renderOrder = -3; mesh.frustumCulled = false;
+  mesh.userData.indoors = true; mesh.userData.noPick = true; mesh.userData.mirrorOf = of;
+  __S.mirror = mesh;
+  return mesh;
+}
+const __M = { rt: null, cam: new THREE.PerspectiveCamera(), eye: new THREE.Vector3(), at: new THREE.Vector3(), up: new THREE.Vector3(), q: new THREE.Quaternion() };
+function __mirror(renderer, scene, camera, size) {
+  const floor = __S.mirror, of = floor?.userData.mirrorOf;
+  if (!floor?.parent || !of?.parent) return;
+  const w = Math.max(2, size.x >> 1), h = Math.max(2, size.y >> 1);
+  if (!__M.rt || __M.rt.width !== w || __M.rt.height !== h) { __M.rt?.dispose(); __M.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter }); }
+  // the camera under the floor, looking up as the real one looks down
+  const c = __M.cam;
+  camera.updateMatrixWorld();
+  camera.getWorldPosition(__M.eye); camera.getWorldQuaternion(__M.q);
+  __M.at.set(0, 0, -1).applyQuaternion(__M.q).add(__M.eye); __M.up.set(0, 1, 0).applyQuaternion(__M.q);
+  __M.eye.y *= -1; __M.at.y *= -1; __M.up.y *= -1;
+  c.position.copy(__M.eye); c.up.copy(__M.up).multiplyScalar(-1); c.lookAt(__M.at);
+  c.near = camera.near; c.far = camera.far; c.projectionMatrix.copy(camera.projectionMatrix); c.projectionMatrixInverse.copy(camera.projectionMatrixInverse);
+  c.updateMatrixWorld(); c.matrixWorldInverse.copy(c.matrixWorld).invert();
+  const u = floor.material.uniforms;
+  u.toMirror.value.set(.5, 0, 0, .5, 0, .5, 0, .5, 0, 0, .5, .5, 0, 0, 0, 1).multiply(c.projectionMatrix).multiply(c.matrixWorldInverse);
+  // only the part itself: everything that does not hold it, and what lies flat under it, out of the mirror
+  const off = [], hide = o => { if (o.visible) { o.visible = false; off.push(o); } };
+  const keep = new Set(); for (let o = of; o; o = o.parent) keep.add(o);
+  for (let o = of; o.parent; o = o.parent) for (const s of o.parent.children) if (!keep.has(s)) hide(s);
+  const bg = scene.background, alpha = renderer.getClearAlpha();
+  scene.background = null; renderer.setClearAlpha(0);
+  renderer.setRenderTarget(__M.rt); renderer.render(scene, c);
+  scene.background = bg; renderer.setClearAlpha(alpha);
+  for (const o of off) o.visible = true;
+  u.tMirror.value = __M.rt.texture; u.bg.value.set(TUNE.studioBg); u.floorCol.value.set(TUNE.studioFloor); u.k.value = TUNE.mirror; camera.getWorldPosition(u.eye.value);
+}
+
+// ---- a spinning thing as a photo has it: smeared over the angle it turns while the shutter is open ----
+/**
+ * `rotor` (a group whose meshes turn together round its own z, all of one material) drawn as an exposure of `o.sweep`
+ * radians that ends at its present angle: many copies along the sweep, averaged in HDR with their coverage, laid into the
+ * scene where the rotor stands (depth and all, so the lens's blur and what stands before it work as ever). At a sweep of
+ * nothing it is one crisp copy. Returns the group to add at the rotor's place; set userData.sweep and userData.angle.
+ */
+function exposure(rotor, radius, o) {
+  o = o || {};
+  const g = new THREE.Group(), sc = new THREE.Scene(), hold = new THREE.Group(), cam = new THREE.PerspectiveCamera(), E = { rt: null, box: [0, 0, 1, 1], on: false };
+  sc.matrixAutoUpdate = false; hold.matrixAutoUpdate = false; hold.add(rotor); sc.add(hold);
+  const mats = []; rotor.traverse(m => { if (m.isMesh && !mats.includes(m.material)) mats.push(m.material); });
+  // (one pass for both sides: two passes flip which side the shader takes for the front)
+  for (const m of mats) { m.transparent = true; m.forceSinglePass = true; m.fog = false; m.blending = THREE.CustomBlending; m.blendEquation = THREE.AddEquation; m.blendSrc = THREE.SrcAlphaFactor; m.blendDst = THREE.OneFactor; m.blendSrcAlpha = THREE.OneFactor; m.blendDstAlpha = THREE.OneFactor; }
+  const quad = (depth) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+      uniforms: { t: { value: null }, at: { value: new THREE.Vector4() }, size: { value: new THREE.Vector2(1, 1) }, z: { value: new THREE.Vector3() } },
+      // the copies' picture over its own part of the frame, at the rotor's middle's depth
+      vertexShader: 'uniform vec4 at; uniform vec2 size; varying vec2 vUv; void main() { vUv = uv; vec4 c = projectionMatrix * modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0); vec2 px = at.xy + uv * at.zw; gl_Position = vec4((px / size * 2.0 - 1.0) * c.w, c.z, c.w); }',
+      fragmentShader: depth ? 'uniform sampler2D t; varying vec2 vUv; void main() { if (texture2D(t, vUv).a < .35) discard; gl_FragColor = vec4(0.0); }'
+        : 'uniform sampler2D t; varying vec2 vUv; void main() { vec4 c = texture2D(t, vUv); if (c.a < .002) discard; gl_FragColor = c; }',
+      transparent: !depth, depthWrite: depth, colorWrite: !depth, fog: false, toneMapped: false, side: THREE.DoubleSide,
+      ...(!depth && { blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor }),
+    }));
+    m.frustumCulled = false; m.userData.noPick = true; m.renderOrder = depth ? 1 : 2; m.visible = false; g.add(m);
+    return m;
+  };
+  const quads = [quad(false), quad(true)], mid = new THREE.Vector3(), v = new THREE.Vector3(), right = new THREE.Vector3(), up = new THREE.Vector3();
+  quads[0].renderOrder = 1; quads[1].renderOrder = 2;
+  // (the picture's depth after its colour: the colour is tested against the scene, not against itself)
+  quads[1].material.transparent = true;
+  g.userData.sweep = 0; g.userData.angle = 0;
+  g.userData.before = (renderer, camera, size) => {
+    g.updateWorldMatrix(true, false); camera.updateMatrixWorld();
+    mid.setFromMatrixPosition(g.matrixWorld);
+    v.copy(mid).applyMatrix4(camera.matrixWorldInverse);
+    const r = radius * g.matrixWorld.getMaxScaleOnAxis(), ok = -v.z > r * 1.2;
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    if (ok) {
+      const k = size.y / 2 / Math.tan(camera.fov * Math.PI / 360) / -v.z / Math.cos(Math.atan2(r, -v.z)), cx = size.x / 2 + v.x * (size.y / 2 / Math.tan(camera.fov * Math.PI / 360)) / -v.z, cy = size.y / 2 + v.y * (size.y / 2 / Math.tan(camera.fov * Math.PI / 360)) / -v.z;
+      x0 = Math.max(0, Math.floor(cx - r * k) - 3); x1 = Math.min(size.x, Math.ceil(cx + r * k) + 3); y0 = Math.max(0, Math.floor(cy - r * k) - 3); y1 = Math.min(size.y, Math.ceil(cy + r * k) + 3);
+    }
+    const w = x1 - x0, h = y1 - y0, show = ok && w > 4 && h > 4;
+    for (const q of quads) q.visible = show;
+    if (!show) return;
+    if (!E.rt || E.rt.width !== w || E.rt.height !== h) { E.rt?.dispose(); E.rt = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, samples: 4 }); }
+    cam.fov = camera.fov; cam.aspect = size.x / size.y; cam.near = camera.near; cam.far = camera.far;
+    cam.setViewOffset(size.x, size.y, x0, size.y - y1, w, h);
+    camera.matrixWorld.decompose(cam.position, cam.quaternion, cam.scale); cam.updateMatrixWorld(true);
+    hold.matrix.copy(g.matrixWorld); hold.matrixWorldNeedsUpdate = true;
+    const sweep = Math.abs(g.userData.sweep), px = sweep * radius * (size.y / 2 / Math.tan(camera.fov * Math.PI / 360) / -v.z), n = Math.max(1, Math.min(96, Math.ceil(px / 2.5)));
+    const auto = renderer.autoClear, alpha = renderer.getClearAlpha();
+    renderer.setClearAlpha(0); renderer.setRenderTarget(E.rt); renderer.clear(); renderer.autoClear = false;
+    for (let i = 0; i < n; i++) {
+      rotor.rotation.z = g.userData.angle - (n === 1 ? 0 : (i + .5) / n * g.userData.sweep);
+      renderer.clearDepth();
+      for (const m of mats) { m.colorWrite = false; m.depthWrite = true; m.depthFunc = THREE.LessEqualDepth; }
+      renderer.render(sc, cam);
+      for (const m of mats) { m.colorWrite = true; m.depthWrite = false; m.opacity = 1 / n; }
+      renderer.render(sc, cam);
+    }
+    renderer.autoClear = auto; renderer.setClearAlpha(alpha);
+    for (const q of quads) { const u = q.material.uniforms; u.t.value = E.rt.texture; u.at.value.set(x0, y0, w, h); u.size.value.copy(size); }
+  };
+  return g;
+}
+
+// ---- the studio the lens is lit by: charcoal, a broad soft top box, a cool fill, a soft key from the sun's side ----
 function __studio() {
   const s = new THREE.Scene(), box = (w, h, col, k, pos, look) => {
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(col).multiplyScalar(k), side: THREE.DoubleSide }));
     m.position.set(...pos); m.lookAt(...look); s.add(m);
   };
-  s.add(new THREE.Mesh(new THREE.SphereGeometry(100, 32, 16), new THREE.MeshBasicMaterial({ color: '#07080A', side: THREE.BackSide })));
-  box(90, 70, '#FFF6EA', 3.2, [0, 80, -10], [0, 0, 0]);          // the soft top box
-  box(70, 14, '#FFB060', 7.0, [60, 10, 50], [0, 0, 0]);           // the sun's warm streak, low on its side
-  box(40, 60, '#9DB6E0', .8, [-80, 20, -10], [0, 0, 0]);          // a cool fill from the far side
-  box(160, 60, '#5A3A22', .25, [0, -60, 0], [0, 0, 0]);           // the warm ground's bounce
-  box(26, 26, '#FFE2BC', 1.6, [-34, 34, 66], [0, 0, 0]);          // a soft warm square for the glass's highlight
-  box(60, 20, '#FFD9A8', 1.4, [0, 25, -90], [0, 0, 0]);           // a warm rim from behind
+  s.add(new THREE.Mesh(new THREE.SphereGeometry(100, 32, 16), new THREE.MeshBasicMaterial({ color: '#16181B', side: THREE.BackSide })));
+  box(110, 80, '#FFFFFF', 3.4, [0, 80, -10], [0, 0, 0]);         // the soft top box
+  box(64, 22, '#FFE9CF', 3.2, [66, 22, 44], [0, 0, 0]);           // a soft key, low on the sun's side
+  box(40, 60, '#C3D0E4', 1.0, [-80, 20, -10], [0, 0, 0]);         // a cool fill from the far side
+  box(160, 60, '#4A4D52', .5, [0, -60, 0], [0, 0, 0]);            // the floor's bounce
+  box(26, 26, '#FFFFFF', 2.0, [-34, 34, 66], [0, 0, 0]);          // a soft square for the glass's highlight
+  box(60, 20, '#FFF0DC', 1.8, [0, 25, -90], [0, 0, 0]);           // a rim from behind
   return s;
 }
 function setup(scene, renderer) {
@@ -299,12 +425,16 @@ function render(renderer, scene, camera) {
   camera.getWorldDirection(__v);
   const studio = !FX.on && __v.z < -.25;
   // what belongs outdoors only (a part marks it: the meadow's grass) is put away in the studio, where it stood as black twigs
-  if (!__S.outdoors?.length || !__S.outdoors[0].parent) { __S.outdoors = []; scene.traverse(o => { if (o.userData.outdoors) __S.outdoors.push(o); }); }
-  for (const o of __S.outdoors) o.visible = !studio;
+  // (within: a thing of one view only, put away when the camera is farther than that; what a part draws into a picture of its own before the frame, userData.before: a thing smeared by the shutter)
+  const pre = [];
+  const look = (o, n) => { const u = o.userData; if (u.outdoors) o.visible = !studio; if (u.indoors) o.visible = studio; if (u.within) { o.updateWorldMatrix(true, false); o.visible = !studio && FX.on && __v.setFromMatrixPosition(o.matrixWorld).distanceTo(camera.position) < u.within; } if (u.before) pre.push(o); if (n < 5 && o.visible) for (const c of o.children) look(c, n + 1); };
+  look(scene, 0);
   if (scene.fog) { scene.fog.density = studio ? TUNE.studioFog : TUNE.fog; scene.fog.color.set(studio ? TUNE.studioBg : TUNE.fogColor); }
   if (studio) { if (!__S.studioBg) __S.studioBg = new THREE.Color(); __S.studioBg.set(TUNE.studioBg); if (scene.background !== __S.studioBg) { __S.sky = scene.background; scene.background = __S.studioBg; } }
   else if (__S.sky && scene.background === __S.studioBg) scene.background = __S.sky;
-  scene.backgroundIntensity = TUNE.sky; scene.environmentIntensity = TUNE.env;
+  scene.backgroundIntensity = studio ? 1 : TUNE.sky; scene.environmentIntensity = studio ? TUNE.studioEnv : TUNE.env;
+  if (studio) __mirror(renderer, scene, camera, size);
+  for (const o of pre) o.userData.before(renderer, camera, size);
   renderer.toneMappingExposure = TUNE.exposure * FX.exposure;
   // the point lights' own meshes stay out of a photo with a depth of field: their bokeh stands for them
   if (dof) for (const l of lights) if (l.mesh) l.mesh.visible = false;
@@ -340,7 +470,7 @@ function render(renderer, scene, camera) {
     src = __D.b;
   }
   const f = __D.finish.uniforms;
-  f.tColor.value = src.texture; f.sat.value = TUNE.sat; f.warm.value = TUNE.warm; f.con.value = TUNE.con ?? 1; f.vignette.value = TUNE.vignette; f.aspect.value = size.x / size.y;
+  f.tColor.value = src.texture; f.sat.value = studio ? TUNE.studioSat : TUNE.sat; f.warm.value = studio ? TUNE.studioWarm : TUNE.warm; f.con.value = TUNE.con ?? 1; f.vignette.value = studio ? TUNE.studioVignette : TUNE.vignette; f.aspect.value = size.x / size.y;
   // a camera's aids over a photo, and the hour
   f.zebra.value = FX.on ? FX.zebra : 0; f.plane.value = FX.on ? FX.plane : 0; f.dusk.value = FX.on ? FX.dusk : 0;
   f.expo.value = TUNE.exposure * FX.exposure; f.clip.value = TUNE.clip; f.lamp.value = TUNE.lamp; f.stripe.value = Math.max(14, size.x / 52);

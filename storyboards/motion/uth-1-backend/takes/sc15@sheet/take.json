@@ -1,0 +1,41 @@
+{
+ "$name": "sc15@sheet",
+ "scene": "both-free",
+ "length": 30.799,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,138,-59.3,0,50,3712,16.1,0]},"about":"Rig 02's lens, from the front and above as the reference panel is (50° down): the two workers; then the two strips across the middle.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"rain":false},"about":"The studio: its lights, lens and weather.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-worker-mx7cho7b.glb"},"about":"A worker.","id":"wa","type":"prop","at":{"x":-360,"y":0,"z":-430,"a":1,"rot":0,"rx":0,"rz":0,"sc":2.4}},
+  {"params":{"src":"models/uth-token-round-mx6ui2yk.glb","w":66,"d":30,"y":18.3,"dz":13,"text":"714 · FREE","px":7.6,"col":"ink"},"about":"Rider 4821's ride (round, teal).","id":"ta","type":"slate","at":{"x":-360,"y":0,"z":170,"a":1,"rot":0,"rx":0,"rz":0,"sc":4.6}},
+  {"params":{"src":"models/uth-worker-mx7cho7b.glb"},"about":"A worker.","id":"wb","type":"prop","at":{"x":360,"y":0,"z":-430,"a":1,"rot":0,"rx":0,"rz":0,"sc":2.4}},
+  {"params":{"src":"models/uth-token-square-mx6ui2by.glb","w":66,"d":30,"y":18.3,"dz":13,"text":"714 · FREE","px":7.6,"col":"#F1EFE8"},"about":"Rider 7103's ride (square, dark).","id":"tb","type":"slate","at":{"x":360,"y":0,"z":170,"a":1,"rot":0,"rx":0,"rz":0,"sc":4.6}},
+  {"params":{"src":"models/uth-rslab-mx7chn3c.glb","w":300,"d":40,"y":100.3,"dz":118,"text":"REDIS","px":15,"font":"strong","col":"inkSoft","lamp":"tealGlow","lampK":0.2},"about":"The one slot both of them ask.","id":"slab","type":"slate","at":{"x":0,"y":0,"z":-1010,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.5}},
+  {"params":{"src":"models/uth-chip-mx7chn84.glb","w":240,"d":84,"y":22.3,"text":"714 · FREE","px":23,"col":"ink","lamp":"tealGlow","lampK":0.7},"about":"What it says: car 714 is free.","id":"chip","type":"slate","at":{"x":0,"y":150,"z":-1028,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.5}},
+  {"params":{"pts":"[[-360,-580],[-309.6,-730],[-330,-970]]","col":"inkSoft","lw":6,"dash":26,"gap":18},"about":"It asks the slot.","id":"qa","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-chip-mx7chn84.glb","w":240,"d":84,"y":22.3,"text":"714 · FREE","px":23,"col":"ink","lamp":"tealGlow","lampK":0.7},"about":"A copy of what the slot says.","id":"ca","type":"slate","at":{"x":0,"y":150,"z":-1028,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.5}},
+  {"params":{"pts":"[[360,-580],[309.6,-730],[330,-970]]","col":"inkSoft","lw":6,"dash":26,"gap":18},"about":"It asks the slot.","id":"qb","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-chip-mx7chn84.glb","w":240,"d":84,"y":22.3,"text":"714 · FREE","px":23,"col":"ink","lamp":"tealGlow","lampK":0.7},"about":"A copy of what the slot says.","id":"cb","type":"slate","at":{"x":0,"y":150,"z":-1028,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.5}},
+  {"params":{"src":"models/uth-phone-mx6uhubo.glb","kind":"round","id":"4821","car":"714","eta":"3 MIN"},"about":"What the phone would show.","id":"pa","type":"phone","at":{"x":-800,"y":0,"z":-300,"a":1,"rot":0,"rx":0,"rz":0,"sc":2.5}},
+  {"params":{"src":"models/uth-phone-mx6uhubo.glb","kind":"square","id":"7103","car":"714","eta":"3 MIN"},"about":"What the phone would show.","id":"pb","type":"phone","at":{"x":800,"y":0,"z":-300,"a":1,"rot":0,"rx":0,"rz":0,"sc":2.5}},
+  {"params":{"src":"models/uth-bar-mx7chogx.glb","w":380,"d":76,"y":14.3,"text":"READ","px":33,"col":"ink"},"about":"The round rider's worker reads: 714 is free.","id":"ra","type":"slate","at":{"x":-800,"y":0,"z":190,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.9}},
+  {"params":{"src":"models/uth-token-round-mx6ui2yk.glb"},"about":"Whose strip this is.","id":"ia","type":"prop","at":{"x":-1100,"y":27,"z":190,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.3}},
+  {"params":{"w":760,"d":162,"frame":"inkFaint","text":"WRITE","px":62,"col":"inkFaint"},"about":"It has not written yet.","id":"xa","type":"slate","at":{"x":800,"y":1,"z":190,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-bar-mx7chogx.glb","skin":"{\"ceramic\":\"crimson\"}","w":380,"d":76,"y":14.3,"text":"3 ms","px":35,"col":"#FFF1EC","emit":1.25},"about":"The gap between reading and writing.","id":"gap","type":"slate","at":{"x":0,"y":0,"z":190,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.9}},
+  {"params":{"src":"models/uth-bar-mx7chogx.glb","w":380,"d":76,"y":14.3,"text":"READ","px":33,"col":"ink"},"about":"The square rider's worker reads the same: 714 is free.","id":"rb","type":"slate","at":{"x":-800,"y":0,"z":430,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.9}},
+  {"params":{"src":"models/uth-token-square-mx6ui2by.glb"},"about":"Whose strip this is.","id":"ib","type":"prop","at":{"x":-1100,"y":27,"z":430,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.3}},
+  {"params":{"w":760,"d":162,"frame":"inkFaint","text":"WRITE","px":62,"col":"inkFaint"},"about":"Nor has this one.","id":"xb","type":"slate","at":{"x":800,"y":1,"z":430,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"pts":"[[-382,274],[-382,514]]","col":"crimson","lw":3.2,"dash":12,"gap":9,"head":false},"about":"The gap, carried down.","id":"g0","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"pts":"[[382,274],[382,514]]","col":"crimson","lw":3.2,"dash":12,"gap":9,"head":false},"about":"The gap, carried down.","id":"g1","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"RACE CONDITION","px":60,"col":"crimson","face":"strong","align":"center"},"about":"term","id":"term","type":"ink","at":{"x":-610,"y":0,"z":760,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-paper-mx7chm9k.glb","w":304,"d":216,"y":1.9,"text":"FLEXCOIN · 2 MARCH 2014","px":12.6,"kind":"chart","valign":"top","align":"left","pad":17,"seed":5,"skin":"{\"screen\":\"paper\"}"},"about":"Flexcoin's slip, from the start of the video.","id":"slip","type":"slate","at":{"x":400,"y":0,"z":1500,"a":1,"rot":-0.05,"rx":0,"rz":0,"sc":1.9}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["both-free"],
+ "made": {
+  "by": "hand",
+  "at": 1796303940369,
+  "notes": "Scene 15 as the creator's reference (sheet 5 panel 3): two workers, two true copies of 714 · FREE, READ | 3 ms | WRITE twice, the second READ inside the gap; Flexcoin's slip."
+ }
+}

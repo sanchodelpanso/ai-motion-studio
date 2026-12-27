@@ -1,0 +1,5 @@
+{
+  "name": "System maps",
+  "about": "Lane B, how systems fit together: cobalt blue.",
+  "tokens": { "role": { "hero": { "color": "cobalt.500" }, "heroLit": { "color": "cobalt.300" }, "heroShade": { "color": "cobalt.700" } } }
+}

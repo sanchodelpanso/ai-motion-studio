@@ -98,7 +98,7 @@ function draw(c, p, ch, x) {
     c.restore();
   }
   // ---- the days as squares: the typical swing is the side ----
-  const G = _R16_G, GW = 16 * G.c, foot = clamp(side), left = clamp(side - 1), back = bk > 0 ? 0 : 1, gk = Math.max((1 - clamp(cols * 3)) * clamp(sq * 40), bk * clamp(sq * 40)), small = (1 - clamp(rule * 2)) * back;
+  const G = _R16_G, GW = 16 * G.c, foot = clamp(side), left = clamp(side - 1), back = bk > 0 ? (cols > 0 ? 0 : 1 - clamp(bk * 3)) : 1, gk = Math.max((1 - clamp(cols * 3)) * clamp(sq * 40), bk * clamp(sq * 40)), small = (1 - clamp(rule * 2)) * back;
   const brk = (x0, x1, y, txt, k, col = '#2B2824', sz = 44) => { if (k <= 0) return; c.save(); c.globalAlpha *= clamp(k * 3); c.strokeStyle = col; c.lineWidth = 3.4; c.lineCap = 'round'; c.lineJoin = 'round'; c.beginPath(); c.moveTo(x0, y - 10); c.lineTo(x0, y); c.lineTo(x0 + (x1 - x0) * e(k), y); if (k > .97) c.lineTo(x1, y - 10); c.stroke(); c.font = SANS(sz, 700); c.fillStyle = col; c.textAlign = 'center'; c.textBaseline = 'middle'; c.globalAlpha *= clamp(k * 2 - 1); c.fillText(txt, (x0 + x1) / 2, y + sz * .82); c.restore(); };
   // four days, two on a side; sixteen days, four: at the same scale, on the same line
   const B = G.y + GW, lots = [];

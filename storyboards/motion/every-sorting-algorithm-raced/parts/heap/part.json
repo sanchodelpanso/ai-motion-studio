@@ -1,0 +1,31 @@
+{
+ "$name": "heap",
+ "about": "Heap sort's tree: the race's 32 values as columns lifting from the row into a binary tree drawn flat above it (place 0 at the peak, pencil lines from parents to children), sorted by heap sort a comparison a tick: the compared parent and child in orange with a dashed line between their tops, the parent chip by the sinking value, the top swapped to the end and dropping into its slot in the row; a name chip, a counter card, memo lines.",
+ "size": [900,760],
+ "params": {
+  "n": {"kind":"number","default":32,"about":"how many values"},
+  "seed": {"kind":"number","default":5,"about":"the shuffle's seed"},
+  "kind": {"kind":"text","default":"shuffled","about":"the input"},
+  "tall": {"kind":"number","default":2.6,"about":"units a value adds to its column"},
+  "lv": {"kind":"number","default":112,"about":"a tree level's drop"},
+  "tw": {"kind":"number","default":1000,"about":"the tree's width"},
+  "name": {"kind":"text","default":"heap","about":"the name chip"},
+  "memo": {"kind":"text","default":"","about":"lines left of the counter, split by |; a leading * orange"}
+ },
+ "channels": {
+  "in": {"about":"the columns show","min":0,"max":1,"default":1},
+  "tree": {"about":"the columns lift into the tree","min":0,"max":1,"default":0},
+  "tick": {"about":"the clock, in comparisons","min":0,"max":1000,"default":0},
+  "hot": {"about":"the compared parent and child in orange","min":0,"max":1,"default":0},
+  "lines": {"about":"the tree's pencil lines","min":0,"max":1,"default":0},
+  "ptr": {"about":"the parent chip by the sinking value","min":0,"max":1,"default":0},
+  "values": {"about":"each value's number over its column","min":0,"max":1,"default":0},
+  "name": {"about":"the name chip","min":0,"max":1,"default":1},
+  "meter": {"about":"the counter card","min":0,"max":1,"default":1},
+  "loop": {"about":"a pencil loop round the counter","min":0,"max":1,"default":0},
+  "m1": {"about":"memo line 1","min":0,"max":1,"default":0},
+  "m2": {"about":"memo line 2","min":0,"max":1,"default":0}
+ },
+ "code": {"file":"parts/heap/heap.js"},
+ "made": {"by":"hand","at":1797012204469}
+}

@@ -22,7 +22,7 @@ const doc = await readStoryboard(board);
 const [w, h] = frameSize(frameOf(doc), width), silent = noVoice || doc.scenes.every(s => s.narration.every(isPause));
 const settings = {
   width: w, height: h, fps, from: Number(from ?? 0), to: Number(to ?? doc.duration),
-  quality, shots3d: false, ...(silent ? { subtitles: false } : { subtitles: true, volume: 1 }), label: label ?? `${board}${review ? '-review' : ''}`, ...(review && { review: true }),
+  quality, shots3d: false, ...(silent ? { subtitles: false } : { subtitles: true, volume: 1 }), ...(doc.edit?.music?.length && { music: true }), label: label ?? `${board}${review ? '-review' : '-2d'}`, ...(review && { review: true }),
 };
 const url = await ensureStudio(), { chromium } = await import('playwright');
 const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || (existsSync(MAC_CHROME) ? MAC_CHROME : undefined), args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=metal'] });

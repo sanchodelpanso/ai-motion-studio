@@ -1,0 +1,20 @@
+{
+ "$name": "reading-it-back@zip",
+ "scene": "reading-it-back",
+ "length": 9.93,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,-4,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"s05","about":"The stored row and its note; the reader; the restored row below; the ruler back to 18; ticks.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,2.2],"ids":["it"],"why":"the reader follows the note"},
+  {"at":[2.2,4.9],"ids":["it"],"why":"back 13, copy 5"},
+  {"at":[4.9,8.1],"ids":["it"],"why":"the line comes back exactly, every byte"},
+  {"at":[8.1,9.93],"ids":["it"],"why":"lossless"}
+ ],
+ "made": {"by":"hand","at":1796594781836,"notes":"SC 05 staged by hand (scripts/zip/takes/05-reading-it-back.mjs)."},
+ "dim": "3d"
+}

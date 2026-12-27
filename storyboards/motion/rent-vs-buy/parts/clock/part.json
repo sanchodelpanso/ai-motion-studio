@@ -1,0 +1,19 @@
+{
+ "$name": "clock",
+ "about": "A cardboard plate standing on the table: YEAR N over the place and month, or only MONTH YEAR.",
+ "size": [260,110],
+ "params": {
+  "start": {"kind":"text","default":"2006-03"},
+  "place": {"kind":"text","default":"Detroit"},
+  "years": {"kind":"boolean","default":false},
+  "date": {"kind":"boolean","default":false},
+  "w": {"kind":"number","default":260},
+  "h": {"kind":"number","default":110}
+ },
+ "channels": {
+  "m": {"kind":"number","default":0,"about":"months since the start"},
+  "ym": {"kind":"number","default":2006,"about":"with date: year + month / 12"}
+ },
+ "code": {"file":"parts/clock/clock.js"},
+ "made": {"by":"hand","at":1797202154173}
+}

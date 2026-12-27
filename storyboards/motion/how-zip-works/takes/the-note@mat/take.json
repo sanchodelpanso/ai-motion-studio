@@ -1,0 +1,21 @@
+{
+ "$name": "the-note@mat",
+ "scene": "the-note",
+ "length": 13.582,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,2,0,90,2045.5,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"m04","about":"The second to_be becomes a note: back 13, copy 5; 18 bytes are 15.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,1.5],"ids":["it"],"why":"don't store it twice"},
+  {"at":[1.5,3.1],"ids":["it"],"why":"the second to_be comes out"},
+  {"at":[3.1,8.2],"ids":["it"],"why":"a note: back 13, copy 5"},
+  {"at":[8.2,11.2],"ids":["it"],"why":"the note costs 2 bytes"},
+  {"at":[11.2,13.582],"ids":["it"],"why":"18 bytes are now 15"}
+ ],
+ "dim": "3d",
+ "made": {"by":"hand","at":1796771258856}
+}

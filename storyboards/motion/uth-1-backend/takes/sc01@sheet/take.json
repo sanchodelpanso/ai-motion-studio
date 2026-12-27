@@ -1,0 +1,29 @@
+{
+ "$name": "sc01@sheet",
+ "scene": "two-taps",
+ "length": 15.642,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[136.9,111.3,-275.8,40,34,1591,27,0]},"about":"Rig 01, the hero three-quarter view (50 mm, 34° down, 40° round), drifting in.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"rain":true},"about":"The studio: its lights, lens and weather.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-corner-mx6uhrdh.glb","lw":7},"about":"The corner: a block of the city and its pavement.","id":"corner","type":"corner","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":0.5}},
+  {"params":{"src":"models/uth-marker-square-mx6uhsdf.glb","kind":"square","text":"7103"},"about":"Rider 7103: always square and dark.","id":"m7103","type":"marker","at":{"x":-394,"y":0,"z":-62,"a":1,"rot":0.6981317007977318,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-marker-round-mx6uhtb2.glb","kind":"round","text":"4821"},"about":"Rider 4821: always round and teal.","id":"m4821","type":"marker","at":{"x":-198,"y":0,"z":-62,"a":1,"rot":0.6981317007977318,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-phone-mx6uhubo.glb","kind":"square","id":"7103","car":"714","eta":"3 MIN"},"about":"Rider 7103's phone.","id":"p7103","type":"phone","at":{"x":-64,"y":0,"z":-150,"a":1,"rot":0.6981317007977318,"rx":0,"rz":0,"sc":1.35}},
+  {"params":{"src":"models/uth-phone-mx6uhubo.glb","kind":"round","id":"4821","car":"714","eta":"3 MIN"},"about":"Rider 4821's phone.","id":"p4821","type":"phone","at":{"x":-64,"y":0,"z":-335,"a":1,"rot":0.6981317007977318,"rx":0,"rz":0,"sc":1.35}},
+  {"params":{"src":"models/uth-taxi-mx6uwhml.glb","text":"714"},"about":"Car 714, the only one, its roof sign lit.","id":"taxi","type":"taxi","at":{"x":285,"y":0,"z":-480,"a":1,"rot":3.141592653589793,"rx":0,"rz":0,"sc":1.3}},
+  {"params":{"text":"","px":20,"col":"inkFaint","face":"code","align":"center","kind":"spark","w":150,"seed":2},"about":"plot","id":"plot","type":"ink","at":{"x":500,"y":0,"z":-600,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"","px":20,"col":"inkFaint","face":"code","align":"center","kind":"ticks","w":170},"about":"ruler","id":"ruler","type":"ink","at":{"x":-300,"y":0,"z":62,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"12 ms","px":23,"col":"ink","face":"code","align":"left"},"about":"gap","id":"gap","type":"ink","at":{"x":26,"y":0,"z":-240,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"pts":"[[5,-150],[170,-142],[350,-168],[438,-280],[407,-412]]","col":"ink","lw":3.4,"dash":15,"gap":11},"about":"Rider 7103's ride, reaching for car 714.","id":"l7103","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"pts":"[[5,-335],[120,-330],[196,-252],[292,-222],[372,-234],[406,-300],[398,-412]]","col":"teal","lw":3.4,"dash":15,"gap":11},"about":"Rider 4821's ride, reaching for the same car.","id":"l4821","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["two-taps"],
+ "made": {
+  "by": "hand",
+  "at": 1796262228305,
+  "notes": "Scene 1 as the creator's reference (sheet 2, panel 1): the corner, two markers, two phones, one taxi; the two lines lock on one door."
+ }
+}

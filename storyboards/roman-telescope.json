@@ -1404,6 +1404,75 @@
         "how": "download",
         "at": 1796772867926
       }
+    },
+    {
+      "id": "scene-2-beat-2-reshaped-resurfaced",
+      "name": "Scene 2 · Beat 2: Reshaped & Resurfaced",
+      "kind": "illustration",
+      "description": "Scene 2 Beat 2 (11 s): Polishing table close-up with live surface-curvature profile HUD showing spy-orbit curve reshaped to wide-field optical curve.",
+      "scenes": [
+        "the-spy-mirror"
+      ],
+      "format": "jpg",
+      "query": "Scene 2 · Beat 2: Reshaped & Resurfaced",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1796812519220,
+      "file": {
+        "src": "scenes/assets/roman-telescope/scene-2-beat-2-reshaped-resurfaced-mxfzs4za.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 175731,
+        "how": "upload",
+        "at": 1796812519222
+      }
+    },
+    {
+      "id": "scene-2-beat-4-x200-sky-footprint",
+      "name": "Scene 2 · Beat 4: x200 Sky Footprint",
+      "kind": "illustration",
+      "description": "Scene 2 Beat 4 (17.5 s): Roman projecting its 3D cyan 18-cell sky footprint with Hubble's tiny amber 1x square inside it, paired with the x200 SKY counter.",
+      "scenes": [
+        "the-spy-mirror"
+      ],
+      "format": "jpg",
+      "query": "Scene 2 · Beat 4: x200 Sky Footprint",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1796812519318,
+      "file": {
+        "src": "scenes/assets/roman-telescope/scene-2-beat-4-x200-sky-footprint-mxfzs51z.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 189213,
+        "how": "upload",
+        "at": 1796812519319
+      }
+    },
+    {
+      "id": "scene-2-beats-5-6-18-chips-data-link",
+      "name": "Scene 2 · Beats 5–6: 18 Chips & Data Link",
+      "kind": "illustration",
+      "description": "Scene 2 Beats 5–6 (21.5 s): Exploded 3D 18-chip iridescent detector array pulled from Roman's instrument bay plus pulsing cyan data stream from the dish, with HOW goal note slots.",
+      "scenes": [
+        "the-spy-mirror"
+      ],
+      "format": "jpg",
+      "query": "Scene 2 · Beats 5–6: 18 Chips & Data Link",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1796812519565,
+      "file": {
+        "src": "scenes/assets/roman-telescope/scene-2-beats-5-6-18-chips-data-link-mxfzs58u.jpg",
+        "mime": "image/jpeg",
+        "width": 1600,
+        "height": 900,
+        "bytes": 191061,
+        "how": "upload",
+        "at": 1796812519566
+      }
     }
   ]
 }

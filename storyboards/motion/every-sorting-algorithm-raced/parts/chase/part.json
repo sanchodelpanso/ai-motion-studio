@@ -1,0 +1,12 @@
+{
+ "$name": "chase",
+ "about": "The chase tracker: a small scoreboard pinned to the frame's lower right corner (not to the world): ? 114 on top in orange, then every textbook sort met so far, nearest the ? lane first, its count and how far behind; the scene's own sort slots in at its rank.",
+ "size": [214,220],
+ "params": {"rows":"","add":"","q":114},
+ "channels": {
+  "in": {"about":"the board shows","min":0,"max":1,"default":1},
+  "add": {"about":"the scene's own sort slots in","min":0,"max":1,"default":1}
+ },
+ "code": {"file":"parts/chase/chase.js"},
+ "made": {"by":"hand","at":1797018923163}
+}

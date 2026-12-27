@@ -48,7 +48,7 @@ function draw(c, p, ch, x) {
   if (sh > 0) {
     const idx = Math.max(1, Math.min(3, Math.round(sh))), a3 = clamp(sh - idx + 1) * clamp(idx + 1 - sh + 1);
     const txt = ['±1σ: 68%', '±2σ: 95%', '±3σ: 99.7%'][idx - 1], pu = 1 + .12 * Math.sin(Math.PI * clamp(ch.pulse || 0));
-    c.save(); c.translate(1080, 330); c.scale(pu, pu); num(c, txt, 0, 0, { size: 46, col: cob, align: 'center', w: 600, a: clamp(a3) }); if (idx === 1) caps(c, 'About 2 days in 3', 0, 44, { size: 22, col: cob, align: 'center', track: 2, w: 700, a: clamp(a3) }); c.restore();
+    c.save(); c.translate(1080, 330); c.scale(pu, pu); num(c, txt, 0, 0, { size: 46, col: cob, align: 'center', w: 600, a: clamp(a3) }); c.restore();
   }
   c.restore();
 }

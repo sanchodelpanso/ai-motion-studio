@@ -1,0 +1,32 @@
+{
+ "$name": "rain",
+ "about": "Reports falling: small dots that fall at a constant speed onto a place w × d at height top from h above it. in how many; fall (mm) how far; swing moves the shower over by dx, dz to land at top2. heap (0 → 1): the ones not put away lie in a growing heap.",
+ "size": [400,700],
+ "params": {
+  "heapAt": {"kind":"text","default":"","about":"start: the heap stays where the shower first fell"},
+  "n": {"kind":"number","default":400,"about":"dots"},
+  "w": {"kind":"number","default":400,"about":"mm"},
+  "d": {"kind":"number","default":300,"about":"mm"},
+  "h": {"kind":"number","default":700,"about":"the fall, mm"},
+  "top": {"kind":"number","default":0,"about":"where they land, mm up"},
+  "size": {"kind":"number","default":5,"about":"a dot, mm"},
+  "col": {"kind":"text","default":"ink","about":"palette name"},
+  "glow": {"kind":"number","default":0,"about":"dots of light, by this much"},
+  "heap": {"kind":"number","default":0,"about":"dots in the heap"},
+  "hr": {"kind":"number","default":200,"about":"the heap's radius"},
+  "hh": {"kind":"number","default":90,"about":"its height"},
+  "dx": {"kind":"number","default":0,"about":"swing: over by"},
+  "dz": {"kind":"number","default":0,"about":"swing: over by"},
+  "top2": {"kind":"number","default":0,"about":"swing: lands at"},
+  "w2": {"kind":"number","default":0,"about":"swing: as wide as"},
+  "seed": {"kind":"number","default":2,"about":"layout"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"how many, 0 → 1"},
+  "fall": {"kind":"number","default":0,"about":"fallen, mm"},
+  "swing": {"kind":"number","default":0,"about":"moved over, 0 → 1"},
+  "heap": {"kind":"number","default":0,"about":"the heap, 0 → 1"}
+ },
+ "code": {"file":"parts/rain/rain.js"},
+ "made": {"by":"hand","at":1796289992942}
+}

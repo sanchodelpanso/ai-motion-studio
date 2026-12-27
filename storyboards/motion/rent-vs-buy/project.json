@@ -1,0 +1,31 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {"library":"cardboard","version":"v1","dim":"3d"},
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["set","city","pair","clock","plate","block","pile","dial","ramps","street","jars"]
+ },
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["same-street@cb","six-years-later@cb","the-promise@cb","the-bet@cb","coin-flip@cb","year-thirty@cb","three-cities@cb","detroit-dark@cb","when-you-start@cb","staying-put@cb","other-money@cb","the-down-payment@cb","ten-percent@cb","buying-today@cb","not-in-the-pile@cb"]
+ },
+ "play": {
+  "same-street": "same-street@cb",
+  "six-years-later": "six-years-later@cb",
+  "the-promise": "the-promise@cb",
+  "the-bet": "the-bet@cb",
+  "coin-flip": "coin-flip@cb",
+  "year-thirty": "year-thirty@cb",
+  "three-cities": "three-cities@cb",
+  "detroit-dark": "detroit-dark@cb",
+  "when-you-start": "when-you-start@cb",
+  "staying-put": "staying-put@cb",
+  "other-money": "other-money@cb",
+  "the-down-payment": "the-down-payment@cb",
+  "ten-percent": "ten-percent@cb",
+  "buying-today": "buying-today@cb",
+  "not-in-the-pile": "not-in-the-pile@cb"
+ },
+ "lookPatch": {"$file":"look/patch.json"}
+}

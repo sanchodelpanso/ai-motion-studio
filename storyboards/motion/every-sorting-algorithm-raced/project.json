@@ -1,0 +1,28 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["race","stage","mascot","chart","recap","title","stopwatch","quote","code","pill","flights","logos","board","tiers","heap","skyline","halve","dots","radix","bogo","structs","cards","chase"]
+ },
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["the-race@pencil","the-stage@pencil","bubble-sort@pencil","selection-sort@pencil","insertion-sort@pencil","the-rematch@pencil","shell-sort@pencil","merge-sort@pencil","quick-sort@pencil","heap-sort@pencil","the-mystery-lane@pencil","the-curves@pencil","the-floor@pencil"]
+ },
+ "look": {"library":"pencil","version":"v1","dim":"3d","system":{"id":"pencil","theme":"every-x"}},
+ "play": {
+  "the-race": "the-race@pencil",
+  "the-stage": "the-stage@pencil",
+  "bubble-sort": "bubble-sort@pencil",
+  "selection-sort": "selection-sort@pencil",
+  "insertion-sort": "insertion-sort@pencil",
+  "the-rematch": "the-rematch@pencil",
+  "shell-sort": "shell-sort@pencil",
+  "merge-sort": "merge-sort@pencil",
+  "quick-sort": "quick-sort@pencil",
+  "heap-sort": "heap-sort@pencil",
+  "the-mystery-lane": "the-mystery-lane@pencil",
+  "the-curves": "the-curves@pencil",
+  "the-floor": "the-floor@pencil"
+ }
+}

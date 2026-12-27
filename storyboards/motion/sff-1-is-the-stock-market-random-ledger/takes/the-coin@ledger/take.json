@@ -1,0 +1,43 @@
+{
+ "$name": "the-coin@ledger",
+ "scene": "the-coin",
+ "length": 32.382,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight on the page.","at":{"x":0,"y":0,"z":0}},
+  {"params":{},"id":"paper","type":"paper","about":"Cream graph paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":960,"h":580,"name":"Coin flips","nameTone":"ink"},"id":"box","type":"panel","about":"The frame of Malkiel’s chart.","at":{"x":-180,"y":0,"z":-10,"a":1,"rot":0,"sc":1},"means":"a chart made only of coin flips"},
+  {"params":{"series":"malkiel","w":880,"h":480,"rules":5,"tone":"ink","dot":"yes","lw":6},"id":"line","type":"linechart","about":"A coin’s 120 flips as a price: sideways, then a climb.","at":{"x":-180,"y":0,"z":-10,"a":1,"rot":0,"sc":1}},
+  {"params":{"glyph":"H","back":"T","r":96},"id":"coin","type":"coin","about":"The coin that makes the chart, flipping as the line grows.","at":{"x":550,"y":0,"z":-120,"a":1,"rot":0,"sc":1}},
+  {"params":{"r":150,"handle":140},"id":"glass","type":"magnifier","about":"The chart reader’s glass, over the climb.","at":{"x":80,"y":0,"z":-120,"a":1,"rot":0,"sc":1},"means":"a professional chart reader looks"},
+  {"params":{"w":760,"text":"Resistance","tone":"cobalt"},"id":"res","type":"level","about":"The line he drew along the range’s top.","at":{"x":-240,"y":0,"z":-78,"a":1,"rot":0,"sc":1}},
+  {"params":{"value":"BUY","label":"Bullish breakout","tone":"cobalt","size":70,"from":"right"},"id":"buy","type":"callout","about":"What he saw, and what he wanted to do.","at":{"x":540,"y":0,"z":230,"a":1,"rot":0,"sc":1},"means":"he saw a bullish breakout in coin flips"},
+  {"params":{"w":620,"h":500,"name":"Coin flips","nameTone":"ink"},"id":"boxA","type":"panel","about":"The coin’s hundred flips, from the opening.","at":{"x":-430,"y":0,"z":-10,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":620,"h":500,"name":"The real market","nameTone":"cobalt"},"id":"boxB","type":"panel","about":"The market’s hundred days, from the opening.","at":{"x":430,"y":0,"z":-10,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":540,"h":400,"rules":5,"lo":47.6,"hi":60.4,"dot":"no","lw":5,"series":"coin100","tone":"ink"},"id":"lineA","type":"linechart","about":"The coin’s line.","at":{"x":-430,"y":0,"z":-10,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":540,"h":400,"rules":5,"lo":47.6,"hi":60.4,"dot":"no","lw":5,"series":"dow100","tone":"cobalt"},"id":"lineB","type":"linechart","about":"The market’s line.","at":{"x":430,"y":0,"z":-10,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"=","size":190,"tone":"ink"},"id":"eq","type":"bignum","about":"Are they the same thing?","at":{"x":0,"y":0,"z":-50,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"?","size":170,"tone":"crimson","font":"serif"},"id":"q","type":"bignum","about":"The question.","at":{"x":0,"y":0,"z":140,"a":1,"rot":0,"sc":1},"means":"is a day’s move just a coin toss?"},
+  {"params":{"w":660,"h":540,"span":3.4,"count":"no"},"id":"pred","type":"binom","about":"How often a coin’s day lands at each size: its strict prediction.","at":{"x":-380,"y":0,"z":30,"a":1,"rot":0,"sc":1},"means":"the coin predicts how often each size of day comes"},
+  {"params":{"text":"The coin predicts","size":34,"bar":"cobalt","tone":"cobalt"},"id":"predName","type":"label","about":"Its name.","at":{"x":-700,"y":0,"z":-300,"a":1,"rot":0,"sc":1}},
+  {"params":{"dir":"down","tone":"crimson","len":100},"id":"rareL","type":"arrow","about":"A big loss: rare.","at":{"x":-650,"y":0,"z":150,"a":1,"rot":0,"sc":1}},
+  {"params":{"dir":"down","tone":"crimson","len":100},"id":"rareR","type":"arrow","about":"A big gain: rare.","at":{"x":-110,"y":0,"z":150,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":660,"h":540},"id":"real","type":"panel","about":"Real history, still empty.","at":{"x":380,"y":0,"z":30,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"Real history · 2,528 days","size":34,"bar":"ink"},"id":"realName","type":"label","about":"Its name.","at":{"x":50,"y":0,"z":-300,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"?","size":220,"tone":"slate","font":"serif"},"id":"realQ","type":"bignum","about":"Not counted yet.","at":{"x":380,"y":0,"z":30,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,5.976],"ids":["line","coin"],"why":"a chart made purely of coin flips"},
+  {"at":[5.976,12.151],"ids":["glass","res","buy"],"why":"a chart reader saw a breakout in it and wanted to buy"},
+  {"at":[12.151,21.634],"ids":["lineA","lineB","q"],"why":"if randomness looks this much like the market, is a day just a coin toss?"},
+  {"at":[21.634,29.729],"ids":["pred"],"why":"coin flips predict exactly how often big swings should come"},
+  {"at":[29.729,32.382],"ids":["real","realQ"],"why":"we can test that against real history"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796766658728,
+  "notes": "Episode 1 in Ledger: the coin’s chart, the chart reader, and the test to come."
+ },
+ "dim": "3d"
+}

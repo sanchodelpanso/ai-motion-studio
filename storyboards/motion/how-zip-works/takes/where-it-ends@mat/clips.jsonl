@@ -1,0 +1,14 @@
+{"id":"ground-dark-m1","target":"ground","verb":"keys","channel":"dark","keys":[[0,1]],"start":{"at":0},"length":25.099,"by":"hand","moment":"at-0"}
+{"id":"ground-mat-m2","target":"ground","verb":"keys","channel":"mat","keys":[[0,1]],"start":{"at":0},"length":25.099,"by":"hand","moment":"at-0"}
+{"id":"camera-orbit-m3","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[0,0,0,0,90,2117.1,24]],[1,[0,0,0,0,90,2070,24],"linear"]],"start":{"at":0},"length":25.099,"by":"hand","moment":"at-0"}
+{"id":"it-strip0-m4","target":"it","verb":"keys","channel":"strip0","keys":[[0,0],[0.011953,0],[0.071716,1,"linear"]],"start":{"at":0},"length":25.099,"by":"hand","moment":"at-0"}
+{"id":"it-forkA-m5","target":"it","verb":"keys","channel":"forkA","keys":[[0,0],[0.171322,0],[0.203195,1,"linear"]],"start":{"at":0},"length":25.099,"by":"hand","moment":"at-0"}
+{"id":"it-forkB-m6","target":"it","verb":"keys","channel":"forkB","keys":[[0,0],[0.203195,0],[0.235069,1,"linear"]],"start":{"at":0},"length":25.099,"by":"hand","moment":"at-0"}
+{"id":"it-ask-m7","target":"it","verb":"keys","channel":"ask","keys":[[0,0],[0.235069,0],[0.25499,1,"linear"]],"start":{"at":0},"length":25.099,"by":"hand","moment":"at-0"}
+{"id":"it-broke-m8","target":"it","verb":"keys","channel":"broke","keys":[[0,0],[0.278896,0],[0.306785,1,"linear"]],"start":{"at":0},"length":25.099,"by":"hand","moment":"at-0"}
+{"id":"it-key-m9","target":"it","verb":"keys","channel":"key","keys":[[0,0],[0.298817,0],[0.338659,1,"linear"]],"start":{"at":0},"length":25.099,"by":"hand","moment":"at-0"}
+{"id":"it-ringE-m10","target":"it","verb":"keys","channel":"ringE","keys":[[0,0],[0.43428,0],[0.450217,1,"eout"]],"start":{"at":0},"length":25.099,"by":"hand","moment":"at-0"}
+{"id":"it-fpos-m11","target":"it","verb":"keys","channel":"fpos","keys":[[0,0],[0.478107,0],[0.492051,1,"linear"],[0.502012,1],[0.515957,2,"linear"],[0.521933,2],[0.535878,3,"linear"],[0.541854,3],[0.555799,4,"linear"]],"start":{"at":0},"length":25.099,"by":"hand","moment":"at-0"}
+{"id":"it-strip-m12","target":"it","verb":"keys","channel":"strip","keys":[[0,0],[0.593649,0],[0.633491,1,"linear"]],"start":{"at":0},"length":25.099,"by":"hand","moment":"at-0"}
+{"id":"it-read-m13","target":"it","verb":"keys","channel":"read","keys":[[0,0],[0.625523,0],[0.713176,3,"linear"],[0.749034,6,"linear"],[0.776923,8,"linear"],[0.812781,12,"linear"],[0.844655,15,"linear"],[0.864576,16,"linear"]],"start":{"at":0},"length":25.099,"by":"hand","moment":"at-0"}
+{"id":"it-gather-m14","target":"it","verb":"keys","channel":"gather","keys":[[0,0],[0.872545,0],[0.908403,1,"linear"]],"start":{"at":0},"length":25.099,"by":"hand","moment":"at-0"}

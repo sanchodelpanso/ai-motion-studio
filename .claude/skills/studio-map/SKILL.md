@@ -40,6 +40,15 @@ editing a script copy.
 
 ## Checking a take (no browser: never open the app or the Browser pane to check frames)
 
+**An HTML stage (`doc.stage`, a page like `scripts/<video>/<stage>/index.html`):** after every change to the page, run
+`node scripts/stage-check.mjs <board>`. It loads each stage take through the studio's dev server (the app's origin) and
+fails when the page never starts (`window.__stage` missing or `ready` rejected), a file comes back as HTML (a wrong path,
+hidden by the SPA fallback), or frames repeat. A stage tested only on a plain file server can work there and be
+invisible in the app: Vite rewrites `new URL('.', import.meta.url)` to the folder without its trailing slash, so resolve a
+stage's data files from `document.baseURI`. The app shows a failed stage as a red "Stage did not start" tag on its frame.
+When the creator says it is not in the app, look at their open page: `node scripts/live-app.mjs [--shot <png>]` (which
+board and view it shows, whether the stage started; it opens and closes the Electron inspector).
+
 **One command, after every change to a take:**
 `node --import tsx scripts/check-take.ts <board> <take-key> [--every 1.5] [--from s] [--to s] [--width 1280] [--skip over,onto]`
 → `renders/checks/<board>/<take_key>/`: `report.md`, `strip-N.jpg` (2 columns, 8 frames each, the time and **the words
@@ -83,6 +92,7 @@ said** under each frame: Read these, and give them to reviewer agents), `overlap
 | A physical 3D thing (a roll, a twisted strip, a curl, a fold, a device), a simulation (cloth, paper, rigid bodies) | Shape: **sculta** (skill `sculta-3d`). Simulation, light, polish: **Blender, headless** (skill `blender-3d`). Never paint a 3D form in canvas code. |
 | How a 3D board draws (canvas layers on planes vs real meshes), why a bend looks wrong | skill `paper-desk-stage` |
 | Check a take after a change: overlaps, overflow, cut words, tiny text, jumps, camera cuts, repeated frames, sync with the voice; contact sheets with the words | `scripts/check-take.ts` (section "Checking a take"); never the browser |
+| Check an HTML stage (`doc.stage`) plays in the app; see what the creator's open app shows | `scripts/stage-check.mjs <board>`; `scripts/live-app.mjs` |
 | A creator's comment in the app | skill `board-comments` |
 | Photos / generic props (paper, maps, objects) | `tools/imagegen.ts` (Qwen, local); real logos/people/products: search online |
 | A complex found or generated model (cars, characters) | Higgsfield CLI (`~/.local/bin`), image → 3D via Tripo; found CC models first |

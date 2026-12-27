@@ -1,0 +1,2856 @@
+{
+  "version": 1,
+  "id": "uth-1-backend",
+  "title": "The Entire Backend, Explained by One Taxi Ride",
+  "kicker": "Full plan · about 11 min · two riders are promised one car, and one row decides",
+  "lede": "Two strangers on a wet corner tap for a ride twelve milliseconds apart, and both phones promise car 714. Following one of those taps down through the street meets the whole backend, each piece at the moment something breaks without it: the door, the gate, the code, the store that is fast and tells everyone the same, the line that keeps nobody waiting, and the one row in one table where everyone has to take turns. The rider who tapped first does not get the car.",
+  "source": "Full plan written by hand on 2026-12-01 from docs/under-the-hood/series-plan.md. The sheet is docs/under-the-hood/ep1/plan.md; the source of this board is scripts/uth/ep1-backend.mjs. Scene times are estimates at the narrator's pace (156 words a minute over all). Nothing voiced, drawn or rendered; the look is not picked.",
+  "duration": 607.172,
+  "legend": [
+    {
+      "color": "#2F8F83",
+      "label": "Go: a live request, a valid answer, a lock that is held (placeholder colour, the look is not picked)"
+    },
+    {
+      "color": "#D9614C",
+      "label": "Stop: a fault, a refusal, a race (placeholder colour, the look is not picked)"
+    },
+    {
+      "color": "#D8A531",
+      "label": "Passing: kept in memory, a moment old, not final (placeholder colour, the look is not picked)"
+    },
+    {
+      "color": "#22252B",
+      "label": "Final: written down, stays (placeholder colour, the look is not picked)"
+    }
+  ],
+  "categories": {
+    "open": {
+      "label": "One car",
+      "color": "#22252B"
+    },
+    "door": {
+      "label": "Who is asking",
+      "color": "#2F8F83"
+    },
+    "find": {
+      "label": "Where the cars are",
+      "color": "#D8A531"
+    },
+    "wait": {
+      "label": "Nobody waits",
+      "color": "#6C7A89"
+    },
+    "race": {
+      "label": "Who gets it",
+      "color": "#D9614C"
+    },
+    "under": {
+      "label": "What it stands on",
+      "color": "#4A5560"
+    }
+  },
+  "chapters": [
+    {
+      "id": "open",
+      "name": "One car",
+      "title": "One car"
+    },
+    {
+      "id": "door",
+      "name": "Who is asking",
+      "title": "Who is asking"
+    },
+    {
+      "id": "find",
+      "name": "Where the cars are",
+      "title": "Where the cars are"
+    },
+    {
+      "id": "wait",
+      "name": "Nobody waits",
+      "title": "Nobody waits"
+    },
+    {
+      "id": "race",
+      "name": "Who gets it",
+      "title": "Who gets it"
+    },
+    {
+      "id": "under",
+      "name": "What it stands on",
+      "title": "What it stands on"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "two-taps",
+      "title": "Two taps, one car",
+      "short": "Two taps",
+      "start": 0,
+      "end": 15.642,
+      "category": "open",
+      "chapter": "open",
+      "hero": true,
+      "camera": {
+        "shot": "A street corner in the rain: two rider markers on the pavement, one free car at the far end of the street",
+        "angle": "From above and a little to one side",
+        "move": "A slow push toward the two phones, then along the two lines down the street to the one car",
+        "transition": "The video opens here, already raining"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "A wet Friday, just before six. Two strangers on one corner ask for a ride, twelve milliseconds apart."
+        },
+        {
+          "id": "p0102",
+          "say": "Both phones light up with the same promise: car seven-fourteen, three minutes away."
+        },
+        {
+          "id": "p0103",
+          "say": "There is only one car seven-fourteen."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"A\": From the first frame: the corner in the rain, two rider markers standing on it, a square one (7103) and a round one (4821), and far down the street a single car with its roof light on. Only the rain moves.",
+        "3.7s On \"twelve\": A phone stands up beside each marker. The square rider's button sinks first; a breath later the round rider's. A small tag between the two presses: 12 ms.",
+        "7.5s On \"promise\": The same card opens on both phones in the same moment: a car, 714, 3 MIN.",
+        "10.1s On \"three\": From each phone a line runs down the street toward the car.",
+        "12.9s On \"only\": Both lines reach the car and lock onto the same rear door, one on top of the other, and stay.",
+        "14.1s On \"seven-fourteen\": Along the foot of the curb, under the two markers, a hair-thin seam of light."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"A\": From the first frame: the corner in the rain, two rider markers standing on it, a square one (7103) and a round one (4821), and far down the street a single car with its roof light on. Only the rain moves.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          3.684,
+          "On \"twelve\": A phone stands up beside each marker. The square rider's button sinks first; a breath later the round rider's. A small tag between the two presses: 12 ms.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          7.547,
+          "On \"promise\": The same card opens on both phones in the same moment: a car, 714, 3 MIN.",
+          {
+            "part": "p0102"
+          }
+        ],
+        [
+          10.135,
+          "On \"three\": From each phone a line runs down the street toward the car.",
+          {
+            "part": "p0102"
+          }
+        ],
+        [
+          12.902,
+          "On \"only\": Both lines reach the car and lock onto the same rear door, one on top of the other, and stay.",
+          {
+            "part": "p0103"
+          }
+        ],
+        [
+          14.097,
+          "On \"seven-fourteen\": Along the foot of the curb, under the two markers, a hair-thin seam of light.",
+          {
+            "part": "p0103"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "7103",
+        "4821",
+        "12 ms",
+        "714 · 3 MIN"
+      ],
+      "composition": "The two phones in the middle and largest; then the one door with two lines on it, alone in the frame.",
+      "purpose": "The title's picture in the first seconds: two riders, one car, and both were promised it.",
+      "assumes": [],
+      "establishes": [
+        "Two riders ask for a ride almost together",
+        "A badly built backend can promise one car twice"
+      ],
+      "link": "It sounds like a small mistake.",
+      "keep": [
+        "This is the evening as it goes when one thing is wrong: the-question takes it back before the tap, and tonight neither phone is promised 714 at first",
+        "The seam of light is the block, not yet lifted: the thumbnail's picture, teased",
+        "The square rider (7103) taps first: it pays off in who-tapped-first",
+        "4821 is round and 7103 is square everywhere, so they can be told apart without colour",
+        "Two lines on one door: the picture of the race, shown again in both-free"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0101\",\"say\":\"A wet Friday, just before six. Two strangers on one corner ask for a ride, twelve milliseconds apart.\"},{\"id\":\"p0102\",\"say\":\"Both phones light up with the same promise: car seven-fourteen, three minutes away.\"},{\"id\":\"p0103\",\"say\":\"There is only one car seven-fourteen.\"}]",
+        "duration": 15.642,
+        "parts": [
+          {
+            "id": "p0101",
+            "start": 0,
+            "end": 7.367
+          },
+          {
+            "id": "p0102",
+            "start": 7.547,
+            "end": 12.722
+          },
+          {
+            "id": "p0103",
+            "start": 12.902,
+            "end": 15.292
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "flexcoin",
+      "title": "The bank that closed",
+      "short": "Flexcoin",
+      "start": 15.642,
+      "end": 35.891,
+      "category": "open",
+      "chapter": "open",
+      "hero": true,
+      "camera": {
+        "shot": "One ledger row with a stack of coins on it",
+        "angle": "Straight on",
+        "move": "Holds close on the row while requests arrive; backs off as the coins pour out",
+        "transition": "The double line on the car door folds into the ledger row"
+      },
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "The same mistake once closed a bank."
+        },
+        {
+          "id": "p0202",
+          "say": "On the second of March, twenty fourteen, thousands of requests reached a bitcoin bank called Flexcoin at the same moment, all moving the same coins."
+        },
+        {
+          "id": "p0203",
+          "say": "Each one checked the balance before the others had changed it. Eight hundred ninety-six bitcoins left through that gap, and Flexcoin closed its doors."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"The\": The two lines on the car door fold together into one row of a ledger: BALANCE, and a small stack of coins standing on it.",
+        "2.1s On \"second\": A plain typeset slip: FLEXCOIN · 2 MARCH 2014.",
+        "6.7s On \"thousands\": A wall of identical request cards reaches the row in one instant, edge to edge.",
+        "11.4s On \"checked\": Every card reads the row at once. A copy of the same coin stack lifts off with each of them; the row itself has not changed.",
+        "14.3s On \"left\": The copies pour out to the side and pile up while a counter runs to 896 BTC. Only then does the row drop, past zero.",
+        "17.1s On \"closed\": A shutter comes down over the ledger."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"The\": The two lines on the car door fold together into one row of a ledger: BALANCE, and a small stack of coins standing on it.",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          2.079,
+          "On \"second\": A plain typeset slip: FLEXCOIN · 2 MARCH 2014.",
+          {
+            "part": "p0202"
+          }
+        ],
+        [
+          6.669,
+          "On \"thousands\": A wall of identical request cards reaches the row in one instant, edge to edge.",
+          {
+            "part": "p0202"
+          }
+        ],
+        [
+          11.439,
+          "On \"checked\": Every card reads the row at once. A copy of the same coin stack lifts off with each of them; the row itself has not changed.",
+          {
+            "part": "p0203"
+          }
+        ],
+        [
+          14.259,
+          "On \"left\": The copies pour out to the side and pile up while a counter runs to 896 BTC. Only then does the row drop, past zero.",
+          {
+            "part": "p0203"
+          }
+        ],
+        [
+          17.079,
+          "On \"closed\": A shutter comes down over the ledger.",
+          {
+            "part": "p0203"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "FLEXCOIN · 2 MARCH 2014",
+        "BALANCE",
+        "896 BTC"
+      ],
+      "composition": "The one row in the middle; the crowd of cards comes to it from every side.",
+      "purpose": "A real event with stakes: the same bug as the twist.",
+      "assumes": [],
+      "establishes": [
+        "Many requests that read before any of them writes can all be given the same thing"
+      ],
+      "link": "Back to the corner: how is it kept from happening tonight?",
+      "keep": [
+        "Only the company's own figures; no invented motive, no balance figure on the row",
+        "A typeset slip of ours, never a faked page",
+        "This row comes back in both-free",
+        "Short on purpose: the hood has to be up before 0:45"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0201\",\"say\":\"The same mistake once closed a bank.\"},{\"id\":\"p0202\",\"say\":\"On the second of March, twenty fourteen, thousands of requests reached a bitcoin bank called Flexcoin at the same moment, all moving the same coins.\"},{\"id\":\"p0203\",\"say\":\"Each one checked the balance before the others had changed it. Eight hundred ninety-six bitcoins left through that gap, and Flexcoin closed its doors.\"}]",
+        "duration": 20.249,
+        "parts": [
+          {
+            "id": "p0201",
+            "start": 0,
+            "end": 1.899
+          },
+          {
+            "id": "p0202",
+            "start": 2.079,
+            "end": 11.259
+          },
+          {
+            "id": "p0203",
+            "start": 11.439,
+            "end": 19.899
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-question",
+      "title": "Under the street",
+      "short": "The question",
+      "start": 35.891,
+      "end": 63.339,
+      "category": "open",
+      "chapter": "open",
+      "hero": true,
+      "camera": {
+        "shot": "The curb with its seam of light, then the lifted block; the whole city; the corner again",
+        "angle": "From above and a little to one side",
+        "move": "Stops at the lifted edge, rises from the corner to the city, and comes back down to the edge",
+        "transition": "The shutter becomes the dark face of the same curb"
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "What decides who gets that car is under the street. It is called a backend."
+        },
+        {
+          "id": "p0302",
+          "say": "One thing wrong in it, and two strangers are promised the same car. Tonight a hundred eighty thousand people want one of fifty thousand, most of them in the same minute."
+        },
+        {
+          "id": "p0303",
+          "say": "So how does it give one car to exactly one of them, before anyone gives up? Follow one tap all the way down. You will meet nearly everything people mean by backend, each piece at the moment something breaks without it."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"under\": The seam of light under the curb widens. The whole block lifts at one edge, like the hood of a car. Under the street there is light, and machinery.",
+        "2.3s On \"backend\": A glimpse along the inside, nothing named yet: a door, a box, a wall of lights, a long line, one small table at the far end.",
+        "4.8s On \"strangers\": On the lifted street the two lines let go of the car and run back into the phones; both cards close, and both buttons stand up again: the evening is back before the taps. 17:59.",
+        "9.5s On \"hundred\": The camera rises off the corner: the street is one of thousands. The city fills with moving car lights and standing markers; two counters settle: 180,000 RIDERS, 50,000 CARS.",
+        "14.4s On \"exactly\": Out of all of them the round marker stays lit, and one line from it to one car, with a question mark where the two lines met.",
+        "20.7s On \"down\": The camera drops back to the corner, to the lifted edge, and stops with its light on the round marker's phone."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"under\": The seam of light under the curb widens. The whole block lifts at one edge, like the hood of a car. Under the street there is light, and machinery.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          2.328,
+          "On \"backend\": A glimpse along the inside, nothing named yet: a door, a box, a wall of lights, a long line, one small table at the far end.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          4.836,
+          "On \"strangers\": On the lifted street the two lines let go of the car and run back into the phones; both cards close, and both buttons stand up again: the evening is back before the taps. 17:59.",
+          {
+            "part": "p0302"
+          }
+        ],
+        [
+          9.522,
+          "On \"hundred\": The camera rises off the corner: the street is one of thousands. The city fills with moving car lights and standing markers; two counters settle: 180,000 RIDERS, 50,000 CARS.",
+          {
+            "part": "p0302"
+          }
+        ],
+        [
+          14.388,
+          "On \"exactly\": Out of all of them the round marker stays lit, and one line from it to one car, with a question mark where the two lines met.",
+          {
+            "part": "p0303"
+          }
+        ],
+        [
+          20.743,
+          "On \"down\": The camera drops back to the corner, to the lifted edge, and stops with its light on the round marker's phone.",
+          {
+            "part": "p0303"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "17:59",
+        "180,000 RIDERS",
+        "50,000 CARS",
+        "?"
+      ],
+      "composition": "The lifted block fills the frame; then one marker in the middle of a whole city.",
+      "purpose": "The promise of the title in the first forty-five seconds: one tap, the whole backend, under the street; and the question of the video with its scale.",
+      "assumes": [
+        "Two riders, one car"
+      ],
+      "establishes": [
+        "The machine is under the street",
+        "The opening was what happens when one thing is wrong; tonight starts now",
+        "Each part comes when something breaks without it"
+      ],
+      "link": "The tap goes in.",
+      "keep": [
+        "The hood is up, and the word backend is said, before 0:45",
+        "The evening visibly goes back before the taps: the promise of the opening is not tonight's, so no phone has to take it back",
+        "The lifting block is the series' signature move; it closes the video in final-answer",
+        "The glimpse shows the five places in their final order"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0301\",\"say\":\"What decides who gets that car is under the street. It is called a backend.\"},{\"id\":\"p0302\",\"say\":\"One thing wrong in it, and two strangers are promised the same car. Tonight a hundred eighty thousand people want one of fifty thousand, most of them in the same minute.\"},{\"id\":\"p0303\",\"say\":\"So how does it give one car to exactly one of them, before anyone gives up? Follow one tap all the way down. You will meet nearly everything people mean by backend, each piece at the moment something breaks without it.\"}]",
+        "duration": 27.448,
+        "parts": [
+          {
+            "id": "p0301",
+            "start": 0,
+            "end": 4.656
+          },
+          {
+            "id": "p0302",
+            "start": 4.836,
+            "end": 14.208
+          },
+          {
+            "id": "p0303",
+            "start": 14.388,
+            "end": 27.098
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-request",
+      "title": "A few hundred bytes",
+      "short": "The request",
+      "start": 63.339,
+      "end": 77.993,
+      "category": "door",
+      "chapter": "door",
+      "camera": {
+        "shot": "The round rider's phone, then the card that leaves it",
+        "angle": "Close, level with the phone",
+        "move": "Follows the card down through the pavement",
+        "transition": "Travels from the lifted edge to the phone above it"
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "The tap leaves the phone as a few hundred bytes: a ride, from this corner, for rider four eight two one."
+        },
+        {
+          "id": "p0402",
+          "say": "A few milliseconds later it arrives at the company's machines, together with everything else anyone sent in that moment."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"bytes\": The button on the round rider's phone sinks and turns into a small card that leaves the screen: POST /rides, and under it from: 52.517, 13.389 and rider: 4821, each line writing itself as it is said.",
+        "7.5s On \"arrives\": The card drops through the pavement into the space under the block and joins a river of other cards, all running the same way."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"bytes\": The button on the round rider's phone sinks and turns into a small card that leaves the screen: POST /rides, and under it from: 52.517, 13.389 and rider: 4821, each line writing itself as it is said.",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          7.49,
+          "On \"arrives\": The card drops through the pavement into the space under the block and joins a river of other cards, all running the same way.",
+          {
+            "part": "p0402"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "POST /rides",
+        "from: 52.517, 13.389",
+        "rider: 4821"
+      ],
+      "composition": "The card in the middle of the frame, large enough to read all its lines.",
+      "purpose": "What a tap is once it leaves the phone.",
+      "assumes": [],
+      "establishes": [
+        "A request is a small message with a method, an address and some fields"
+      ],
+      "link": "It is not alone in there.",
+      "keep": [
+        "The round card keeps its round mark all the way to the row"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0401\",\"say\":\"The tap leaves the phone as a few hundred bytes: a ride, from this corner, for rider four eight two one.\"},{\"id\":\"p0402\",\"say\":\"A few milliseconds later it arrives at the company's machines, together with everything else anyone sent in that moment.\"}]",
+        "duration": 14.654,
+        "parts": [
+          {
+            "id": "p0401",
+            "start": 0,
+            "end": 7.31
+          },
+          {
+            "id": "p0402",
+            "start": 7.49,
+            "end": 14.304
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "one-door",
+      "title": "One door",
+      "short": "Reverse proxy",
+      "start": 77.993,
+      "end": 113.818,
+      "category": "door",
+      "chapter": "door",
+      "hero": true,
+      "camera": {
+        "shot": "The corner crowded with blank markers, then the river below it and the door across it",
+        "angle": "From above on the street; level with the river below",
+        "move": "Street, down to the door, through it, and back up to the corner at the end",
+        "transition": "The camera passes up through the pavement with the river's noise"
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "Not all of it comes from riders. A script on a rented machine is asking for thousands of rides a second, and every fake request takes a turn that a real one was waiting for."
+        },
+        {
+          "id": "p0502",
+          "say": "So nothing from outside reaches the servers directly. It all comes through one door, a reverse proxy: NGINX, Envoy or Kong."
+        },
+        {
+          "id": "p0503",
+          "say": "The door undoes the encryption, reads the address on each request, and sends rides one way and payments another."
+        },
+        {
+          "id": "p0504",
+          "say": "It also counts. Ask too often and you get four twenty-nine, too many requests. Up on the street, a crowd that was never there disappears."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"script\": On the corner hundreds of identical blank markers appear on the pavement until the two real ones cannot be seen.",
+        "5.1s On \"turn\": Below, the same thing: blank cards flood the river straight into three open ports. The round card is stuck behind them.",
+        "10.3s On \"door\": One door drops across the river. The open ports behind it close. Everything now passes under it, one card at a time.",
+        "14.9s On \"NGINX\": Three real logos float in over the door and leave: NGINX, Envoy, Kong.",
+        "19.7s On \"reads\": A sealed card opens as it passes. Its address line lights: /rides turns left, /payments turns right, /map goes on.",
+        "26.6s On \"counts\": A counter over the door ticks per sender. The blank sender's count runs away, and its cards bounce back marked 429.",
+        "31.0s On \"street\": The corner: the blank markers go out row by row. The round and the square marker stand alone again."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"script\": On the corner hundreds of identical blank markers appear on the pavement until the two real ones cannot be seen.",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          5.08,
+          "On \"turn\": Below, the same thing: blank cards flood the river straight into three open ports. The round card is stuck behind them.",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          10.34,
+          "On \"door\": One door drops across the river. The open ports behind it close. Everything now passes under it, one card at a time.",
+          {
+            "part": "p0502"
+          }
+        ],
+        [
+          14.937,
+          "On \"NGINX\": Three real logos float in over the door and leave: NGINX, Envoy, Kong.",
+          {
+            "part": "p0502"
+          }
+        ],
+        [
+          19.714,
+          "On \"reads\": A sealed card opens as it passes. Its address line lights: /rides turns left, /payments turns right, /map goes on.",
+          {
+            "part": "p0503"
+          }
+        ],
+        [
+          26.607,
+          "On \"counts\": A counter over the door ticks per sender. The blank sender's count runs away, and its cards bounce back marked 429.",
+          {
+            "part": "p0504"
+          }
+        ],
+        [
+          31.041,
+          "On \"street\": The corner: the blank markers go out row by row. The round and the square marker stand alone again.",
+          {
+            "part": "p0504"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "/rides",
+        "/payments",
+        "/map",
+        "429"
+      ],
+      "composition": "The door in the middle with the river running at it; the corner fills the frame before and after.",
+      "purpose": "The first job: one way in, that sorts, opens and turns away.",
+      "assumes": [
+        "What a request is"
+      ],
+      "establishes": [
+        "A reverse proxy is the single public door: it ends the encryption, routes by address and limits how often anyone may ask"
+      ],
+      "link": "The two that got through still have to say who they are.",
+      "keep": [
+        "NGINX, Envoy and Kong are swaps for one another",
+        "Encryption ends (is terminated) at the door",
+        "429 = asked too often"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0501\",\"say\":\"Not all of it comes from riders. A script on a rented machine is asking for thousands of rides a second, and every fake request takes a turn that a real one was waiting for.\"},{\"id\":\"p0502\",\"say\":\"So nothing from outside reaches the servers directly. It all comes through one door, a reverse proxy: NGINX, Envoy or Kong.\"},{\"id\":\"p0503\",\"say\":\"The door undoes the encryption, reads the address on each request, and sends rides one way and payments another.\"},{\"id\":\"p0504\",\"say\":\"It also counts. Ask too often and you get four twenty-nine, too many requests. Up on the street, a crowd that was never there disappears.\"}]",
+        "duration": 35.825,
+        "parts": [
+          {
+            "id": "p0501",
+            "start": 0,
+            "end": 10.16
+          },
+          {
+            "id": "p0502",
+            "start": 10.34,
+            "end": 19.534
+          },
+          {
+            "id": "p0503",
+            "start": 19.714,
+            "end": 26.427
+          },
+          {
+            "id": "p0504",
+            "start": 26.607,
+            "end": 35.475
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "who-are-you",
+      "title": "Two different questions",
+      "short": "401 and 403",
+      "start": 113.818,
+      "end": 154.847,
+      "category": "door",
+      "chapter": "door",
+      "hero": true,
+      "camera": {
+        "shot": "A gate behind the door with two cards waiting at it",
+        "angle": "Close, straight on",
+        "move": "Holds on the gate; looks up to the street for a moment at each refusal",
+        "transition": "Follows the round card on from the door"
+      },
+      "narration": [
+        {
+          "id": "p0601",
+          "say": "The next question is who is asking. The message says rider four eight two one, but anyone can type a number."
+        },
+        {
+          "id": "p0602",
+          "say": "So when you signed in, the app was given a token, often a JWT: your number and your role, sealed with a signature only the company can make. From here on, only the sealed number counts."
+        },
+        {
+          "id": "p0603",
+          "say": "No token, or a broken seal, and the answer is four-oh-one. I don't know who you are."
+        },
+        {
+          "id": "p0604",
+          "say": "Then comes a different question. A rider with a perfect seal asks to accept trips as a driver. The answer is four-oh-three. I know exactly who you are, and no."
+        },
+        {
+          "id": "p0605",
+          "say": "Who you are is called authentication. What you may do is authorization."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"anyone\": Two cards stop at the gate. Both say 4821. One came from the round rider; the other from a blank marker that has just written the number on itself.",
+        "7.2s On \"token\": The round card turns over: a token is clipped to its back, sub 4821, role rider, closed with a seal. The other card's back is empty.",
+        "13.2s On \"counts\": On the front the typed line, rider: 4821, is struck out and falls away; sub: 4821 in the seal stays lit.",
+        "19.3s On \"four-oh-one\": The gate holds each back to a light. The empty one drops off, 401, and on the corner the blank marker goes out.",
+        "25.3s On \"different\": A third card with a whole seal, role rider, asks for /driver/accept. The seal lights, and the gate stays shut: 403.",
+        "30.6s On \"driver\": On the street the same thing: a rider's marker at a car's driver side, and the door does not open.",
+        "36.0s On \"authentication\": The two refusals side by side: 401 under a broken seal, 403 under a whole one."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"anyone\": Two cards stop at the gate. Both say 4821. One came from the round rider; the other from a blank marker that has just written the number on itself.",
+          {
+            "part": "p0601"
+          }
+        ],
+        [
+          7.172,
+          "On \"token\": The round card turns over: a token is clipped to its back, sub 4821, role rider, closed with a seal. The other card's back is empty.",
+          {
+            "part": "p0602"
+          }
+        ],
+        [
+          13.167,
+          "On \"counts\": On the front the typed line, rider: 4821, is struck out and falls away; sub: 4821 in the seal stays lit.",
+          {
+            "part": "p0602"
+          }
+        ],
+        [
+          19.341,
+          "On \"four-oh-one\": The gate holds each back to a light. The empty one drops off, 401, and on the corner the blank marker goes out.",
+          {
+            "part": "p0603"
+          }
+        ],
+        [
+          25.345,
+          "On \"different\": A third card with a whole seal, role rider, asks for /driver/accept. The seal lights, and the gate stays shut: 403.",
+          {
+            "part": "p0604"
+          }
+        ],
+        [
+          30.602,
+          "On \"driver\": On the street the same thing: a rider's marker at a car's driver side, and the door does not open.",
+          {
+            "part": "p0604"
+          }
+        ],
+        [
+          36.038,
+          "On \"authentication\": The two refusals side by side: 401 under a broken seal, 403 under a whole one.",
+          {
+            "part": "p0605"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "sub: 4821",
+        "role: rider",
+        "401",
+        "/driver/accept",
+        "403"
+      ],
+      "composition": "The card being checked is the largest thing; the seal is readable.",
+      "purpose": "The second job, as two questions that beginners run together.",
+      "assumes": [
+        "The door"
+      ],
+      "establishes": [
+        "401 = not known; 403 = known and not allowed",
+        "A signed token lets the server trust who is asking without looking it up"
+      ],
+      "link": "The round card is through the gate.",
+      "keep": [
+        "From here to the row the rider is the token's sub: the field typed in the message (the-request) is dropped and never comes back on the card",
+        "The seal is whole in the 403 case and missing in the 401 case",
+        "A token is a pass the server checks, not a password"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0601\",\"say\":\"The next question is who is asking. The message says rider four eight two one, but anyone can type a number.\"},{\"id\":\"p0602\",\"say\":\"So when you signed in, the app was given a token, often a JWT: your number and your role, sealed with a signature only the company can make. From here on, only the sealed number counts.\"},{\"id\":\"p0603\",\"say\":\"No token, or a broken seal, and the answer is four-oh-one. I don't know who you are.\"},{\"id\":\"p0604\",\"say\":\"Then comes a different question. A rider with a perfect seal asks to accept trips as a driver. The answer is four-oh-three. I know exactly who you are, and no.\"},{\"id\":\"p0605\",\"say\":\"Who you are is called authentication. What you may do is authorization.\"}]",
+        "duration": 41.029,
+        "parts": [
+          {
+            "id": "p0601",
+            "start": 0,
+            "end": 6.992
+          },
+          {
+            "id": "p0602",
+            "start": 7.172,
+            "end": 19.161
+          },
+          {
+            "id": "p0603",
+            "start": 19.341,
+            "end": 25.165
+          },
+          {
+            "id": "p0604",
+            "start": 25.345,
+            "end": 35.858
+          },
+          {
+            "id": "p0605",
+            "start": 36.038,
+            "end": 40.679
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-code",
+      "title": "The code that knows what a ride is",
+      "short": "Ride service",
+      "start": 154.847,
+      "end": 179.237,
+      "category": "door",
+      "chapter": "door",
+      "camera": {
+        "shot": "One box behind the gate",
+        "angle": "Straight on",
+        "move": "Creeps closer, then follows a line out of the box into the dark",
+        "transition": "Follows the round card into the box"
+      },
+      "narration": [
+        {
+          "id": "p0701",
+          "say": "Both riders get through. Behind the gate sits the code that knows what a ride is. It reads the request, checks the rules, asks other systems for what it is missing, and answers."
+        },
+        {
+          "id": "p0702",
+          "say": "It can be written in Spring Boot, in FastAPI, in ASP.NET, in Go. The rider will never know which."
+        },
+        {
+          "id": "p0703",
+          "say": "Tonight it is missing one thing. Which free cars are near this corner?"
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Both\": The round card passes the gate, and a moment later the square one.",
+        "5.9s On \"reads\": The round card goes into a box with four lamps along its side, each with a small sign: an eye, a rulebook, an arrow out, an arrow back. They light in turn; the arrow out stays on.",
+        "12.0s On \"Spring\": Four real logo tags take turns on the box, Spring Boot, FastAPI, .NET, Go. The four lamps do not change.",
+        "19.8s On \"missing\": From the arrow-out lamp a line runs into the dark and ends in an empty outline of a car."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Both\": The round card passes the gate, and a moment later the square one.",
+          {
+            "part": "p0701"
+          }
+        ],
+        [
+          5.927,
+          "On \"reads\": The round card goes into a box with four lamps along its side, each with a small sign: an eye, a rulebook, an arrow out, an arrow back. They light in turn; the arrow out stays on.",
+          {
+            "part": "p0701"
+          }
+        ],
+        [
+          12.034,
+          "On \"Spring\": Four real logo tags take turns on the box, Spring Boot, FastAPI, .NET, Go. The four lamps do not change.",
+          {
+            "part": "p0702"
+          }
+        ],
+        [
+          19.768,
+          "On \"missing\": From the arrow-out lamp a line runs into the dark and ends in an empty outline of a car.",
+          {
+            "part": "p0703"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The box in the middle with its four lamps facing the viewer.",
+      "purpose": "Where the application code stands, and why its framework is a choice.",
+      "assumes": [
+        "The gate"
+      ],
+      "establishes": [
+        "A backend framework holds the rules of the app; frameworks and languages are swaps"
+      ],
+      "link": "Where are the cars?",
+      "keep": [
+        "Spring Boot, FastAPI, ASP.NET and Go are swaps for this box"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0701\",\"say\":\"Both riders get through. Behind the gate sits the code that knows what a ride is. It reads the request, checks the rules, asks other systems for what it is missing, and answers.\"},{\"id\":\"p0702\",\"say\":\"It can be written in Spring Boot, in FastAPI, in ASP.NET, in Go. The rider will never know which.\"},{\"id\":\"p0703\",\"say\":\"Tonight it is missing one thing. Which free cars are near this corner?\"}]",
+        "duration": 24.39,
+        "parts": [
+          {
+            "id": "p0701",
+            "start": 0,
+            "end": 11.854
+          },
+          {
+            "id": "p0702",
+            "start": 12.034,
+            "end": 19.588
+          },
+          {
+            "id": "p0703",
+            "start": 19.768,
+            "end": 24.04
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "seventeen-thousand",
+      "title": "Seventeen thousand promises a second",
+      "short": "16,667 a second",
+      "start": 179.237,
+      "end": 224.548,
+      "category": "find",
+      "chapter": "find",
+      "hero": true,
+      "camera": {
+        "shot": "The street, then what falls through it onto one heavy table",
+        "angle": "From above on the street; level with the table below",
+        "move": "Falls with the dots from one car to the table; looks up at the frozen street at the end",
+        "transition": "The line from the box reaches the street again from below"
+      },
+      "narration": [
+        {
+          "id": "p0801",
+          "say": "Every three seconds every car reports where it is, and whether it is free. Fifty thousand cars, so almost seventeen thousand reports every second."
+        },
+        {
+          "id": "p0802",
+          "say": "The obvious home for them is the database that already keeps the riders, the cars, the rides and the payments. Say it is Postgres."
+        },
+        {
+          "id": "p0803",
+          "say": "Finding a car is not the problem. With the right index, Postgres answers that quickly. What wears it out is the writing."
+        },
+        {
+          "id": "p0804",
+          "say": "Everything you give it, it promises to keep: logged to disk, indexed, safe from a crash. Seventeen thousand promises a second, and it is ninety-eight percent busy."
+        },
+        {
+          "id": "p0805",
+          "say": "On the street every car freezes where it last was. And payments slow down with them, because they share the machine."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"reports\": One car lets a small dot fall through the road, 714 · FREE on it, and another three seconds later. Then every car on the street, then the city: a steady rain of dots, 16,667 A SECOND.",
+        "9.6s On \"Postgres\": The dots fall toward one heavy table with riders, cars, rides and payments already on it; the real PostgreSQL logo beside it.",
+        "18.7s On \"Finding\": One lookup runs through the table like a flash and comes back with a car. Then the rain lands.",
+        "26.2s On \"logged\": Each dot is stamped three times as it lands, into the log, the index and the table. The stamps fall behind and a heap grows; a gauge climbs: CPU 98%.",
+        "38.8s On \"freezes\": The corner: every car stands still in the middle of the road, and the cars on a phone's map stop with them.",
+        "41.9s On \"payments\": Below, a payment waits under the heap."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"reports\": One car lets a small dot fall through the road, 714 · FREE on it, and another three seconds later. Then every car on the street, then the city: a steady rain of dots, 16,667 A SECOND.",
+          {
+            "part": "p0801"
+          }
+        ],
+        [
+          9.562,
+          "On \"Postgres\": The dots fall toward one heavy table with riders, cars, rides and payments already on it; the real PostgreSQL logo beside it.",
+          {
+            "part": "p0802"
+          }
+        ],
+        [
+          18.694,
+          "On \"Finding\": One lookup runs through the table like a flash and comes back with a car. Then the rain lands.",
+          {
+            "part": "p0803"
+          }
+        ],
+        [
+          26.218,
+          "On \"logged\": Each dot is stamped three times as it lands, into the log, the index and the table. The stamps fall behind and a heap grows; a gauge climbs: CPU 98%.",
+          {
+            "part": "p0804"
+          }
+        ],
+        [
+          38.769,
+          "On \"freezes\": The corner: every car stands still in the middle of the road, and the cars on a phone's map stop with them.",
+          {
+            "part": "p0805"
+          }
+        ],
+        [
+          41.865,
+          "On \"payments\": Below, a payment waits under the heap.",
+          {
+            "part": "p0805"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "EVERY 3 s",
+        "714 · FREE",
+        "16,667 A SECOND",
+        "riders",
+        "cars",
+        "rides",
+        "payments",
+        "CPU 98%"
+      ],
+      "composition": "The table in the middle under the rain; the gauge next to it, not in a corner.",
+      "purpose": "The crisis that earns a second store: writing, not finding.",
+      "assumes": [
+        "The box asks other systems"
+      ],
+      "establishes": [
+        "A database promises to keep what it is given, and that promise costs work",
+        "50,000 cars / 3 s = 16,667 writes a second"
+      ],
+      "link": "But what is it working so hard to keep?",
+      "keep": [
+        "Postgres answers the lookup quickly: the writing is the problem",
+        "50,000 / 3 = 16,667",
+        "Riders, cars, rides and payments stay in this table for the whole video: one-row needs both cars and rides",
+        "FREE comes from the car's own report"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0801\",\"say\":\"Every three seconds every car reports where it is, and whether it is free. Fifty thousand cars, so almost seventeen thousand reports every second.\"},{\"id\":\"p0802\",\"say\":\"The obvious home for them is the database that already keeps the riders, the cars, the rides and the payments. Say it is Postgres.\"},{\"id\":\"p0803\",\"say\":\"Finding a car is not the problem. With the right index, Postgres answers that quickly. What wears it out is the writing.\"},{\"id\":\"p0804\",\"say\":\"Everything you give it, it promises to keep: logged to disk, indexed, safe from a crash. Seventeen thousand promises a second, and it is ninety-eight percent busy.\"},{\"id\":\"p0805\",\"say\":\"On the street every car freezes where it last was. And payments slow down with them, because they share the machine.\"}]",
+        "duration": 45.311,
+        "parts": [
+          {
+            "id": "p0801",
+            "start": 0,
+            "end": 9.382
+          },
+          {
+            "id": "p0802",
+            "start": 9.562,
+            "end": 18.514
+          },
+          {
+            "id": "p0803",
+            "start": 18.694,
+            "end": 26.038
+          },
+          {
+            "id": "p0804",
+            "start": 26.218,
+            "end": 38.589
+          },
+          {
+            "id": "p0805",
+            "start": 38.769,
+            "end": 44.961
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "three-seconds",
+      "title": "Worth three seconds",
+      "short": "Positions or records",
+      "start": 224.548,
+      "end": 249.634,
+      "category": "find",
+      "chapter": "find",
+      "camera": {
+        "shot": "One dot from the heap, large; then two places to keep things",
+        "angle": "Close, straight on",
+        "move": "Pulls back from the dot to the two stores",
+        "transition": "Picks one dot out of the heap"
+      },
+      "narration": [
+        {
+          "id": "p0901",
+          "say": "Now look at what it is working so hard to keep. A report is worth something for three seconds. Then the car sends another, and the old one is worth nothing."
+        },
+        {
+          "id": "p0902",
+          "say": "Nobody needs that kept safe from a crash. It has to be fast, and it has to be overwritten."
+        },
+        {
+          "id": "p0903",
+          "say": "So the reports move into memory: into Redis, or its fork, Valkey. Postgres keeps what has to last, and drops to fourteen percent."
+        },
+        {
+          "id": "p0904",
+          "say": "The cars move again."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"three\": One dot, large: 714 · FREE · 17:59:27. A ring round it runs down in three seconds and the dot greys; the next one lands on top of it, and the next.",
+        "9.1s On \"safe\": Two shelves. On one a ride and a payment, heavy, bolted down; on the other a single slot that is wiped and written again.",
+        "14.9s On \"memory\": The rain swings over to a second, lighter store with one slot a car, each slot overwritten again and again; logos Redis and Valkey. The heap on the table drains: CPU 98% → 14%.",
+        "23.5s On \"move\": The corner: the cars roll again."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"three\": One dot, large: 714 · FREE · 17:59:27. A ring round it runs down in three seconds and the dot greys; the next one lands on top of it, and the next.",
+          {
+            "part": "p0901"
+          }
+        ],
+        [
+          9.138,
+          "On \"safe\": Two shelves. On one a ride and a payment, heavy, bolted down; on the other a single slot that is wiped and written again.",
+          {
+            "part": "p0902"
+          }
+        ],
+        [
+          14.865,
+          "On \"memory\": The rain swings over to a second, lighter store with one slot a car, each slot overwritten again and again; logos Redis and Valkey. The heap on the table drains: CPU 98% → 14%.",
+          {
+            "part": "p0903"
+          }
+        ],
+        [
+          23.491,
+          "On \"move\": The corner: the cars roll again.",
+          {
+            "part": "p0904"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "714 · FREE · 17:59:27",
+        "CPU 98% → 14%"
+      ],
+      "composition": "One dot alone; then the light store and the heavy one, the light one nearer.",
+      "purpose": "Why some data belongs in memory: it is worth nothing a moment later.",
+      "assumes": [
+        "The heap on the table"
+      ],
+      "establishes": [
+        "Short-lived data goes in memory; what must last stays in the database"
+      ],
+      "link": "Now find one car among fifty thousand.",
+      "keep": [
+        "Redis and Valkey are swaps; Memcached is not (it cannot search by place)",
+        "The light store and the heavy store look clearly different in any look: passing and final"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0901\",\"say\":\"Now look at what it is working so hard to keep. A report is worth something for three seconds. Then the car sends another, and the old one is worth nothing.\"},{\"id\":\"p0902\",\"say\":\"Nobody needs that kept safe from a crash. It has to be fast, and it has to be overwritten.\"},{\"id\":\"p0903\",\"say\":\"So the reports move into memory: into Redis, or its fork, Valkey. Postgres keeps what has to last, and drops to fourteen percent.\"},{\"id\":\"p0904\",\"say\":\"The cars move again.\"}]",
+        "duration": 25.086,
+        "parts": [
+          {
+            "id": "p0901",
+            "start": 0,
+            "end": 8.958
+          },
+          {
+            "id": "p0902",
+            "start": 9.138,
+            "end": 14.685
+          },
+          {
+            "id": "p0903",
+            "start": 14.865,
+            "end": 23.311
+          },
+          {
+            "id": "p0904",
+            "start": 23.491,
+            "end": 24.736
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "quarters",
+      "title": "Never look at fifty thousand",
+      "short": "Geohash",
+      "start": 249.634,
+      "end": 293.128,
+      "category": "find",
+      "chapter": "find",
+      "hero": true,
+      "camera": {
+        "shot": "The whole city from straight above, every car a point of light",
+        "angle": "Straight down",
+        "move": "Dives square by square toward the round marker as the cuts are made",
+        "transition": "The slots of the light store spread out into the map"
+      },
+      "narration": [
+        {
+          "id": "p1001",
+          "say": "Now find the nearest free car out of fifty thousand, in about a millisecond. The trick is never to look at fifty thousand."
+        },
+        {
+          "id": "p1002",
+          "say": "Cut the city into four. Cut each piece into four again, and keep cutting. Every cut adds a digit, so a square's number works like an address."
+        },
+        {
+          "id": "p1003",
+          "say": "Cars that share the first digits are in the same square. Sort the free cars by that number, and neighbors on the street mostly end up close together in the list."
+        },
+        {
+          "id": "p1004",
+          "say": "So Redis reads one square and the eight around it, measures the few cars inside, and skips the rest of the city."
+        },
+        {
+          "id": "p1005",
+          "say": "One point two milliseconds. For both riders the nearest free car is seven-fourteen, eleven hundred meters away. The next is eight-oh-nine, at fifteen hundred."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"fifty\": The city from straight above, 50,000 cars as points of light, the round and the square marker side by side in the middle.",
+        "7.4s On \"Cut\": One cut splits the city into four, numbered 0 to 3. The square with the marker splits again, and again; its digits stack up beside it: 2, 21, 213, 2130.",
+        "16.8s On \"Sort\": A list at the side: every free car's number in order. The cars of one square light up on the map, and in the same moment as one short run in the list.",
+        "26.0s On \"eight\": Nine squares stay lit round the marker; the rest of the city goes dark. A handful of cars, a ruler line to each.",
+        "33.0s On \"seven-fourteen\": Two are left: 714 · 1,100 m and 809 · 1,500 m. A small timer: 1.2 ms."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"fifty\": The city from straight above, 50,000 cars as points of light, the round and the square marker side by side in the middle.",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          7.353,
+          "On \"Cut\": One cut splits the city into four, numbered 0 to 3. The square with the marker splits again, and again; its digits stack up beside it: 2, 21, 213, 2130.",
+          {
+            "part": "p1002"
+          }
+        ],
+        [
+          16.792,
+          "On \"Sort\": A list at the side: every free car's number in order. The cars of one square light up on the map, and in the same moment as one short run in the list.",
+          {
+            "part": "p1003"
+          }
+        ],
+        [
+          26.019,
+          "On \"eight\": Nine squares stay lit round the marker; the rest of the city goes dark. A handful of cars, a ruler line to each.",
+          {
+            "part": "p1004"
+          }
+        ],
+        [
+          32.975,
+          "On \"seven-fourteen\": Two are left: 714 · 1,100 m and 809 · 1,500 m. A small timer: 1.2 ms.",
+          {
+            "part": "p1005"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "50,000",
+        "2130",
+        "714 · 1,100 m",
+        "809 · 1,500 m",
+        "1.2 ms"
+      ],
+      "composition": "The map fills the frame; the list is a narrow column beside it only while it is being read.",
+      "purpose": "How the fast store finds one car without searching: the video's one look inside a tool.",
+      "assumes": [
+        "Reports live in memory"
+      ],
+      "establishes": [
+        "A place can be turned into one sortable number, so nearby things sit together"
+      ],
+      "link": "So fast must cost something.",
+      "keep": [
+        "One square and the eight around it (Redis checks 1 + 8 areas)",
+        "714 at 1,100 m, 809 at 1,500 m: the arrival times follow from these",
+        "Cars sharing first digits are close; not every close pair shares them, which is why the eight neighbours are read"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1001\",\"say\":\"Now find the nearest free car out of fifty thousand, in about a millisecond. The trick is never to look at fifty thousand.\"},{\"id\":\"p1002\",\"say\":\"Cut the city into four. Cut each piece into four again, and keep cutting. Every cut adds a digit, so a square's number works like an address.\"},{\"id\":\"p1003\",\"say\":\"Cars that share the first digits are in the same square. Sort the free cars by that number, and neighbors on the street mostly end up close together in the list.\"},{\"id\":\"p1004\",\"say\":\"So Redis reads one square and the eight around it, measures the few cars inside, and skips the rest of the city.\"},{\"id\":\"p1005\",\"say\":\"One point two milliseconds. For both riders the nearest free car is seven-fourteen, eleven hundred meters away. The next is eight-oh-nine, at fifteen hundred.\"}]",
+        "duration": 43.494,
+        "parts": [
+          {
+            "id": "p1001",
+            "start": 0,
+            "end": 7.173
+          },
+          {
+            "id": "p1002",
+            "start": 7.353,
+            "end": 16.612
+          },
+          {
+            "id": "p1003",
+            "start": 16.792,
+            "end": 25.839
+          },
+          {
+            "id": "p1004",
+            "start": 26.019,
+            "end": 32.795
+          },
+          {
+            "id": "p1005",
+            "start": 32.975,
+            "end": 43.144
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "everyone-reads",
+      "title": "The same answer for everyone",
+      "short": "Free to read",
+      "start": 293.128,
+      "end": 321.341,
+      "category": "find",
+      "chapter": "find",
+      "hero": true,
+      "camera": {
+        "shot": "The light store over the map it draws",
+        "angle": "Level",
+        "move": "Closes on a single slot and holds there while the crowd comes and goes",
+        "transition": "Pulls back up out of the nine squares"
+      },
+      "narration": [
+        {
+          "id": "p1101",
+          "say": "Memory has a price: it forgets. Pull the plug, and every report is gone."
+        },
+        {
+          "id": "p1102",
+          "say": "Three seconds later every car has reported again, and the map is whole. For this job, forgetting is fine."
+        },
+        {
+          "id": "p1103",
+          "say": "And reading takes nothing away. A thousand riders can ask about the same car in the same instant, and every one of them is told the same thing: seven-fourteen, free."
+        },
+        {
+          "id": "p1104",
+          "say": "Before this ride is over, that is going to matter."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"plug\": The light store goes dark; on the map every light goes out at once.",
+        "5.0s On \"Three\": A three-second ring fills; the dots rain in; the map is whole again.",
+        "12.3s On \"thousand\": One slot, close: 714 · FREE. Cards come at it from every side at once, and each leaves with its own copy. The slot has not changed.",
+        "25.2s On \"matter\": The crowd is gone. Two copies stay in the frame a moment longer, one with a round mark and one with a square one."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"plug\": The light store goes dark; on the map every light goes out at once.",
+          {
+            "part": "p1101"
+          }
+        ],
+        [
+          4.994,
+          "On \"Three\": A three-second ring fills; the dots rain in; the map is whole again.",
+          {
+            "part": "p1102"
+          }
+        ],
+        [
+          12.29,
+          "On \"thousand\": One slot, close: 714 · FREE. Cards come at it from every side at once, and each leaves with its own copy. The slot has not changed.",
+          {
+            "part": "p1103"
+          }
+        ],
+        [
+          25.21,
+          "On \"matter\": The crowd is gone. Two copies stay in the frame a moment longer, one with a round mark and one with a square one.",
+          {
+            "part": "p1104"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "714 · FREE"
+      ],
+      "composition": "One slot in the middle; the crowd comes to it from every side, as it came to Flexcoin's row.",
+      "purpose": "The price of speed, and the plant for the race: a read holds nothing.",
+      "assumes": [
+        "The light store"
+      ],
+      "establishes": [
+        "Memory can lose everything and be right again in three seconds",
+        "Any number of readers get the same answer, because reading reserves nothing"
+      ],
+      "link": "The code has its car. It still has errands.",
+      "keep": [
+        "714 · FREE returns word for word in both-free",
+        "The same picture as Flexcoin's row: a crowd that reads, and a row that does not change",
+        "Nobody is said to take turns or not to: Redis runs one command at a time, and a read still reserves nothing"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1101\",\"say\":\"Memory has a price: it forgets. Pull the plug, and every report is gone.\"},{\"id\":\"p1102\",\"say\":\"Three seconds later every car has reported again, and the map is whole. For this job, forgetting is fine.\"},{\"id\":\"p1103\",\"say\":\"And reading takes nothing away. A thousand riders can ask about the same car in the same instant, and every one of them is told the same thing: seven-fourteen, free.\"},{\"id\":\"p1104\",\"say\":\"Before this ride is over, that is going to matter.\"}]",
+        "duration": 28.213,
+        "parts": [
+          {
+            "id": "p1101",
+            "start": 0,
+            "end": 4.814
+          },
+          {
+            "id": "p1102",
+            "start": 4.994,
+            "end": 12.11
+          },
+          {
+            "id": "p1103",
+            "start": 12.29,
+            "end": 25.03
+          },
+          {
+            "id": "p1104",
+            "start": 25.21,
+            "end": 27.863
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "four-errands",
+      "title": "Count the crowd",
+      "short": "The crowd inside",
+      "start": 321.341,
+      "end": 359.274,
+      "category": "wait",
+      "chapter": "wait",
+      "hero": true,
+      "camera": {
+        "shot": "The ride code's box with a strip of errands; then inside it, a hall",
+        "angle": "Level with the box; inside, from a corner of the hall",
+        "move": "Into the box as it opens, back out through its wall, up to the corner",
+        "transition": "Follows the answer 714 from the light store to the box"
+      },
+      "narration": [
+        {
+          "id": "p1201",
+          "say": "A ride comes with errands: lock in a car, hold eighteen euros fifty on a card, tell the driver, update the prices."
+        },
+        {
+          "id": "p1202",
+          "say": "Do them in a row while the phone waits, and each request takes four tenths of a second. That sounds quick, until you count the crowd."
+        },
+        {
+          "id": "p1203",
+          "say": "Three thousand taps a second, each one staying four tenths, means twelve hundred requests inside at any moment."
+        },
+        {
+          "id": "p1204",
+          "say": "Then the bank has a slow evening, and one hold takes almost four seconds. Nothing has crashed. But now there are twelve thousand inside, all of them waiting for a bank."
+        },
+        {
+          "id": "p1205",
+          "say": "On the corner, people stare at a spinner while free cars drive past."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"errands\": A strip of four errands in a row, each a small picture: a car with a lock, a bank card with €18.50, a steering wheel, a price tag. The round card stands at the first.",
+        "7.3s On \"four\": A bar measures the strip from end to end: 400 ms.",
+        "15.8s On \"Three\": The box opens into a hall. Cards come in at one side, 3,000 A SECOND, and leave at the other 400 ms later. The count of those inside settles: 1,200.",
+        "22.3s On \"bank\": The bank card's bar stretches to 3.8 s. Cards keep coming at the same rate and the hall fills to the walls: 12,000.",
+        "33.5s On \"spinner\": The corner: every phone shows the same turning ring. A free car drives by, roof light on, and out of the frame."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"errands\": A strip of four errands in a row, each a small picture: a car with a lock, a bank card with €18.50, a steering wheel, a price tag. The round card stands at the first.",
+          {
+            "part": "p1201"
+          }
+        ],
+        [
+          7.284,
+          "On \"four\": A bar measures the strip from end to end: 400 ms.",
+          {
+            "part": "p1202"
+          }
+        ],
+        [
+          15.78,
+          "On \"Three\": The box opens into a hall. Cards come in at one side, 3,000 A SECOND, and leave at the other 400 ms later. The count of those inside settles: 1,200.",
+          {
+            "part": "p1203"
+          }
+        ],
+        [
+          22.277,
+          "On \"bank\": The bank card's bar stretches to 3.8 s. Cards keep coming at the same rate and the hall fills to the walls: 12,000.",
+          {
+            "part": "p1204"
+          }
+        ],
+        [
+          33.491,
+          "On \"spinner\": The corner: every phone shows the same turning ring. A free car drives by, roof light on, and out of the frame.",
+          {
+            "part": "p1205"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "€18.50",
+        "400 ms",
+        "3,000 A SECOND",
+        "1,200",
+        "3.8 s",
+        "12,000"
+      ],
+      "composition": "The strip alone first; then the hall fills the frame with its one count in the middle.",
+      "purpose": "The crisis that earns the queue: waiting, counted.",
+      "assumes": [
+        "The ride code"
+      ],
+      "establishes": [
+        "Crowd inside = arrivals a second × time each stays",
+        "One slow outside system can hold everyone"
+      ],
+      "link": "Let nobody wait for the work.",
+      "keep": [
+        "3,000 × 0.4 = 1,200; 3,000 × 4.0 = 12,000 (0.18 s of errands + 3.8 s of bank, 4.0 s rounded)",
+        "Nothing has crashed"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1201\",\"say\":\"A ride comes with errands: lock in a car, hold eighteen euros fifty on a card, tell the driver, update the prices.\"},{\"id\":\"p1202\",\"say\":\"Do them in a row while the phone waits, and each request takes four tenths of a second. That sounds quick, until you count the crowd.\"},{\"id\":\"p1203\",\"say\":\"Three thousand taps a second, each one staying four tenths, means twelve hundred requests inside at any moment.\"},{\"id\":\"p1204\",\"say\":\"Then the bank has a slow evening, and one hold takes almost four seconds. Nothing has crashed. But now there are twelve thousand inside, all of them waiting for a bank.\"},{\"id\":\"p1205\",\"say\":\"On the corner, people stare at a spinner while free cars drive past.\"}]",
+        "duration": 37.933,
+        "parts": [
+          {
+            "id": "p1201",
+            "start": 0,
+            "end": 7.104
+          },
+          {
+            "id": "p1202",
+            "start": 7.284,
+            "end": 15.6
+          },
+          {
+            "id": "p1203",
+            "start": 15.78,
+            "end": 22.097
+          },
+          {
+            "id": "p1204",
+            "start": 22.277,
+            "end": 33.311
+          },
+          {
+            "id": "p1205",
+            "start": 33.491,
+            "end": 37.583
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-line",
+      "title": "Write it down, and answer",
+      "short": "Message queue",
+      "start": 359.274,
+      "end": 395.383,
+      "category": "wait",
+      "chapter": "wait",
+      "hero": true,
+      "camera": {
+        "shot": "The box, and a long tray running away from it to three workers",
+        "angle": "Level, along the tray",
+        "move": "Follows a job slip along the tray, then a reply card back up to the corner, then into the hall",
+        "transition": "Comes down from the corner with the next request"
+      },
+      "narration": [
+        {
+          "id": "p1301",
+          "say": "The way out is to stop making people wait for the work. Check the request, write it down, put it in a line, and answer."
+        },
+        {
+          "id": "p1302",
+          "say": "The line is a message queue: Kafka, or RabbitMQ. It is kept on disk. Requests join at one end, and workers take them off the other, as fast as they can manage."
+        },
+        {
+          "id": "p1303",
+          "say": "The phone gets its answer in twenty-eight milliseconds. Two-oh-two: accepted, not finished. Matching."
+        },
+        {
+          "id": "p1304",
+          "say": "Three thousand a second, each staying twenty-eight milliseconds, makes eighty-four inside. If the bank slows down now, the line gets longer, and the building stays almost empty."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"down\": The strip of errands slides out of the box. The round card is stamped 9042, becomes a job slip, MATCHING, and goes out of the back of the box.",
+        "7.4s On \"queue\": A long tray runs away from the box, slips standing in it in order; at the far end three workers lift them out one at a time. Logos Kafka and RabbitMQ.",
+        "18.2s On \"twenty-eight\": A reply card runs up to the corner: 202. On the round rider's phone the ring turns into a small car driving in place, MATCHING. A timer: 28 ms.",
+        "24.4s On \"eighty-four\": The hall again, nearly bare: 84. The bank's bar stretches as before; the tray outside grows longer, and the count stays at 84."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"down\": The strip of errands slides out of the box. The round card is stamped 9042, becomes a job slip, MATCHING, and goes out of the back of the box.",
+          {
+            "part": "p1301"
+          }
+        ],
+        [
+          7.441,
+          "On \"queue\": A long tray runs away from the box, slips standing in it in order; at the far end three workers lift them out one at a time. Logos Kafka and RabbitMQ.",
+          {
+            "part": "p1302"
+          }
+        ],
+        [
+          18.168,
+          "On \"twenty-eight\": A reply card runs up to the corner: 202. On the round rider's phone the ring turns into a small car driving in place, MATCHING. A timer: 28 ms.",
+          {
+            "part": "p1303"
+          }
+        ],
+        [
+          24.412,
+          "On \"eighty-four\": The hall again, nearly bare: 84. The bank's bar stretches as before; the tray outside grows longer, and the count stays at 84.",
+          {
+            "part": "p1304"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "9042 · MATCHING",
+        "202",
+        "28 ms",
+        "84"
+      ],
+      "composition": "The tray along the frame's long diagonal; then the bare hall, the same framing as when it was full.",
+      "purpose": "The queue: accepting work apart from doing it.",
+      "assumes": [
+        "The crowd inside"
+      ],
+      "establishes": [
+        "202 means accepted, not finished",
+        "A queue keeps jobs safe and lets workers go at their own pace"
+      ],
+      "link": "People do not trust a spinner.",
+      "keep": [
+        "3,000 × 0.028 = 84",
+        "Nothing is written to the database before the reply: what is written down is the slip in the line, on disk",
+        "Kafka and RabbitMQ are swaps here",
+        "Same framing of the hall as in four-errands, full and bare"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1301\",\"say\":\"The way out is to stop making people wait for the work. Check the request, write it down, put it in a line, and answer.\"},{\"id\":\"p1302\",\"say\":\"The line is a message queue: Kafka, or RabbitMQ. It is kept on disk. Requests join at one end, and workers take them off the other, as fast as they can manage.\"},{\"id\":\"p1303\",\"say\":\"The phone gets its answer in twenty-eight milliseconds. Two-oh-two: accepted, not finished. Matching.\"},{\"id\":\"p1304\",\"say\":\"Three thousand a second, each staying twenty-eight milliseconds, makes eighty-four inside. If the bank slows down now, the line gets longer, and the building stays almost empty.\"}]",
+        "duration": 36.109,
+        "parts": [
+          {
+            "id": "p1301",
+            "start": 0,
+            "end": 7.261
+          },
+          {
+            "id": "p1302",
+            "start": 7.441,
+            "end": 17.988
+          },
+          {
+            "id": "p1303",
+            "start": 18.168,
+            "end": 24.232
+          },
+          {
+            "id": "p1304",
+            "start": 24.412,
+            "end": 35.759
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "double-tap",
+      "title": "The second tap",
+      "short": "Same key",
+      "start": 395.383,
+      "end": 416.235,
+      "category": "wait",
+      "chapter": "wait",
+      "camera": {
+        "shot": "A phone one street on, then two identical cards; then the corner",
+        "angle": "Close",
+        "move": "Follows the second card down and stops where it meets the first; rises to the corner at the end",
+        "transition": "Rises from the hall to a street one corner on"
+      },
+      "narration": [
+        {
+          "id": "p1401",
+          "say": "People in the rain don't trust a spinner. After a second, they tap again."
+        },
+        {
+          "id": "p1402",
+          "say": "So before the phone sends a ride, it stamps a key on it, and a second tap carries the same key. The server has seen that key. Same ride, no second car."
+        },
+        {
+          "id": "p1403",
+          "say": "That stops one rider from booking two cars. It does nothing about two riders booking one."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"again\": One street on, another rider, a plain marker with one bar of signal: a ring turns on the phone; the button sinks once more, and a second, identical card falls through the pavement.",
+        "4.9s On \"same\": The two cards side by side with the same key stamped on both, Idempotency-Key: b20d. The second slides onto the first and they become one. In the line there is still one slip from that phone.",
+        "15.6s On \"riders\": Back on the corner: the round marker and its line. Then the square marker lights beside it, its own line reaching for the same car."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"again\": One street on, another rider, a plain marker with one bar of signal: a ring turns on the phone; the button sinks once more, and a second, identical card falls through the pavement.",
+          {
+            "part": "p1401"
+          }
+        ],
+        [
+          4.91,
+          "On \"same\": The two cards side by side with the same key stamped on both, Idempotency-Key: b20d. The second slides onto the first and they become one. In the line there is still one slip from that phone.",
+          {
+            "part": "p1402"
+          }
+        ],
+        [
+          15.564,
+          "On \"riders\": Back on the corner: the round marker and its line. Then the square marker lights beside it, its own line reaching for the same car.",
+          {
+            "part": "p1403"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Idempotency-Key: b20d"
+      ],
+      "composition": "The two cards, large, become one in the middle of the frame.",
+      "purpose": "Doubles from one rider are solved here, which leaves the real problem bare.",
+      "assumes": [
+        "The slip in the line"
+      ],
+      "establishes": [
+        "A key sent with the request lets the server recognise a repeat"
+      ],
+      "link": "Two riders, one car.",
+      "keep": [
+        "The key is made on the phone, before the first send",
+        "It is another rider who taps twice (a plain marker, one bar of signal, key b20d): nothing on the round rider's phone is late or sent twice"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1401\",\"say\":\"People in the rain don't trust a spinner. After a second, they tap again.\"},{\"id\":\"p1402\",\"say\":\"So before the phone sends a ride, it stamps a key on it, and a second tap carries the same key. The server has seen that key. Same ride, no second car.\"},{\"id\":\"p1403\",\"say\":\"That stops one rider from booking two cars. It does nothing about two riders booking one.\"}]",
+        "duration": 20.852,
+        "parts": [
+          {
+            "id": "p1401",
+            "start": 0,
+            "end": 4.73
+          },
+          {
+            "id": "p1402",
+            "start": 4.91,
+            "end": 15.384
+          },
+          {
+            "id": "p1403",
+            "start": 15.564,
+            "end": 20.502
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "both-free",
+      "title": "Both are told the truth",
+      "short": "The race",
+      "start": 416.235,
+      "end": 447.034,
+      "category": "race",
+      "chapter": "race",
+      "hero": true,
+      "camera": {
+        "shot": "The end of the tray: two workers side by side",
+        "angle": "Level, close",
+        "move": "Follows both to the light store and back; then holds on the two strips",
+        "transition": "Travels along the tray to its far end"
+      },
+      "narration": [
+        {
+          "id": "p1501",
+          "say": "Which brings us back to the corner. Two workers take two rides off the line at the same moment."
+        },
+        {
+          "id": "p1502",
+          "say": "Time has passed, so each asks Redis again for the nearest free car, and each gets a true answer: seven-fourteen. If each now simply wrote that down, both phones would light up."
+        },
+        {
+          "id": "p1503",
+          "say": "Nobody has lied, and nothing is broken. There is a gap between reading and writing, a few thousandths of a second wide, and a second request has stepped into it."
+        },
+        {
+          "id": "p1504",
+          "say": "That is a race condition. It is what emptied Flexcoin."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Two\": Two workers side by side; one lifts the round slip off the front of the line, the other the square slip right behind it, in the same instant.",
+        "5.5s On \"seven-fourteen\": Both go to the same slot, 714 · FREE, and each comes back with its own copy of it.",
+        "11.2s On \"phones\": On the corner above, faint: both phones with 714 · 3 MIN, and two faint lines on one door. The opening, as it would be.",
+        "17.1s On \"gap\": The same moment as two strips, one above the other: READ … WRITE. The space between the words opens wide and lights; the second strip's READ falls inside it. Both WRITEs are still empty outlines.",
+        "26.4s On \"Flexcoin\": Flexcoin's row slides in under the strips: the same gap, with thousands of READs in it."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Two\": Two workers side by side; one lifts the round slip off the front of the line, the other the square slip right behind it, in the same instant.",
+          {
+            "part": "p1501"
+          }
+        ],
+        [
+          5.526,
+          "On \"seven-fourteen\": Both go to the same slot, 714 · FREE, and each comes back with its own copy of it.",
+          {
+            "part": "p1502"
+          }
+        ],
+        [
+          11.223,
+          "On \"phones\": On the corner above, faint: both phones with 714 · 3 MIN, and two faint lines on one door. The opening, as it would be.",
+          {
+            "part": "p1502"
+          }
+        ],
+        [
+          17.1,
+          "On \"gap\": The same moment as two strips, one above the other: READ … WRITE. The space between the words opens wide and lights; the second strip's READ falls inside it. Both WRITEs are still empty outlines.",
+          {
+            "part": "p1503"
+          }
+        ],
+        [
+          26.442,
+          "On \"Flexcoin\": Flexcoin's row slides in under the strips: the same gap, with thousands of READs in it.",
+          {
+            "part": "p1504"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "714 · FREE",
+        "714 · 3 MIN",
+        "READ",
+        "WRITE",
+        "3 ms"
+      ],
+      "composition": "The two strips across the middle, the lit gap the brightest thing in the frame.",
+      "purpose": "The bug, seen from inside: no one did anything wrong.",
+      "assumes": [
+        "A read reserves nothing",
+        "The queue and its workers"
+      ],
+      "establishes": [
+        "A race condition: a second read fits between the first read and its write"
+      ],
+      "link": "Close the gap.",
+      "keep": [
+        "The worker asks again because the ride has stood in the line since the code first found 714",
+        "Both answers are true when they are given: the cause is the gap between reading and writing, not an old answer",
+        "Two faint lines on one door: what the opening showed, as a danger and not as an event",
+        "Flexcoin's row from the opening: the same read before the same write"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1501\",\"say\":\"Which brings us back to the corner. Two workers take two rides off the line at the same moment.\"},{\"id\":\"p1502\",\"say\":\"Time has passed, so each asks Redis again for the nearest free car, and each gets a true answer: seven-fourteen. If each now simply wrote that down, both phones would light up.\"},{\"id\":\"p1503\",\"say\":\"Nobody has lied, and nothing is broken. There is a gap between reading and writing, a few thousandths of a second wide, and a second request has stepped into it.\"},{\"id\":\"p1504\",\"say\":\"That is a race condition. It is what emptied Flexcoin.\"}]",
+        "duration": 30.799,
+        "parts": [
+          {
+            "id": "p1501",
+            "start": 0,
+            "end": 5.346
+          },
+          {
+            "id": "p1502",
+            "start": 5.526,
+            "end": 16.92
+          },
+          {
+            "id": "p1503",
+            "start": 17.1,
+            "end": 26.262
+          },
+          {
+            "id": "p1504",
+            "start": 26.442,
+            "end": 30.449
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "smaller-gap",
+      "title": "Two fixes that almost work",
+      "short": "Almost",
+      "start": 447.034,
+      "end": 472.88,
+      "category": "race",
+      "chapter": "race",
+      "camera": {
+        "shot": "The strip again; then the light store and its standby",
+        "angle": "Straight on",
+        "move": "Holds on each fix until it fails, then leaves both and travels to the heavy table",
+        "transition": "Stays on the strip"
+      },
+      "narration": [
+        {
+          "id": "p1601",
+          "say": "The first thing everyone tries is to look again, just before writing. The gap gets thinner. It is still there."
+        },
+        {
+          "id": "p1602",
+          "say": "The second is to lock the car in Redis, in one step: set it only if nobody has. That works, most nights. But Redis copies itself to its standby a moment late. If it dies in that moment, the standby wakes up without the lock, and hands it out again."
+        },
+        {
+          "id": "p1603",
+          "say": "The final answer has to come from something that cannot forget it."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"again\": The strip: READ … READ · WRITE. The lit gap is a sliver, and one thin card still slips through it.",
+        "6.7s On \"lock\": Real code at the slot: SET lock:714 9042 NX, and the answer OK. A second one, SET lock:714 9043 NX, is answered (nil). Beside it a second store, STANDBY, whose copy lags: no lock on it yet.",
+        "14.4s On \"dies\": The first store goes dark. The standby lights up; the square slip asks it the same, SET lock:714 9043 NX, and this time the answer is OK.",
+        "22.2s On \"final\": The camera leaves both and travels on to the one heavy table from before, at the far end."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"again\": The strip: READ … READ · WRITE. The lit gap is a sliver, and one thin card still slips through it.",
+          {
+            "part": "p1601"
+          }
+        ],
+        [
+          6.692,
+          "On \"lock\": Real code at the slot: SET lock:714 9042 NX, and the answer OK. A second one, SET lock:714 9043 NX, is answered (nil). Beside it a second store, STANDBY, whose copy lags: no lock on it yet.",
+          {
+            "part": "p1602"
+          }
+        ],
+        [
+          14.374,
+          "On \"dies\": The first store goes dark. The standby lights up; the square slip asks it the same, SET lock:714 9043 NX, and this time the answer is OK.",
+          {
+            "part": "p1602"
+          }
+        ],
+        [
+          22.235,
+          "On \"final\": The camera leaves both and travels on to the one heavy table from before, at the far end.",
+          {
+            "part": "p1603"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "READ",
+        "WRITE",
+        "SET lock:714 9042 NX",
+        "OK",
+        "SET lock:714 9043 NX",
+        "(nil)",
+        "STANDBY"
+      ],
+      "composition": "One fix at a time, alone in the frame.",
+      "purpose": "The two fixes a viewer would think of, and why they leak.",
+      "assumes": [
+        "The gap"
+      ],
+      "establishes": [
+        "Checking twice narrows a race but does not end it",
+        "A copy that lags can lose the last thing it was told"
+      ],
+      "link": "The slow, careful one.",
+      "keep": [
+        "SET … NX is atomic: the race is gone, and what is left is the forgetting",
+        "Redis copies to its standby asynchronously; its own page on locks describes exactly this failure",
+        "The lock works most nights: do not call it useless",
+        "A real lock also has an expiry (PX …): left off the line to keep it readable"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1601\",\"say\":\"The first thing everyone tries is to look again, just before writing. The gap gets thinner. It is still there.\"},{\"id\":\"p1602\",\"say\":\"The second is to lock the car in Redis, in one step: set it only if nobody has. That works, most nights. But Redis copies itself to its standby a moment late. If it dies in that moment, the standby wakes up without the lock, and hands it out again.\"},{\"id\":\"p1603\",\"say\":\"The final answer has to come from something that cannot forget it.\"}]",
+        "duration": 25.846,
+        "parts": [
+          {
+            "id": "p1601",
+            "start": 0,
+            "end": 6.512
+          },
+          {
+            "id": "p1602",
+            "start": 6.692,
+            "end": 22.055
+          },
+          {
+            "id": "p1603",
+            "start": 22.235,
+            "end": 25.496
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "one-row",
+      "title": "One row",
+      "short": "Row lock",
+      "start": 472.88,
+      "end": 521.227,
+      "category": "race",
+      "chapter": "race",
+      "hero": true,
+      "camera": {
+        "shot": "The heavy table, then one row of it filling the frame",
+        "angle": "Level, very close",
+        "move": "Into the row; holds while the lock does its work; down one line to the rides; out as the second slip leaves",
+        "transition": "Arrives at the table from the light store"
+      },
+      "narration": [
+        {
+          "id": "p1701",
+          "say": "So the last word goes to Postgres, slower and more careful. To Postgres, car seven-fourteen is one row in a table."
+        },
+        {
+          "id": "p1702",
+          "say": "Before a worker may change that row, it has to lock it. One worker gets the lock. The other one waits."
+        },
+        {
+          "id": "p1703",
+          "say": "The first one looks: the car is free. It marks it taken, writes ride nine oh four two among the rides, and commits. Postgres does not say yes until that is on disk, so cut the power now, and the ride is still there."
+        },
+        {
+          "id": "p1704",
+          "say": "The lock opens. The second worker finally sees the row, and now it says taken. So it asks for the next car, and gets eight-oh-nine."
+        },
+        {
+          "id": "p1705",
+          "say": "And in case a programmer ever forgets the lock, the rides have a rule of their own: one active ride per car. A second one is simply refused."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"row\": The cars, close. One row lifts out and fills the frame: 714 · free.",
+        "8.9s On \"lock\": The round slip and the square slip arrive, SELECT … FOR UPDATE on both. A bar closes across the row with the round slip inside it. The square slip stops outside.",
+        "15.4s On \"writes\": Inside the bar the row is read, free, and changed: 714 · taken. Under it, in the rides, a line is written: 9042 · car 714 · active. One mark presses both into the log strip: COMMIT.",
+        "22.6s On \"power\": The lights go out. When they return, both lines are still there.",
+        "30.0s On \"taken\": The bar opens. The square slip slides in, reads taken, backs out, and comes back from the light store with 809. On the street the faint line lets go of the door and swings, solid now, to the second car.",
+        "38.3s On \"rule\": Along the edge of the rides, real code: UNIQUE INDEX ON rides (car) WHERE active. A stray slip without a lock tries to write 9043 · car 714 · active, and is thrown off: duplicate key."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"row\": The cars, close. One row lifts out and fills the frame: 714 · free.",
+          {
+            "part": "p1701"
+          }
+        ],
+        [
+          8.945,
+          "On \"lock\": The round slip and the square slip arrive, SELECT … FOR UPDATE on both. A bar closes across the row with the round slip inside it. The square slip stops outside.",
+          {
+            "part": "p1702"
+          }
+        ],
+        [
+          15.383,
+          "On \"writes\": Inside the bar the row is read, free, and changed: 714 · taken. Under it, in the rides, a line is written: 9042 · car 714 · active. One mark presses both into the log strip: COMMIT.",
+          {
+            "part": "p1703"
+          }
+        ],
+        [
+          22.601,
+          "On \"power\": The lights go out. When they return, both lines are still there.",
+          {
+            "part": "p1703"
+          }
+        ],
+        [
+          30,
+          "On \"taken\": The bar opens. The square slip slides in, reads taken, backs out, and comes back from the light store with 809. On the street the faint line lets go of the door and swings, solid now, to the second car.",
+          {
+            "part": "p1704"
+          }
+        ],
+        [
+          38.283,
+          "On \"rule\": Along the edge of the rides, real code: UNIQUE INDEX ON rides (car) WHERE active. A stray slip without a lock tries to write 9043 · car 714 · active, and is thrown off: duplicate key.",
+          {
+            "part": "p1705"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "714 · free",
+        "714 · taken",
+        "9042 · car 714 · active",
+        "SELECT … FOR UPDATE",
+        "COMMIT",
+        "809",
+        "UNIQUE INDEX ON rides (car) WHERE active",
+        "duplicate key"
+      ],
+      "composition": "One row the width of the frame; the line in the rides appears right under it. Nothing else until the second slip leaves.",
+      "purpose": "The mechanism the video is about: one place where requests take turns.",
+      "assumes": [
+        "The race",
+        "What must last is in the table"
+      ],
+      "establishes": [
+        "A row lock makes requests take turns",
+        "Commit means it is on disk",
+        "A unique rule on the rides refuses a second ride on the same car"
+      ],
+      "link": "So who was it?",
+      "keep": [
+        "The lock is taken on the row in cars; the rule stands on rides. On cars it could never fire: there is one row a car, and a forgotten lock would only overwrite it",
+        "In PostgreSQL the rule is a partial unique index (CREATE UNIQUE INDEX … WHERE), not a table constraint",
+        "Both lines are one transaction: one COMMIT",
+        "The round slip takes the lock, the square slip waits",
+        "The power cut comes after COMMIT",
+        "809 is the second nearest from quarters"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1701\",\"say\":\"So the last word goes to Postgres, slower and more careful. To Postgres, car seven-fourteen is one row in a table.\"},{\"id\":\"p1702\",\"say\":\"Before a worker may change that row, it has to lock it. One worker gets the lock. The other one waits.\"},{\"id\":\"p1703\",\"say\":\"The first one looks: the car is free. It marks it taken, writes ride nine oh four two among the rides, and commits. Postgres does not say yes until that is on disk, so cut the power now, and the ride is still there.\"},{\"id\":\"p1704\",\"say\":\"The lock opens. The second worker finally sees the row, and now it says taken. So it asks for the next car, and gets eight-oh-nine.\"},{\"id\":\"p1705\",\"say\":\"And in case a programmer ever forgets the lock, the rides have a rule of their own: one active ride per car. A second one is simply refused.\"}]",
+        "duration": 48.347,
+        "parts": [
+          {
+            "id": "p1701",
+            "start": 0,
+            "end": 8.765
+          },
+          {
+            "id": "p1702",
+            "start": 8.945,
+            "end": 15.203
+          },
+          {
+            "id": "p1703",
+            "start": 15.383,
+            "end": 29.82
+          },
+          {
+            "id": "p1704",
+            "start": 30,
+            "end": 38.103
+          },
+          {
+            "id": "p1705",
+            "start": 38.283,
+            "end": 47.997
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "who-tapped-first",
+      "title": "Who tapped first",
+      "short": "Who gets it",
+      "start": 521.227,
+      "end": 551.156,
+      "category": "race",
+      "chapter": "race",
+      "hero": true,
+      "camera": {
+        "shot": "The opening corner again, slowed; then two paths side by side; then the two stores",
+        "angle": "From above and a little to one side, as in the opening",
+        "move": "Runs along both paths at once from the phones to the row; ends between the two stores",
+        "transition": "Rises from the row to the corner through both paths"
+      },
+      "narration": [
+        {
+          "id": "p1801",
+          "say": "So who got the car? Rider four eight two one. And the other one tapped first."
+        },
+        {
+          "id": "p1802",
+          "say": "Twelve milliseconds earlier. But that message went through a crowded mast, waited at a busy server, and came into the line behind."
+        },
+        {
+          "id": "p1803",
+          "say": "A backend cannot know who asked first. It knows who reached the row first, because the row is where it makes everyone take turns."
+        },
+        {
+          "id": "p1804",
+          "say": "Redis finds. Postgres decides. The fast answer is allowed to be wrong, because there is one place that is not."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"tapped\": The opening again, slowly, with clocks: the square button at 17:59:30.000, the round one at 17:59:30.012.",
+        "6.1s On \"crowded\": Both paths laid side by side from phone to row: the square one runs through a crowded mast and stands at a server with a crowd at its door. When it comes to the one line, the round slip is already in it; the square one goes in behind.",
+        "14.3s On \"row\": The two clock times fade. What stays is the order at the row: round, square.",
+        "21.7s On \"decides\": The two stores, one light and quick, one heavy. From the first, many thin lines to many cars; from the second, one thick line to one car."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"tapped\": The opening again, slowly, with clocks: the square button at 17:59:30.000, the round one at 17:59:30.012.",
+          {
+            "part": "p1801"
+          }
+        ],
+        [
+          6.09,
+          "On \"crowded\": Both paths laid side by side from phone to row: the square one runs through a crowded mast and stands at a server with a crowd at its door. When it comes to the one line, the round slip is already in it; the square one goes in behind.",
+          {
+            "part": "p1802"
+          }
+        ],
+        [
+          14.336,
+          "On \"row\": The two clock times fade. What stays is the order at the row: round, square.",
+          {
+            "part": "p1803"
+          }
+        ],
+        [
+          21.707,
+          "On \"decides\": The two stores, one light and quick, one heavy. From the first, many thin lines to many cars; from the second, one thick line to one car.",
+          {
+            "part": "p1804"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "17:59:30.000",
+        "17:59:30.012"
+      ],
+      "composition": "Two paths of equal size, then two stores of unequal weight.",
+      "purpose": "The answer to the title's picture, and the surprise: first to ask is not first to arrive.",
+      "assumes": [
+        "The row lock"
+      ],
+      "establishes": [
+        "The order that counts is the order at the row",
+        "A fast, possibly wrong store and a slow, final one work as a pair"
+      ],
+      "link": "All of this runs somewhere.",
+      "keep": [
+        "The square rider tapped first, as the opening showed",
+        "There is one line, first in first out: all of the delay is before it",
+        "Order in the line and at the row: round first"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1801\",\"say\":\"So who got the car? Rider four eight two one. And the other one tapped first.\"},{\"id\":\"p1802\",\"say\":\"Twelve milliseconds earlier. But that message went through a crowded mast, waited at a busy server, and came into the line behind.\"},{\"id\":\"p1803\",\"say\":\"A backend cannot know who asked first. It knows who reached the row first, because the row is where it makes everyone take turns.\"},{\"id\":\"p1804\",\"say\":\"Redis finds. Postgres decides. The fast answer is allowed to be wrong, because there is one place that is not.\"}]",
+        "duration": 29.929,
+        "parts": [
+          {
+            "id": "p1801",
+            "start": 0,
+            "end": 5.91
+          },
+          {
+            "id": "p1802",
+            "start": 6.09,
+            "end": 14.156
+          },
+          {
+            "id": "p1803",
+            "start": 14.336,
+            "end": 21.527
+          },
+          {
+            "id": "p1804",
+            "start": 21.707,
+            "end": 29.579
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "pull-back",
+      "title": "What it stands on",
+      "short": "Pull-back",
+      "start": 551.156,
+      "end": 596.21,
+      "category": "under",
+      "chapter": "under",
+      "hero": true,
+      "camera": {
+        "shot": "The phone, then the whole machine under the block, then the building it stands in, and the one beside it",
+        "angle": "From above and a little to one side",
+        "move": "One long pull back, never stopping for more than a breath",
+        "transition": "Starts from the round rider's phone"
+      },
+      "narration": [
+        {
+          "id": "p1901",
+          "say": "One point four seconds after the tap, the card is held, the phone buzzes, and seven-fourteen turns around. Now pull back, because all of this has to run somewhere."
+        },
+        {
+          "id": "p1902",
+          "say": "Every box you saw travels in a container, usually Docker, packed with everything it needs, so it runs the same on any machine."
+        },
+        {
+          "id": "p1903",
+          "say": "One copy of each would have drowned tonight. Kubernetes had eight copies of the ride code running when the rain began, and ninety-six a minute later."
+        },
+        {
+          "id": "p1904",
+          "say": "They run on rented machines, in a cloud, in more than one building, because buildings burn."
+        },
+        {
+          "id": "p1905",
+          "say": "New versions come in on a belt that builds each change, tests it, and lets it out a little at a time."
+        },
+        {
+          "id": "p1906",
+          "say": "And all of it is watched, because the first to know that something broke should not be someone standing in the rain."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"pull\": The round rider's phone: 714 · 3 MIN, this time alone. On the street 714 turns toward the corner. Then the camera moves back, and the whole machine under the block is in one picture for the first time.",
+        "10.2s On \"container\": A case closes round each piece, one after another; Docker's logo.",
+        "17.7s On \"Kubernetes\": The ride code's case doubles: 8, 16, 32, 64, 96; Kubernetes' logo.",
+        "26.8s On \"buildings\": Further back: the cases stand on the floors of a building, and a second building beside it holds the same. Logos AWS, Google Cloud, Azure. One window of the first glows for a second.",
+        "32.4s On \"belt\": A rail runs into the buildings: a small case is put together, passes under a tick, and lands in 5 of the 96 places; 5%; GitHub Actions' logo.",
+        "38.4s On \"watched\": Thin lines rise from every piece to one wall of moving traces; Prometheus and Grafana."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"pull\": The round rider's phone: 714 · 3 MIN, this time alone. On the street 714 turns toward the corner. Then the camera moves back, and the whole machine under the block is in one picture for the first time.",
+          {
+            "part": "p1901"
+          }
+        ],
+        [
+          10.184,
+          "On \"container\": A case closes round each piece, one after another; Docker's logo.",
+          {
+            "part": "p1902"
+          }
+        ],
+        [
+          17.738,
+          "On \"Kubernetes\": The ride code's case doubles: 8, 16, 32, 64, 96; Kubernetes' logo.",
+          {
+            "part": "p1903"
+          }
+        ],
+        [
+          26.82,
+          "On \"buildings\": Further back: the cases stand on the floors of a building, and a second building beside it holds the same. Logos AWS, Google Cloud, Azure. One window of the first glows for a second.",
+          {
+            "part": "p1904"
+          }
+        ],
+        [
+          32.401,
+          "On \"belt\": A rail runs into the buildings: a small case is put together, passes under a tick, and lands in 5 of the 96 places; 5%; GitHub Actions' logo.",
+          {
+            "part": "p1905"
+          }
+        ],
+        [
+          38.39,
+          "On \"watched\": Thin lines rise from every piece to one wall of moving traces; Prometheus and Grafana.",
+          {
+            "part": "p1906"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "714 · 3 MIN",
+        "8 → 96",
+        "5%"
+      ],
+      "composition": "Each step of the pull-back puts the thing just named in the middle; what came before shrinks but stays readable as a shape.",
+      "purpose": "The rest of the backend roadmap in one move, each with the reason it exists, and the way into the other episodes.",
+      "assumes": [
+        "Every piece so far"
+      ],
+      "establishes": [
+        "Containers, orchestration, cloud, delivery and observability are what the backend stands on"
+      ],
+      "link": "Back to the corner.",
+      "keep": [
+        "8 at 17:58:00, 96 at 17:59:00",
+        "Named in passing only: no explanations here"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1901\",\"say\":\"One point four seconds after the tap, the card is held, the phone buzzes, and seven-fourteen turns around. Now pull back, because all of this has to run somewhere.\"},{\"id\":\"p1902\",\"say\":\"Every box you saw travels in a container, usually Docker, packed with everything it needs, so it runs the same on any machine.\"},{\"id\":\"p1903\",\"say\":\"One copy of each would have drowned tonight. Kubernetes had eight copies of the ride code running when the rain began, and ninety-six a minute later.\"},{\"id\":\"p1904\",\"say\":\"They run on rented machines, in a cloud, in more than one building, because buildings burn.\"},{\"id\":\"p1905\",\"say\":\"New versions come in on a belt that builds each change, tests it, and lets it out a little at a time.\"},{\"id\":\"p1906\",\"say\":\"And all of it is watched, because the first to know that something broke should not be someone standing in the rain.\"}]",
+        "duration": 45.054,
+        "parts": [
+          {
+            "id": "p1901",
+            "start": 0,
+            "end": 10.004
+          },
+          {
+            "id": "p1902",
+            "start": 10.184,
+            "end": 17.558
+          },
+          {
+            "id": "p1903",
+            "start": 17.738,
+            "end": 26.64
+          },
+          {
+            "id": "p1904",
+            "start": 26.82,
+            "end": 32.221
+          },
+          {
+            "id": "p1905",
+            "start": 32.401,
+            "end": 38.21
+          },
+          {
+            "id": "p1906",
+            "start": 38.39,
+            "end": 44.704
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "final-answer",
+      "title": "One place where the answer is final",
+      "short": "Close",
+      "start": 596.21,
+      "end": 607.172,
+      "category": "under",
+      "chapter": "under",
+      "hero": true,
+      "camera": {
+        "shot": "The corner at street level",
+        "angle": "Low, level with the cars",
+        "move": "Settles, and does not move as the block comes down",
+        "transition": "Falls from the buildings back to the corner"
+      },
+      "narration": [
+        {
+          "id": "p2001",
+          "say": "Rider four eight two one gets in. A minute later, eight-oh-nine pulls up for the other one."
+        },
+        {
+          "id": "p2002",
+          "say": "And that is a backend: thousands of fast guesses a second, and one place where the answer is final."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"gets\": 714 at the curb, one line on its door; the door closes and the round marker is inside. 809 comes round the corner to the square marker.",
+        "5.1s On \"backend\": The block lowers like a hood. For a last moment, through the closing edge: many quick lights, and one row that stays lit. Then only the wet street."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"gets\": 714 at the curb, one line on its door; the door closes and the round marker is inside. 809 comes round the corner to the square marker.",
+          {
+            "part": "p2001"
+          }
+        ],
+        [
+          5.129,
+          "On \"backend\": The block lowers like a hood. For a last moment, through the closing edge: many quick lights, and one row that stays lit. Then only the wet street.",
+          {
+            "part": "p2002"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "714",
+        "809"
+      ],
+      "composition": "The car at the curb in the middle, then the closing edge.",
+      "purpose": "The opening's picture, resolved.",
+      "assumes": [
+        "The whole video"
+      ],
+      "establishes": [
+        "A backend is many fast, forgiving parts round one that is final"
+      ],
+      "link": "Ends on the closed street.",
+      "keep": [
+        "714 arrives three minutes after the tap, 809 a minute later (1,100 m and 1,500 m)",
+        "One line on the door this time"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p2001\",\"say\":\"Rider four eight two one gets in. A minute later, eight-oh-nine pulls up for the other one.\"},{\"id\":\"p2002\",\"say\":\"And that is a backend: thousands of fast guesses a second, and one place where the answer is final.\"}]",
+        "duration": 10.962,
+        "parts": [
+          {
+            "id": "p2001",
+            "start": 0,
+            "end": 4.949
+          },
+          {
+            "id": "p2002",
+            "start": 5.129,
+            "end": 10.612
+          }
+        ]
+      },
+      "visualClocks": []
+    }
+  ],
+  "entities": [
+    {
+      "id": "corner",
+      "name": "The corner",
+      "means": "the street above the machine: one wet street corner, where every failure is also seen",
+      "states": [
+        "raining",
+        "crowded with blank markers",
+        "cars frozen",
+        "running"
+      ]
+    },
+    {
+      "id": "block",
+      "name": "The block",
+      "means": "the piece of street that lifts like a hood to show the machine under it; the series' signature move",
+      "states": [
+        "closed",
+        "lifted"
+      ]
+    },
+    {
+      "id": "rider-round",
+      "name": "Rider 4821",
+      "means": "a round marker that stands still on the pavement, and the round mark on everything that rider sends"
+    },
+    {
+      "id": "rider-square",
+      "name": "Rider 7103",
+      "means": "a square marker that stands still on the pavement, and the square mark on everything that rider sends; taps first"
+    },
+    {
+      "id": "phone",
+      "name": "A phone",
+      "means": "a plain phone with a map, a car and one button; no app name",
+      "states": [
+        "idle",
+        "pressed",
+        "spinner",
+        "matching",
+        "714 · 3 MIN"
+      ]
+    },
+    {
+      "id": "cars",
+      "name": "Cars 714 and 809",
+      "means": "714 is 1,100 m away, 809 is 1,500 m away; a roof light that is on when the car is free"
+    },
+    {
+      "id": "request",
+      "name": "The request card",
+      "means": "the tap once it has left the phone: POST /rides with its fields; carries the rider's round or square mark"
+    },
+    {
+      "id": "door",
+      "name": "The door",
+      "means": "the reverse proxy: one way in, that opens, sorts and counts",
+      "states": [
+        "open ports",
+        "one door",
+        "429"
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "The gate and the token",
+      "means": "authentication (is the seal whole?) and authorization (is the role allowed?)",
+      "states": [
+        "pass",
+        "401",
+        "403"
+      ]
+    },
+    {
+      "id": "ride-code",
+      "name": "The ride code",
+      "means": "the application box with four lamps (an eye, a rulebook, an arrow out, an arrow back); its logo is a choice"
+    },
+    {
+      "id": "table",
+      "name": "The heavy table",
+      "means": "Postgres: what must last. Riders, cars, rides and payments, with a log strip under them",
+      "states": [
+        "calm",
+        "CPU 98%",
+        "CPU 14%",
+        "row locked"
+      ]
+    },
+    {
+      "id": "store",
+      "name": "The light store",
+      "means": "Redis: one slot a car, where it is and whether it is free, as the car last said; overwritten every three seconds",
+      "states": [
+        "filling",
+        "dark",
+        "standby"
+      ]
+    },
+    {
+      "id": "squares",
+      "name": "The squares",
+      "means": "the city cut into four, again and again, each square a number"
+    },
+    {
+      "id": "hall",
+      "name": "The hall",
+      "means": "how many requests are inside at once: arrivals a second × time each stays",
+      "states": [
+        "1,200",
+        "12,000",
+        "84"
+      ]
+    },
+    {
+      "id": "tray",
+      "name": "The line",
+      "means": "the message queue: job slips in order, taken off by workers at the far end"
+    },
+    {
+      "id": "strips",
+      "name": "The READ and WRITE strips",
+      "means": "one worker's moment drawn as a strip; the lit space between READ and WRITE is the gap"
+    },
+    {
+      "id": "flexcoin-row",
+      "name": "Flexcoin's row",
+      "means": "a balance read by thousands of requests before any of them changed it; a true event, 2 March 2014"
+    },
+    {
+      "id": "cases",
+      "name": "Cases, buildings, belt, traces",
+      "means": "containers, the cloud, delivery and observability, met only in the pull-back"
+    }
+  ],
+  "production": {
+    "heroShots": [
+      {
+        "title": "One door, two lines",
+        "text": "two-taps, both-free: two route lines locked on the same car door."
+      },
+      {
+        "title": "The hood lifts",
+        "text": "the-question and final-answer: the block of street rises, and closes."
+      },
+      {
+        "title": "The squares",
+        "text": "quarters: the city cut into four, and four, and four, down to nine lit squares."
+      },
+      {
+        "title": "The hall, full and bare",
+        "text": "four-errands and the-line: the same room at 12,000 and at 84."
+      },
+      {
+        "title": "The gap",
+        "text": "both-free: the lit space between READ and WRITE."
+      },
+      {
+        "title": "One row",
+        "text": "one-row: a single row the width of the frame, with a bar across it."
+      },
+      {
+        "title": "The pull-back",
+        "text": "pull-back: from a phone to two buildings in one move."
+      }
+    ],
+    "continuity": [
+      "Round is rider 4821 and square is rider 7103, on the street, on cards, on slips and at the row: never told apart by colour alone.",
+      "The order of the places under the street never changes: door, gate, ride code, light store, line, workers, heavy table.",
+      "The light store and the heavy table are visibly different in weight in every scene: passing and final.",
+      "The clock is 17:59:30 when the taps happen; docs/under-the-hood/series-plan.md has the whole storm.",
+      "Anything the sentence does not use is cleared or far away: stations are met one at a time, and seen together only in the pull-back."
+    ],
+    "openQuestions": [
+      "LOOK: not picked. The creator is researching it; docs/under-the-hood/look-test-frames.md lists the six frames to try it on.",
+      "TITLE: three to test, in docs/under-the-hood/ep1/plan.md. The board carries the first.",
+      "VOICE: the channel's narrator is set; nothing is spoken yet. Names are written as they are read on screen; src/voice/script.ts gives the voice its own spelling for NGINX, JWT and ASP.NET. Check those, FastAPI, RabbitMQ and Valkey on the first run.",
+      "NUMBERS are illustrative except Flexcoin's; they agree with one another and with the series' locked table."
+    ]
+  },
+  "brief": {
+    "topic": "How a backend works, met by following one ride request through a storm: reverse proxy, authentication and authorization, application code, in-memory store, relational database, message queue, race condition, row lock; then, in one pull-back, containers, orchestration, cloud, delivery and observability.",
+    "objective": "The viewer can say what each of the five jobs of a backend is for and what breaks without it, tell 401 from 403, explain why positions and payments live in different stores, why a queue answers before the work is done, and how one locked row gives one car to exactly one person.",
+    "minutes": 11,
+    "hook": {
+      "mode": "supplied",
+      "text": "A wet Friday, just before six. Two strangers on one corner ask for a ride, twelve milliseconds apart. Both phones light up with the same promise: car seven-fourteen, three minutes away. There is only one car seven-fourteen. The same mistake once closed a bank."
+    },
+    "notes": [
+      "THE FULL SHEET is docs/under-the-hood/ep1/plan.md (2026-12-01). This board carries the same scenes.",
+      "ONE TWIST, LAST: both workers are told the truth, and the rider who tapped first does not get the car. Planted in two-taps (the square rider taps first), flexcoin and everyone-reads (a crowd that reads, and nothing that changes); paid off in both-free, one-row and who-tapped-first.",
+      "NAMED ALOUD: reverse proxy, token, authentication, authorization, message queue, race condition. On screen only: POST /rides, 429, 401, 403, 202, Idempotency-Key, SELECT … FOR UPDATE, UNIQUE, COMMIT.",
+      "SERIES RULES (docs/under-the-hood/series-plan.md): stands alone; no \"Part N\", no episode number, no minutes in the title, and the narration never mentions another episode. The title's picture is on screen in the first five seconds. The real event is the same bug as the twist. The twist comes last.",
+      "THE LOOK IS NOT PICKED (the creator, 2026-12-01). These pictures say what is on screen and what happens to it, never a material, a palette or a style. Do not stage from this board before a look is chosen.",
+      "STREET AND MACHINE: the street is above, the machine below it, under the same block. A failure is always seen on the street as well. The two are one thing the camera travels through, never two panels side by side; one subject a frame.",
+      "READS WITH THE SOUND OFF: values and states on screen, one event at a time. Words on screen never repeat the voice: names, numbers and real code only. No chapter labels, no wordmark, no counter that stays on when its value is not being used.",
+      "NO HANDS, NO WALKING FIGURES: a tap is the button sinking on the screen itself; riders are markers that stand still. No hard cuts: the camera travels.",
+      "REAL LOGOS for every tool and company named, on tags that come on their word and leave. A logo swap is shown only for true substitutes.",
+      "NO APP NAME: the phones show a car and a button. Hosts are api.rides.example and 198.51.100.42 (reserved for documentation). Riders 4821 (round), 7103 (square) and 3360 (triangle), cars 714, 809 and 551, rides 9042 and 9107."
+    ],
+    "facts": [
+      {
+        "statement": "Flexcoin, 2 March 2014: 896 BTC taken from its hot wallet; the company closed. Its statement: \"By sending thousands of simultaneous requests, the attacker was able to 'move' coins from one user account to another until the sending account was overdrawn, before balances were updated.\"",
+        "source": "ESET WeLiveSecurity, 5 March 2014 (quotes the company's statement)",
+        "status": "checked"
+      },
+      {
+        "statement": "Redis GEOADD stores a place as a 52-bit geohash in a sorted set, and a radius search checks 1 + 8 areas and discards what is outside.",
+        "source": "redis.io/docs, GEOADD",
+        "status": "checked"
+      },
+      {
+        "statement": "Redis replication is asynchronous by default, so a standby can miss the last writes.",
+        "source": "redis.io/docs, replication",
+        "status": "checked"
+      },
+      {
+        "statement": "Redis on locks: \"Client A acquires the lock in the master. The master crashes before the write to the key is transmitted to the replica. The replica gets promoted to master. Client B acquires the lock to the same resource …\"",
+        "source": "redis.io/docs, Distributed Locks with Redis",
+        "status": "checked"
+      },
+      {
+        "statement": "A partial unique index enforces uniqueness among the rows that satisfy its predicate: CREATE UNIQUE INDEX … ON … (…) WHERE ….",
+        "source": "PostgreSQL documentation, Partial Indexes",
+        "status": "checked"
+      },
+      {
+        "statement": "SELECT … FOR UPDATE locks the rows until the transaction ends; others that want to change or lock them wait.",
+        "source": "PostgreSQL documentation, explicit locking",
+        "status": "checked"
+      },
+      {
+        "statement": "A normal PostgreSQL commit waits for its log records to reach permanent storage before success is returned.",
+        "source": "PostgreSQL documentation, asynchronous commit",
+        "status": "checked"
+      },
+      {
+        "statement": "202: accepted for processing, not completed. 401: no valid credentials. 403: understood and refused.",
+        "source": "RFC 9110",
+        "status": "checked"
+      },
+      {
+        "statement": "50,000 cars reporting every 3 s = 16,667 writes a second. 3,000 requests a second × 0.4 s = 1,200 inside; × 4.0 s = 12,000; × 0.028 s = 84.",
+        "source": "Calculation (Little's law)",
+        "status": "checked"
+      }
+    ],
+    "leaveOut": [
+      "Search and analytics stores",
+      "REST, gRPC and GraphQL compared",
+      "Sharding and replication beyond the one standby",
+      "Outbox and exactly-once delivery",
+      "Any claim that Redis or a queue is always needed"
+    ],
+    "check": {
+      "question": "Two people tap for the same car at almost the same moment. What decides who gets it, and why is it not who tapped first?"
+    },
+    "audience": {
+      "profile": "tech-viewers",
+      "name": "Tech viewers",
+      "knows": [
+        "What a web request and a database are",
+        "Programming basics in at least one language",
+        "Everyday computing: files, apps, the web"
+      ],
+      "notes": "Self-taught developers, CS students and junior engineers who have seen the forty-logo roadmaps and want to see how the pieces behave together.",
+      "newTo": [
+        "A reverse proxy: one way in",
+        "Authentication and authorization as two questions, tokens, 401 and 403",
+        "Why positions and payments live in different stores",
+        "A geohash",
+        "A message queue, 202, an idempotency key",
+        "A race condition",
+        "A row lock"
+      ]
+    },
+    "language": "English"
+  },
+  "voice": {
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "voice": "26df0f64",
+    "speed": 1,
+    "numbers": true,
+    "source": "narration",
+    "script": ""
+  }
+}

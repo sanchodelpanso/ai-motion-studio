@@ -11,36 +11,46 @@
 //   near a scene's start (HELD_FOR), not for every picture of the scene;
 // - up to KEEP pictures are kept, the ones in view never let go;
 // - a board that changes (an edit, a new drawing, its takes or models or pictures arriving) keeps its pictures on
-//   screen while they are drawn again.
-import { motionGeneration } from '../mg/playback.ts';
+//   screen while they are drawn again, and only those of the scenes that changed (each is kept with what it shows:
+//   contentOf): a take saved by a run had every scene's world built again for pictures that came out the same;
+// - one picture at a time, PAUSE apart: the idle time the page reports is its own, not the GPU's, which was handed a
+//   frame with all its shadows for each and fell behind (2026-12-01).
+import { motionContent, motionGeneration } from '../mg/playback.ts';
+import { modelsLoading } from '../mg/render3d.ts';
 import { assetGeneration } from '../storyboard/asset-images.ts';
 import { drawSketch } from '../storyboard/sketches/index.ts';
-import { durationOf, sceneAt, type StoryboardDoc } from '../storyboard/types.ts';
+import { durationOf, frameOf, sceneAt, type StoryboardDoc } from '../storyboard/types.ts';
 
 /** Pictures kept at most: about 37 MB at 117 × 66 device px, every frame of a minute at the closest zoom and more. */
 const KEEP = 1200;
-/** The longest a run of drawing holds the page when there is no idle time to say (ms). */
-const SLICE = 8;
 /** How long the view must rest before pictures are drawn (ms). */
-const SETTLE = 140;
+const SETTLE = 200;
+/** Between two pictures (ms), and before looking again whether the models a picture is missing have come. */
+const PAUSE = 40, MODELS = 300;
 /** Seconds into a scene a picture is drawn with the scene before's last frame in hand (a transition in runs this long at most). */
 const HELD_FOR = 3;
+
+/** What a picture drawn before its models had come shows. */
+const LOADING = '(loading)';
 
 const canvas = (w: number, h: number) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 
 export class FrameStrip {
   private board: StoryboardDoc | null = null;
-  /** What else the pictures show: the chosen takes and their models, and the pictures pic() draws. */
+  /** What else the pictures show: the pictures pic() draws, and for scenes that play no graph the board itself. */
   private content = '';
-  /** Which board the pictures were drawn from: bumped when the board changes, so they are drawn again. */
+  /** Which board the scenes that play no graph were drawn from: bumped when the board changes. */
   private gen = 0;
+  /** Each scene's content, worked out once for each state of the board and its takes. */
+  private contents = new Map<number, string>();
+  private contentsAt = '';
   private size = '';
   private w = 0;
   private h = 0;
   private fps = 24;
-  private pictures = new Map<number, { image: HTMLCanvasElement; gen: number }>();
+  private pictures = new Map<number, { image: HTMLCanvasElement; of: string }>();
   /** Each scene's last frame, at the pictures' size, for the cut into the scene after it. */
-  private held = new Map<number, HTMLCanvasElement>();
+  private held = new Map<number, { image: HTMLCanvasElement; of: string }>();
   private wanted: number[] = [];
   private shown = new Set<number>();
   private shownKey = '';
@@ -59,8 +69,30 @@ export class FrameStrip {
   set(board: StoryboardDoc | null, w: number, h: number, fps: number) {
     const size = `${w}x${h}@${fps}`;
     if (size !== this.size) { this.pictures.clear(); this.held.clear(); this.size = size; this.w = w; this.h = h; this.fps = fps; }
-    const content = `${motionGeneration()}|${assetGeneration()}`;
-    if (board !== this.board || content !== this.content) { this.board = board; this.content = content; this.held.clear(); this.gen++; }
+    const content = `${assetGeneration()}`;
+    if (board !== this.board || content !== this.content) { this.board = board; this.content = content; this.gen++; }
+  }
+
+  /** What scene `i`'s pictures show: its take, or for a scene that plays no graph, the board as it is. */
+  private contentOf(i: number): string {
+    const now = `${this.gen}|${motionGeneration()}`;
+    if (now !== this.contentsAt) { this.contentsAt = now; this.contents.clear(); }
+    let c = this.contents.get(i);
+    if (c === undefined) {
+      const doc = this.board!, s = doc.scenes[i], motion = motionContent(doc.id, s.id);
+      c = motion === null ? `${s.id}|${this.gen}` : `${s.id}|${motion}|${this.content}|${durationOf(s).toFixed(3)}|${s.dubClock ? JSON.stringify(s.dubClock) : ''}|${frameOf(doc).join('x')}`;
+      this.contents.set(i, c);
+    }
+    return c;
+  }
+  /** What frame `f`'s picture shows: its scene at that moment, and near its start the scene before (a transition in). */
+  private of(f: number): string {
+    const { i, local } = this.at(f);
+    return `${local.toFixed(3)}|${this.contentOf(i)}${i > 0 && local < HELD_FOR ? `|${this.contentOf(i - 1)}` : ''}`;
+  }
+  private at(f: number) {
+    const doc = this.board!, t = Math.min(Math.max(0, f / this.fps), doc.duration - 0.001), i = sceneAt(doc, t);
+    return { i, local: t - doc.scenes[i].start };
   }
 
   /**
@@ -83,7 +115,7 @@ export class FrameStrip {
     const key = `${shown[0]}:${shown.length}:${shown[1] ?? ''}`;
     if (key !== this.shownKey) { this.shownKey = key; this.movedAt = performance.now(); }
     this.shown = new Set(shown);
-    this.wanted = this.board ? frames.filter(f => this.pictures.get(f)?.gen !== this.gen) : [];
+    this.wanted = this.board ? frames.filter(f => this.pictures.get(f)?.of !== this.of(f)) : [];
     if (this.wanted.length && !this.pending && !this.holding) this.schedule();
   }
 
@@ -106,48 +138,52 @@ export class FrameStrip {
     this.pending = 0;
   }
 
-  private schedule() {
-    const wait = this.movedAt + SETTLE - performance.now();
+  private schedule(after = 0) {
+    const wait = Math.max(after, this.movedAt + SETTLE - performance.now());
     if (wait > 0) { this.pendingKind = 'timer'; this.pending = window.setTimeout(() => { this.pending = 0; this.schedule(); }, wait); return; }
-    if (typeof requestIdleCallback === 'function') { this.pendingKind = 'idle'; this.pending = requestIdleCallback(d => this.work(d)); }
+    if (typeof requestIdleCallback === 'function') { this.pendingKind = 'idle'; this.pending = requestIdleCallback(() => this.work()); }
     else { this.pendingKind = 'timer'; this.pending = window.setTimeout(() => this.work(), 16); }
   }
 
   /** Frame `f` drawn into `image`: its scene at that moment, with the scene before's last frame near the scene's start. */
   private draw(image: HTMLCanvasElement, f: number) {
-    const doc = this.board!, t = Math.min(Math.max(0, f / this.fps), doc.duration - 0.001), i = sceneAt(doc, t), scene = doc.scenes[i];
-    const local = t - scene.start;
+    const doc = this.board!, { i, local } = this.at(f), scene = doc.scenes[i];
     let before: HTMLCanvasElement | false = false;
     if (i > 0 && local < HELD_FOR) {
-      before = this.held.get(i - 1) ?? false;
-      if (!before) { before = canvas(this.w, this.h); drawSketch(before.getContext('2d')!, doc, i - 1, 1); this.held.set(i - 1, before); }
+      const of = this.contentOf(i - 1), had = this.held.get(i - 1);
+      if (had?.of === of) before = had.image;
+      else {
+        before = canvas(this.w, this.h); drawSketch(before.getContext('2d')!, doc, i - 1, 1);
+        if (!modelsLoading()) this.held.set(i - 1, { image: before, of });
+      }
     }
     drawSketch(image.getContext('2d')!, doc, i, local / durationOf(scene), false, undefined, before);
   }
 
-  private work(deadline?: IdleDeadline) {
+  private work() {
     this.pending = 0;
     if (this.holding || !this.board) return;
     // the view moved again since this was asked for: wait for it to rest
     if (performance.now() - this.movedAt < SETTLE) { this.schedule(); return; }
-    const started = performance.now();
-    let drew = 0;
-    // at least one picture a turn, so a busy page still fills the lane, then as many as the idle time allows
-    while (this.wanted.length && (!drew || (deadline ? deadline.timeRemaining() > 2 : performance.now() - started < SLICE))) {
-      const f = this.wanted.shift()!, had = this.pictures.get(f);
-      const image = had?.image ?? canvas(this.w, this.h);
-      try { this.draw(image, f); } catch { /* a scene that cannot draw stays blank here; the player says why */ }
-      this.pictures.delete(f);
-      this.pictures.set(f, { image, gen: this.gen });
-      drew++;
-    }
+    const f = this.wanted[0];
+    if (f === undefined) return;
+    const had = this.pictures.get(f);
+    // drawn while its models were on their way: again once they have come, not over and over until then
+    if (had?.of === LOADING && modelsLoading()) { this.schedule(MODELS); return; }
+    this.wanted.shift();
+    const of = this.of(f), image = had?.image ?? canvas(this.w, this.h);
+    try { this.draw(image, f); } catch { /* a scene that cannot draw stays blank here; the player says why */ }
+    const missing = modelsLoading();
+    this.pictures.delete(f);
+    this.pictures.set(f, { image, of: missing ? LOADING : of });
+    if (missing) this.wanted.unshift(f);
     // the oldest drawn first, out of view
-    for (const f of this.pictures.keys()) {
+    for (const k of this.pictures.keys()) {
       if (this.pictures.size <= KEEP) break;
-      if (!this.shown.has(f)) this.pictures.delete(f);
+      if (!this.shown.has(k)) this.pictures.delete(k);
     }
-    if (drew) this.onDrawn();
-    if (this.wanted.length) this.schedule();
-    else if (drew) this.onDone?.();
+    this.onDrawn();
+    if (this.wanted.length) this.schedule(PAUSE);
+    else this.onDone?.();
   }
 }

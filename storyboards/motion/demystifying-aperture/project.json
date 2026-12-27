@@ -10,10 +10,9 @@
   "shallow": "scale@lesson",
   "deep": "scale@lesson",
   "light": "scale@lesson",
-  "isolate": "scale@lesson",
-  "landscape": "scale@lesson",
   "match": "scale@lesson",
   "tradeoff": "scale@lesson",
+  "freeze": "scale@lesson",
   "portfolio": "scale@lesson",
   "sandbox": "scale@lesson"
  }

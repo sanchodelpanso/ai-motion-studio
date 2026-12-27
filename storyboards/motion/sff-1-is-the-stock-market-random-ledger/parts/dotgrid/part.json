@@ -1,0 +1,19 @@
+{
+ "$name": "dotgrid",
+ "about": "A population as a square grid of solid dots in one role’s colour, popping in on a diagonal wave. Some are marked: solid crimson (a true case) or hollow crimson rings (a false alarm), turning as mark rises.",
+ "size": [620,620],
+ "params": {
+  "cols": {"kind":"number","default":10},
+  "rows": {"kind":"number","default":10},
+  "tone": {"kind":"choice","default":"cobalt"},
+  "pitch": {"kind":"number","default":60},
+  "solid": {"kind":"list","default":[28],"about":"indexes (row × cols + col) turned solid crimson"},
+  "hollow": {"kind":"list","default":[7,8,9,17,18,19],"about":"indexes turned to hollow crimson rings"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0: not drawn; 1: whole"},
+  "mark": {"kind":"progress","default":1,"about":"the marked dots turned"}
+ },
+ "code": {"file":"parts/dotgrid/dotgrid.js"},
+ "made": {"by":"hand","at":1796753325460}
+}

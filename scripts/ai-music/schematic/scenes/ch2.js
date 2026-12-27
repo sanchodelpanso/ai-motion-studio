@@ -14,7 +14,7 @@ import {
   C, g, clamp, lerp, win, E, vis, pop, fmt, alpha, at, text, tag, card, line, rr, measure, mix,
   spectro, sampleAt, specAt, glow, SCR, INKD, INKD2,
 } from '../kit.js';
-import { SONG, CHORUS1, squeezeEnd, SQ } from './common.js';
+import { SONG, CHORUS1, squeezeEnd, SQ, NOTE_AT, HOOK_AT } from './common.js';
 
 const FW = 1920, FH = 1080, MID = FW / 2, SR = 44100, WR = 600;
 const RED = '#FF5A48', PANEL = '#31405F', RIB = '#16223A', GREY = '#56647F', DARK = '#111828';
@@ -580,6 +580,18 @@ function tooFarBack(s) {
     }
   });
 
+  // ── what is heard, alone in its pause: the note, then the chorus. A white playhead crosses it at the song's own speed
+  // and the wave behind it lights; nothing else moves ──
+  const heard = (from, len, at0) => {
+    const a = vis(t, at0 - .12, .12, at0 + len + .25, .5); if (a <= 0) return;
+    const p = clamp(t - at0, 0, len), xp = X(from + p);
+    alpha(a, () => {
+      if (p > 0) lens(from, from + p, { color: '#FFFFFF', glowB: 22 });
+      if (p < len) glow('#FFFFFF', 18, () => line(xp, L.WY - L.HH * 1.06, xp, L.WY + L.HH * 1.06, { color: '#FFFFFF', lw: 5 }));
+    });
+  };
+  heard(H1 - NOTE, NOTE, NOTE_AT);
+
   // ── phase 2: the song's sections, the chorus, the reach back ──
   const lane = E.out(win(zD, .45, .5)) * (1 - win(zE, 0, .4));
   const xH = X(H1), xC0 = X(CHORUS1), xC1 = X(CH1E), xBack = X(H1 - 60), xBox1 = X(H1 + CHL);
@@ -598,6 +610,9 @@ function tooFarBack(s) {
     box(xC1 + 6, xH - 6, 'verse');
     box(xH, xBox1, 'CHORUS AGAIN?', { edge: mix('#FFD23A', RED, mm), dash: [10, 8], color: mm > .5 ? '#FFB3A8' : '#FFFFFF', size: 28 });
   });
+  // the chorus as we first heard it: its whole wave stands up from the song while 2.4 s of it plays
+  { const a = vis(t, tChorus - .1, .4, HOOK_AT + 2.5, .7) * out2; if (a > 0) alpha(a, () => lens(CHORUS1, CH1E, { color: '#CFE4FF', glowB: 18 })); }
+  heard(CHORUS1, 2.4, HOOK_AT);
   // what the model writes where the chorus should be: smooth, and not the chorus
   if (fill > 0) alpha(out2, () => {
     const env = sec => .34 + .1 * Math.sin(TAU * (sec - H1) / 6.4) + .04 * Math.sin(TAU * (sec - H1) / 1.7);

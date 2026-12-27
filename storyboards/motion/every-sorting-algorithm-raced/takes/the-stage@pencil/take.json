@@ -1,0 +1,31 @@
+{
+ "$name": "the-stage@pencil",
+ "scene": "the-stage",
+ "length": 37.47,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[363.9,-149.4,-214.5,45,35.26,2400,24,720]},"id":"camera","type":"camera","about":"Isometric as scene 1 ended; a push onto bubble's lane; a dissolve to the flat front view of its row; close on the first pair; back out; a slow push.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"race","type":"race","about":"The race as scene 1 left it: race 2 still running, its ranks and struck places.","means":"the two puzzles","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"bubble","kind":"shuffled","n":32,"seed":5,"tall":8,"plane":"front","verdictAs":"both"},"id":"row","type":"stage","about":"Bubble sort's row: the race's 32 shuffled values, tall columns, seen flat: places and pointers under the ground line, the counter card over its right end.","means":"one algorithm at a time, every comparison counted","at":{"x":6000,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"compare neighbours · swap if left is bigger","size":20,"dark":0},"id":"rule","type":"pill","about":"The rule tag above the row.","means":"bubble sort's rule","at":{"x":5870,"y":392,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.665],"ids":["race"],"why":"two puzzles: the question mark"},
+  {"at":[3.665,4.786],"ids":["race"],"why":"and bubble sort's comeback"},
+  {"at":[4.786,7.29],"ids":["race","row"],"why":"straight into bubble sort's lane"},
+  {"at":[7.29,11.6],"ids":["row"],"why":"thirty-two columns, each as tall as its number"},
+  {"at":[11.6,17.872],"ids":["row"],"why":"bubble sort only looks at neighbours: 21 and 17"},
+  {"at":[17.872,21.858],"ids":["row"],"why":"pick two, ask which is bigger: 21 > 17, one comparison"},
+  {"at":[21.858,27.248],"ids":["row"],"why":"they swap; the count stays 1: moving is free"},
+  {"at":[27.248,31.987],"ids":["row","rule"],"why":"one place right, ask again; the rule"},
+  {"at":[31.987,37.47],"ids":["row"],"why":"a floor: the fewest questions any sort can need"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1797023652226,
+  "notes": "Scene 2 staged by hand from plan docs/sorting/plans/01-03-pilot.md v3 (scripts/sorting/takes/02-the-stage.mjs)."
+ },
+ "dim": "3d",
+ "cuts": [{"kind":"dissolve","length":1.2}]
+}

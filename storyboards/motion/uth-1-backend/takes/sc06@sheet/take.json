@@ -1,0 +1,29 @@
+{
+ "$name": "sc06@sheet",
+ "scene": "who-are-you",
+ "length": 41.029,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[18,20,93.8,38,40,3295,16.1,0]},"about":"Rig 02, the macro (85 mm), at the reference panel's angle: the gate and the cards waiting at it.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"rain":false},"about":"The studio: its lights, lens and weather.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-gate-mx7d6gyb.glb","w":330,"d":60,"y":50.4,"dx":-120,"dz":20,"text":"AUTH_GATE","px":31,"font":"strong","col":"inkSoft","lamp":"tealGlow","lampK":0.22},"about":"The auth gate: a slab of frosted glass across the way, three ways in.","id":"gate","type":"slate","at":{"x":0,"y":0,"z":-40,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.6}},
+  {"params":{"src":"models/uth-ticket-mx7csdvs.glb","w":160,"d":100,"y":10.3,"text":"POST /rides|rider: 4821","px":7,"pxs":"7.6|7","cols":"inkSoft|ink","align":"left","pad":11,"lead":2.3,"sl":1,"ss":78,"sx":40,"sz":3,"seal":"sub: 4821|role: rider","about":"The round rider's request: it carries a token."},"about":"The round rider's request: it carries a token.","id":"a","type":"slate","at":{"x":-364.8,"y":0,"z":314,"a":1,"rot":0,"rx":0,"rz":0,"sc":2}},
+  {"params":{"src":"models/uth-ticket-mx7csdvs.glb","w":160,"d":100,"y":10.3,"text":"POST /rides|rider: 4821","px":7,"pxs":"7.6|7","cols":"inkSoft|ink","align":"left","pad":11,"lead":2.3,"sl":1,"ss":78,"sx":40,"sz":3,"ghost":true,"about":"Another request with the same number typed on it: no token."},"about":"Another request with the same number typed on it: no token.","id":"b","type":"slate","at":{"x":0,"y":0,"z":314,"a":1,"rot":0,"rx":0,"rz":0,"sc":2}},
+  {"params":{"text":"sub: 4821","px":24,"col":"teal","face":"code","align":"center"},"about":"sub","id":"sub","type":"ink","at":{"x":-364.8,"y":0,"z":468,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"role: rider","px":19,"col":"inkSoft","face":"code","align":"center"},"about":"role","id":"role","type":"ink","at":{"x":-364.8,"y":0,"z":514,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"401_UNAUTHORIZED","px":24,"col":"crimson","face":"code","align":"center"},"about":"e401","id":"e401","type":"ink","at":{"x":0,"y":0,"z":544,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-ticket-mx7csdvs.glb","w":160,"d":100,"y":10.3,"text":"POST|/driver/accept","px":7,"pxs":"7|6.4","cols":"inkSoft|ink","align":"left","pad":11,"lead":2.3,"sl":9,"ss":78,"sx":40,"sz":3,"seal":"sub: 4821|role: rider","alt":"POST|/driver/accept","about":"A rider with a whole seal asks to accept trips as a driver."},"about":"A rider with a whole seal asks to accept trips as a driver.","id":"c","type":"slate","at":{"x":364.8,"y":0,"z":314,"a":1,"rot":0,"rx":0,"rz":0,"sc":2}},
+  {"params":{"src":"models/uth-padlock-mx7chmjv.glb"},"about":"The padlock: this seal may not do that.","id":"lock","type":"prop","at":{"x":364.8,"y":80,"z":-40,"a":1,"rot":0.3,"rx":0,"rz":0,"sc":2.4}},
+  {"params":{"text":"403_FORBIDDEN","px":24,"col":"crimson","face":"code","align":"center"},"about":"e403","id":"e403","type":"ink","at":{"x":364.8,"y":0,"z":-648,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"authentication","px":19,"col":"inkSoft","face":"code","align":"center"},"about":"authn","id":"authn","type":"ink","at":{"x":0,"y":0,"z":590,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"authorization","px":19,"col":"inkSoft","face":"code","align":"center"},"about":"authz","id":"authz","type":"ink","at":{"x":364.8,"y":0,"z":-602,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["who-are-you"],
+ "made": {
+  "by": "hand",
+  "at": 1796290881833,
+  "notes": "Scene 6 as the creator's reference (sheet 3 panel 2): the gate of glass, the sealed card, the empty one and 401, the padlock and 403."
+ }
+}

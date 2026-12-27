@@ -1,0 +1,13 @@
+// A hairline frame, with an optional block of ground inside it.
+function draw(c, p, ch, x) {
+  const a = clamp(chv(ch.in, 1)); if (a <= 0) return;
+  const w = p.w || 760, h = p.h || 420, f = p.fill || 'none', d = clamp(chv(ch.draw, 1)) * a;
+  if (f !== 'none') {
+    c.save(); c.globalAlpha *= a;
+    if (f === 'night') ground(c, -w / 2, -h / 2, w * clamp(chv(p.share, 1)), h, { night: 1 });
+    else { c.fillStyle = f === 'paper' ? P.paperHi : wash(f); c.fillRect(-w / 2, -h / 2, w * clamp(chv(p.share, 1)), h); }
+    c.restore();
+  }
+  frame(c, -w / 2, -h / 2, w, h, { p: d });
+  if (p.label) caps(c, p.label, -w / 2, -h / 2 - 22, { size: 18, w: 700, col: P.inkSoft, a });
+}

@@ -1,0 +1,76 @@
+{
+ "about": "SC 02 inside it, the machine: the flood runs back into the open envelope at the top; sixteen zip envelopes come out of it into a 4 \u00d7 4 grid (layer 1 of 5, 16 files); the frame dives into one, which opens into sixteen more, five layers down to 1,048,576 files; one bottom zip opens and a file card comes out, 4.3 GB; the dive runs backward and all of it folds into the envelope, shut at centre, the ratio 100,000,000,000 : 1 over it and 42 KB large under it; a normal zip, 3 : 1, small beside it; the ratio swells on the question; the flap lifts and two chips with a \"?\" come out, trick 1 and trick 2.",
+ "size": [
+  1600,
+  900
+ ],
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "zip",
+   "about": "the look of the compression video"
+  }
+ },
+ "channels": {
+  "back": {
+   "kind": "progress",
+   "default": 1,
+   "about": "the phones break into grains and the flood runs back into the envelope; the counter falls to 42 KB"
+  },
+  "out": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the sixteen zips of layer 1 come out of the envelope into the grid (back to 0: they fold into it again)"
+  },
+  "pick": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the zip about to be dived into is ringed amber"
+  },
+  "d": {
+   "kind": "number",
+   "default": 0,
+   "about": "the dive: 0 layer 1 fills the frame, 1 layer 2 \u2026 4 layer 5 (1,048,576 files)"
+  },
+  "file": {
+   "kind": "progress",
+   "default": 0,
+   "about": "at the bottom one zip comes forward and opens: the file card 4.3 GB"
+  },
+  "home": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the envelope comes down to the centre, larger"
+  },
+  "shut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "its flap shuts and the tape goes back on"
+  },
+  "sum": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the ratio 100,000,000,000 : 1 types on over the envelope"
+  },
+  "hero": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the counter 42 KB leaves its corner and stands large under the envelope"
+  },
+  "normal": {
+   "kind": "progress",
+   "default": 0,
+   "about": "what a normal zip manages, 3 : 1, small at the right"
+  },
+  "ask": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the ratio swells once and turns red, a ring round it (0 and 1: at rest)"
+  },
+  "tricks": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the flap lifts and two \"?\" chips come out to the sides: trick 1, trick 2"
+  }
+ }
+}

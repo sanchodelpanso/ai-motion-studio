@@ -1,0 +1,34 @@
+{
+ "$name": "the-question@cb",
+ "scene": "the-question",
+ "length": 19.791,
+ "dim": "3d",
+ "transition": {"kind":"dissolve","length":0.7},
+ "instances": [
+  {"ch":{"light":0.3,"spot":1,"cool":0,"dark":1},"id":"stage","type":"stage","about":"The chapter's stage.","at":{"x":1218,"y":0,"z":650},"params":{"table":"#4a3e35","tableCool":"#38404b","wall":"#15120f","cone":0.34}},
+  {"ch":{"ym":2022.5},"id":"city-sf","type":"city","about":"sf's start districts.","at":{"x":-6000,"y":0,"z":0},"params":{"metro":"sf","built":true,"skip":""}},
+  {"ch":{"ym":2022.5},"id":"city-dallas","type":"city","about":"dallas's start districts.","at":{"x":-3000,"y":0,"z":0},"params":{"metro":"dallas","built":true,"skip":""}},
+  {"ch":{"ym":2022.5},"id":"city-detroit","type":"city","about":"detroit's start districts.","at":{"x":0,"y":0,"z":0},"params":{"metro":"detroit","built":true,"skip":"2006-03"}},
+  {"ch":{"m":124,"cards":1},"id":"pair","type":"duo","about":"The pair detroit-2006, run live.","at":{"x":888,"y":0,"z":650},"params":{"hero":"detroit-2006","house":"/scenes/models/rvb-house-71b01461.glb","unit":2500}},
+  {"ch":{"m":124,"cards":1},"id":"pair12","type":"duo","about":"The pair detroit-2012, run live.","at":{"x":1548,"y":0,"z":650},"params":{"hero":"detroit-2012","house":"/scenes/models/rvb-house-71b01461.glb","unit":2500}},
+  {"ch":{"m":124,"on":1},"id":"rope","type":"rope","about":"Who is ahead.","at":{"x":888,"y":0,"z":350},"params":{"hero":"detroit-2006","scale":60000,"lift":250,"len":540,"pw":260}},
+  {"ch":{"m":124,"on":1},"id":"rope12","type":"rope","about":"Who is ahead.","at":{"x":1548,"y":0,"z":350},"params":{"hero":"detroit-2012","scale":60000,"lift":250,"len":540,"pw":260}},
+  {"ch":{"m":0,"mode":0},"id":"c06","type":"flipclock","about":"The calendar.","at":{"x":888,"y":0,"z":980},"params":{"start":"2006-03","place":"DETROIT","modes":["","▶ PLAY","◀◀ REWIND","▶▶ FAST","❚❚ PAUSE"],"w":300,"h":70,"lift":6,"side":0}},
+  {"ch":{"m":0,"mode":0},"id":"c12","type":"flipclock","about":"The calendar.","at":{"x":1548,"y":0,"z":980},"params":{"start":"2012-03","place":"DETROIT","modes":["","▶ PLAY","◀◀ REWIND","▶▶ FAST","❚❚ PAUSE"],"w":300,"h":70,"lift":6,"side":0}},
+  {"ch":{"up":0,"face":1},"id":"three0","type":"plate","about":"WHEN YOU START","at":{"x":-3832,"y":0,"z":1900},"params":{"lines":["WHEN YOU START"],"w":1850,"h":520,"lean":0.35}},
+  {"ch":{"up":0,"face":1},"id":"three1","type":"plate","about":"WHETHER YOU STAY","at":{"x":-1782,"y":0,"z":1900},"params":{"lines":["WHETHER YOU STAY"],"w":1850,"h":520,"lean":0.35}},
+  {"ch":{"up":0,"face":1},"id":"three2","type":"plate","about":"?","at":{"x":268,"y":0,"z":1900},"params":{"lines":["?"],"w":1850,"h":520,"lean":0.35}},
+  {"ch":{"up":0},"id":"since","type":"plate","about":"EVERY START MONTH · 1975 → 2026","at":{"x":-500,"y":0,"z":1500},"params":{"lines":["EVERY START MONTH","1975 → 2026"],"w":2400,"h":640,"lean":0.3}},
+  {"ch":{"up":0},"id":"name-sf","type":"plate","about":"SAN FRANCISCO","at":{"x":-4032,"y":0,"z":2350},"params":{"lines":["SAN FRANCISCO"],"w":1300,"h":280,"lean":0.3}},
+  {"ch":{"up":0},"id":"name-dallas","type":"plate","about":"DALLAS","at":{"x":-1782,"y":0,"z":2350},"params":{"lines":["DALLAS"],"w":1300,"h":280,"lean":0.3}},
+  {"ch":{"up":0},"id":"name-detroit","type":"plate","about":"DETROIT","at":{"x":468,"y":0,"z":2350},"params":{"lines":["DETROIT"],"w":1300,"h":280,"lean":0.3}},
+  {"ch":{"up":0},"id":"futures","type":"plate","about":"10,000 FUTURES · RESHUFFLED FROM REAL HISTORY","at":{"x":-1782,"y":0,"z":1500},"params":{"lines":["10,000 FUTURES","RESHUFFLED FROM REAL HISTORY"],"w":2400,"h":640,"lean":0.3}},
+  {"ch":{},"id":"camera","type":"camera","about":"The camera.","params":{"orbit":[1218,160,650,0,11,1500,30]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797207839579,
+  "notes": "Both runs side by side at month 124; then every city on the calendar (pack/<metro>-city.json)."
+ }
+}

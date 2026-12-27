@@ -1,0 +1,29 @@
+{
+ "$name": "selection-sort@pencil",
+ "scene": "selection-sort",
+ "length": 33.484,
+ "transition": {"kind":"dissolve","length":0.8},
+ "instances": [
+  {"params":{"orbit":[10,150,0,0,0,2400,24,650]},"id":"camera","type":"camera","about":"Flat front view: the row; close on its left end for the first slow ticks; out for the hunts; out again to both rows.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"selection","kind":"shuffled","n":32,"seed":5,"tall":8,"plane":"front","verdictAs":"word","memo":"race 1: 496 · 8th|? 114|bubble: 250 swaps","tally":"swaps"},"id":"row","type":"stage","about":"The race's 32 shuffled values, sorted by selection sort.","means":"selection sort, step by step","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"selection","kind":"sorted","n":32,"seed":5,"tall":8,"plane":"front","verdictAs":"word","chips":2,"dropH":0,"name":"already sorted"},"id":"row2","type":"stage","about":"The same 32 values already in order, sorted by selection sort: 496 again.","means":"any row costs selection sort 496","at":{"x":0,"y":-300,"z":0,"a":1,"rot":0,"sc":0.5}},
+  {"params":{"text":"find smallest left · swap to front","size":20,"dark":0},"id":"rule","type":"pill","about":"The rule tag above the row.","means":"the algorithm in one line","at":{"x":-215,"y":392,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"chase","type":"chase","about":"The chase tracker: race 1's counts so far under the ? lane's 114, in the frame's lower right corner.","means":"which textbook sort comes closest to the ? lane","params":{"rows":"bubble:496","add":"selection:496","q":114},"at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,5.035],"ids":["row"],"why":"selection sort: race one 496, eighth"},
+  {"at":[5.035,9.918],"ids":["row"],"why":"one hunt: the smallest so far, then swapped to the front"},
+  {"at":[9.918,19.41],"ids":["row"],"why":"the same hunt, again and again: each reads all that is left"},
+  {"at":[19.41,21.074],"ids":["row"],"why":"496 comparisons"},
+  {"at":[21.074,23.861],"ids":["row2"],"why":"an already sorted row: 496 as well"},
+  {"at":[23.861,29.492],"ids":["row"],"why":"what it saves is moves: 30 swaps; bubble made 250"},
+  {"at":[29.492,33.484],"ids":["row"],"why":"the ? lane needed 114"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1797018458743,
+  "notes": "Scene 4 staged by hand from the creator's script v4 (scripts/sorting/takes/04-selection-sort.mjs)."
+ },
+ "dim": "3d"
+}

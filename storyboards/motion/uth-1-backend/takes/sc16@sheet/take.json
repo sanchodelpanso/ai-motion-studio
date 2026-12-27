@@ -1,0 +1,33 @@
+{
+ "$name": "sc16@sheet",
+ "scene": "smaller-gap",
+ "length": 25.846,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[-3077.5,0,21.9,30,35,4748,16.1,0]},"about":"Rig 02, the macro (85 mm) at the reference panel's angle: the strip; the slot and its standby; then on to the heavy table.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"rain":false},"about":"The studio: its lights, lens and weather.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-bar-mx7chogx.glb","w":380,"d":76,"y":14.3,"text":"READ","px":33,"col":"ink"},"about":"Read: 714 is free.","id":"r1","type":"slate","at":{"x":-4030,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.9}},
+  {"params":{"src":"models/uth-bar-mx7chogx.glb","skin":"{\"ceramic\":\"crimson\"}","w":380,"d":76,"y":14.3,"text":"3 ms","px":35,"col":"#FFF1EC","emit":1.25},"about":"The gap, as it was.","id":"wide","type":"slate","at":{"x":-3200,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.9}},
+  {"params":{"w":760,"d":162,"frame":"inkFaint","text":"WRITE","px":62,"col":"inkFaint"},"about":"The write, not yet made.","id":"w","type":"slate","at":{"x":-2400,"y":1,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-bar-mx7chogx.glb","w":380,"d":76,"y":14.3,"text":"READ","px":33,"col":"ink"},"about":"Read again, just before writing.","id":"r2","type":"slate","at":{"x":-3250,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.9}},
+  {"params":{"src":"models/uth-rail-mx6ut274.glb"},"about":"What is left of the gap: a sliver.","id":"sliver","type":"prop","at":{"x":-2825,"y":0,"z":0,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":0.25}},
+  {"params":{"src":"models/uth-token-square-mx6ui2by.glb"},"about":"One request still slips through.","id":"thin","type":"prop","at":{"x":-2825,"y":15,"z":-330,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"pts":"[[-2825,-330],[-2825,330]]","col":"inkSoft","lw":4,"dash":16,"gap":12,"head":false},"about":"Its way through the gap.","id":"trail","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-rslab-mx7chn3c.glb","lamp":"tealGlow","lampK":0.22,"w":344,"d":270,"y":100.3,"dz":16,"align":"left","pad":14,"lead":1.6,"text":"SET lock:714|9042 NX ^→ OK| |SET lock:714|9043 NX ^→ (nil)","px":27,"pxs":"27|27|8|27|27","cols":"ink|teal|ink|ink|crimson"},"about":"Redis: the slot where the car is locked.","id":"pri","type":"slate","at":{"x":-374.7,"y":0,"z":250.98,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.8}},
+  {"params":{"text":"REDIS","px":50,"col":"inkSoft","face":"strong","align":"center"},"about":"name","id":"name","type":"ink","at":{"x":-170.68,"y":0,"z":664.3399999999999,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-token-round-mx6ui2yk.glb","w":70,"d":30,"y":18.3,"text":"9042","px":15,"col":"#F4F2EC"},"about":"The round rider's job, 9042.","id":"t42","type":"slate","at":{"x":-493.78,"y":0,"z":804.7,"a":1,"rot":0,"rx":0,"rz":0,"sc":2.7}},
+  {"params":{"src":"models/uth-token-square-mx6ui2by.glb","w":70,"d":30,"y":18.3,"text":"9043","px":15,"col":"#F1EFE8"},"about":"The square rider's job, 9043.","id":"t43","type":"slate","at":{"x":181.07999999999998,"y":0,"z":553.62,"a":1,"rot":0,"rx":0,"rz":0,"sc":2.7}},
+  {"params":{"src":"models/uth-rslab-mx7chn3c.glb","lamp":"tealGlow","lampK":0.22,"w":344,"d":270,"y":100.3,"dz":16,"align":"left","pad":14,"lead":1.7,"text":"STANDBY| |SET lock:714|9043 NX ^→ OK","px":27,"pxs":"24|8|27|27","cols":"inkSoft|ink|ink|teal"},"about":"Its standby: a copy, a moment behind.","id":"stb","type":"slate","at":{"x":389.96,"y":0,"z":-444.53999999999996,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.6}},
+  {"params":{"pts":"[[-68.83600000000001,-27.228000000000037],[118.50569999999999,-197.63040000000004]]","col":"inkSoft","lw":5,"dash":20,"gap":14},"about":"The copy on its way.","id":"copy","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-chip-mx7chn84.glb","w":240,"d":84,"y":22.3,"text":"lock:714","px":26,"col":"ink"},"about":"The lock, not yet copied.","id":"lk","type":"slate","at":{"x":-68.83600000000001,"y":2,"z":-27.228000000000037,"a":1,"rot":0,"rx":0,"rz":0,"sc":0.85}},
+  {"params":{"src":"models/uth-pgblock-mx7chmtm.glb","w":560,"d":380,"y":270.3,"text":"POSTGRES","px":46,"font":"strong","col":"inkSoft"},"about":"The heavy table: Postgres.","id":"pg","type":"slate","at":{"x":3400,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.5}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["smaller-gap"],
+ "made": {
+  "by": "hand",
+  "at": 1796294837819,
+  "notes": "Scene 16 as the creator's reference (sheet 5 panel 4): the sliver of a gap, SET … NX → OK and → (nil), the standby that wakes without the lock, on to Postgres."
+ }
+}

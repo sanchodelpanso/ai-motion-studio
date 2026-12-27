@@ -1,0 +1,120 @@
+# Four tutorial videos: plan (2026-12-07, revised 2026-12-17)
+
+The four interactive showcases are built: Aperture, Check-in at the Airport, Varden Freight and Fieldhouse Homes. These four videos cover the other side of the agency's offer, tutorials as video. Each takes one row of [showcase-map.csv](../showcase-map.csv), and each shows a different format.
+
+| | Video | Map row | Format | Length (first target) | Script |
+|---|---|---|---|---|---|
+| A | Schedule a Month of Content in 30 Minutes | 2, Marketing (P0) | Product-film screencast: one four-station workbench, 4 real moments → 24 posts | 2:25 to 2:45 | [month-of-content/script-v2.md](month-of-content/script-v2.md) (v1 superseded); [v3](month-of-content/script-v3.md) (hot sauce) rejected 12-17; [v4](month-of-content/script-v4.md) for review: an accounting firm, ideas → calendar → writing → scheduling, Gmail, Sheets, ChatGPT, Buffer |
+| B | Automate Your Email Replies with AI | 6, AI (P1) | Screencast: build an automation, then test it live | 3:40 to 4:20 | [ai-email-replies/script-v1.md](ai-email-replies/script-v1.md) |
+| C | Screens at Home: What Escalates vs. What Works | 9, Education & Parenting (P1) | Character animation: one evening, two ways | 2:15 to 2:30 | [screens-at-home/script-v1.md](screens-at-home/script-v1.md) |
+| D | Active Recall: Study Less, Remember More | 10, Teaching in 5 minutes (P0) | A five-minute lesson: technique, evidence, example, exercise | 5:00 to 5:40 | [active-recall/script-v2.md](active-recall/script-v2.md) for review (v1 kept as the record) |
+
+Lengths steer the first plan only. Nothing gets trimmed to hit them.
+
+## What each video has to show a prospect
+
+The map's "Notice" line for each row is what the agency's prospect has to see. Here is how each video shows it.
+
+- **A, "a complex process turned into clear, repeatable steps":** the chaos of one post that took 3 hours folds into a single machine of four stations: Capture, Multiply, Draft & sharpen, Queue & pre-flight. The camera dives into each station and pulls back to watch the work travel the rails. Two signature beats teach the craft: the "Slop → Sharp" redline and the pre-flight check. It ends on the machine locked as a reusable system, with a one-page blueprint card.
+- **B, "practical, real-tool learning":** the real artifacts, large enough to read: the prompts, the house facts, and the draft as it is written. Three live tests, one of them trying to break the automation. The workflow grows on one canvas, left to right, for the whole video.
+- **C, "warm, empathetic tone, easy to share with families":** one cosy room and one evening, played twice. Nobody is the villain: the dad in the first version is tired, not cruel. A key phrase for each version, and a final frame that works as a picture to forward.
+- **D, "a full learning cycle in five minutes":** the lesson uses its own method. A small lesson map is pinned at the top and gets a tick after each part. The exercise is a recall test on this very video, and an answer page to check it against.
+
+## How they are built
+
+B, C and D are built the same way as every video in the studio, with no new engine. A v2 is the exception: an HTML/CSS stage (see below).
+
+1. **Script** (these drafts): you review the content first.
+2. **Board:** `scripts/<slug>/board.mjs`, imported through `scripts/hand-board.mjs`, as for `how-zip-works`.
+3. **Voice:** in-project VoxCPM2 (`tools/voice/speak.py`, profiles in `tools/voice/profiles/profiles.json` — VoiceStudio was retired on 2026-12-12). Design/audition per video, save to `profiles.json`, generate via `/api/voice/generate`, then check pace (< 5.0 syll/s) and clean noise (`GET /api/voice/noise`, `POST /api/voice/noise/clean`).
+4. **Pilot:** the first 30 to 45 seconds of each video. Each scene gets a staging plan, then the four reviewers, then staging, then checks (`scripts/check-take.ts` for B/C/D; `record.ts --strip` for A's HTML stage). Then your review. The look is written while staging the pilot.
+5. **The rest:** after your notes on the pilot, scene by scene, with a reviewers' round at the end.
+6. **Export:** MP4, `.srt` + `.vtt` (for web `<track>`), and a clean poster PNG. Check strips across every scene change.
+
+### A is an HTML/CSS stage (v2)
+
+Your review of 2026-12-17 moved A off canvas.
+- **The stage:** the four stations are real HTML/CSS/SVG components (`Inter` + `JetBrains Mono`, bundled locally) driven by a pure deterministic `window.__stage.seek(t)` — no timers or CSS transitions, so any frame scrubs instantly.
+- **The camera:** authored at 1:1 micro resolution (`1440 × 810` per station) and **downscaled** on macro pull-backs (`~0.28×`), avoiding Chromium's CSS scale-up text blur.
+- **The example:** held in a `brand.json`, so a client's version is a re-render.
+- **Recording:** a standalone Playwright + CDP + ffmpeg script (`showcases/videos/month-of-content/record.ts`, borrowing `tools/lesson-video.ts`'s `Page.captureScreenshot` → `image2pipe` pattern without touching `src/` or `tools/`), plus `--strip` for instant contact sheets and offline voice + bed + micro-SFX mixing.
+
+Details, dev checklist and flags are in [month-of-content/script-v2.md](month-of-content/script-v2.md). Two things a board gave for free are bridged cleanly:
+- **The voice, alignments & in-app comments:** a normal board (`month-of-content`) still owns VoxCPM2 voice-over, word alignments, `.srt` and in-app review comments.
+- **The word sync:** a tiny script converts the voice manifest + alignments into `stage/timeline.json` for `seek(t)`.
+
+### B: canvas kit or A's HTML stage (decision 8)
+
+B was planned on a canvas screencast kit shared with A. With A on HTML, the canvas kit would exist for B alone. **Recommended (my suggestion):** build B on A's HTML stage too, with its own stations: trigger, sort, route, draft and the tests. The two screencasts then still share one kit. Either way, B keeps what its script needs:
+- the camera moving in on a single field;
+- every click landing on its word;
+- nothing to re-record when "the product changes".
+
+### C needs characters
+
+Following the airport lesson v4 (Amy as a rig of drawn states):
+
+- **Art:** illustrated plates of the room, and pose sheets for the dad and Ellie, made with Nano Banana.
+- **Rig:** the plates are traced to vector parts (vtracer and the subject mask), then rigged.
+- **Animation:**
+  - whole poses swap on the beat;
+  - heads tilt and arms move on bones;
+  - mouths move with their lines;
+  - the characters blink.
+  - Nobody walks or slides across the room. The camera does the travelling, cutting between the room, a two-shot and close-ups.
+- **What moves freely:** the objects (the tablet, the timer, the rain on the window and the clock's hands).
+
+### D reuses a desk world
+
+D is the desk from above, with paper, a notebook, a highlighter and pens that move by themselves. For "what happens in memory" it adds a second place: a wall of small drawers in the dark, where a thread thickens every time it is pulled.
+
+## Rules carried over from the studio's videos
+
+These are carried over as they stand. Each is written into each board's look/rules.json.
+
+- The hook, the promise and the title are all done before 0:30.
+- Every video reads with the sound off: values and state are on screen, with one big event at a time.
+- No caption repeats the voice. Numbers, labels, prompts and on-screen app text stay.
+- Questions are rhetorical and answered in the same breath. The one exception is the exercise in D, which is decision 4 below.
+- Nothing is on screen for less than 3 seconds, and nothing freezes before a cut.
+- There are no hands and no realistic people. The screencasts have a cursor. The exception is C's drawn characters, which is decision 2 below.
+- Voice pace is the voice as spoken, with no time-stretch. It is measured in syllables a second.
+- Photos are generated, with no text in them. Everything readable is code.
+
+## Decisions for you
+
+1. **Tools in the screencasts.** **Recommended:** made-up, unbranded tools that work exactly like the real category (a connected content workspace that queues on approval for A, a node-based workflow tool for B). This keeps the showcase tool-neutral ("we'll do this for your stack"), and nothing has to match a real product's UI. **Alternative:** name real ones (for example n8n, Gmail and Claude for B, and Buffer for A), redrawn in code with their logos. That is more concrete, but every redesign of theirs dates the video.
+2. **Characters in C.** **Recommended:** drawn characters with limited animation, as described above. This bends "no people" and "people stand still" for this one video, because character animation is the brief. The art costs about 40 Nano Banana pictures (about 40 credits): room plates, two pose sheets, close-ups. These are only generated once you name the credits.
+3. **Dialogue in C as speech bubbles.** Families watch on phones with the sound off, so each spoken line appears as a bubble by its speaker. That is an exception to "no caption repeats the voice". **Recommended:** yes.
+4. **One real pause in D.** "Pause it now and write for two minutes" is the exercise the brief asks for. It would be the only line in any of the videos that waits for the viewer. **Recommended:** yes, as a 6-second animated countdown ring ("Pause here · answers in 5…", with soft ticks), then the answer page.
+5. **Voices.** **Recommended:** one designed voice per video, so the four show range: a friendly coach for A, a calm practical trainer for B, a warm narrator for C, a clear teacher for D. C also needs a dad and an eight-year-old girl. A child voice from VoxCPM2 is the riskiest casting, so it gets auditioned first.
+6. **Looks.** A has its workbench (v2); B follows decision 8. For D: **Recommended:** the paper-desk world of the finance series (built and proven). The alternative is a new notebook look, which shows more range but costs a look pilot. **D, decided 2026-12-18: coloured pencil** (the channel's Pencil look, `library/looks/penil-drawing.json` v2), picked from stills of three looks (`active-recall/stills/`). For C, the art direction is set by a few Nano Banana style frames before the pose sheets. Each video gets a soft music bed, made locally with Stable Audio.
+7. **Order.** **Recommended:** A, then D, then B, then C. That follows the map's priorities (A and D are P0), and B can reuse A's stage. C's style frames can be made early, alongside the others, if you give the credits.
+
+8. **B's build path.** **Recommended:** A's HTML stage, so the two screencasts share one kit. The alternative is the canvas kit, which would be built for B alone.
+
+## Not in scope for now
+
+- **B's "alternative format":** a simulator where learners practise prompts. The lesson player and the live agent could do it later, as a fifth interactive showcase.
+- **A 9:16 cut of C for families' phones:** possible later from the same render, through the Shorts workspace.
+- **An end card with the agency's or the school's name:** C has room for "From <school>". Nothing is branded until you say so.
+
+## Status
+
+| Date | What |
+|---|---|
+| 2026-12-07 | Plan and four script drafts written. The facts in D are checked against the paper (Roediger & Karpicke 2006, Experiment 2) and the What Works Clearinghouse review of Karpicke & Blunt 2011. No boards, voices or pictures yet. Waiting on your review and decisions 1 to 7 |
+| 2026-12-17 | Your script review applied to all four. Each script lists its changes at the top. A: February (12 dates, no empty days), a 30-minute ring, photos as file names, the CSV uploaded with the photo folder, captions pasted as a table, next month's ring at 26:00, a before-and-after hook. B: only questions reach the drafter, the prompts get the sender and subject, a missing fact becomes a `[CHECK: …]` gap plus "Needs you", Sort answers with no punctuation. C: 2:15 to 2:30, the rewind to 6:05 with the plates still on the stove, bubbles of 9 words at most with a safe zone, "He joined her first", ✕ and ✓ beside red and green, and hook B (in the middle of it) to test. D: told as sessions, the paradox hook, the unequal time named and answered by Experiment 1 (same 7 minutes, 56% against 42%), Karpicke & Blunt 2011 dropped from the narration because a 2023 preregistered study disputes it, the 2013 review as its own short beat, an animated pause countdown, labels on the answer page. Decisions 1 to 7 still open |
+| 2026-12-17 | A rewritten as [script-v2.md](month-of-content/script-v2.md) from your blank-slate review. It is a product-film screencast for Fernhill Studio, a made-up industrial design studio: 4 real moments become 24 posts (LinkedIn and Instagram, February 2027) through four stations on one workbench, with the Slop → Sharp redline and the pre-flight check, at 2:20 to 2:40. It is built as an HTML/CSS stage with `brand.json`, recorded on the lesson video's clock, with micro-effects on every UI event. v1 is superseded. Decision 8 (B's build path) added. Decisions 1 to 8 open |
+| 2026-12-17 | A's pilot (S01–S04, the first 43 s) built twice from one brief ([pilot-brief.md](month-of-content/pilot-brief.md)): Claude's take in `month-of-content/stage/` and Gemini CLI's (gemini-4-neon-xhigh) in `month-of-content/stage-gemini/`. Board `month-of-content` is voiced (VoxCPM2, a designed voice `c0ac7e07`, 2:04, median 4.29 syllables a second), photos from local Qwen, `stage/timeline.json` from the real word times. Recorder `record.mjs` (frames, strips, checks, MP4) and `compare.mjs` (both takes side by side). Both pass the checks. Open: which take to carry on, the voice (decision 5), two fast lines in S07 and S10 |
+| 2026-12-17 | Gemini's three best ideas brought into Claude's stage: station previews with counting footers (4 moments → 12 angles → 24 drafts → 24 posts), station 1's studio line and 0 / 4 inputs counter, and the studio label above the opening number. The pilot now plays in the app: the board's `stage` field puts the HTML stage in the 2D animatic's frame on the video's clock, with a switch between the two takes. No MP4s (the creator checks in the app) |
+| 2026-12-17 | A's pilot rebuilt as [rework.md](month-of-content/rework.md) after your verdict ("flat in colours, no motion graphics, no infographics, no actions on screen"): `month-of-content/stage-rework/`. It moves across three grounds (a night desk, a forest machine, a cream bench) with an iris and a camera dive. Every beat is an action: a stopwatch, tabs, a composer typing and deleting, a stamped calendar, a machine that runs and re-runs, panels that act out the four moments, and a slop-vs-real meter. Notes are in [NOTES.md](month-of-content/stage-rework/NOTES.md). On the board it plays first as the "Rework" take, and the older takes stay a switch away. Open: brand colours on the grounds (rework.md) |
+| 2026-12-17 | A finished as v4: the narration rewritten as connected speech and re-voiced (1:52), and the whole video drawn in `month-of-content/stage-v4/` (all 10 scenes: Sheets calendar, ChatGPT drafts, the three fixes on one LinkedIn draft, Buffer's posting schedule and queue, the monthly template). The board plays it for every scene. Sound: a local Stable Audio music track at 0.15, and 79 effect cues from the stage's events (`make-sound.mjs`). `lyria-music.mjs` makes a Gemini Lyria track once a Gemini API key is added. Four reviewers' notes applied ([NOTES.md](month-of-content/stage-v4/NOTES.md)) |
+| 2026-12-18 | A's music is now Gemini's: "The Measured Pace", made in the Gemini app (Create music, instrumental), at volume 0.11; the local track stays in the library ([NOTES.md](month-of-content/stage-v4/NOTES.md)). D started, in the order of decision 7: [script-v2.md](active-recall/script-v2.md), made in three rounds. Claude's plan and Gemini's own idea were written apart (Gemini saw only the brief and the facts), then combined, then Gemini reviewed the combined draft blind. All four files are in `active-recall/drafts/`. From Gemini: the threads that tie the recall group's slips, the three methods as one loop of steps, and fixes to three slips (S10's first reading, S17's checking claim, S07's "cramming"). Your 12-17 changes stand. Open: decisions 4 to 6 for D, Anki, the example topic |
+| 2026-12-18 | D's script v2 approved; board `active-recall` imported (`scripts/active-recall-board.mjs`, 18 scenes) and voiced: 4:30 of narration, the hook and promise end at 0:29.7. Voice (decision 5): a designed "clear teacher", female, cast by `active-recall/cast-voice.py`. The first cast (`e2c41c29`, f-21) spoke the board at a median 4.88 syllables a second with 11 clips at 5.0 or more, and re-takes were no slower. It was re-cast with a slower delivery: `d5c66dcd` (f-slow-99) gives a median 4.31, max 4.88 (A is 4.57 on the same counter), with three re-takes. Noise cleaned on 15 clips; the worst pause is −46.8 dB (A's worst −48.4). The names Roediger, Karpicke and Dunlosky are read as written: no pronunciation guide was found, so they need a listen. Next: the pilot (S01–S04), which needs decision 6, the look. Stills of three looks at three moments (S01, S05, S08) for that choice: `active-recall/stills/` (`node showcases/videos/active-recall/stills/render.mjs`, sheet `out/looks-compare.jpg`) |
+| 2026-12-18 | D: look picked, **coloured pencil** (decision 6). Pilot S01–S05 (0:00–1:12.7, ends on the drawers and the first tick) built as an HTML stage: `active-recall/stage/` (one canvas, `kit.js` = the pencil kit as cached sprites, `app.js` = the scenes keyed to the voice's words in `timeline.json`). Plan `active-recall/pilot-plan.md` (v2 after four plan reviewers). Four frame reviewers, then fixes (listed in the plan). The board's `stage` plays it on those five scenes (take "Pencil"). Frames without the app: `node showcases/videos/active-recall/stage/frames.mjs --strip 1.5` (strips with words) or `frames.mjs <t> …`. Waits on the creator's look in the app before S06 onwards |
+| 2026-12-18 | D: your notes on pilot v2 ("change the narration voice"; "the visuals don't make sense with what is narrated") applied. v2 drew stand-ins the voice never names: slips for ideas, a rope, drawers and a thread. **Voice:** the channel narrator (`26df0f64`), picked from four auditions; the board is re-voiced (4:12), with three lines re-taken until all are under 4.9 syllables a second. The teacher-voice board is backed up in `renders/backups/active-recall-teacher-voice-2026-12-18/`. **Pilot v3** ([pilot-plan-v3.md](active-recall/pilot-plan-v3.md)) draws only what is said: two drawn students (still, blinks only), tallies 14 vs 3, tests 4/10 vs 6/10, the calendar, the confidence cards; the four sessions; the lesson bar with a picture per part; the page being highlighted, with its pass counter; the test with its empty line; the page in memory; and the tries drawn as routes, 9 s → 4 s → 1 s. Four plan reviewers, then four frame reviewers; the fixes are in the plan. Same stage take "Pencil" on the board. Open: "five minutes" in the narration against a 4:12 video |
+| 2026-12-19 | D: the look redone after UI8's "Sapiens" (flat people, soft gradients, pastel rounds, white cards), with our own people (the creator's pick over buying the pack). `active-recall/stage-flat/` redraws pilot v3 S01–S05 on the same words: the two students and a plant were generated locally (Qwen-Image), cut out, traced to SVG (vtracer), and given soft gradients; faces are drawn in code, so they blink (`stage-flat/people/make/`). Four frame reviewers, then fixes (listed in [pilot-plan-v3.md](active-recall/pilot-plan-v3.md)). Board takes: "Flat" (first), "Pencil". Frames: `node showcases/videos/active-recall/stage-flat/frames.mjs --strip 1.6`. Next, if the look is kept: S06–S18, which need more poses of the same two students |
+| 2026-12-19 | D as a **60-second agency sample**, cut as you wrote it: board `active-recall-60` (`scripts/active-recall-60-board.mjs`), stage `active-recall/stage-60/` (take "Flat 60 s"). 0:00–0:03 a cold open on the test's empty line, with a blinking cursor and a hesitating pencil (no voice); 0:03–0:15 the stat, **said anew with its context** (you: "you give information to the viewer and no clues why, what, when"): "In one study, students read a text about sea otters. One group read it 14 times. The other read it 3 times, then tested themselves. A week later, they remembered more." On screen: ROEDIGER & KARPICKE · 2006, the two students' faces and the sea otter page, then a clean card each, "14 reads → 4/10" and "3 reads + 3 tests from memory → 6/10" (no tallies, dot grids or confidence row); 0:15–0:30 recognition (highlighter, confidence 3 → 5, the question card; the reader is his face under his bubble); 0:30–0:55 the test and the way back, no progress bar; 0:55–1:00 the end card. Voice: the long board's scenes 3–5 reused as recorded; only the stat line was spoken (same narrator, 26df0f64). The end card reads `stage-60/brand.json`: a placeholder name, line and URL until you give yours, and a logo file if you have one |
+| 2026-12-19 | D: **the whole video built** in the Flat look, all 18 scenes on the board's 4:12 voice, take "Flat" (the board's `stage` now lists all 18 scenes; "Pencil" stays as scenes 1–5 only). Plan: [full-plan.md](active-recall/full-plan.md) (S06–S18 on the words, reviewed by a teacher/staging/motion pass before building). Code: `stage-flat/app.js` (S01–S05, with the 60 s cut's fixes carried back: S01 is now the clean two-card stat with ROEDIGER & KARPICKE · 2006 and what each group did; the reader under his bubble; the RECOGNITION stamp) and `stage-flat/full.js` (S06–S18). One world, the camera travels: the study's paper and its timetable (S06), the results board 83/71 % then 40/61 % with lost ideas fading (S07–S08), the confidence that misleads (S09), Experiment 1, same time (S10), Dunlosky's review on three shelves (S11), the heart chapter worked through the three steps with a step bar at the top (S12–S15: blank page with a 3:00 timer, red pen, Q&A notes with the answers folded under, tomorrow / in 3 days / in a week, Anki drawn as a plain window with its name, no logo), your turn with a pause button and an answer sheet to check against (S16–S17), tonight (S18), and a title card after the last word. Checks: strips of every scene, 12-frame uniqueness at nine moments, then four frame reviewers (teacher, art, staging, motion) on strips of the whole video. Fixed from them: scene 9's cue keys had overwritten scene 1's, so the opening's "14 reads / 3 reads" never drew; scene 10's extra-time box cut group B's session in two (now a line where A stops and a +15 MIN bracket); the lesson bar rose over the Anki window at 3:26 (it now rises once the camera has left); the folding answers squashed their words; one question badge everywhere (navy, red kept for corrections and misses); the review dates' places shown on "come back" so the frame isn't empty; the pause sheet prints its three prompts in words, since the voice is gone while paused; the experiments labelled 2 OF 2 and 1 OF 2; the question card clear of the frame's top. Open: the lesson bar returns at the end of each part (you cut it from the 60 s version); "in the next five minutes" against 4:12 |
+| 2026-12-19 | D: the creator: "Remove the bar". The lesson bar no longer comes back at the end of a part (gone from scenes 5, 11, 15–16 and 18; scene 2's lesson map with a picture per part stays, as the promise at the start). At the start of scene 16 the bar was the whole picture for "the topic is this video", so that moment is now this video in a small player: the title on its screen, the playhead running with the voice at 3:27 / 4:12 and pulsing on "video"; on "Pause" the playhead stops, the player shrinks into the corner and becomes the pause button, and the blank page grows in. The pause button moved 40 px clear of the page's corner. Four frame reviewers on the four changed stretches; fixed from them: the player larger (about two-thirds of the frame), its time readable on a phone, the freeze on "Pause" before it shrinks. Open: "in the next five minutes" against 4:12 |

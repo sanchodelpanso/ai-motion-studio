@@ -1,0 +1,9 @@
+{
+ "$name": "swatch",
+ "about": "The look's swatch (a check, not for scenes): ceramic, stone-steel, machined steel, frosted glass, crimson barrier glass, a teal glow, floor ink and a print.",
+ "size": [900,400],
+ "params": {},
+ "channels": {},
+ "code": {"file":"parts/swatch/swatch.js"},
+ "made": {"by":"hand","at":1796259158619}
+}

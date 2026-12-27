@@ -1,0 +1,17 @@
+{
+ "about": "SC 11 zip-the-zip on the mat: scene 10's machines stay, the roll and tape leave; the orange 70 KB slip loops back over the top along a dashed line to the left and goes through again: a slip 0 repeats over LZ77, four flat bars on HUFFMAN (all equal); it comes out red, 70.1 KB, a slip under it: + 0.1 KB header; the machines lift away; a square of noise (70 KB, zipped); beside it a striped square (Hamlet, before) with one repeat boxed in orange.",
+ "size": [1600, 900],
+ "params": {"style": {"kind": "text", "default": "zip", "about": "the look of the compression video"}},
+ "channels": {
+  "clear": {"kind": "progress", "default": 0, "about": "scene 10's roll and tape leave to the left"},
+  "loop": {"kind": "progress", "default": 0, "about": "the 70 KB slip goes up, back over the top and down at the left, along a dashed line"},
+  "pass": {"kind": "progress", "default": 0, "about": "the slip goes through both machines, left to right"},
+  "none": {"kind": "progress", "default": 0, "about": "a slip over the first machine: 0 repeats"},
+  "bars": {"kind": "progress", "default": 0, "about": "four equal bars on the second machine; a slip: all equal"},
+  "bigger": {"kind": "progress", "default": 0, "about": "the slip out: 70.1 KB, red, with + 0.1 KB header under it"},
+  "machOut": {"kind": "progress", "default": 0, "about": "the machines lift away"},
+  "noise": {"kind": "progress", "default": 0, "about": "a square of noise opens: 70 KB, zipped"},
+  "ham": {"kind": "progress", "default": 0, "about": "the noise steps right; a striped square beside it: Hamlet, before"},
+  "box": {"kind": "progress", "default": 0, "about": "an orange box round one repeating stripe"}
+ }
+}

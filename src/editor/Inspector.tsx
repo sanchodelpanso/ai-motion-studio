@@ -19,6 +19,7 @@ import type { EditOp } from './ops.ts';
 import type { Selection } from './useCut.ts';
 import { EffectInspector, MusicInspector, MusicSection } from './MusicInspector.tsx';
 import { AssistSection } from './AssistPanel.tsx';
+import { ClipNoiseSection, NoiseSection, useNoise } from './NoiseSection.tsx';
 import { HistorySection } from './HistorySection.tsx';
 import type { Proposal } from './assist.ts';
 import type { SoundStatus } from '../sound/api.ts';
@@ -33,7 +34,7 @@ export function CutSummary({ board, doc, saved, voice, sound, program, analysis,
   board: string; doc: StoryboardDoc; saved: StoryEdit | undefined; voice: VoiceManifest | null; sound: SoundStatus | null; program: Program; analysis: BoardAnalysis | null; analysisError: string;
   time(): number; onEdit: EditCut; onSelect(selection: Selection | null): void; onSound(): Promise<unknown>; onPropose(p: Proposal): void; error: string;
 }) {
-  const voiced = program.voice.reduce((n, v) => n + v.srcOut - v.srcIn, 0);
+  const voiced = program.voice.reduce((n, v) => n + v.srcOut - v.srcIn, 0), noise = useNoise(board, voice);
   return <div className="cut-summary">
     <p className="hint">{program.edited ? tr('This cut has edits.') : tr('This cut is unedited: it plays exactly as the storyboard lays it out.')}</p>
     <dl>
@@ -53,6 +54,7 @@ export function CutSummary({ board, doc, saved, voice, sound, program, analysis,
     <AssistSection board={board} doc={doc} program={program} analysis={analysis} library={sound?.manifest?.library ?? []} onPropose={onPropose} />
     <MusicSection board={board} doc={doc} program={program} sound={sound} time={time} onEdit={onEdit} onSelect={onSelect} onSound={onSound} />
     {error && <p className="error" role="alert">{error}</p>}
+    <NoiseSection board={board} voice={voice} noise={noise} onSelect={clip => onSelect({ kind: 'clip', clip })} />
     <AnalysisSummary program={program} analysis={analysis} error={analysisError} />
     <HistorySection board={board} saved={saved} onEdit={onEdit} />
   </div>;
@@ -232,6 +234,7 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
       <Fader label={tr('Trim end')} value={trimOut} min={0} max={Math.max(0, +(spoken.seconds - trimIn - 0.05).toFixed(2))} step={0.01} reset={0} format={ms} onChange={(v, p) => set('trimOut', v, p)} />
       <Fader label={tr('Slip')} value={e.offset ?? 0} min={-2} max={2} step={0.01} reset={0} format={signedMs} onChange={(v, p) => set('offset', v, p)} />
       <p className="hint">{tr('Slip moves the sentence alone, leaving what follows where it is. Dragging it on the timeline moves what follows too.')}</p>
+      <ClipNoise board={board} voice={voice} clip={clip} seconds={spoken.seconds} file={spoken.file} />
       {!!c.gaps.length && <>
         <div className="field-label">{tr('Pauses inside it')}</div>
         <ul className="gap-list">{c.gaps.map(g => <li key={g.anchor}><button type="button" className="quiet" onClick={() => onSelect({ kind: 'gap', clip, anchor: g.anchor })}>
@@ -253,6 +256,11 @@ function ClipInspector({ board, doc, program, voice, clip, onEdit, onSelect, onR
       {mine?.error && <RevoiceStatus mine={mine} onDone={onRevoiceDone} inline />}
     </div>}
   </div>;
+}
+
+/** A sentence's noise, asked for once its Audio tab is open. */
+function ClipNoise(props: { board: string; voice: VoiceManifest | null; clip: string; seconds: number; file: string }) {
+  return <ClipNoiseSection {...props} noise={useNoise(props.board, props.voice)} />;
 }
 
 /** Where a sentence being spoken again is: a moving bar and what the voice is doing; or why it failed. */

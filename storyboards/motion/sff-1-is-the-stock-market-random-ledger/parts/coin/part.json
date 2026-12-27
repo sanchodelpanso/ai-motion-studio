@@ -1,0 +1,24 @@
+{
+ "$name": "coin",
+ "about": "A flat coin in a role’s colour: a solid disc with a darker inner ring and a pale currency sign, no shading. tilt lays it down (0 face on … 1 lying nearly flat, its edge showing as a darker rim below); flip turns it over about its vertical; three speed lines trail it while fall is under 1.",
+ "size": [130,130],
+ "params": {
+  "glyph": {"kind":"text","default":"$","about":"$, €, ¢, £ or a letter"},
+  "tone": {"kind":"choice","default":"cobalt","about":"cobalt, crimson or slate"},
+  "r": {"kind":"number","default":58},
+  "tilt": {"kind":"number","default":0,"about":"0 face on … 1 lying flat"},
+  "turn": {"kind":"number","default":0,"about":"degrees it lies turned"},
+  "back": {
+   "kind": "text",
+   "default": "",
+   "about": "the sign on its other side (H / T), shown when it has flipped an odd half turn"
+  }
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0: not drawn; 1: whole"},
+  "flip": {"kind":"number","default":0,"about":"turns about its vertical: 1 is once over"},
+  "fall": {"kind":"progress","default":1,"about":"0 high above its place and falling; 1 landed"}
+ },
+ "code": {"file":"parts/coin/coin.js"},
+ "made": {"by":"hand","at":1796753324832}
+}

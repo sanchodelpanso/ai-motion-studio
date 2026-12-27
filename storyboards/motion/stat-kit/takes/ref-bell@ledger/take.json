@@ -1,0 +1,14 @@
+{
+ "$name": "ref-bell@ledger",
+ "scene": "ref-bell",
+ "length": 8,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"id":"camera","type":"camera","about":"Straight on the page, holding.","params":{"view":[800,450,1]},"at":{"x":0,"y":0}},
+  {"id":"paper","type":"paper","about":"Cream graph paper.","params":{},"space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"id":"days","type":"histogram","about":"The counted days.","params":{"w":1280,"h":700,"span":3.3,"bins":11,"ticks":"none","seed":5},"space":"screen","at":{"x":800,"y":460,"a":1,"rot":0,"sc":1}},
+  {"id":"bell","type":"bell","about":"The model laid over them.","params":{"w":1280,"h":700,"span":3.3,"sigmas":2},"space":"screen","at":{"x":800,"y":460,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1796739397108}
+}

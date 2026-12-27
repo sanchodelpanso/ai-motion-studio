@@ -1,7 +1,7 @@
 {
  "$name": "coin-pile@sff",
  "scene": "coin-pile",
- "length": 51.331,
+ "length": 54.936,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"In close on the board's top peg for one flip; back as the board grows to twenty rows; in again to follow one ball down the first rows; the board for the rain; then the whole frame.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
@@ -11,26 +11,26 @@
   {"params":{"top":40,"rowH":17,"tallyX":1318,"tallyY":60,"every":5,"countX":1560,"countY":380,"lineY":972,"lineSize":40},"id":"board","type":"galton","about":"The coin model as a Galton board over the coin's tubes: twenty rows of brass pegs, each bounce one flip of ±0.2%; the top peg's two ways down (50% each); one coin day followed through all twenty with a tag at each bounce and a ONE COIN DAY slip adding its flips; three more; the rain of ten years with a count; then day 0's path lit, its flips as one line, thirty paths braiding into the middle, and the lone path where all twenty agree.","means":"a coin day is twenty pushes added","at":{"x":-79,"y":193,"a":1,"rot":0,"sc":0.58}},
   {"params":{"tubes":false,"air":false,"vs":1.25,"outlineOnly":true},"id":"cghost","type":"coindays","about":"The coin's outline in cobalt, scaled to half-percent tubes, sliding from the coin's pile onto the Dow's: and it does.","means":"and it does","at":{"x":-79,"y":193,"a":1,"rot":0,"sc":0.58}},
   {"params":{"text":"The Dow · 2,528 days","align":"center","tone":"ink","size":22},"id":"dowlabel","type":"note","about":"THE DOW · 2,528 DAYS over the right pile.","at":{"x":1191,"y":296,"a":1,"rot":0,"sc":1}},
-  {"params":{"text":"Central limit theorem","serif":"Many small pushes, added, make this shape","align":"center","tone":"muted","size":16,"vsize":34},"id":"clt","type":"note","about":"MANY SMALL PUSHES, ADDED, MAKE THIS SHAPE in serif, CENTRAL LIMIT THEOREM in small caps over it, at the top.","means":"the name of why","at":{"x":800,"y":40,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"Central limit theorem","align":"center","tone":"muted","size":20},"id":"clt","type":"note","about":"CENTRAL LIMIT THEOREM in small caps at the top: the name of why, on screen only (the voice gives the reason).","means":"the name of why","at":{"x":800,"y":56,"a":1,"rot":0,"sc":1}},
   {"params":{"x":738,"y":128},"id":"funnel","type":"funnel","about":"Three odd shapes of push (flat, lopsided, two-humped) arrowing into the same bell: almost whatever the pushes are.","means":"almost whatever the pushes are","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
   {"params":{"n":12,"x0":150,"x1":740,"y":812,"h":150,"rows":2,"railX0":170,"railX1":710,"railY":520,"railC":440,"railPx":270,"tx":1209,"ty":342,"taps":[0.12,-0.08,0.1,0.05,-0.11,0.07,-0.04,0.09,-0.06,0.08,-0.05,0.13]},"id":"crowd","type":"crowd","about":"Over the dimmed coin side, twelve lit figurines, buyers and sellers, under a rail of one day's return; one by one they reach up and tap a steel price ball along it, its running total riding on it; it rolls off and drops into its tube in the Dow's pile. Then each pushes on its own beat: independent.","means":"a market day is a total of many pushes","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
   {"params":{"serif":"Independent","align":"center","vsize":64,"size":1},"id":"indep","type":"note","about":"INDEPENDENT in serif over the crowd: the assumption planted.","means":"hold on to this","at":{"x":445,"y":318,"a":1,"rot":0,"sc":1}},
-  {"params":{"text":"Normal distribution","serif":"The bell curve","align":"center","tone":"muted","size":16,"vsize":44},"id":"bellname","type":"note","about":"THE BELL CURVE in serif at the top, NORMAL DISTRIBUTION in small caps.","at":{"x":800,"y":60,"a":1,"rot":0,"sc":1}}
+  {"params":{"text":"Normal distribution","align":"center","tone":"muted","size":20},"id":"bellname","type":"note","about":"NORMAL DISTRIBUTION in small caps at the top: the bell's formal name, on screen only.","at":{"x":800,"y":76,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
-  {"at":[0.22,6.383],"ids":["board"],"why":"one flip can only land in two places"},
-  {"at":[6.383,11.666],"ids":["board"],"why":"twenty flips, each nudging the price ±0.2%, added up: one coin day"},
-  {"at":[11.666,18.495],"ids":["board","coin"],"why":"ten years of coin days fall through the board"},
-  {"at":[18.495,20.284],"ids":["coin","hist"],"why":"the same shape. why?"},
-  {"at":[20.284,29.113],"ids":["board","funnel"],"why":"many small pushes, added, come out close to this shape, almost whatever the pushes are"},
-  {"at":[29.113,38.177],"ids":["crowd","hist"],"why":"a market day: thousands of buyers and sellers each nudging the price"},
-  {"at":[38.177,43.757],"ids":["indep","crowd"],"why":"the pushes are independent: none knows what the others did"},
-  {"at":[43.757,51.331],"ids":["coin","bellname"],"why":"the bell curve: a middle and a width, two handles"}
+  {"at":[0.18,3.649],"ids":["board"],"why":"one flip can only land in two places"},
+  {"at":[3.649,10.065],"ids":["board"],"why":"twenty flips, each nudging the price ±0.2%, added up: one coin day"},
+  {"at":[10.065,17.832],"ids":["board","coin"],"why":"ten years of coin days fall through the board"},
+  {"at":[17.832,20.21],"ids":["coin","hist"],"why":"the same shape. why?"},
+  {"at":[20.21,32.03],"ids":["board","funnel"],"why":"many small pushes, added, come out close to this shape, almost whatever the pushes are"},
+  {"at":[32.03,39.539],"ids":["crowd","hist"],"why":"a market day: thousands of buyers and sellers each nudging the price"},
+  {"at":[39.539,49.172],"ids":["indep","crowd"],"why":"the pushes are independent: none knows what the others did"},
+  {"at":[49.172,54.936],"ids":["coin","bellname"],"why":"the bell curve: a center and a spread, two handles"}
  ],
  "made": {
   "by": "hand",
-  "at": 1795955384091,
+  "at": 1796080340005,
   "notes": "v3.1 SC 04 staged by hand from v3/plans/04-coin-pile.md made lively (v3/lively-plan.md), pilot reviews folded: the coin model as a Galton board, a market day as a crowd (scripts/sff1/takes/v3-04-coin-pile.mjs)."
  }
 }

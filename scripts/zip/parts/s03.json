@@ -1,0 +1,56 @@
+{
+ "about": "SC 03 one-line, on the bench: the goal note lifts off as the lights come on; eighteen letter tiles to_be_or_not_to_be drop into one row across the middle; the byte ruler (a mark under each tile) slides in and a ripple counts the tiles and its marks up to 18 bytes; a tag shows once that _ is a space and a byte; the amber reader runs under the whole row, each tile lighting as it passes; when it reaches the second to_be both to_be lift, then amber highlighter strokes sweep under them.",
+ "size": [
+  1600,
+  900
+ ],
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "zip",
+   "about": "the look of the compression video"
+  }
+ },
+ "channels": {
+  "tiles": {
+   "kind": "number",
+   "default": 18,
+   "about": "how many tiles have landed, left to right (18)"
+  },
+  "ripple": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a ripple counts the tiles, each lifting once"
+  },
+  "ruler": {
+   "kind": "progress",
+   "default": 1,
+   "about": "the byte ruler slides up into place: a mark under each tile, counted to 18 bytes with the ripple"
+  },
+  "caret": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the amber reader runs under the whole row, left to right, each tile lighting as it passes"
+  },
+  "jump": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the two to_be lift off the row a little"
+  },
+  "hl1": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the highlighter under the first to_be"
+  },
+  "hl2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the highlighter under the second to_be"
+  },
+  "space": {
+   "kind": "number",
+   "default": 0,
+   "about": "the tag '_ = a space: 1 byte' over the first space: 0 none, 1 shown, 2 gone"
+  }
+ }
+}

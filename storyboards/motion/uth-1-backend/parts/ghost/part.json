@@ -1,0 +1,13 @@
+{
+ "$name": "ghost",
+ "about": "The outline of a thing still missing (a model drawn as lines of teal light only): the free car the code has yet to find. in (0 → 1) the lines are drawn.",
+ "size": [320,140],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/….glb"},
+  "angle": {"kind":"number","default":24,"about":"which edges show, degrees"},
+  "pool": {"kind":"number","default":520,"about":"the light under it, mm"}
+ },
+ "channels": {"in":{"kind":"number","default":0,"about":"drawn, 0 → 1"}},
+ "code": {"file":"parts/ghost/ghost.js"},
+ "made": {"by":"hand","at":1796290372508}
+}

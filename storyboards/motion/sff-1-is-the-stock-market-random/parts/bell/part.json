@@ -10,11 +10,7 @@
   "handles": {"kind":"progress","default":0,"about":"the μ and σ handles under the axis, with σ's value"},
   "ticks": {"kind":"progress","default":0,"about":"the row of sigma ticks −3σ … +3σ"},
   "fill": {"kind":"number","default":0,"about":"the fill under the curve between ±fill σ (0 none, 1, 2, 3)"},
-  "share": {
-   "kind": "number",
-   "default": 0,
-   "about": "the share written in the fill: 1 ±1σ: 68% (with about 2 days in 3), 2 ±2σ: 95%, 3 ±3σ: 99.7%"
-  },
+  "share": {"kind":"number","default":0,"about":"the share written in the fill: 1 ±1σ: 68%, 2 ±2σ: 95%, 3 ±3σ: 99.7%"},
   "pulse": {"kind":"progress","default":0,"about":"one pulse of the share's line as it runs 0 → 1"},
   "chip": {"kind":"progress","default":0,"about":"the cobalt chip σ = 0.92% under the ruler"},
   "link": {"kind":"progress","default":0,"about":"a cobalt hairline from the chip to the ladder's header (at 1250, 90)"},
@@ -23,5 +19,5 @@
   "tailfill": {"kind":"progress","default":0,"about":"the areas under the bell beyond ±3σ filled crimson"}
  },
  "code": {"file":"parts/bell/bell.js"},
- "made": {"by":"hand","at":1795945465293}
+ "made": {"by":"hand","at":1796080122227}
 }

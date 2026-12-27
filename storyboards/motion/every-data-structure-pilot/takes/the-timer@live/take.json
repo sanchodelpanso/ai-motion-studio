@@ -1,0 +1,17 @@
+{
+ "$name": "the-timer@live",
+ "scene": "the-timer",
+ "length": 61.169,
+ "transition": {"kind":"dissolve","length":0.6},
+ "instances": [
+  {"params":{"orbit":[0,240,0,0,0,3000,20,900]},"id":"camera","type":"camera","about":"the flat front view of the whole stage, drifting in a little","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"spec":"{\"states\":[[{\"id\":\"view\",\"k\":\"view\",\"fx\":0,\"fy\":0,\"ox\":0,\"oy\":0,\"lz\":0},{\"id\":\"ph\",\"k\":\"phone\",\"x\":60,\"y\":180,\"w\":270,\"h\":540,\"sc\":1,\"screen\":\"code\",\"left\":\"0:12\"},{\"id\":\"m\",\"k\":\"heap\",\"x\":384,\"y\":112,\"w\":1176,\"ry\":590,\"px\":388,\"py\":806}]]}"},"id":"stage","type":"live","about":"the stage: 1 states","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797091684262,
+  "notes": "still: the machine of the-timer at its flip, held (scenes 4–14 are stills until the plan is accepted)"
+ },
+ "dim": "3d"
+}

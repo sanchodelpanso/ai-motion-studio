@@ -136,7 +136,7 @@ export async function makeLoop(board: string, request: ShortsLoopRequest, ctx: R
         ...written.lines.flatMap(l => Array.from({ length: LINE_TAKES }, (_, k) => ({ id: `line-${l.n}-${k}`, title: plan.title, start: 0, text: l.say }))),
       ];
       const { voice: name, speed, numbers, instructions, model } = voice;
-      const spoken = await runVoice({ engine, voice: name, speed, numbers, instructions, model, cloneFrom: dir, out: take, name: 'loop', signal: ctx.signal,
+      const spoken = await runVoice({ engine, voice: name, speed, numbers, instructions, model, cloneFrom: dir, out: take, name: 'loop', clean: voice.clean, signal: ctx.signal,
         script: { title: plan.title, format: 'narration', clips } });
       if (ctx.signal.aborted) throw new Error('Stopped.');
       const wavOf = async (id: string) => { const c = spoken.clips.find(x => x.id === id); return c ? { file: path.join(take, c.file), pcm: decodeWav(await readFile(path.join(take, c.file))) } : null; };

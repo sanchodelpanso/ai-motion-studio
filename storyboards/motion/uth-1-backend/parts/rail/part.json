@@ -1,0 +1,12 @@
+{
+ "$name": "rail",
+ "about": "The rule of the rides: a rail of crimson glass lit from inside, the real index printed glowing along it (text). glow (0 → 1): it flares as it refuses a write.",
+ "size": [660,70],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/….glb"},
+  "text": {"kind":"text","default":"UNIQUE INDEX ON rides (car) WHERE active","about":"the index"}
+ },
+ "channels": {"glow":{"kind":"number","default":0,"about":"flare, 0 → 1"}},
+ "code": {"file":"parts/rail/rail.js"},
+ "made": {"by":"hand","at":1796259796534}
+}

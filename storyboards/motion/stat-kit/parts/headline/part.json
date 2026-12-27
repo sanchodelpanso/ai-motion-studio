@@ -1,0 +1,19 @@
+{
+ "$name": "headline",
+ "about": "The scene’s question or claim in the heavy serif, one or two lines set left, each rising out of a mask, with a thick rule of a role’s colour drawn on under it from the left (split: cobalt with a crimson end).",
+ "size": [1100,300],
+ "params": {
+  "text": {"kind":"text","default":"Is the Stock\nMarket Random?","about":"lines parted by \\n"},
+  "size": {"kind":"number","default":118},
+  "color": {"kind":"choice","default":"ink","about":"ink, cobalt or crimson"},
+  "bar": {"kind":"choice","default":"crimson","about":"crimson, cobalt, split or none"},
+  "w": {"kind":"number","default":1100,"about":"the rule’s length"},
+  "night": {"kind":"choice","default":"no","about":"yes when it lies on the dark ground"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0: not drawn; 1: whole"},
+  "bar": {"kind":"progress","default":1,"about":"the rule drawn on from the left"}
+ },
+ "code": {"file":"parts/headline/headline.js"},
+ "made": {"by":"hand","at":1796739336027}
+}

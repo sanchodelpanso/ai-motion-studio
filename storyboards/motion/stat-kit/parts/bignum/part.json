@@ -1,0 +1,17 @@
+{
+ "$name": "bignum",
+ "about": "One big figure in the bold grotesque (−22.6%), landing with a short overshoot; a small mono caption may sit under it. Serif for a share inside a chart (68%).",
+ "size": [560,200],
+ "params": {
+  "text": {"kind":"text","default":"−22.6%"},
+  "size": {"kind":"number","default":150},
+  "tone": {"kind":"choice","default":"ink","about":"ink, cobalt, crimson or slate"},
+  "font": {"kind":"choice","default":"grot","about":"grot, serif or mono"},
+  "caption": {"kind":"text","default":""},
+  "align": {"kind":"choice","default":"center","about":"left, center or right"},
+  "night": {"kind":"choice","default":"no","about":"yes on the dark ground"}
+ },
+ "channels": {"in":{"kind":"progress","default":1,"about":"0: not drawn; 1: whole"}},
+ "code": {"file":"parts/bignum/bignum.js"},
+ "made": {"by":"hand","at":1796739335711}
+}

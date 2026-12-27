@@ -21,6 +21,8 @@ import { readStoryboard } from './storyboard-store.ts';
 import { readBinaryBody, readBody, reply, sameOrigin } from './http.ts';
 import { CLIP_ID, addSceneTake, addTake, editTake, readRecordings, takePath } from './voice-record.ts';
 import { alignLines } from './voice-align.ts';
+import { noiseOf, startCleaning, startRestoring } from './voice-clean.ts';
+import type { NoiseVerdict } from '../src/voice/noise.ts';
 import { takeInUse, type RecordedLine, type TakeEdit } from '../src/voice/recording.ts';
 import { conversionKey, convertTakes, convertedPath } from './voice-convert.ts';
 import { decodeWav, encodeWav } from './wav.ts';
@@ -28,8 +30,12 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { DEFAULT_VOICE, boardVoiceDir, convertProblems, dubVoiceDir, cancelVoiceJob, englishVoices, readVoiceManifest, startVoiceJob, voiceJobStatus, voiceProblems, previewVoice, voicePreviewDir, voiceReference, xttsPython } from './voice.ts';
 
 const BOARD = /^[a-z0-9][a-z0-9_-]{0,47}$/;
-// A dub's clips are in its own folder (dubs/<id>/) inside the board's.
-const AUDIO = /^(?:dubs\/[a-z0-9-]{2,12}\/|shorts\/[a-z0-9]{4,24}\/)?[a-z0-9][a-z0-9_.-]{0,180}\.wav$/i;
+// A dub's clips are in its own folder (dubs/<id>/) inside the board's; a cleaned clip's audio as it came is in raw/ beside it.
+const AUDIO = /^(?:dubs\/[a-z0-9-]{2,12}\/|shorts\/[a-z0-9]{4,24}\/)?(?:raw\/)?[a-z0-9][a-z0-9_.-]{0,180}\.wav$/i;
+
+const DUB = /^[a-z]{2,3}(-[a-z0-9]{2,8})?$/;
+/** The noisiest first. */
+const VERDICTS: string[] = ['noisy', 'slight', 'clean'] satisfies NoiseVerdict[];
 
 /**
  * A storyboard's voice-over, spoken by Kokoro from the storyboard's scene narration or the script saved with it
@@ -41,6 +47,12 @@ const AUDIO = /^(?:dubs\/[a-z0-9-]{2,12}\/|shorts\/[a-z0-9]{4,24}\/)?[a-z0-9][a-
  *   GET  /api/voice/<board>/<file>.wav    a clip or the whole track, from renders/voice/<board>/ (a dub's: dubs/<id>/<file>.wav, a Short's loop: shorts/<id>/<file>.wav)
  *   POST /api/voice/dub/generate          {board, dub, scene? | only?: [clip ids]} speak a dub's sentences still to speak
  *   POST /api/voice/dub/translate         {board, dub, scenes: [ids], language?} those scenes' narration in the dub's language
+ *   GET  /api/voice/noise?board=<name>    how noisy each clip is in its pauses, under its own speech in dB: {summary: {noisy, slight, clean, cleaned, total}, clips:
+ *                                         [{id, verdict "noisy" | "slight" | "clean", level, kind "hiss" | "tone", pauses, cleaned?}]}, the noisiest first; &verdict=noisy
+ *                                         for those as noisy or noisier, &limit=20 for the first ones, &dub=<id> for a dub's
+ *   POST /api/voice/noise/clean           {board, clips?: [clip ids] | verdict?: "noisy" (default) | "slight", dub?} take the noise out of those clips (or of every clip that
+ *                                         noisy or noisier) as a job: same length, same word times, the audio as it came kept in raw/
+ *   POST /api/voice/noise/restore         {board, clips?, dub?} put cleaned clips back as they came (all of them when none are named)
  *   GET  /api/voice/eleven/voices         the ElevenLabs account's voices
  *   GET  /api/voice/eleven/quota          ElevenLabs characters used and allowed this period
  *   GET  /api/voice/voicestudio/voices    the VoiceStudio app's saved voice profiles and speech engines
@@ -118,6 +130,24 @@ export function voiceApi(): Plugin {
             const full = path.join(voicePreviewDir(previewFile[1]), 'preview.wav');
             if (!existsSync(full)) return reply(res, 404, { error: 'Generate this voice preview first.' });
             return await serveFile(req, res, full, 'audio/wav');
+          }
+          // How noisy the clips are, the noise taken out of them, and the audio as it came put back.
+          if (url === '/api/voice/noise' && req.method === 'GET') {
+            const q = new URLSearchParams(query ?? ''), board = q.get('board') ?? '', dub = q.get('dub') ?? undefined, verdict = q.get('verdict') ?? undefined, limit = q.has('limit') ? Number(q.get('limit')) : undefined;
+            const unknown = [...q.keys()].filter(k => !['board', 'dub', 'verdict', 'limit'].includes(k));
+            if (unknown.length) return reply(res, 400, { error: `Unknown parameter ${unknown.join(', ')}: board, dub, verdict and limit are.` });
+            if (!BOARD.test(board) || (dub !== undefined && !DUB.test(dub)) || (verdict !== undefined && !VERDICTS.includes(verdict)) || (limit !== undefined && !(Number.isInteger(limit) && limit > 0))) return reply(res, 400, { error: 'Say which storyboard, and if any a dub, a verdict ("noisy" or "slight") and a limit.' });
+            const noise = await noiseOf(board, dub), upTo = verdict === undefined ? 2 : VERDICTS.indexOf(verdict);
+            return reply(res, 200, { ...noise, clips: noise.clips.filter(c => VERDICTS.indexOf(c.verdict) <= upTo).slice(0, limit) });
+          }
+          if ((url === '/api/voice/noise/clean' || url === '/api/voice/noise/restore') && req.method === 'POST') {
+            const body = JSON.parse(await readBody(req)) as { board?: string; dub?: string; clips?: unknown; verdict?: string };
+            if (typeof body.board !== 'string' || !BOARD.test(body.board) || (body.dub !== undefined && (typeof body.dub !== 'string' || !DUB.test(body.dub)))) return reply(res, 400, { error: 'Say which storyboard (and which dub, if any).' });
+            if (body.clips !== undefined && !(Array.isArray(body.clips) && body.clips.length && body.clips.every(id => typeof id === 'string'))) return reply(res, 400, { error: 'clips must be a list of clip ids.' });
+            const clips = body.clips as string[] | undefined;
+            if (url.endsWith('/restore')) return reply(res, 202, await startRestoring(body.board, clips, body.dub));
+            if (body.verdict !== undefined && body.verdict !== 'noisy' && body.verdict !== 'slight') return reply(res, 400, { error: 'verdict is "noisy" or "slight".' });
+            return reply(res, 202, await startCleaning(body.board, clips ? { clips } : { verdict: body.verdict as NoiseVerdict | undefined }, body.dub));
           }
           if (url === '/api/voice/cancel' && req.method === 'POST') return reply(res, 200, { ok: cancelVoiceJob() });
           if (url === '/api/voice/record/takes' && req.method === 'GET') {

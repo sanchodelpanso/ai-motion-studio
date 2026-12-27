@@ -1,0 +1,14 @@
+{
+ "$name": "city",
+ "about": "A city of the run: its 2003–2010 start districts, one pair a month (buyer and renter on neighbouring lots), lights from the run's grid each quarter.",
+ "size": [2435,3090],
+ "params": {
+  "metro": {"kind":"text","default":"detroit","about":"sf, dallas or detroit"},
+  "built": {"kind":"boolean","default":false,"about":"every house stands from the start"},
+  "skip": {"kind":"text","default":"","about":"a start month \"YYYY-MM\" left empty (drawn by a pair part)"},
+  "label": {"kind":"text","default":"","about":"a plate in front"}
+ },
+ "channels": {"ym":{"kind":"number","default":2006.17,"about":"the calendar: year + month / 12"}},
+ "code": {"file":"parts/city/city.js"},
+ "made": {"by":"hand","at":1797206937688}
+}

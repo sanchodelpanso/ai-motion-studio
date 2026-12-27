@@ -1,0 +1,26 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {"$files":"parts/*/part.json","order":["live"]},
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["the-flood@live","ten@live","the-line@live","find-a-name@live","in-order@live","the-timer@live","as-you-type@live","who-follows-whom@live","the-busy-million@live","the-wall@live","writes@live","free@live","how-many@live","back-to-ten@live"]
+ },
+ "look": {"library":"pencil","version":"v1","dim":"3d","system":{"id":"pencil","theme":"every-x"}},
+ "play": {
+  "the-flood": "the-flood@live",
+  "ten": "ten@live",
+  "the-line": "the-line@live",
+  "find-a-name": "find-a-name@live",
+  "in-order": "in-order@live",
+  "the-timer": "the-timer@live",
+  "as-you-type": "as-you-type@live",
+  "who-follows-whom": "who-follows-whom@live",
+  "the-busy-million": "the-busy-million@live",
+  "the-wall": "the-wall@live",
+  "writes": "writes@live",
+  "free": "free@live",
+  "how-many": "how-many@live",
+  "back-to-ten": "back-to-ten@live"
+ }
+}

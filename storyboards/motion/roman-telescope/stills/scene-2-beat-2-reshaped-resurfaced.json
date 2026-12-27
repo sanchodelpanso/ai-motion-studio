@@ -1,0 +1,35 @@
+{
+ "$name": "scene-2-beat-2-reshaped-resurfaced",
+ "scene": "the-spy-mirror",
+ "title": "Scene 2 · Beat 2: Reshaped & Resurfaced",
+ "at": 11,
+ "seq": {
+  "scene": "the-spy-mirror",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The camera of the-spy-mirror@hud at 11 s.","at":{"x":0,"y":0},"params":{"orbit":[5850,720,-80,28,32,7500,26,0]}},
+   {"id":"studio","type":"studio","about":"The studio: the floor, its grid, the vignette.","params":{},"at":{"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1,"x":0,"y":0}},
+   {"id":"roman-m","type":"prop","about":"Roman's main mirror, as 01 left it: the one mirror of 01–02.","params":{"src":"models/roman-mirror-202612090157.glb","skin":"","hide":"","hud":"roman-m","own":"1"},"at":{"z":0,"sc":1,"rot":0,"rx":-1.5707963267948966,"rz":0,"a":1,"x":5500,"y":530}},
+   {"id":"ota-a","type":"prop","about":"The cell, struts and secondary round Roman's mirror: one of the NRO's two spare telescopes.","params":{"src":"models/roman-ota-202612082355.glb","skin":"","hide":"ota.primary","hud":"ota-a","own":""},"at":{"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":0,"x":5500,"y":1350}},
+   {"id":"ota-b","type":"prop","about":"The NRO's other spare telescope, identical.","params":{"src":"models/roman-ota-202612082355.glb","skin":"","hide":"","hud":"ota-b","own":""},"at":{"z":-5900,"sc":1,"rot":0,"rx":0,"rz":0,"a":0,"x":2200,"y":1350}},
+   {"id":"pol-base","type":"prop","about":"The polishing machine's turntable and pillar.","params":{"src":"models/roman-polish-202612082355.glb","skin":"","hide":"polish.arm,polish.spindle,polish.head","hud":"pol-base","own":""},"at":{"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1,"x":5500,"y":0}},
+   {"id":"pol-arm","type":"prop","about":"The polishing machine's arm, spindle and brass head, raised.","params":{"src":"models/roman-polish-202612082355.glb","skin":"","hide":"polish.table,polish.pillar","hud":"pol-arm","own":""},"at":{"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1,"x":5584.729247758134,"y":-120}},
+   {"id":"roman","type":"prop","about":"NASA's model of the Roman Space Telescope, its aperture toward the camera.","params":{"src":"models/roman-roman-202612090009.glb","skin":"","hide":"","hud":"roman","own":""},"at":{"z":100,"sc":1,"rot":0,"rx":0,"rz":0,"a":0,"x":6300,"y":2870}}
+  ],
+  "clips": [
+   {"id":"studio-floor","target":"studio","verb":"drive","channel":"floor","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"studio-cell","target":"studio","verb":"drive","channel":"cell","from":1200,"to":1200,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"studio-lift","target":"studio","verb":"drive","channel":"lift","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"roman-m-shine","target":"roman-m","verb":"drive","channel":"shine","from":0.4,"to":0.4,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"ota-a-shine","target":"ota-a","verb":"drive","channel":"shine","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"ota-b-shine","target":"ota-b","verb":"drive","channel":"shine","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"pol-base-shine","target":"pol-base","verb":"drive","channel":"shine","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"pol-arm-shine","target":"pol-arm","verb":"drive","channel":"shine","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"roman-shine","target":"roman","verb":"drive","channel":"shine","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1796812519224,
+ "from": {"key":"the-spy-mirror@hud","at":11},
+ "overlay": true
+}

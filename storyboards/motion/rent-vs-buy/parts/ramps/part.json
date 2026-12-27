@@ -1,0 +1,13 @@
+{
+ "$name": "ramps",
+ "about": "Two cardboard ramps of slats, one a year 1976–2026 on a log height: HOUSE (Detroit home prices) and SHARES (US shares, total return), after inflation.",
+ "size": [1100,400],
+ "params": {
+  "w": {"kind":"number","default":900},
+  "dbl": {"kind":"number","default":70,"about":"mm per doubling"},
+  "base": {"kind":"number","default":60}
+ },
+ "channels": {"real":{"kind":"number","default":0,"about":"0 the spreadsheet's smooth line → 1 the real history"}},
+ "code": {"file":"parts/ramps/ramps.js"},
+ "made": {"by":"hand","at":1797202154173}
+}

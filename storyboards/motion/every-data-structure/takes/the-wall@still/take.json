@@ -1,0 +1,16 @@
+{
+ "$name": "the-wall@still",
+ "scene": "the-wall",
+ "length": 88.114,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"id":"camera","type":"camera","params":{"orbit":[0,215,0,0,0,3000,20,970]},"ch":{},"about":"the flat front view of the whole stage","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"hud","type":"hud","params":{"spec":"{\"box\":{\"name\":\"mia\",\"stamp\":\"taken\",\"sub\":\"3,000,000,000\"},\"dial\":{\"i\":4,\"n\":\"1,000,000,000\",\"place\":\"the biggest apps\"},\"meter\":{\"v\":0.0002,\"t\":\"0.2 ms\"},\"board\":{\"marks\":2,\"chips\":[[\"array\",\"j\"],[\"queue\",\"j\"],[\"stack\",\"j\"],[\"linked list\",\"a\"],[\"sorted array\",\"j\"],[\"hash map\",\"j\"],[\"balanced tree\",\"a\"],[\"heap\",\"j\"],[\"trie\",\"a\"],[\"graph\",\"xj\"],[\"LRU cache\",\"ja\"],[\"B+ tree\",\"ja\"]]}}"},"ch":{},"about":"the box, the dial, the meter, the board","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"pic","type":"picture","params":{"spec":"{\"kind\":\"btree\",\"page\":[\"lea\",\"2041\",\"mia\",\"2042\",\"noa\",\"2043\",\"oto\"],\"name\":\"mia\",\"count\":[\"1,000,000,000\",\"2,000,000\",\"4,000\",\"8\"]}"},"ch":{},"about":"the textbook picture: btree","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"strip","type":"strip","params":{"spec":"{\"label\":\"memory\",\"cells\":[{\"page\":true,\"f\":\"rest\",\"n\":\"top\"},{\"page\":true,\"f\":\"rest\",\"n\":\"level 2\"},{\"page\":true,\"f\":\"rest\",\"n\":\"level 2\"},{\"page\":true,\"f\":\"rest\",\"n\":\"level 2\"},{\"page\":true,\"f\":\"rest\",\"n\":\"level 2\"},{\"page\":true,\"f\":\"rest\",\"n\":\"level 2\"},{\"t\":\"\",\"f\":\"cream\",\"n\":\"\"},{\"t\":\"\",\"f\":\"cream\",\"n\":\"\"},{\"t\":\"\",\"f\":\"cream\",\"n\":\"\"},{\"t\":\"\",\"f\":\"cream\",\"n\":\"\"},{\"t\":\"\",\"f\":\"cream\",\"n\":\"\"},{\"t\":\"\",\"f\":\"cream\",\"n\":\"\"}]}"},"ch":{},"about":"the strip: memory","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"strip2","type":"strip","params":{"spec":"{\"gy\":860,\"h\":62,\"cw\":76,\"label\":\"disk\",\"cells\":[{\"page\":true,\"f\":\"cream\",\"n\":\"\"},{\"page\":true,\"f\":\"cream\",\"n\":\"\"},{\"page\":true,\"f\":\"cream\",\"n\":\"\"},{\"page\":true,\"f\":\"cream\",\"n\":\"\"},{\"page\":true,\"f\":\"cream\",\"n\":\"\"},{\"page\":true,\"f\":\"chip\",\"n\":\"read 1\"},{\"page\":true,\"f\":\"cream\",\"n\":\"\"},{\"page\":true,\"f\":\"cream\",\"n\":\"\"},{\"page\":true,\"f\":\"cream\",\"n\":\"\"},{\"page\":true,\"f\":\"cream\",\"n\":\"\"},{\"page\":true,\"f\":\"cream\",\"n\":\"\"},{\"page\":true,\"f\":\"chip\",\"n\":\"read 2\"},{\"page\":true,\"f\":\"cream\",\"n\":\"\"},{\"page\":true,\"f\":\"cream\",\"n\":\"\"},{\"page\":true,\"f\":\"cream\",\"n\":\"\"},{\"page\":true,\"f\":\"cream\",\"n\":\"\"}]}"},"ch":{},"about":"the strip: disk","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1797034600428,"notes":"still of the-wall"}
+}

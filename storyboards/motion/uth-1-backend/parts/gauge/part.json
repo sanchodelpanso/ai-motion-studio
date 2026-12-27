@@ -1,0 +1,14 @@
+{
+ "$name": "gauge",
+ "about": "A meter in flush floor ink: its label (\"#\" the value) over a ruled track w long. value in percent: crimson at 80 and over, teal at 30 and under.",
+ "size": [240,70],
+ "params": {
+  "stand": {"kind":"toggle","default":false,"about":"it stands (a label in the air, a print on a face) instead of lying"},
+  "text": {"kind":"text","default":"CPU #%","about":"the label"},
+  "w": {"kind":"number","default":220,"about":"mm"},
+  "px": {"kind":"number","default":20,"about":"type size, mm"}
+ },
+ "channels": {"value":{"kind":"number","default":0,"about":"percent"}},
+ "code": {"file":"parts/gauge/gauge.js"},
+ "made": {"by":"hand","at":1796289992942}
+}

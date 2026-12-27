@@ -4,6 +4,7 @@
 // waveform (phrases); the speech check (speak); and a ticket of what the learner has earned (ticket). Built for one
 // step and dropped with it, as tools.ts is; voice.ts plays the lines. Nothing listens to the microphone: saying is a
 // demo, and says so.
+import { performance, setTimeout, clearTimeout, requestAnimationFrame, cancelAnimationFrame } from './clock.ts';
 import { CARD_GEO, type Geo } from './chrome.ts';
 import { esc, h } from './tools.ts';
 import type { Lesson, Phrase, Said, State, Step } from './types.ts';
@@ -319,7 +320,7 @@ export class StepTalk {
     if (!after?.length) return;
     this.seq++;
     clearTimeout(this.timer);
-    this.timer = window.setTimeout(() => this.sayAll(after), ((this.voice?.remaining() ?? 0) + .45) * 1000);
+    this.timer = setTimeout(() => this.sayAll(after), ((this.voice?.remaining() ?? 0) + .45) * 1000);
   }
 
   // ---- bubbles ----
@@ -333,7 +334,7 @@ export class StepTalk {
       if (line.move) this.on.move(line.move);
       this.showBubble(line);
       if (line.fx === 'print') this.on.print();
-      this.speak(line, () => { this.timer = window.setTimeout(() => go(i + 1), 380); });
+      this.speak(line, () => { this.timer = setTimeout(() => go(i + 1), 380); });
     };
     go(0);
   }
@@ -460,7 +461,7 @@ export class StepTalk {
     this.speak(line, () => {
       if (this.turnAt !== i) return;
       if (line.you) { this.youDone.add(i); this.setTurn('you', line); this.on.turns(d.slice(0, i + 1).filter((l, k) => l.you && this.youDone.has(k)).length, you); }
-      else this.timer = window.setTimeout(() => this.playTurn(i + 1), 500);
+      else this.timer = setTimeout(() => this.playTurn(i + 1), 500);
     });
   }
 
@@ -492,10 +493,10 @@ export class StepTalk {
     const label = btn.querySelector('span'), was = label?.textContent;
     if (label) label.textContent = 'Listening…';
     this.listenBars(seconds);
-    this.timer = window.setTimeout(() => {
+    this.timer = setTimeout(() => {
       btn.classList.remove('on'); btn.classList.add('ok');
       if (label) label.textContent = 'Got it';
-      this.timer = window.setTimeout(() => { if (label && was) label.textContent = was; then?.(); }, 700);
+      this.timer = setTimeout(() => { if (label && was) label.textContent = was; then?.(); }, 700);
     }, seconds * 1000);
   }
   /** The strip's bars moving as a voice would (a demo of listening), for a while. */
@@ -636,7 +637,7 @@ export class StepTalk {
     b.result.classList.remove('on'); b.num.textContent = '–'; b.fg.style.strokeDashoffset = '169.6';
     b.tip.textContent = 'Your score and a tip show here.';
     this.listenBars(len);
-    this.timer = window.setTimeout(() => {
+    this.timer = setTimeout(() => {
       b.rec.classList.remove('on'); b.label.textContent = 'Press to try again';
       const close = new Set(s.close ?? []);
       b.spans.forEach((x, i) => x.classList.add(close.has(i) ? 'close' : 'good'));
@@ -812,7 +813,7 @@ export class StepTalk {
         if (!res.ok || !j.reply) throw new Error(j.error ?? res.statusText);
       } else {
         // no backend: the answer written for the task picked
-        await new Promise(r => { this.timer = window.setTimeout(r, 650); });
+        await new Promise(r => { this.timer = setTimeout(r, 650); });
         if (this.disposed) return;
         const g = t.goals.find(x => x.model === said) ?? t.goals.find(x => !this.met.has(x.id));
         j = { reply: g?.answer ?? 'Of course.', mood: 'warm', met: g ? [g.id] : [] };
@@ -838,7 +839,7 @@ export class StepTalk {
     let at = 0; for (const w of words) { at = text.indexOf(w, at); starts.push(at); at += w.length; }
     const litTo = (k: number) => spans.forEach((s, i) => { s.classList.toggle('on', i <= k); s.classList.toggle('now', i === k); });
     if (!synth || this.on.muted()) {
-      let k = 0; const step = () => { if (this.disposed || k >= spans.length) { done(); return; } litTo(k++); this.timer = window.setTimeout(step, 230 + words[k - 1].length * 28); };
+      let k = 0; const step = () => { if (this.disposed || k >= spans.length) { done(); return; } litTo(k++); this.timer = setTimeout(step, 230 + words[k - 1].length * 28); };
       step(); return;
     }
     synth.cancel();

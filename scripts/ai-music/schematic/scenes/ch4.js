@@ -45,13 +45,13 @@ const quad = (a, b, c, u) => (1 - u) * (1 - u) * a + 2 * (1 - u) * u * b + u * u
 // ── the word times ──
 const chatK = s => { const { T } = s; return { t0: s.start, tMusic: T('music'), tMachine: T('machine'), tChat: T('ChatGPT'), tWrites: T('writes'), tSentence: T('sentence'), tTrans: T('transformer'), tReads: T('reads'), tCalc: T('calculates'), tNext: T('next'), tRigid: T('rigid'), tBut: T('but'), tScore: T('score'), t2048: T('thousand'), tShapes: T('shapes'), tFirst: T('first'), tIt: T('It', 2), tLearned: T('learned'), tFew: T('few'), tRest: T('rest') }; };
 const pickK = s => {
-  const { T } = s, k = { t0: s.start, tTallest: T('tallest'), tStuck: T('stuck'), tSo: T('So'), tPicks: T('picks'), tCand: T('candidates'), tDrops: T('drops'), tPlace: T('place'), tAsks: T('asks'), tNow: T('Now'), tFour: T('four', 2), tSep: T('separate'), tGuess: T('guesses'), tAfter: T('after'), tEach: T('Each'), tCorrects: T('corrects'), tHas: T('has'), tWith: T('With'), tStagger: T('stagger'), tMusicGen: T('Music-Gen'), tOnce: T('once'), tTrailing: T('trailing'), tOneStep: T('step'), tBehind: T('behind'), tIn: T('In', 3), tL1: T('layer', 3), tNew: T('new'), tL2: T('layer', 4), tL3: T('layer', 5), tL4: T('layer', 6), tOldest: T('oldest'), tEach2: T('Each', 2), tPlace2: T('place', 2), tEvery: T('every'), tThat: T('That', 2), tFull: T('full'), t50: T('50'), tOur: T('our'), tNine: T('nine'), tThousand: T('thousand') };
+  const { T } = s, k = { t0: s.start, tTallest: T('tallest'), tStuck: T('stuck'), tSo: T('So'), tPicks: T('picks'), tCand: T('candidates'), tDrops: T('drops'), tPlace: T('place'), tAsks: T('asks'), tNow: T('Now'), tFour: T('four', 2), tSep: T('separate'), tGuess: T('guesses'), tAfter: T('after'), tEach: T('Each'), tCorrects: T('corrects'), tHas: T('has'), tWith: T('With'), tStagger: T('stagger'), tMusicGen: T('Music-Gen'), tOnce: T('once'), tTrailing: T('trailing'), tOneStep: T('step'), tBehind: T('behind'), tIn: T('In', 3), tL1: T('table', 3), tNew: T('new'), tL2: T('table', 4), tL3: T('table', 5), tL4: T('table', 6), tOldest: T('oldest'), tEach2: T('Each', 2), tPlace2: T('place', 2), tEvery: T('every'), tThat: T('That', 2), tFull: T('full'), t50: T('50'), tOur: T('our'), tNine: T('nine'), tThousand: T('thousand') };
   // when each of the eight one-at-a-time guesses lands (the first is phase 1's pick), and each of the ten steps
   k.guess = [k.tPlace + .1, k.tFour + .12, k.tSep + .16, k.tGuess + .16, k.tAfter - .28, k.tAfter + .02, k.tAfter + .32, k.tAfter + .62];
   k.step = [0, k.tStagger + .05, k.tStagger + .7, k.tStagger + 1.35, k.tOnce + .06, k.tTrailing + .1, k.tOneStep + .35, k.tIn + .72, k.tEvery + .1, k.tEvery + .72, k.tEvery + 1.34];
   return k;
 };
-const backK = s => { const { T } = s; return { t0: s.start, tEven: T('Even'), t50: T('50'), tWhole: T('whole'), tEvery: T('every'), tSo: T('So'), tChorus: T('chorus'), tMinute: T('minute'), tIts: T("It's"), tTwo: T('two'), tIts2: T("It's", 2), tThree: T('three'), tSpot: T('spot'), tBring: T('bring'), tBack: T('back'), tWhat: T('What'), tWriting: T('writing'), tMatches: T('matches'), tLed: T('led'), tChorus2: T('chorus', 2), tSo2: T('So', 2), tFollowed: T('followed'), tJump: T('jump'), tOdds: T('odds') }; };
+const backK = s => { const { T } = s; return { t0: s.start, tEven: T('Even'), t50: T('50'), tWhole: T('whole'), tEvery: T('every'), tSo: T('So'), tChorus: T('chorus'), tMinute: T('minute'), tIts: T("It's"), tTwo: T('two'), tAway: T('away'), tIts2: T("It's", 2), tThree: T('three'), tSpot: T('spot'), tBring: T('bring'), tBack: T('back'), tWhat: T('What'), tWriting: T('writing'), tMatches: T('matches'), tLed: T('led'), tChorus2: T('chorus', 2), tSo2: T('So', 2), tFollowed: T('followed'), tJump: T('jump'), tOdds: T('odds') }; };
 const G_END = Array(12).fill(-1e6), G_NEV = Array(12).fill(1e6);
 const listOf = v => Array.isArray(v) ? v : v < 0 ? G_END : G_NEV;
 
@@ -200,11 +200,13 @@ function flag(x, y, w, f, hot) {
 
 // ── the ChatGPT sentence, over the tape at the tape's own pitch ──
 const WORDS = [['The', 791], ['robot', 5312], ['drifts', 574], ['off', 19327], ['to', 323], ['sleep', 6212]];
+/** 0 → 1 as the row leaves upward. */
+const chatOff = (t, K) => E.io(win(t, K.tSentence + .86, .75));
 function chatRow(t, K, y) {
   const X = i => slotNow(t, K) + (i - 5) * M.z, lg = pop(t, K.tChat - .12, .5);
   if (lg > 0) at(X(0) - 226, y, Math.min(1.05, lg), () => alpha(Math.min(1, lg), () => { rr(-136, -42, 272, 84, 14); g.fillStyle = '#EEF2FA'; g.fill(); logo('openaiMark', -96, 0, 50); text('ChatGPT', -60, 13, { size: 38, weight: 700, color: '#141821' }); }));
   for (let i = 0; i < 6; i++) {
-    const tw = i < 5 ? K.tMachine + .14 + i * .28 : K.tWrites + .1, p = win(t, tw, .4), x = X(i), fl = win(t, K.tSentence + .05 + i * .1, .36), hot = i === 5 && p > 0 ? 1 - win(t, K.tSentence + 1.0, .5) : 0;
+    const tw = i < 5 ? K.tMachine + .14 + i * .28 : K.tWrites + .1, p = win(t, tw, .4), x = X(i), fl = win(t, K.tSentence + .03 + i * .07, .34), hot = i === 5 && p > 0 ? 1 - win(t, K.tSentence + .7, .2) : 0;
     if (i === 5 && p < 1) place(x, y, 112, 72, t, { hot: 1, a: out(t, K.tMachine + 1.45, .4) * (1 - p) });
     if (p <= 0) continue;
     const num = fl > .5, sq = fl > 0 && fl < 1 ? Math.max(.04, Math.abs(Math.cos(fl * Math.PI))) : 1;
@@ -239,7 +241,7 @@ function feed(t, a, x1, yc) {
 // ── places ──
 const V0 = { cx: 960, cy: 540, z: 1 }, V_CHAT = { cx: 985, cy: 505, z: 1.2 }, V_FEED = { cx: 600, cy: 470, z: .74 }, V_ODDS = { cx: 975, cy: 520, z: 1.03 };
 const V_GRID = { cx: 950, cy: 536, z: 1.15 }, V_STACK = { cx: 1000, cy: 592, z: 1.9 }, V_DIAG = { cx: 1166, cy: 592, z: 1.56 };
-const BOX = { cx: 330, cy: 320, w: 430, h: 384 }, BOX_C = { cx: 1010, cy: 470, w: 640, h: 370 }, BOX_FAR = { cx: XE, cy: 200, w: 400, h: 260 }, BOX_B = { ...BOX, cy: 300 };
+const BOX = { cx: 330, cy: 320, w: 430, h: 384 }, BOX_C = { cx: 1010, cy: 418, w: 740, h: 430 }, BOX_FAR = { cx: XE, cy: 200, w: 400, h: 260 }, BOX_B = { ...BOX, cy: 300 };
 const lerpBox = (A, B, p) => ({ cx: lerp(A.cx, B.cx, p), cy: lerp(A.cy, B.cy, p), w: lerp(A.w, B.w, p), h: lerp(A.h, B.h, p) });
 const RIG = 653;                                       // the "single rigid answer" that gets crossed out, and the tile the camera dives to
 const TBW = 206, TBH = TBW * 9 / 16, TB = q => ({ x: 1524, y: R_GRID[q].y - TBH / 2, w: TBW });
@@ -248,6 +250,7 @@ const BK = (() => { const idx = 280 + 3 * 40 + 20; return { idx, x: 960 + 34 + 2
 const gapOpen = (t, K) => io(t, K.tEach - .1, .6) * (1 - io(t, K.tWith - .1, .6));
 
 /** Where the writing place stands: right of the middle while the two sentences are compared, then back to make room for the table. */
+const sweepOf = (t, K) => { const a = K.tFull + .33, x = win(t, a, Math.max(.01, K.t50 - .05 - a)); return x < .5 ? 2 * x * x : 1 - 2 * (1 - x) * (1 - x); };   // one second of music: 50 steps, nought to fifty
 const slotNow = (t, K) => lerp(SLOT_A, M.slot, io(t, K.tCalc - .5, .95));
 
 function film(t, K1, K2, K3) {
@@ -273,7 +276,7 @@ function film(t, K1, K2, K3) {
   for (const [B, a, d] of [[R_LINE, K1.tTrans - .35, .8], [R_GRID, K2.tNow + .1, 1.2], [R_SEC, K2.tThat - .1, 1.25], [R_FAR, K2.tOur - .15, 1.5], [R_BACK, K3.t0 + .1, 1.0], [R_NOW, K3.tBring - .1, 1.35]]) R = mixR(R, B, io(t, a, d));
 
   // ── what is written: the first columns, one guess at a time, one step at a time, then a running edge ──
-  const sweep1 = E.io(win(t, K2.tFull - .1, K2.t50 - K2.tFull + .05)), sweep2 = win(t, K2.tOur + .1, K2.tNine + .15 - K2.tOur);
+  const sweep1 = sweepOf(t, K2), sweep2 = win(t, K2.tOur + .1, K2.tNine + .15 - K2.tOur);
   const run = sweep2 > 0 ? Math.exp(lerp(Math.log(70), Math.log(JN + 3), E.io(sweep2))) : 20 + 50 * sweep1;
   const scrub = io(t, K3.tEven - .1, 1.15), edge = back ? lerp(JN + 3, EDGE - 1, scrub) : run;
   const age = (q, j) => {
@@ -303,8 +306,8 @@ function film(t, K1, K2, K3) {
     };
     const joinAt = j => j <= 8 ? grid : j === 9 ? E.settle(win(t, gT[3] + .25, .4)) : j === 10 ? E.settle(win(t, gT[7] + .2, .4)) * (1 - gapOpen(t, K2)) : j <= 17 ? E.settle(win(t, j === 14 ? K2.tOldest - .05 : sT[j - 7] + .3, .4)) : 0;
     const T_ = tape(t, V, R, { age, bounds, num: win(t, K1.tMusic - .1, .8), det, a: aside * (inBook ? win(zb, 2.2, 3) : 1) * (1 - .7 * io(t, K3.tIts - .1, .8) * (1 - io(t, K3.tIts2 - .1, .8))), fade: win(V.z, 20, 9), join: grid > 0 && t < K2.tThat + .4 ? j => joinAt(j) * (1 - io(t, K2.tThat - .1, .45)) : null,
-      mute: gapOpen(t, K2) > 0 ? j => j < 10 ? 1 - win(gapOpen(t, K2), 0, .5) : 1 : null,
-      ahead: V.z < 16 ? [0, 0] : back ? [EDGE - 4, EDGE + 7] : t > K2.tThat - .1 ? [18, 70] : [9, lerp(lerp(15, 12.4, grid), Math.max(12.4, lead + .4), win(t, sT[1] - .6, .4))], slotHot, clear: lagAt(t, K2) > 0 ? j => 1 - lagAt(t, K2) * win(j, stepAt(t, sT) + .3, .5) : null });
+      mute: !back && t > K2.tThat - .1 ? j => j <= 20 ? Math.max(1 - io(t, K2.tThat + .05, .6), win(pull, 0, .06)) : 1 : gapOpen(t, K2) > 0 ? j => j < 10 ? 1 - win(gapOpen(t, K2), 0, .5) : 1 : null,
+      ahead: V.z < 16 ? [0, 0] : back ? [EDGE - 4, EDGE + 7] : t > K2.tThat - .1 ? [18, lerp(Math.max(12.4, lead + .4), 70, win(t, K2.tThat - .1, .5))] : [9, lerp(lerp(15, 12.4, grid), Math.max(12.4, lead + .4), win(t, sT[1] - .6, .4))], slotHot, clear: lagAt(t, K2) > 0 ? j => 1 - lagAt(t, K2) * win(j, stepAt(t, sT) + .3, .5) : !back && t > K2.tThat - .1 ? j => j <= 20 ? 1 - win(t, K2.tThat - .1, .35) : 1 : null });
     if (inBook) return;
     const X = T_.X, n3 = s3.filter(a => t >= a + .2).length;
 
@@ -318,13 +321,12 @@ function film(t, K1, K2, K3) {
     }
 
     // ── the model, and the wires that read the tape into it ──
-    const lineOut = io(t, K2.tNow + .05, .9), slide = io(t, K1.tCalc - .5, .95), boxIn = pop(t, K1.tTrans - .05, .5), farIn = pop(t, K3.tWhole - .3, .5);
+    const lineOut = io(t, K2.tNow + .05, .9), slide = io(t, K1.tCalc - .5, .95), boxIn = pop(t, K1.tTrans + .12, .5), farIn = pop(t, K3.tWhole - .3, .5);
     if (!back && boxIn > 0 && lineOut < 1 && aside > 0) {
       const B = lerpBox(BOX_C, BOX, slide); B.cx -= 700 * lineOut;
       const ask = Math.max(1 - win(t, K1.tCalc, .8), win(t, K2.tAsks - .1, .2) * (1 - win(t, K2.tAsks + .9, .4))), learn = win(t, K1.tIt, .5) * (1 - win(t, K1.tFew - .3, .5));
       alpha(aside * (1 - lineOut), () => {
         alpha(lerp(1, .55, win(t, K1.tCalc + 1.2, .6) * (1 - ask)), () => readWires(t, X, R[0].y - 34, B, 9 + (t >= gT[0] ? 1 : 0), out(t, K1.tReads - .05, 1.7), ask, bounds[0]));
-        chatWires(t, K1, B);
         at(B.cx, B.cy, Math.min(1.04, boxIn), () => modelBox(0, 0, B.w, B.h, { t, busy: Math.max(.35, ask, learn), hot: learn }));
       });
     }
@@ -332,7 +334,8 @@ function film(t, K1, K2, K3) {
       const B = lerpBox(BOX_FAR, BOX_B, E.io(zoomIn));
       at(B.cx, B.cy, Math.min(1.04, farIn), () => modelBox(0, 0, B.w, B.h, { t, busy: .35 + .5 * win(t, K3.tEvery - .1, .3), hot: win(t, K3.tSpot - .1, .3) * (1 - win(t, K3.tWhat, .6)) }));
     }
-    if (!back && t > K1.tMachine - .2 && t < K1.tCalc + .4) chatRow(t, K1, lerp(330, 112, io(t, K1.tTrans - .35, .8)) - 260 * io(t, K1.tCalc - .55, .75));
+    // ChatGPT's sentence goes off over the top before the model arrives: what the model reads here is sound only
+    if (!back && t > K1.tMachine - .2 && chatOff(t, K1) < 1) chatRow(t, K1, lerp(330, -90, chatOff(t, K1)));
     // what it learned from
     feed(t, out(t, K1.tIt + .35, .6) * (1 - win(t, K1.tFew - .75, .6)), BOX.cx - BOX.w / 2, BOX.cy);
 
@@ -349,11 +352,15 @@ function film(t, K1, K2, K3) {
 function bookIn(t, K, zb, p) {
   const h0 = Math.floor(K.t0 * 30) % 560, back = io(t, K.t0 + .18, 1.3);
   const head = Math.round(back > 0 ? lerp(Math.min(559, h0 + 3), BK.idx, back) : Math.min(559, h0 + Math.floor(t * 30) - Math.floor(K.t0 * 30))), sx = lerp(BK.x, SLOT_A, p), sy = lerp(BK.y, R_BOOK[0].y, p);
+  const full = Math.round(lerp(560, head, io(t, K.t0 + .1, .5)));   // the pages clear back from the end to the token being written
   alpha(1 - win(zb, 2.4, 3), () => { g.save(); g.translate(sx, sy); g.scale(zb, zb); g.translate(-BK.x, -BK.y);
-    const B = book({ cx: 960, top: 170, h: 520, pw: 700, cols: 40, lines: 7, open: 1, fill: back > 0 ? head / 560 : 1, t, head });
-    if (back > 0) { g.beginPath(); for (let i = head + 1; i < 560; i++) { const [x, y] = B.pos(i); for (let r = 0; r < 4; r++) g.rect(x + .5, y + r * 13 + .5, 11, 10); } g.lineWidth = 1; g.strokeStyle = '#C3CDDF'; g.stroke(); }
-    glowFull(SCR.HOT, 18, () => tag('36,000 tokens', 960, 118, { size: 32, fill: SCR.HOT, color: DARK, weight: 700 }));
-    alphabetStrip(960, 840, t);
+    const B = book({ cx: 960, top: 170, h: 520, pw: 700, cols: 40, lines: 7, open: 1, fill: full / 560, t, head });
+    if (full < 560) { g.beginPath(); for (let i = full + 1; i < 560; i++) { const [x, y] = B.pos(i); for (let r = 0; r < 4; r++) g.rect(x + .5, y + r * 13 + .5, 11, 10); } g.lineWidth = 1; g.strokeStyle = '#C3CDDF'; g.stroke(); }
+    { const hot = 1 - win(t, K.t0 + .14, .26), draw = () => tag('36,000 tokens', 960, 118, { size: 32, fill: cool(NAVY, hot), color: hot > .2 ? DARK : '#FFFFFF', weight: 700 });   // out of yellow first, then gone
+      alpha(1 - win(t, K.t0 + .42, .26), () => hot > .5 ? glowFull(SCR.HOT, 18 * hot, draw) : draw()); }
+    alpha(1 - win(t, K.t0 + .34, .34), () => {   // its names leave before the push would cut them at the frame's edge
+      alphabetStrip(960, 840, t);
+    });
     g.restore(); });
 }
 
@@ -382,12 +389,6 @@ function upWire(x, y, fx, fy, o = {}) {
   if (lw > 0) { g.lineWidth = lw; g.strokeStyle = color; g.lineCap = 'round'; glowB ? glow(color, glowB, () => g.stroke()) : g.stroke(); }
   if (light >= 0 && light <= p) { const [a, b] = P(light); glow(lightColor, 14, () => { g.beginPath(); g.arc(a, b, r, 0, TAU); g.fillStyle = lightColor; g.fill(); }); }
 }
-/** ChatGPT's own words read by the same kind of machine. */
-function chatWires(t, K, B) {
-  const p = out(t, K.tReads - .15, .9), a = 1 - win(t, K.tCalc - .6, .3); if (p <= 0 || a <= 0) return;
-  alpha(a, () => { for (let i = 0; i < 6; i++) upWire(slotNow(t, K) + (i - 5) * M.z, 160, B.cx + (i - 2.5) * 44, B.cy - B.h / 2, { p, lw: i % 3 === 1 ? 4 : 1.8, color: i % 3 === 1 ? '#C9D6EE' : '#5A6B8C', light: (t * .7 + i * .17) % 1 }); });
-}
-
 // ── the odds over the writing line ──
 function oddsPart(t, K1, K2) {
   const open = out(t, K1.tCalc + .18, .95), dock = io(t, K2.tNow + .45, .95);
@@ -593,42 +594,43 @@ function farPicture(t, K2, K3, edge, zoomIn, V) {
     if (sp > 0) alpha(sp, () => { const y = SPY + 40 * (1 - sp);
       rr(FAR.x, y, FAR.w, SPH, 8); g.fillStyle = '#0B111E'; g.fill();
       if (num < 1) alpha(1 - num, () => { g.save(); rr(FAR.x, y, xe - FAR.x, SPH, 8); g.clip(); spectro(FAR.x, y, farX(155.03) - FAR.x, SPH, 0, 155.03); g.restore(); });
-      if (num > 0) ribbonOut(t, y, num, x0, x1);
+      if (num > 0) rawRow(y, num, xe);
     });
     // reading: every part of the song has a wire into the model
     const wp = out(t, K3.tWhole - .1, 1.0), dimW = 1 - .75 * win(t, K3.tSo, .5), spot = out(t, K3.tSpot - .25, .5), pulse = win(t, K3.tEvery - .15, .2) * (1 - win(t, K3.tSo, .5));
     if (wp > 0) alpha(dimW * (1 - num), () => { const by = BOX_FAR.cy + BOX_FAR.h / 2; for (const lit of [false, true]) for (let i = 0; i < 27; i++) { const sec = 137.4 - i * 5.25, q = clamp(wp * 1.6 - i * .022), big = i % 6 === 2; if (q > 0) upWire(farX(sec), 466, BOX_FAR.cx + (13 - i) * 12.5, by, { p: q, m: lerp(452, by + 10, i / 26), lw: lit ? 0 : big ? 3.2 : 1.8, color: big ? '#8CC4FF' : '#46669E', light: lit && (big || i % 3 === 0 || pulse > 0) ? (t * (pulse > 0 ? 1 : .5) + i * .13) % 1 : -1 }); } });
     // the chorus of a minute ago
-    if (ch > 0) { alpha(ch, () => { rr(x0 - 5, 462, x1 - x0 + 10, num > .02 ? 200 : 378, 10); g.lineWidth = 5; g.strokeStyle = SCR.HOT; g.fillStyle = 'rgba(255,210,58,.1)'; g.fill(); glow(SCR.HOT, 18 + 6 * Math.sin(t * 4) * spot, () => g.stroke()); });
+    if (ch > 0) { alpha(ch, () => { rr(x0 - 5, 462, x1 - x0 + 10, 378, 10); g.lineWidth = 5; g.strokeStyle = SCR.HOT; g.fillStyle = 'rgba(255,210,58,.1)'; g.fill(); glow(SCR.HOT, 18 + 6 * Math.sin(t * 4) * spot, () => g.stroke()); });
       at(xm, 430, Math.min(1.05, pop(t, K3.tChorus - .05, .4)), () => tag('chorus', 0, 0, { size: 30, fill: SCR.HOT, color: DARK, weight: 700 })); }
     if (spot > 0) upWire(xm, 404, BOX_FAR.cx - 100, BOX_FAR.cy + BOX_FAR.h / 2, { p: spot, lw: 7, color: SCR.HOT, glowB: 18, light: (t * .8) % 1, lightColor: '#FFFFFF', r: 8 });
-    // one measure, read three ways: a minute, 2,646,000 numbers, 3,000 steps
-    const my = 880, m1 = out(t, K3.tMinute - .35, .6), red = num > .5, st = win(t, K3.tThree - .15, .35), xl = lerp(xm, -80, num), col = red ? FAULT : st > 0 ? SCR.HOT : SCR.TXT;
-    if (m1 > 0) {
-      const a1 = lerp(XE, xl, m1), lw = red ? 6 : lerp(3, 6, st);
-      const draw = () => { line(XE, my, a1, my, { color: col, lw, dash: red ? [18, 13] : null, dashOffset: -t * 60 }); line(XE, my - 16, XE, my + 16, { color: col, lw }); if (!red) line(a1, my - 16, a1, my + 16, { color: col, lw }); };
-      red || st > 0 ? glow(col, 12, draw) : draw();
-      if (red) head(Math.max(46, a1), my, Math.PI, 34, FAULT);
-      const pm = m1 * (1 - win(t, K3.tIts - .15, .2)), pr = pop(t, K3.tTwo - .15, .4) * (1 - win(t, K3.tIts2 + .1, .3)), ps = pop(t, K3.tThree - .1, .45), mx = (xm + XE) / 2;
-      if (st >= 1) { const u = (t * .6) % 1; glow('#FFFFFF', 14, () => { g.beginPath(); g.arc(lerp(XE, xm, u), my, 9, 0, TAU); g.fillStyle = '#FFFFFF'; g.fill(); }); }
-      if (pm > .3) at(mx, my, E.settle(win(pm, .3, .5)), () => tag('1 minute', 0, 0, { size: 30, fill: NAVY, color: '#FFFFFF', weight: 700 }));
-      if (pr > 0) at(800, my, Math.min(1.05, pr), () => alpha(win(pr, 0, .2), () => tag('2,646,000 numbers', 0, 0, { size: 44, fill: '#C93A2C', color: '#FFFFFF', weight: 700, padX: 24 })));
-      if (ps > 0) at(mx, my, Math.min(1.05, ps), () => alpha(Math.min(1, ps), () => tag('3,000 steps', 0, 0, { size: 40, fill: SCR.HOT, color: DARK, weight: 700, padX: 20 })));
-    }
+    // one measure from the writing line back to the chorus, read three ways: a minute, 2,646,000 numbers (struck out),
+    // 3,000 steps. Its two ends never move: only what fills it changes
+    const my = 880, mx = (xm + XE) / 2, m1 = out(t, K3.tMinute - .35, .6), red = win(t, K3.tIts, .3), cut = E.out(win(t, K3.tAway - .05, .4)), redA = 1 - win(t, K3.tThree - .34, .24), m3 = out(t, K3.tThree - .12, .45);
+    const bar3 = (x, color, lw, dash) => { line(XE, my, x, my, { color, lw, dash: dash ? [18, 13] : null, dashOffset: -t * 60 }); line(XE, my - 16, XE, my + 16, { color, lw }); line(x, my - 16, x, my + 16, { color, lw }); };
+    if (m1 > 0 && red < 1) alpha(1 - red, () => bar3(lerp(XE, xm, m1), SCR.TXT, 3));
+    if (red > 0 && redA > 0) alpha(red * redA * lerp(1, .55, cut), () => glow(FAULT, 12, () => bar3(xm, FAULT, 6, true)));
+    if (m3 > 0) { glow(SCR.HOT, 12, () => bar3(lerp(XE, xm, m3), SCR.HOT, 6)); if (m3 >= 1) { const u = (t * .6) % 1; glow('#FFFFFF', 14, () => { g.beginPath(); g.arc(lerp(XE, xm, u), my, 9, 0, TAU); g.fillStyle = '#FFFFFF'; g.fill(); }); } }
+    const pm = m1 * (1 - win(t, K3.tIts - .15, .2)), pr = pop(t, K3.tTwo - .15, .4), ps = pop(t, K3.tThree - .1, .45);
+    if (pm > .3) at(mx, my, E.settle(win(pm, .3, .5)), () => tag('1 minute', 0, 0, { size: 30, fill: NAVY, color: '#FFFFFF', weight: 700 }));
+    if (pr > 0 && redA > 0) at(mx, my, Math.min(1.05, pr), () => alpha(win(pr, 0, .2) * redA, () => {
+      const T_ = tag('2,646,000 numbers', 0, 0, { size: 36, fill: mix('#C93A2C', '#4A2430', cut), color: mix('#FFFFFF', '#A9B4CC', cut), weight: 700, padX: 18 });
+      if (cut > 0) line(T_.x - 16, 0, lerp(T_.x - 16, T_.x + T_.w + 16, cut), 0, { color: PALE, lw: 6 });
+    }));
+    if (ps > 0) at(mx, my, Math.min(1.05, ps), () => alpha(Math.min(1, ps), () => tag('3,000 steps', 0, 0, { size: 40, fill: SCR.HOT, color: DARK, weight: 700, padX: 20 })));
   });
 }
-/** The sound's row as raw numbers: stretched so far that the chorus leaves the frame. */
-function ribbonOut(t, y, p, x0, x1) {
-  const s = Math.exp(lerp(0, Math.log(24), p)), X = x => XE + (x - XE) * s, xl = Math.max(-10, X(FAR.x));
-  g.save(); g.beginPath(); g.rect(-20, y - 6, XE + 20, SPH + 12); g.clip();
+/** The sound's row as raw numbers, on the same three minutes: the row keeps its place and its length. */
+function rawRow(y, p, xe) {
   alpha(p, () => {
-    g.fillStyle = '#16223A'; g.fillRect(xl, y, XE - xl, SPH);
-    const off = (t * 240) % 9; g.beginPath(); for (let x = XE - off; x > xl; x -= 9) { g.moveTo(x, y + 6); g.lineTo(x, y + 34); g.moveTo(x, y + SPH - 34); g.lineTo(x, y + SPH - 6); } g.lineWidth = 2; g.strokeStyle = 'rgba(91,168,255,.5)'; g.stroke();
-    const wv = 170, o = t * 240, i0 = Math.floor(o / wv); for (let i = -1; i < 12; i++) { const x = XE - 30 - i * wv - (o % wv), v = (rnd((i0 - i) * 7 + 9000) - .5) * 60000; if (x < xl + 60) break; alpha(win(x, 120, 90) * win(XE - x, 6, 50), () => text(`${v < 0 ? '−' : '+'}${fmt(Math.abs(v))}`, x, y + SPH / 2 + 11, { size: 30, fam: 'mono', weight: 600, color: PALE, align: 'right' })); }
-    g.lineWidth = 2.4; g.strokeStyle = SCR.LINE; g.beginPath(); g.moveTo(xl, y); g.lineTo(XE, y); g.moveTo(xl, y + SPH); g.lineTo(XE, y + SPH); g.stroke();
+    g.save(); rr(FAR.x, y, xe - FAR.x, SPH, 8); g.clip();
+    g.fillStyle = '#16223A'; g.fillRect(FAR.x, y, xe - FAR.x, SPH);
+    g.beginPath(); for (let x = FAR.x + 5; x < xe; x += 9) { g.moveTo(x, y + 6); g.lineTo(x, y + 34); g.moveTo(x, y + SPH - 34); g.lineTo(x, y + SPH - 6); } g.lineWidth = 2; g.strokeStyle = 'rgba(91,168,255,.5)'; g.stroke();
+    // four numbers before the chorus, one in it, three after: none under the edges of its box
+    const a = farX(CHO[0]) - 5, b = farX(CHO[1]) + 5, slots = [0, 1, 2, 3].map(i => FAR.x + (i + .5) * (a - FAR.x) / 4).concat((a + b) / 2, [0, 1, 2].map(i => b + (i + .5) * (xe - b) / 3));
+    for (let i = 0; i < 8; i++) { const v = i === 4 ? -815 : (rnd(i * 7 + 9000) - .5) * 60000, q = win(p, .35 + i * .06, .25); if (q > 0) alpha(q, () => text(`${v < 0 ? '−' : '+'}${fmt(Math.abs(v))}`, slots[i], y + SPH / 2 + 11, { size: 30, fam: 'mono', weight: 600, color: PALE, align: 'center' })); }
+    g.restore();
+    g.lineWidth = 2.4; g.strokeStyle = SCR.LINE; g.beginPath(); g.moveTo(FAR.x, y); g.lineTo(xe, y); g.moveTo(FAR.x, y + SPH); g.lineTo(xe, y + SPH); g.stroke();
   });
-  const a = X(x0), b = X(x1); if (b > -20) { rr(a, y - 3, b - a, SPH + 6, 10); g.lineWidth = 5; g.strokeStyle = SCR.HOT; glow(SCR.HOT, 16, () => g.stroke()); }
-  g.restore();
 }
 
 // ── the look back, close: the passage of a minute ago laid over what is being written now ──
@@ -682,11 +684,12 @@ function hud(t, K1, K2, K3, steps, run) {
   const inn = out(t, K2.tNow + .5, .6), zoomed = Math.max(io(t, K2.tEach - .3, .5) * (1 - io(t, K2.tWith + .1, .6)), io(t, K2.tBehind - .3, .5) * (1 - io(t, K2.tPlace2 + .35, .6))), outA = 1 - io(t, K3.t0 + .15, .6);
   if (inn <= 0) return;
   // guesses made
-  const n = t > K2.tThat + .1 ? (run > 71 ? Math.min(9000, Math.round(50 + (run - 70) / (JN + 3 - 70) * 8950)) : Math.round(run - 20)) : steps;
-  const val = t >= K3.t0 ? Math.round(lerp(9000, 6937, io(t, K3.tEven - .1, 1.0))) : n, big50 = t >= K2.t50 - .1 && t < K2.tOur, big9 = t >= K2.tNine && t < K3.tEven, hot = big50 || big9;
+  // (one second counts from an empty row; then the count takes in the slices already written, as the picture does)
+  const n = t > K2.tThat + .28 ? (run > 70 ? Math.min(9000, Math.round(lerp(run - 20, run + J0, io(t, K2.tOur + .1, 1.25)))) : Math.floor(run - 20 + 1e-6)) : steps;
+  const val = t >= K3.t0 ? 9000 : n, swap = t < K2.tThat + .28 ? 1 - win(t, K2.tThat, .24) : win(t, K2.tThat + .42, .25), endA = 1 - win(t, K3.tEven + .1, .3), big50 = t >= K2.t50 - .1 && t < K2.tOur, big9 = t >= K2.tNine && t < K3.tEven, hot = big50 || big9;
   const k = 1 + .12 * Math.sin(Math.PI * win(t, big9 ? K2.tNine : K2.t50 - .1, .4)) * (hot ? 1 : 0), sw = win(t, K3.t50 - .15, .3), gone = win(t, K3.tBring - .1, .4), raw = io(t, K3.tIts - .1, .6) * (1 - io(t, K3.tIts2 - .1, .6)), rateHot = Math.max(1 - win(t, K3.tSo, .4), win(t, K3.tIts2 + .1, .3));
   alpha(inn * (1 - zoomed) * (1 - gone), () => at(110, 206 - 40 * zoomed, 1, () => {
-    if (sw < .5) alpha(1 - sw * 2, () => bigCount(fmt(val), 0, 0, val === 1 ? 'guess' : 'guesses', { size: 140, color: hot ? SCR.HOT : '#FFFFFF', k }));
+    if (sw < .5) alpha(swap * endA * (1 - sw * 2), () => bigCount(fmt(val), 0, 0, val === 1 ? 'guess' : 'guesses', { size: 140, color: hot ? SCR.HOT : '#FFFFFF', k }));
     if (sw > 0 && raw > .5) alpha(win(raw, .5, .3), () => bigCount('44,100', 0, 0, 'numbers / second', { size: 140 }));
     if (sw > .5 && raw < .5) alpha((sw * 2 - 1) * (1 - win(raw, .2, .3)), () => bigCount('50', 0, 0, 'steps / second', { size: 140, color: cool('#FFFFFF', rateHot), k: 1 + .12 * Math.sin(Math.PI * win(t, K3.t50 - .1, .4)) }));
   }));

@@ -1,0 +1,21 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {"library":"cardboard","version":"v1","dim":"3d"},
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["set","city","pair","clock","plate","block","pile","dial","ramps","street","stage","flipclock","rope","duo","jars"]
+ },
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["cold-open@cb","press-play@cb","job-loss@cb","rewind@cb","the-question@cb"]
+ },
+ "play": {
+  "cold-open": "cold-open@cb",
+  "press-play": "press-play@cb",
+  "job-loss": "job-loss@cb",
+  "rewind": "rewind@cb",
+  "the-question": "the-question@cb"
+ },
+ "lookPatch": {"$file":"look/patch.json"}
+}

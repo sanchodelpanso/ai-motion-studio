@@ -1,0 +1,15 @@
+{
+ "$name": "ten-thousand@still",
+ "scene": "ten-thousand",
+ "length": 96.583,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"id":"camera","type":"camera","params":{"orbit":[0,240,0,0,0,3000,20,900]},"ch":{},"about":"the flat front view of the whole stage","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"hud","type":"hud","params":{"spec":"{\"box\":{\"label\":\"waiting to sign up\",\"name\":\"10,000\"},\"dial\":{\"i\":1,\"n\":\"10,000\",\"place\":\"a small town\"},\"meter\":{\"v\":0.001,\"t\":\"1 ms\",\"hot\":true,\"label\":\"10,000 arrows\"},\"board\":{\"marks\":2,\"chips\":[[\"array\",\"j\"],[\"queue\",\"j\"],[\"stack\",\"j\"],[\"linked list\",\"a\"]]}}"},"ch":{},"about":"the box, the dial, the meter, the board","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"pic","type":"picture","params":{"spec":"{\"kind\":\"chain\",\"names\":[\"ana\",\"ben\",\"eli\",\"ida\",\"kai\",\"lea\"]}"},"ch":{},"about":"the textbook picture: chain","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"strip","type":"strip","params":{"spec":"{\"label\":\"memory\",\"cells\":[{\"t\":\"eli\",\"f\":\"rest\",\"p\":\"6\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"ana\",\"f\":\"rest\",\"p\":\"9\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"lea\",\"f\":\"rest\",\"p\":\"-\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"ida\",\"f\":\"rest\",\"p\":\"10\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"ben\",\"f\":\"rest\",\"p\":\"0\"},{\"t\":\"kai\",\"f\":\"rest\",\"p\":\"4\"},{\"t\":\"\",\"f\":\"gap\",\"n\":\"\"}],\"arcs\":[{\"a\":2,\"b\":9,\"col\":\"hero\",\"lift\":58},{\"a\":9,\"b\":0,\"col\":\"hero\",\"lift\":40},{\"a\":0,\"b\":6,\"lift\":22},{\"a\":6,\"b\":10,\"col\":\"hero\",\"lift\":30},{\"a\":10,\"b\":4,\"col\":\"hero\",\"lift\":48}],\"brackets\":[{\"a\":0,\"b\":7,\"t\":\"64 B\",\"below\":true}]}"},"ch":{},"about":"the strip: memory","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1797034600389,"notes":"still of ten-thousand"}
+}

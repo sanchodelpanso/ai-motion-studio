@@ -1,0 +1,40 @@
+{
+ "$name": "the-edges@ledger",
+ "scene": "the-edges",
+ "length": 80.659,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight on the page.","at":{"x":0,"y":0,"z":0}},
+  {"params":{},"id":"paper","type":"paper","about":"Cream graph paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":1400,"h":640,"span":5.2,"sigmas":5},"id":"fit","type":"daystack","about":"The Dow’s days under the bell; its heights magnified so the edge days show.","at":{"x":0,"y":0,"z":20,"a":1,"rot":0,"sc":1},"means":"the real days under the model’s curve"},
+  {"params":{"rows":[["Beyond 3σ","ink","7 days","20 days","none"],["Beyond 4σ","ink","1 in 63 years","8 days","none"],["Beyond 5σ","ink","1 in 7,000 years","3 days","none"]],"w":1180,"rowH":74,"size":36,"heads":["The bell expects","The Dow had"],"figTones":["cobalt","crimson"]},"id":"tally","type":"table","about":"What the bell expects against what the Dow had.","at":{"x":0,"y":0,"z":-254,"a":1,"rot":0,"sc":1},"means":"expected against counted"},
+  {"params":{"value":"−4.6%","label":"Fri 16 Oct 1987 · the last day","tone":"crimson","size":66,"from":"left"},"id":"fri","type":"callout","about":"The third five-sigma day: the window’s last.","at":{"x":-360,"y":0,"z":110,"a":1,"rot":0,"sc":1},"means":"the third landed on the last day"},
+  {"params":{"head":0,"foot":0.4},"id":"wedge","type":"wedge","about":"The dark ground sweeping in.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"Monday, 19 Oct 1987","size":38,"night":"yes","bar":"crimson"},"id":"date","type":"label","about":"The date.","at":{"x":132,"y":0,"z":-350,"a":1,"rot":0,"sc":1}},
+  {"params":{"kind":"crash","series":"monday","w":700,"h":760,"tone":"crimson","night":"yes","rules":0,"axis":"no","lw":7},"id":"fall","type":"linechart","about":"Monday inside the day: a slide, a steadier late morning, then the afternoon giving way.","at":{"x":-180,"y":0,"z":2,"a":1,"rot":0,"sc":1},"means":"Monday’s fall"},
+  {"params":{"text":"9:30","size":24,"weight":500,"night":"yes"},"id":"open","type":"label","about":"The open.","at":{"x":-520,"y":0,"z":-390,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"−22.6%","size":160,"night":"yes"},"id":"loss","type":"bignum","about":"The day’s loss.","at":{"x":436,"y":0,"z":-214,"a":1,"rot":0,"sc":1},"means":"down 22.6% by the close"},
+  {"params":{"w":1360,"night":"yes","bellH":170,"marks":[[5,"Fri 16 Oct","crimson",90],[24.6,"Mon 19 Oct","crimson",300],[7,"7σ · 1.5 billion years","cobalt",170]]},"id":"ruler","type":"ruler","about":"The sigma ruler: the bell at its near end; Friday at 5; Monday past 24.","at":{"x":0,"y":0,"z":250,"a":1,"rot":0,"sc":1},"means":"Monday on the sigma ruler: over 24"},
+  {"params":{"name":"Wait for a 20σ day · 89 digits","max":89,"per":30,"size":40,"night":"yes","lead":"3","unit":"DAYS"},"id":"wait","type":"digits","about":"The wait for a twenty-sigma day, in days.","at":{"x":-690,"y":0,"z":-310,"a":1,"rot":0,"sc":1},"means":"an 89-digit wait"},
+  {"params":{"text":"Age of the universe · 5,000,000,000,000 days · 13 digits","size":30,"weight":500,"night":"yes"},"id":"age","type":"label","about":"The universe’s age in days.","at":{"x":-690,"y":0,"z":-78,"a":1,"rot":0,"sc":1},"means":"the universe: 13 digits"}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,7.9],"ids":["fit"],"why":"the curve looks like a fit; test it at the edges"},
+  {"at":[7.9,14.412],"ids":["tally","fit"],"why":"beyond 3σ the bell expects 7 days; the Dow had 20"},
+  {"at":[14.412,23.243],"ids":["tally","fit"],"why":"beyond 4σ: once in 63 years; the Dow had 8"},
+  {"at":[23.243,30.149],"ids":["tally","fit"],"why":"beyond 5σ: once in 7,000 years; the Dow had 3"},
+  {"at":[30.149,37.171],"ids":["fri","fit"],"why":"the third one was the very last day: Friday 16 October 1987"},
+  {"at":[37.171,45.896],"ids":["date","fall"],"why":"the next trading day was Monday"},
+  {"at":[45.896,49.02],"ids":["loss","fall"],"why":"by the close the Dow was down 22.6%"},
+  {"at":[49.02,53.701],"ids":["ruler","loss"],"why":"on the sigma ruler Monday is not five sigma: over twenty-four"},
+  {"at":[53.701,71.777],"ids":["ruler","wait","age"],"why":"a 7σ day: 1.5 billion years; a 20σ wait in days has 89 digits; the universe 13"},
+  {"at":[71.777,80.659],"ids":["loss","ruler"],"why":"under the bell that day was impossible"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796765203738,
+  "notes": "Episode 1 in Ledger: the edges counted, Monday, and the sigma ruler."
+ },
+ "dim": "3d"
+}

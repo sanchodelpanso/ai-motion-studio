@@ -1,0 +1,24 @@
+{
+ "$name": "ruler",
+ "about": "The sigma ruler: a thick ink line ticked in sigmas from 0, with the bell’s right half in cobalt standing at its near end (gone by 4σ). reach stretches the ruler from about 6σ to about 26σ, the bell shrinking to a sliver. Marks stand on it as crimson pins with a name: a day at 5σ, the crash at 24σ.",
+ "size": [1300,360],
+ "params": {
+  "w": {"kind":"number","default":1300},
+  "near": {"kind":"number","default":6.5},
+  "far": {"kind":"number","default":26.5},
+  "bellH": {"kind":"number","default":150},
+  "marks": {
+   "kind": "list",
+   "default": [[5,"Fri 16 Oct","crimson",90],[24.6,"Mon 19 Oct · 24σ","crimson",200]],
+   "about": "[sigma, name, tone, height] per pin"
+  },
+  "night": {"kind":"choice","default":"no"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0: not drawn; 1: whole"},
+  "reach": {"kind":"progress","default":0,"about":"0: the ruler ends near 6σ; 1: near 26σ"},
+  "marks": {"kind":"number","default":2,"about":"pins set so far"}
+ },
+ "code": {"file":"parts/ruler/ruler.js"},
+ "made": {"by":"hand","at":1796750358438}
+}

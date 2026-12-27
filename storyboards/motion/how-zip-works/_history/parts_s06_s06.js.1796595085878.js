@@ -1,0 +1,58 @@
+// SC 06 · hamlet (bench → machine). The line, compressed again (15 bytes); lights off: a fat paper roll rolls in at the
+// right and a long tape of Hamlet pulls out of it across the frame, the tiles shrinking into its first letters; the
+// counter types 190 KB; an amber reader runs along the tape and every repeat it finds throws an arc back to its earlier
+// copy: a few, then a blur of hundreds; three held bold (the, my lord, a run of spaces); the goal note slides in and
+// ticks its first box; the counter 190 KB → 100 KB as the roll thins.
+const ZP_LINE = 'to_be_or_not_to_be', ZP06 = { y: 450, x0: 150, head: 1330, rollX: 1462, size: 14 };
+function zp06Read(H, cw, u) {
+  // u: 0 nothing read · 1 the first line · 2 "the" in view · 3 "my lord" in view (and on, slowly)
+  const span = (ZP06.head - ZP06.x0 - 12) / cw, R1 = 42, R2 = H.the2 + 470 / cw, R3 = H.lord2 + 150 / cw;
+  if (u <= 1) return R1 * u; if (u <= 2) return lerp(R1, R2, u - 1); if (u <= 3) return lerp(R2, R3, u - 2); return R3 + (u - 3) * 120;
+}
+function draw(c, p, ch, x) {
+  const tk = clamp(ch.ticksOff || 0), comp = clamp(ch.compress || 0), ruOut = clamp(ch.rulerOut || 0), roll = clamp(ch.roll || 0), unroll = clamp(ch.unroll || 0);
+  const u = ch.read || 0, cnt = clamp(ch.count || 0), ex1 = clamp(ch.ex1 || 0), ex2 = clamp(ch.ex2 || 0), ex3 = clamp(ch.ex3 || 0), exOut = clamp(ch.exOut || 0);
+  const goal = clamp(ch.goal || 0), tick = clamp(ch.tick || 0), thin = clamp(ch.thin || 0), ptr = clamp(ch.pointer || 0);
+  c.save(); c.translate(-W / 2, -H / 2);
+  const Hm = zpHamlet(), cw = zpTextW(c, 'm', ZP06.size), Y = ZP06.y, n = 18, X = (i) => zpRowX(i, n);
+  // the tape, pulled out of the roll: its free end travels left carrying the first line, then the text runs left
+  const R = zp06Read(Hm, cw, u), span = (ZP06.head - ZP06.x0 - 12) / cw, from = unroll < 1 ? -(1 - eio(unroll)) * (ZP06.head + 60 - ZP06.x0) / cw : Math.max(0, R - span);
+  const exA = (k) => k * (1 - exOut), boxes = [];
+  if (ex1 > 0) boxes.push([Hm.the1, Hm.the1 + 3, exA(ex1)], [Hm.the2, Hm.the2 + 3, exA(ex1)]);
+  if (ex2 > 0) boxes.push([Hm.lord1, Hm.lord1 + 7, exA(ex2)], [Hm.lord2, Hm.lord2 + 7, exA(ex2)]);
+  if (ex3 > 0) boxes.push([Hm.sp1, Hm.sp1 + 4, exA(ex3)], [Hm.sp2, Hm.sp2 + 4, exA(ex3)]);
+  if (unroll > 0) zpHamTape(c, from, Y, { x0: ZP06.x0, xEnd: ZP06.rollX - 50, size: ZP06.size, boxes });
+  // every repeat found so far, an arc back to its copy
+  if (u > 0) {
+    const dim = Math.max(ex1, ex2, ex3) * (1 - exOut) * .7;
+    zpHamArcs(c, from, R, Y, { x0: ZP06.x0, size: ZP06.size, maxH: 132, dim, xMax: ZP06.head + 10 });
+    const Xc = (i) => ZP06.x0 + 12 + (i - from) * cw;
+    if (ex1 > 0) zpArc(c, Xc(Hm.the2 + 1.5), Xc(Hm.the1 + 1.5), Y - 40, 120, { k: ex1, a: 1 - exOut, lw: 4 });
+    if (ex2 > 0) { const xs = Xc(Hm.lord2 + 3.5), xd = Xc(Hm.lord1 + 3.5), pts = []; for (let i = 0; i <= 40; i++) { const t = i / 40; pts.push([lerp(xs, xd, t), Y + 40 + 128 * Math.sin(Math.PI * t)]); } zpGlowLine(c, pts, { k: ex2, a: 1 - exOut, lw: 4, head: 16 }); }
+    if (ex3 > 0) zpArc(c, Xc(Hm.sp2 + 2), Xc(Hm.sp1 + 2), Y - 40, 70, { k: ex3, a: 1 - exOut, lw: 4 });
+  }
+  // the reader
+  if (ptr > 0) { const hx = Math.min(ZP06.head, ZP06.x0 + 12 + (R - from) * cw); zpPointer(c, hx, Y - 40, { a: ptr, s: .72 }); }
+  // the roll
+  if (roll > 0) zpRoll(c, ZP06.rollX + 360 * (1 - eout(roll)), Y, lerp(78, 56, eio(thin)), { wide: 88 });
+  // the line of tiles: compressed again, then shrunk into the tape's first letters
+  const sh = eio(clamp((unroll - .25) / .75)), ta = 1 - clamp((unroll - .7) / .3);
+  if (ta > 0) {
+    for (let i = 0; i < 18; i++) {
+      const gone = i >= 13 ? eio(comp) : 0; if (gone >= 1) continue;
+      const tx = ZP06.x0 + 12 + i * cw + cw / 2, xx = lerp(X(i), tx, sh), yy = lerp(Y - 10, Y, sh) - 30 * gone;
+      zpTile(c, xx, yy, ZP_LINE[i], { a: ta * (1 - gone), sc: lerp(1, .22, sh), lift: 4 + 20 * gone, rot: zpN(i, 4) * .018 * (1 - sh) });
+      if (tk < 1) zpTick(c, X(i), Y - 76, 1, 1.7, 1 - tk);
+    }
+    if (comp > 0) zpNote(c, lerp((X(13) + X(14)) / 2, ZP06.x0 + 12 + 15 * cw, sh), lerp(Y - 10, Y, sh), 13, 5, { sc: .385 * lerp(1, .3, sh), tape: 1, a: clamp(comp * 2) * ta });
+  }
+  if (ruOut < 1) zpRuler(c, '18 bytes', { label2: '15 bytes', mix: clamp(comp * 1.4 - .2), y: 852 + 160 * ein(ruOut) });
+  // the counter
+  if (cnt > 0) { const t2 = clamp(ch.trail || 0), v = Math.round(lerp(190, 100, eio(t2))); zpCounter(c, t2 > 0 ? '190 KB → ' + v + ' KB' : '190 KB'.slice(0, Math.max(1, Math.round(6 * cnt))), { a: clamp(cnt * 3) }); }
+  // the goal note
+  if (goal > 0) zpGoal(c, { a: clamp(goal * 3), drop: 220 * (1 - eout(goal)), ticks: tick });
+  c.restore();
+}
+
+function build(p, x) { return pdStage(draw, typeof STAGE !== 'undefined' ? STAGE : {}); }
+function update(o, p, ch, x) { pdPlay(o, p, ch, x); }

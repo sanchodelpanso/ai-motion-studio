@@ -1,0 +1,15 @@
+{"id":"ground-dark-k1","target":"ground","verb":"keys","channel":"dark","keys":[[0,1]],"start":{"at":0},"length":18.077,"by":"hand","moment":"at-0"}
+{"id":"camera-orbit-k2","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[0,0,-26,0,90,2065.4,24]],[0,[0,0,-26,0,90,2065.4,24]],[0.243403,[0,0,-20,0,90,2117.1,24],"eio"],[0.374288,[20,0,20,0,90,2117.1,24],"eio"],[0.462964,[-30,0,16,0,90,2117.1,24],"eio"],[0.676882,[-24,0,18,0,90,2096.1,24],"linear"],[1,[370,0,21,0,90,1579.9,24],"eio"]],"start":{"at":0},"length":18.077,"by":"hand","moment":"at-0"}
+{"id":"it-flow-k3","target":"it","verb":"keys","channel":"flow","keys":[[0,405.62],[1,839.47,"linear"]],"start":{"at":0},"length":18.077,"by":"hand","moment":"at-0"}
+{"id":"it-clear-k4","target":"it","verb":"keys","channel":"clear","keys":[[0,0],[0.049787,1,"linear"]],"start":{"at":0},"length":18.077,"by":"hand","moment":"at-0"}
+{"id":"it-path-k5","target":"it","verb":"keys","channel":"path","keys":[[0,0],[0.016596,0],[0.055319,1,"linear"],[0.113404,2,"linear"],[0.207446,3,"linear"]],"start":{"at":0},"length":18.077,"by":"hand","moment":"at-0"}
+{"id":"it-grow-k6","target":"it","verb":"keys","channel":"grow","keys":[[0,0],[0.220778,0],[0.253969,1,"linear"]],"start":{"at":0},"length":18.077,"by":"hand","moment":"at-0"}
+{"id":"it-machOut-k7","target":"it","verb":"keys","channel":"machOut","keys":[[0,0],[0.262378,0],[0.317752,1,"linear"]],"start":{"at":0},"length":18.077,"by":"hand","moment":"at-0"}
+{"id":"it-lift-k8","target":"it","verb":"keys","channel":"lift","keys":[[0,0],[0.267909,0],[0.324445,1,"linear"]],"start":{"at":0},"length":18.077,"by":"hand","moment":"at-0"}
+{"id":"it-open-k9","target":"it","verb":"keys","channel":"open","keys":[[0,0],[0.33999,0],[0.377054,1,"linear"]],"start":{"at":0},"length":18.077,"by":"hand","moment":"at-0"}
+{"id":"it-bars-k11","target":"it","verb":"keys","channel":"bars","keys":[[0,0],[0.49787,0],[0.553189,1,"linear"]],"start":{"at":0},"length":18.077,"by":"hand","moment":"at-0"}
+{"id":"it-shrink-k12","target":"it","verb":"keys","channel":"shrink","keys":[[0,0],[0.393152,0],[0.449134,1,"linear"]],"start":{"at":0},"length":18.077,"by":"hand","moment":"at-0"}
+{"id":"it-ham-k13","target":"it","verb":"keys","channel":"ham","keys":[[0,0],[0.432539,0],[0.46573,1,"linear"]],"start":{"at":0},"length":18.077,"by":"hand","moment":"at-0"}
+{"id":"it-hBars-k14","target":"it","verb":"keys","channel":"hBars","keys":[[0,0],[0.453615,0],[0.52553,1,"linear"]],"start":{"at":0},"length":18.077,"by":"hand","moment":"at-0"}
+{"id":"it-hOut-k15","target":"it","verb":"keys","channel":"hOut","keys":[[0,0],[0.713614,0],[0.763401,1,"linear"]],"start":{"at":0},"length":18.077,"by":"hand","moment":"at-0"}
+{"id":"it-tricks-k16","target":"it","verb":"drive","channel":"tricks","to":1,"start":{"part":"p1102","word":2,"said":"two"},"length":0.6,"by":"hand"}

@@ -1,0 +1,232 @@
+[
+ [
+  "empty-corner",
+  "p0101",
+  "Nine minutes past six. The rain has stopped. A car is waiting at an empty corner."
+ ],
+ [
+  "empty-corner",
+  "p0102",
+  "The rider has gone. Their phone told them there were no cars."
+ ],
+ [
+  "empty-corner",
+  "p0103",
+  "Two minutes later it charges them five euros, for not being there."
+ ],
+ [
+  "two-true-things",
+  "p0201",
+  "So here is the complaint. Your app told me there were no cars. Then it sent one, and charged me for it."
+ ],
+ [
+  "two-true-things",
+  "p0202",
+  "Both halves are true. And in the whole system there is not one error. Every part did exactly what it was built to do."
+ ],
+ [
+  "mars",
+  "p0301",
+  "It has happened with more than five euros. In September nineteen ninety-nine, after nine months on the way, a spacecraft reached Mars, and was never heard from again."
+ ],
+ [
+  "mars",
+  "p0302",
+  "One program on the ground gave out its numbers in pound-seconds. The program that read them expected newton-seconds."
+ ],
+ [
+  "mars",
+  "p0303",
+  "Both programs ran. They did not mean the same thing by the same number."
+ ],
+ [
+  "the-gap",
+  "p0401",
+  "It takes somebody who can look into every layer to find a mistake like that. The word is full-stack."
+ ],
+ [
+  "the-gap",
+  "p0402",
+  "There are two hundred like it that evening, all from the same minute. Follow one of them. One ride, and four places where it could have been lost."
+ ],
+ [
+  "the-phone",
+  "p0501",
+  "First, the phone. Four minutes and ten seconds past six, in the middle of the storm, the rider taps. The screen says matching at once: it shows what it expects, and asks."
+ ],
+ [
+  "the-phone",
+  "p0502",
+  "Then it waits. After about ten seconds without news, people turn to something else; that has been known since the sixties. This phone gives it thirty, says there are no cars, and lets them go."
+ ],
+ [
+  "the-phone",
+  "p0503",
+  "Somebody chose those thirty seconds, and chose well. The phone is fine."
+ ],
+ [
+  "the-line",
+  "p0601",
+  "Next, the backend. The request came through the door and past the gate, and was answered in twenty-eight milliseconds: accepted. It was written into the queue, on disk, so that it could not get lost."
+ ],
+ [
+  "the-line",
+  "p0602",
+  "Even a worker only gets a job on loan. Until it says done, the queue keeps the job, and would give it to someone else. It never forgets. The backend is fine."
+ ],
+ [
+  "the-building",
+  "p0701",
+  "Then the cloud. At four minutes past six, one of its buildings burned. The database moved to its twin in another, which takes about a minute. That night, sixty-eight seconds. Nothing was lost, and nothing was written twice."
+ ],
+ [
+  "the-building",
+  "p0702",
+  "And when the twin came up, the workers did what they were built to do. They went through everything that had been waiting. The cloud is fine."
+ ],
+ [
+  "all-green",
+  "p0801",
+  "And the people watching it all? Every line is flat. No errors. No failed rides. This one even counts as a success: requested, matched, car arrived."
+ ],
+ [
+  "all-green",
+  "p0802",
+  "They count what went wrong, and nothing did. To the dashboards, it is one of the good ones."
+ ],
+ [
+  "four-alibis",
+  "p0901",
+  "Four teams, four alibis, and a car at an empty corner."
+ ],
+ [
+  "four-alibis",
+  "p0902",
+  "You could look at any one of these parts for a year, and never find it."
+ ],
+ [
+  "one-number",
+  "p1001",
+  "So stop looking at parts. Look at the ride. When it leaves the phone it is given a number, and everything that touches it writes down three things: that number, when it got the ride, and when it let go."
+ ],
+ [
+  "one-number",
+  "p1002",
+  "The notes all go into one drawer, among millions of others, and nobody sorts them. But ask for the number, and they fall into place by themselves, one under the other, on one clock. That is a trace."
+ ],
+ [
+  "two-bars",
+  "p1101",
+  "Here is the phone. It holds on for thirty seconds. And here is the queue. It holds on for sixty-two."
+ ],
+ [
+  "two-bars",
+  "p1102",
+  "Two bars that should end together. They do not."
+ ],
+ [
+  "twenty-eight",
+  "p1201",
+  "The phone promised to wait thirty seconds. The queue promised to keep the job, and never said until when."
+ ],
+ [
+  "twenty-eight",
+  "p1202",
+  "The phone let go. Twenty-eight seconds later the twin came up, and the job was still there, as good as new."
+ ],
+ [
+  "twenty-eight",
+  "p1203",
+  "In twenty-eight milliseconds this ride was accepted. In twenty-eight seconds it was lost. The rider had stopped waiting, and nobody told the line."
+ ],
+ [
+  "same-word",
+  "p1301",
+  "The rest follows by itself. A worker takes the job and gives it car five fifty-one. The news goes out on an open line, to an app that has been closed."
+ ],
+ [
+  "same-word",
+  "p1302",
+  "Then the part that charges reads one word: matched. To the worker, matched means a car is taken. To the part that charges, it means a rider knows about it."
+ ],
+ [
+  "same-word",
+  "p1303",
+  "The same word, two meanings. Nobody has seen an error yet."
+ ],
+ [
+  "until",
+  "p1401",
+  "The fix is one word: until."
+ ],
+ [
+  "until",
+  "p1402",
+  "The phone stamps on its request how long it will wait. The stamp goes with the ride, through the door, the code, the queue and the worker, and each of them takes off the time that it has held it. It is called a deadline."
+ ],
+ [
+  "until",
+  "p1403",
+  "And when the phone gives up, it says so, with the same key: never mind. To the rider it no longer says there are no cars. It says what it knows: no answer in time."
+ ],
+ [
+  "run-it-again",
+  "p1501",
+  "Run the night again. The building burns. The phone waits thirty seconds, says there was no answer, and takes its request back."
+ ],
+ [
+  "run-it-again",
+  "p1502",
+  "Suppose that message is lost in the rain. The twin comes up, the line starts to move, and when the turn of this job comes, there is no time left on its stamp. It is dropped."
+ ],
+ [
+  "run-it-again",
+  "p1503",
+  "Nobody drives to the corner. And nobody is charged for not being there."
+ ],
+ [
+  "five-small-changes",
+  "p1601",
+  "Count what that took. A stamp in the app, and an honest sentence. A line in the code that passes it on. An expiry in the queue. A check before anyone is charged. And on the wall one more line, for cars that came to nobody."
+ ],
+ [
+  "five-small-changes",
+  "p1602",
+  "Five small changes, an afternoon each. None of them does anything without the others."
+ ],
+ [
+  "who-owns-it",
+  "p1701",
+  "No team was wrong, so no team would ever have fixed it. The thirty seconds belong to one of them, the sixty-eight to another. The gap belonged to nobody."
+ ],
+ [
+  "who-owns-it",
+  "p1702",
+  "That is what full-stack means. Somebody who owns the space between the parts."
+ ],
+ [
+  "count-the-gaps",
+  "p1801",
+  "It also tells you something about the first day. Count the pieces of tonight: thirty or so. Any two of them can disagree about something. That is more than four hundred places for a ride to fall."
+ ],
+ [
+  "count-the-gaps",
+  "p1802",
+  "On launch night there were fifty riders, twelve cars, and three pieces. One program, one database, and one button that ships it. Three places."
+ ],
+ [
+  "count-the-gaps",
+  "p1803",
+  "Every box you add solves one problem, and makes promises to all the others."
+ ],
+ [
+  "the-promise",
+  "p1901",
+  "The five euros were paid back. The rider never heard about the fire, or the queue, or the twin."
+ ],
+ [
+  "the-promise",
+  "p1902",
+  "The parts are the easy half. A system is what they promise each other, and until when."
+ ]
+]

@@ -1,0 +1,19 @@
+{
+ "$name": "sc10@sheet",
+ "scene": "quarters",
+ "length": 43.494,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,89.9,4678,10.2,0]},"about":"Rig 03, flat top-down: the whole city, then the marker's piece, then the nine squares.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"rain":false},"about":"The studio: its lights, lens and weather.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"size":1500,"n":5200},"about":"The city from straight above: every car a point, the two riders side by side.","id":"map","type":"quadmap","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["quarters"],
+ "made": {
+  "by": "hand",
+  "at": 1796303940351,
+  "notes": "Scene 10 as the creator's reference (sheet 4 panel 2): the map cut into quarters, the sorted list, nine lit squares, 714 · 1,100 m and 809 · 1,500 m, 1.2 ms."
+ }
+}

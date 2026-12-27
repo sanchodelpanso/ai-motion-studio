@@ -1,0 +1,18 @@
+{
+ "$name": "m08",
+ "about": "SC 08 short-codes on the mat: the codes as a tree of cut paper, 0 left and 1 right; leaves e, t, o, a near the top and z at the end of a long branch, each with how often it turns up; e's path turns orange (3 bits, 010), then z's (10 bits); a card bottom left: average per letter, 8 → 4.5 bits.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "grow": {"kind":"number","default":0,"about":"the tree grows from the root, a level every 0.55 (6 = all ten levels)"},
+  "pathE": {"kind":"progress","default":0,"about":"the path to e turns orange; its card: 3 bits, 010"},
+  "pathZ": {"kind":"progress","default":0,"about":"the path to z turns orange; its card: 10 bits"},
+  "avg": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the card: average per letter, 8 bits, then 8 → 4.5 with its bar shrinking"
+  }
+ },
+ "code": {"file":"parts/m08/m08.js"},
+ "made": {"by":"hand","at":1796777633686}
+}

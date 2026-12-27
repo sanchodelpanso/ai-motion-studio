@@ -1,0 +1,33 @@
+{
+ "$name": "heap-sort@pencil",
+ "scene": "heap-sort",
+ "length": 46.776,
+ "transition": {"kind":"dissolve","length":0.8},
+ "instances": [
+  {"params":{"orbit":[0,405,0,0,0,2400,24,1000]},"id":"camera","type":"camera","about":"Flat front view of the row and its tree; then the results card.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"memo":"quick: 138|merge: 122"},"id":"heap","type":"heap","about":"The race's 32 values as a heap: built, then the top pulled to the end of the row, again and again.","means":"heap sort: build a max-tree, pull the top to the end, repair","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"build max-tree · pull top to end · repair","size":20,"dark":0},"id":"rule","type":"pill","about":"The rule tag above the tree.","means":"the algorithm in one line","at":{"x":0,"y":826,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"ids":"linux-logo","size":180,"gap":30},"id":"linux","type":"logos","about":"Linux: the kernel's own sort function is a heap sort.","means":"heap sort runs inside the Linux kernel","at":{"x":590,"y":380,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"rows":"?:114,merge:122,quick:138,shell:149,heap:224,insertion:278,bubble:496,selection:496","title":"race 1 · shuffled","hero":"heap,?","size":40},"id":"card","type":"board","about":"Race 1's results: every textbook sort under the ? lane.","means":"no textbook sort caught the ? lane's 114","at":{"x":0,"y":175,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"chase","type":"chase","about":"The chase tracker: race 1's counts so far under the ? lane's 114, in the frame's lower right corner.","means":"which textbook sort comes closest to the ? lane","params":{"rows":"bubble:496,selection:496,insertion:278,shell:149,merge:122,quick:138","add":"","q":114},"at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,5.103],"ids":["heap"],"why":"heap sort: the row becomes a tree"},
+  {"at":[5.103,7.627],"ids":["heap"],"why":"each number has up to two below it"},
+  {"at":[7.627,11.894],"ids":["heap"],"why":"every parent bigger than its children"},
+  {"at":[11.894,14.578],"ids":["heap"],"why":"a heap: the biggest on top"},
+  {"at":[14.578,18.265],"ids":["heap"],"why":"the top swapped to the end of the row"},
+  {"at":[18.265,20.569],"ids":["heap"],"why":"repair the tree; repeat"},
+  {"at":[20.569,26.505],"ids":["heap"],"why":"two questions a level: 224 in all"},
+  {"at":[26.505,35.412],"ids":["heap","card"],"why":"more than quick sort's 138 or merge sort's 122"},
+  {"at":[35.412,38.947],"ids":["linux"],"why":"the Linux kernel's sort is a heap sort"},
+  {"at":[38.947,46.776],"ids":["card"],"why":"every textbook sort had its turn: none caught 114"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1797018523698,
+  "notes": "Scene 10 staged by hand from the creator's script v4 (scripts/sorting/takes/10-heap-sort.mjs)."
+ },
+ "dim": "3d"
+}

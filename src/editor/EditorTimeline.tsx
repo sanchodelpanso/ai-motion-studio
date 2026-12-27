@@ -5,7 +5,7 @@
 // the visible stretch only and only when something changes; scenes, cues and clips are elements over it, each with its
 // name for a tooltip.
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MutableRefObject, type PointerEvent as ReactPointerEvent, type ReactNode, type Ref } from 'react';
-import { MessageSquare, MessageSquarePlus, Scissors, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { MessageSquare, MessageSquarePlus, Scissors, Volume2, VolumeX, X, ZoomIn, ZoomOut } from 'lucide-react';
 import { tr } from '../i18n/index.ts';
 import { fpsOf, frameOf, isPause, openNotes, pad2, timecodeTenths, type MusicCue, type StoryboardDoc } from '../storyboard/types.ts';
 import type { SceneStatus } from '../storyboard/Navigation.tsx';
@@ -152,8 +152,8 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
   }, [stopPicking]);
   const unspoken = useMemo(() => voiceSource(doc) === 'narration' ? narrationScript(doc).clips.filter(c => !program.voice.some(v => v.clip === c.id)) : [], [doc, program]);
   const words = zoom >= WORDS && !!analysis;
-  const lanes = useMemo(() => laneLayout({ frames: picture === undefined, voice: !program.voice.length && !unspoken.length, music: !program.music.length, effects: !program.effects.length }, words),
-    [picture === undefined, !program.voice.length && !unspoken.length, !program.music.length, !program.effects.length, words]);
+  const lanes = useMemo(() => laneLayout({ frames: picture === undefined, voice: !program.voice.length && !unspoken.length, music: !program.music.length, effects: !program.effects.length && !program.mutedEffects?.length }, words),
+    [picture === undefined, !program.voice.length && !unspoken.length, !program.music.length, !program.effects.length && !program.mutedEffects?.length, words]);
   const TOP = lanes.top, HEIGHT = lanes.height;
   /** Whether dragged edges snap to what is near them (N, or the toolbar's Snap). */
   const [snap, setSnap] = useState(() => readUI<boolean>('', 'editor.snap', true, v => typeof v === 'boolean'));
@@ -307,10 +307,11 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
       const a = analysis?.music[m.file];
       if (a) wave(ctx, a, m.start, m.srcIn, m.end, m.loop, t0, zoom, w, TOP.music + 2, laneHeight('music') - 4, alpha(C.soft, 0.75));
     }
-    for (const e of program.effects) {
+    // (muted effects dim, so they can be found and switched back on)
+    for (const [list, tone] of [[program.mutedEffects ?? [], alpha(C.muted, 0.3)], [program.effects, alpha(C.ok, 0.85)]] as const) for (const e of list) {
       const a = analysis?.effects[e.file], end = e.start + ((e.srcOut ?? a?.duration ?? 0.5) - e.srcIn);
       if (!a || end < t0 || e.start > t1) continue;
-      wave(ctx, a, e.start, e.srcIn, end, false, t0, zoom, w, TOP.effects + 2, laneHeight('effects') - 4, alpha(C.ok, 0.85));
+      wave(ctx, a, e.start, e.srcIn, end, false, t0, zoom, w, TOP.effects + 2, laneHeight('effects') - 4, tone);
     }
   }, []);
   const requestDraw = useCallback(() => { if (!frame.current) frame.current = requestAnimationFrame(draw); }, [draw]);
@@ -410,7 +411,8 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey || (e.target instanceof HTMLElement && (e.target.closest('input, textarea, select') || e.target.isContentEditable))) return;
       const { zoom, program } = live.current;
-      if (e.code === 'KeyC' && !e.shiftKey && commentFrames.current && !(live.current.selected?.kind === 'clip' && !live.current.readOnly)) {
+      // C always picks frames to comment on (⇧C comments on the selected sentence, below)
+      if (e.code === 'KeyC' && !e.shiftKey && commentFrames.current) {
         if (live.current.picking) stopPicking(); else setPicking(true);
       }
       else if (e.key === 'Escape' && live.current.picking) stopPicking();
@@ -423,7 +425,8 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
         if (r) zoomToSpan(r[0], r[1]); else if (s) zoomToSpan(s.start, s.end);
       }
       else if (e.key === 'n' && !live.current.readOnly) toggleSnap();
-      else if (e.key === 'm' && !live.current.readOnly) onEdit([{ op: 'marker', marker: { id: `k${Date.now().toString(36)}`, t: ms3(time()) } }]);
+      // (with a sound effect selected, M mutes it instead: below)
+      else if (e.key === 'm' && !live.current.readOnly && live.current.selected?.kind !== 'effect') onEdit([{ op: 'marker', marker: { id: `k${Date.now().toString(36)}`, t: ms3(time()) } }]);
       // I and O mark whole frames, both taken in, as an editor's do: I from the start of the frame at the playhead, O to its end
       else if (e.key === 'i' || e.key === 'o') setRange(r => { const fps = live.current.fps, f = frameAt(time(), fps), t = Math.min(d, (e.key === 'o' ? f + 1 : f) / fps), [a, b] = r ?? [0, d]; const next: [number, number] = e.key === 'i' ? [t, Math.max(t, b)] : [Math.min(a, t), t]; return next[1] - next[0] < 1e-3 ? null : next; });
       else if (e.key === 'x') setRange(null);
@@ -571,7 +574,9 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
       const by = frame ? Math.sign(frame) : e.code === 'BracketLeft' ? -1 : e.code === 'BracketRight' ? 1 : 0, step = frame ? 1 / fps : e.shiftKey ? 0.01 : 0.05;
       const reset = e.key === 'Delete' || e.key === 'Backspace';
       if (reset && e.shiftKey && selected.kind === 'clip' && live.current.onRemoveSentence) { e.preventDefault(); live.current.onRemoveSentence(selected.clip); return; }
-      if (e.code === 'KeyC' && !e.shiftKey && selected.kind === 'clip' && live.current.onCommentSentence) { e.preventDefault(); live.current.onCommentSentence(selected.clip); return; }
+      if (e.code === 'KeyC' && e.shiftKey && selected.kind === 'clip' && live.current.onCommentSentence) { e.preventDefault(); live.current.onCommentSentence(selected.clip); return; }
+      // M mutes the selected effect (leaves it out of the cut), or switches it back on
+      if (e.code === 'KeyM' && !e.shiftKey && selected.kind === 'effect') { e.preventDefault(); onEdit([{ op: 'effect', id: selected.id, set: { mute: live.current.doc.edit?.effects?.[selected.id]?.mute ? null : true } }]); return; }
       if (!by && !reset) return;
       let op: EditOp | null = null;
       const doc = live.current.doc;
@@ -628,11 +633,19 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
   const grabbable = (start: number, end: number) => (end - start) * zoom >= 2 && near(start, end);
   const span = (start: number, end: number): CSSProperties => ({ left: pct(start), width: pct(Math.max(0, end - start)) });
   const counts: Record<Lane, number | string | undefined> = { ruler: undefined, scenes: program.scenes.length, frames: undefined,
-    voice: new Set(program.voice.map(v => v.clip)).size, music: program.music.length, effects: program.effects.length };
+    voice: new Set(program.voice.map(v => v.clip)).size, music: program.music.length, effects: program.mutedEffects?.length ? `${program.effects.length}/${program.effects.length + program.mutedEffects.length}` : program.effects.length };
   /** Why a folded lane has nothing in it, on its name. */
   const emptyWhy: Partial<Record<Lane, string>> = { voice: tr('No voice-over that matches the cut yet. Generate it in Voice-over.'),
     music: tr('No music yet. Make or upload a track in Sound, then place it from the Inspector.'), effects: tr('No sound effects made yet.') };
   const laneHeight = (id: Lane) => lanes.list.find(l => l.id === id)!.height;
+  // The Effects lane's switch: every sound effect out of the cut, or all back in (each one alone: M when selected).
+  const allEffects = [...program.effects, ...(program.mutedEffects ?? [])], effectsOff = !program.effects.length && !!allEffects.length;
+  const effectsSwitch = <button type="button" className="lane-switch" aria-pressed={effectsOff} disabled={readOnly}
+    aria-label={effectsOff ? tr('Switch the sound effects back on') : tr('Mute the sound effects')}
+    title={readOnly ? tr('Switch the timeline to Edit to mute sound effects') : effectsOff ? tr('Switch every sound effect back on') : tr('Mute every sound effect: left out of the cut, the preview and exports (one alone: select it and press M)')}
+    onClick={() => onEdit(allEffects.map(e => ({ op: 'effect' as const, id: e.id, set: { mute: effectsOff ? null : true } })))}>
+    {effectsOff ? <VolumeX /> : <Volume2 />}
+  </button>;
 
   return <section className={`editor-timeline${readOnly ? ' read-only' : ''}`} aria-label={tr('The cut\'s timeline')}>
     <div className="editor-tools">
@@ -660,7 +673,7 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
       {picking && !picked.length && <div className="editor-pick-tag" style={{ top: TOP.frames + laneHeight('frames') + 4, left: NAMES + 4 }} aria-live="polite">
         {tr('Comment on frames: drag over them, or ⌘-click each · Esc')}</div>}
       <div className="editor-names" aria-hidden="true">
-        {lanes.list.map(l => <div key={l.id} className={l.empty ? 'folded' : undefined} style={{ height: l.height, marginBottom: GAP }} title={l.empty ? emptyWhy[l.id] : l.id === 'frames' ? tr('The picture at each moment; zoomed all the way in, every frame. Double-click the lane to zoom in to frames.') : undefined}>{l.label && <>{tr(l.label)}{!l.empty && <small>{counts[l.id]}</small>}</>}</div>)}
+        {lanes.list.map(l => <div key={l.id} className={l.empty ? 'folded' : undefined} style={{ height: l.height, marginBottom: GAP }} title={l.empty ? emptyWhy[l.id] : l.id === 'frames' ? tr('The picture at each moment; zoomed all the way in, every frame. Double-click the lane to zoom in to frames.') : undefined}>{l.label && <>{tr(l.label)}{!l.empty && <small>{counts[l.id]}</small>}</>}{l.id === 'effects' && !l.empty && effectsSwitch}</div>)}
       </div>
       <canvas ref={canvas} className="editor-canvas" aria-hidden="true" />
       <div className="editor-viewport" ref={viewport} tabIndex={0} aria-label={tr('Timeline: click or drag to move the playhead')} onScroll={() => { requestDraw(); remember(); noteScroll(); }}>
@@ -727,7 +740,7 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
               return <div key={c.clip} className={`editor-item clip${on ? ' selected' : ''}${doc.edit?.clips?.[c.clip] ? ' edited' : ''}${said || asks.has(c.clip) ? ' waiting' : ''}`} style={span(c.start, c.start + c.length)}
                 {...pressable(on)} aria-label={`${tr('Sentence')}: ${text}${said ? ` · ${said.length} ${said.length === 1 ? tr('comment') : tr('comments')}` : ''}`}
                 title={`${text} · ${timecodeTenths(c.start)} · ${c.length.toFixed(2)} s${asks.has(c.clip) ? ` · ${tr('to be shortened to')} ${asks.get(c.clip)!.toFixed(1)} s` : ''}${said ? said.map(x => `\n💬 ${x}`).join('') : ''}${how(onShorten && laidOut
-                  ? `${tr('Drag to move it and what follows (Alt: it alone); drag an edge in to set how long it should run, and the agent rewrites it to fit (Alt: trim its audio).')}${onCommentSentence ? ` ${tr('C when selected: comment on it for the agent to reword it.')}` : ''}`
+                  ? `${tr('Drag to move it and what follows (Alt: it alone); drag an edge in to set how long it should run, and the agent rewrites it to fit (Alt: trim its audio).')}${onCommentSentence ? ` ${tr('⇧C when selected: comment on it for the agent to reword it.')}` : ''}`
                   : laidOut ? tr('Drag to move it and what follows (Alt: it alone); drag its edges to trim.') : tr('Drag to move it; drag its edges to trim.'))}`}
                 onPointerDown={e => dragClip(e, c, 'body')} onKeyDown={e => { if (e.key === 'Enter' && !readOnly) onSelect({ kind: 'clip', clip: c.clip }); }}>
                 {(said || asks.has(c.clip)) && <span className={`editor-wait${rewriting ? ' busy' : ''}`}
@@ -777,12 +790,14 @@ export function EditorTimeline({ doc, picture, onPicturesDrawn, onCommentFrames,
             }) : null}
           </div>
           <div className="editor-row" style={{ top: TOP.effects, height: laneHeight('effects') }}>
-            {program.effects.length ? program.effects.map(e => {
+            {[...(program.mutedEffects ?? []).map(e => ({ e, muted: true })), ...program.effects.map(e => ({ e, muted: false }))].map(({ e, muted }) => {
               const on = selected?.kind === 'effect' && selected.id === e.id;
-              return <i key={e.id} className={`editor-cue effect${on ? ' selected' : ''}`} style={{ left: pct(e.start) }} {...pressable(on)} aria-label={`${tr('Sound effect')} ${e.id}`}
-                title={`${e.id} · ${timecodeTenths(e.start)}${how(tr('Drag to move it.'))}`} onKeyDown={k => { if (k.key === 'Enter' && !readOnly) onSelect({ kind: 'effect', id: e.id }); }}
+              // the whole sound, as its wave is drawn, takes the press (a tick at its start was too narrow to hit)
+              const end = e.start + Math.max(0.15, (e.srcOut ?? analysis?.effects[e.file]?.duration ?? 0.5) - e.srcIn);
+              return <div key={e.id} className={`editor-item effect${muted ? ' muted' : ''}${on ? ' selected' : ''}`} style={span(e.start, end)} {...pressable(on)} aria-label={`${tr('Sound effect')} ${e.id}${muted ? ` (${tr('muted')})` : ''}`}
+                title={`${e.id} · ${timecodeTenths(e.start)}${muted ? ` · ${tr('muted: left out of the cut')}` : ''}${how(muted ? tr('Drag to move it; M when selected switches it back on.') : tr('Drag to move it; M when selected mutes it.'))}`} onKeyDown={k => { if (k.key === 'Enter' && !readOnly) onSelect({ kind: 'effect', id: e.id }); }}
                 onPointerDown={ev => { const offset = doc.edit?.effects?.[e.id]?.offset ?? 0; drag(ev, { kind: 'effect', id: e.id }, dt => [{ op: 'effect', id: e.id, set: { offset: ms3(clamp(offset + dt, -30, 30)) } }], e.start); }} />;
-            }) : null}
+            })}
           </div>
           {guide !== null && <div className="editor-guide" style={{ left: pct(guide) }} aria-hidden="true" />}
           <div className="editor-playhead" ref={playhead} aria-hidden="true" />

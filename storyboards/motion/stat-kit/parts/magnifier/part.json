@@ -1,0 +1,18 @@
+{
+ "$name": "magnifier",
+ "about": "A magnifying glass, flat: a thick ink ring with a short thick handle to the lower right, a faint pale glass and one thin highlight arc inside. It swings in from the handle’s side. What it enlarges is another node placed inside its ring.",
+ "size": [460,460],
+ "params": {
+  "r": {"kind":"number","default":170},
+  "angle": {"kind":"number","default":42,"about":"the handle’s direction in degrees below the horizontal, to the right"},
+  "handle": {"kind":"number","default":150,"about":"the handle’s length"},
+  "glass": {
+   "kind": "choice",
+   "default": "clear",
+   "about": "clear: the page shows through; paper: it covers what is under it with clean paper"
+  }
+ },
+ "channels": {"in":{"kind":"progress","default":1,"about":"0: not drawn; 1: whole"}},
+ "code": {"file":"parts/magnifier/magnifier.js"},
+ "made": {"by":"hand","at":1796739437172}
+}

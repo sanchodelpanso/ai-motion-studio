@@ -1,0 +1,20 @@
+{
+ "$name": "where-it-ends@zip",
+ "scene": "where-it-ends",
+ "length": 24.904,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[15,0,18,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"s09","about":"One gapless strip; x = 01 or y = 010?; the codebook and its rule; a strip read into to_be.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,4.363],"ids":["it"],"why":"codes with no gaps between them"},
+  {"at":[4.363,7.428],"ids":["it"],"why":"where does a letter end? x = 01 or y = 010?"},
+  {"at":[7.428,14.999],"ids":["it"],"why":"one rule: no code starts with another"},
+  {"at":[14.999,24.904],"ids":["it"],"why":"a bit at a time: t o _ b e"}
+ ],
+ "made": {"by":"hand","at":1796597053662,"notes":"SC 09 staged by hand (scripts/zip/takes/09-where-it-ends.mjs)."},
+ "dim": "3d"
+}

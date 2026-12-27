@@ -1,0 +1,3 @@
+{"id":"camera-orbit-k1","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[0,240,0,0,0,3000,20,900]],[1,[0,240,0,0,0,3000,20,900],"linear"]],"start":{"at":0},"length":50.377,"by":"hand","moment":"at-0"}
+{"id":"stage-t-k2","target":"stage","verb":"keys","channel":"t","keys":[[0,0],[1,50.377,"linear"]],"start":{"at":0},"length":50.377,"by":"hand","moment":"at-0"}
+{"id":"stage-b-k3","target":"stage","verb":"keys","channel":"b","keys":[[0,0]],"start":{"at":0},"length":50.377,"by":"hand","moment":"at-0"}

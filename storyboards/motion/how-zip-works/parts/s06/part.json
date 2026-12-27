@@ -1,0 +1,46 @@
+{
+ "$name": "s06",
+ "about": "SC 06 hamlet: the line compressed again (the byte ruler loses three marks, −3: 18 → 15 bytes); lights off; a fat paper roll at the right and a long tape of Hamlet pulled out of it across the frame, the tiles shrinking into its first letters; the counter 190 KB; an amber reader runs along the tape and every repeat found throws an arc back to its earlier copy (real repeats of the text), a few then hundreds; three held bold with amber boxes (the, my lord, a run of spaces); the goal note slides in, named the plan, and ticks its first box, captioned idea 1: repeats → notes (pointers); the counter 190 KB → 100 KB as the roll thins.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "ticksOff": {"kind":"progress","default":0,"about":"the ticks over the line fade"},
+  "compress": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the second to_be goes and the note takes its place again; the byte ruler loses its last three marks (−3), 18 → 15 bytes"
+  },
+  "rulerOut": {"kind":"progress","default":0,"about":"the ruler slides away"},
+  "roll": {"kind":"progress","default":0,"about":"the roll rolls in at the right"},
+  "unroll": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the tape pulls out across the frame; the tiles shrink into its first letters"
+  },
+  "pointer": {"kind":"progress","default":0,"about":"the amber reader over the tape"},
+  "read": {
+   "kind": "number",
+   "default": 0,
+   "about": "how far it has read: 0 nothing, 1 the first line, 2 'the' in view (a blur between), 3 'my lord' in view, beyond: slowly on"
+  },
+  "count": {"kind":"progress","default":0,"about":"the counter types 190 KB"},
+  "ex1": {"kind":"progress","default":0,"about":"the example 'the': its arc and boxes"},
+  "ex2": {"kind":"progress","default":0,"about":"the example 'my lord'"},
+  "ex3": {"kind":"progress","default":0,"about":"the example: a run of spaces"},
+  "exOut": {"kind":"progress","default":0,"about":"the examples fade back into the rest"},
+  "goal": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the goal note slides in top centre, named at its left: the plan, 2 ideas, then build"
+  },
+  "tick": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the goal note ticks its first box, captioned idea 1: repeats → notes (pointers)"
+  },
+  "trail": {"kind":"progress","default":0,"about":"the counter: 190 KB → 100 KB"},
+  "thin": {"kind":"progress","default":0,"about":"the roll thins"}
+ },
+ "code": {"file":"parts/s06/s06.js"},
+ "made": {"by":"hand","at":1796677749717}
+}

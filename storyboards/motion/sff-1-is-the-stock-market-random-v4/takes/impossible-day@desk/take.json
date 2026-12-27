@@ -1,26 +1,29 @@
 {
  "$name": "impossible-day@desk",
  "scene": "impossible-day",
- "length": 29.537,
+ "length": 51.393,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the desk; pushes in on the fact sheet's first row.","at":{"x":0,"y":0,"z":0}},
   {"params":{},"id":"desk","type":"desk","about":"The desk's bare paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"title","type":"title","about":"The title: Is the Stock Market Random? over a printed grid, STATISTICS FOR FINANCE under it, the cobalt ribbon, the sphere at the lower right.","means":"the episode's question","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"fund","type":"fund","about":"The fund's fact sheet on the desk, the slip AN ORDINARY DAY ±1% under its left edge; a cobalt marker loop goes round VOLATILITY (ANNUALIZED) 15.8%.","means":"the same math, on every fund's fact sheet","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"pair","type":"pair","about":"Two slips of paper with a hundred days each in the same heavy ink; on the answer the left is named COIN FLIPS and the right turns pale blue with a cobalt line: REAL DOW, newsprint under them.","means":"a coin's chart and the market's cannot be told apart","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"crash","type":"crash","about":"The obsidian sheet: MONDAY, 19 OCT 1987, −22.6%, the lit crimson fall from the ring at Friday's close, the tag A COIN · TEN YEARS / WORST DAY −3.2%; it peels away from the right, and the same fall is crimson ink on the page under it.","means":"the day the model calls impossible","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"light","type":"light","about":"The one window light, same angle all video; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
-  {"at":[0,7.681],"ids":["crash"],"why":"Monday, 19 October 1987: −22.6% in a day"},
-  {"at":[7.681,13.967],"ids":["crash"],"why":"the math says a day like that should not happen: a coin's worst day in ten years is −3.2%"},
-  {"at":[13.967,24.806],"ids":["fund"],"why":"the fund's fact sheet: the same math sits in one number, volatility"},
-  {"at":[24.806,29.537],"ids":["title"],"why":"the question: is the stock market random?"}
+  {"at":[0,15.628],"ids":["pair"],"why":"two charts of a hundred days: one is the market, one a coin"},
+  {"at":[15.628,18.731],"ids":["pair"],"why":"the real market is the one on the right"},
+  {"at":[18.731,26.912],"ids":["crash"],"why":"Monday, 19 October 1987: −22.6% in a day"},
+  {"at":[26.912,35.823],"ids":["crash"],"why":"the math says a day like that should not happen: a coin's worst day in ten years is −3.2%"},
+  {"at":[35.823,46.662],"ids":["fund"],"why":"the fund's fact sheet: the same math sits in one number, volatility"},
+  {"at":[46.662,51.393],"ids":["title"],"why":"the question: is the stock market random?"}
  ],
  "made": {
   "by": "hand",
-  "at": 1796173085563,
+  "at": 1796669813430,
   "notes": "v4 SC 01 staged by hand after the creator's reference sheet 1 (scripts/sff3d/takes/01-impossible-day.mjs)."
  },
  "dim": "3d"

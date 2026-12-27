@@ -1,0 +1,26 @@
+{
+  "about": "The pencil system's catalogue: each page a component in this folder, drawn in the 3D look pencil in each lane's theme, on no board (scripts/system-catalogue.ts pencil [theme] [--page]). Cameras are the tokens' named shots: orbit [target x, y, z, yaw°, pitch°, distance, lens°, ortho height].",
+  "themes": { "every-x": { "look": "pencil" }, "ai": { "look": "pencil" }, "systems": { "look": "pencil" } },
+  "pages": {
+    "pc-scene": {
+      "about": "phase 0's test scene built from the system: the box character, a row of columns, a code card, the ground line; beside v2's own drawing of it (renders/pencil3d/v2-target.png)",
+      "orbit": { "home": [0, 170, 0, 0, 0, 3000, 20, 900], "tq": [-10, 150, 0, 35, 24, 3000, 20, 950], "plan": [0, 0, 0, 0, 90, 3000, 20, 780], "push": [-400, 80, 0, 0, 0, 3000, 20, 225] },
+      "overlay": "chips.over.js"
+    },
+    "pc-forms": {
+      "about": "the forms: block at rest, washed and hero; slab, plate, drum, pill, tube; a crowd as instances",
+      "orbit": { "home": [0, 150, 0, 0, 0, 3000, 20, 900], "tq": [0, 120, 0, 35, 24, 3000, 20, 1000] },
+      "overlay": "chips.over.js"
+    },
+    "pc-type": {
+      "about": "type in the baked faces: chips, a caption, a title, a tag with its leader, code on a card",
+      "orbit": { "home": [0, 170, 0, 0, 0, 3000, 20, 900], "tq": [0, 150, 0, 30, 20, 3000, 20, 950] },
+      "overlay": "chips.over.js"
+    },
+    "pc-marks": {
+      "about": "graphite marks: an arrow, a dashed route, a wire, a bracket, the hero loop, a tag and its leader, a puff, a squiggle",
+      "orbit": { "home": [0, 170, 0, 0, 0, 3000, 20, 900], "tq": [0, 150, 0, 35, 24, 3000, 20, 950] },
+      "overlay": "chips.over.js"
+    }
+  }
+}

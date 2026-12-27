@@ -1,0 +1,9 @@
+{
+ "$name": "picture",
+ "about": "The textbook picture of the structure the voice is on, in pencil on the paper above the strip (a row, a ring, a chain, a table, a tree, a trie, a web, pages, files, bits, coins). Its kind and contents come from its spec.",
+ "size": [1600,900],
+ "params": {"spec":"{}"},
+ "channels": {"in":{"about":"shown","min":0,"max":1,"default":1}},
+ "code": {"file":"parts/picture/picture.js"},
+ "made": {"by":"hand","at":1797034600274}
+}

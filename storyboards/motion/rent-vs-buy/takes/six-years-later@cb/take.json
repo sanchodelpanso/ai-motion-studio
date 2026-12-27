@@ -1,0 +1,21 @@
+{
+ "$name": "six-years-later@cb",
+ "scene": "six-years-later",
+ "length": 14.556,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The table.","params":{"cx":-1782},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{"ym":2016.2},"id":"city-detroit","type":"city","about":"detroit's start districts.","at":{"x":0,"y":0,"z":0},"params":{"metro":"detroit","built":true,"skip":"2006-03"}},
+  {"ch":{"m":121},"id":"pair-detroit-2006","type":"pair","about":"The pair detroit-2006.","at":{"x":1218,"y":0,"z":650},"params":{"hero":"detroit-2006","house":"/scenes/models/rvb-house-71b01461.glb"}},
+  {"ch":{"on":0},"id":"b2006","type":"block","about":"2006 starts at year 10.","at":{"x":3600,"y":0,"z":700},"params":{"list":"det2006y10","lines":["2006 START","YEAR 10"]}},
+  {"ch":{"on":0},"id":"b2012","type":"block","about":"2012 starts at year 10.","at":{"x":4620,"y":0,"z":700},"params":{"list":"det2012y10","lines":["2012 START","YEAR 10"]}},
+  {"ch":{},"id":"camera","type":"camera","about":"The camera.","params":{"orbit":[1218,105,720,0,10,820,28]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797204946065,
+  "notes": "Blocks from households.json: every Detroit 2006 and 2012 pair at year 10."
+ }
+}

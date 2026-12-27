@@ -1,0 +1,18 @@
+{
+ "$name": "title",
+ "about": "A cream title card standing on the ground line: the title in heavy condensed graphite caps that pencil in, hatching first and solid after; one word of it can be orange; a small spaced caption under it.",
+ "size": [900,320],
+ "params": {
+  "title": {"kind":"text","default":"Title","about":"the title ('\\n' between lines)"},
+  "sub": {"kind":"text","default":"","about":"the caption under it"},
+  "hero": {"kind":"text","default":"","about":"one word of the title in orange"},
+  "size": {"kind":"number","default":96,"about":"the title's size"}
+ },
+ "channels": {
+  "in": {"about":"the card stands up","min":0,"max":1,"default":1},
+  "p": {"about":"the title pencils in","min":0,"max":1,"default":1},
+  "sub": {"about":"the caption shows","min":0,"max":1,"default":1}
+ },
+ "code": {"file":"parts/title/title.js"},
+ "made": {"by":"hand","at":1796984736929}
+}

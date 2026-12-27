@@ -1,0 +1,20 @@
+{
+ "$name": "same-street@cb",
+ "scene": "same-street",
+ "length": 16.363,
+ "dim": "3d",
+ "transition": {"kind":"fade","length":0.6},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The table.","params":{"cx":-1782},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{"ym":2006.17},"id":"city-detroit","type":"city","about":"detroit's start districts.","at":{"x":0,"y":0,"z":0},"params":{"metro":"detroit","built":true,"skip":"2006-03"}},
+  {"ch":{"m":0,"litBuy":0,"litRent":0,"cards":0},"id":"pair-detroit-2006","type":"pair","about":"The pair detroit-2006.","at":{"x":1218,"y":0,"z":650},"params":{"hero":"detroit-2006","house":"/scenes/models/rvb-house-71b01461.glb"}},
+  {"ch":{"m":0},"id":"clock","type":"clock","about":"Year and month.","at":{"x":1003,"y":0,"z":900,"rot":0.2},"params":{"start":"2006-03","place":"Detroit","w":120,"h":52}},
+  {"ch":{},"id":"camera","type":"camera","about":"The camera.","params":{"orbit":[1218,105,720,0,10,900,28]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797204946064,
+  "notes": "The opening pair (pack/heroes.json detroit-2006) on the calendar, the city behind on the same months."
+ }
+}

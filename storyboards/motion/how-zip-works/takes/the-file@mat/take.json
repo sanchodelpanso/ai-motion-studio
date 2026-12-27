@@ -1,0 +1,19 @@
+{
+ "$name": "the-file@mat",
+ "scene": "the-file",
+ "length": 9.684,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"m01","about":"The envelope, 42 KB; files pour out, 4.5 PB; one phone, then a wall of them: 17,000.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,2.4],"ids":["it"],"why":"the file: 42 KB"},
+  {"at":[2.4,6.4],"ids":["it"],"why":"unzip: 4.5 PB"},
+  {"at":[6.4,9.684],"ids":["it"],"why":"17,000 phones"}
+ ],
+ "dim": "3d",
+ "made": {"by":"hand","at":1796771828867}
+}

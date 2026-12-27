@@ -22,6 +22,7 @@ import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
 import { anchorOf } from './evaluate.ts';
 import { paintFlat, type CompiledComponents } from './flat.ts';
 import { POINTING, SCREEN_KIT } from './kit.ts';
+import { cacheShadows } from './shadow-cache.ts';
 import type { FrameState, LayerState, Value, View3D } from './types.ts';
 
 /** A 3D component's code: build its object from its params; update it from its channels (and the ambient clock x.t). */
@@ -168,6 +169,14 @@ const dropped = new FinalizationRegistry<{ renderer: THREE.WebGLRenderer; held: 
  * drawn at 3840 × 2160 and a 1080p one at twice its size.
  */
 export const QUALITY = { supersample: 1, max: 2400 };
+/**
+ * A canvas narrower than this is a picture (a timeline frame, a thumbnail). It is drawn at the size the world's canvas has
+ * and laid in smaller: resized to each picture and back to the player's frame, a world let go of every target its look
+ * draws through and made them again twice a picture (66 buffers on the porcelain look).
+ */
+export const PICTURE = 480;
+/** The width a world no player has drawn yet draws its pictures at. */
+const PICTURE_WORLD = 640;
 /** A frame's layers of the kit's 2D types, drawn over the picture (null when it has none). */
 export const overlaid = (frame: FrameState) => { const l = frame.layers.filter(x => SCREEN_KIT.has(x.type)); return l.length ? l : null; };
 
@@ -193,6 +202,7 @@ export class Renderer3D {
     this.framePx = frame;
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
     noteListeners(this.renderer, this.held);
+    cacheShadows(this.renderer);
     dropped.register(this, { renderer: this.renderer, held: this.held }, this);
     this.renderer.setSize(canvas.width, canvas.height, false);
     this.renderer.shadowMap.enabled = true;
@@ -232,7 +242,7 @@ export class Renderer3D {
       o.visible = at.a > 0;
       b.hidSince = at.a > 0 ? undefined : (b.hidSince ?? performance.now());
       if (at.a !== b.alpha) { fade(o, at.a); b.alpha = at.a; }
-      c.update?.(o, l.params, l.ch, x);
+      c.update?.(o, l.params, this.reads ? this.noted(l.id, l.ch) : l.ch, x);
       for (const k of l.children) place(k, o);
     };
     for (const l of frame.layers) place(l, this.scene);
@@ -247,6 +257,22 @@ export class Renderer3D {
     if (!render) return;
     if (this.compiled.render) this.compiled.render(this.renderer, this.scene, this.camera);
     else this.renderer.render(this.scene, this.camera);
+  }
+
+  /**
+   * The channels each node's component has read, when asked for (a lesson's player: a channel that moves all the time
+   * needs no frame drawn for a node that never looks at it); '*' for one that took them all at once.
+   */
+  reads: Map<string, Set<string>> | null = null;
+  private noted(id: string, ch: Record<string, number>): Record<string, number> {
+    let set = this.reads!.get(id);
+    if (!set) this.reads!.set(id, set = new Set());
+    const seen = set;
+    return new Proxy(ch, {
+      get: (o, k) => { if (typeof k === 'string') seen.add(k); return (o as Record<string | symbol, number>)[k]; },
+      has: (o, k) => { if (typeof k === 'string') seen.add(k); return k in o; },
+      ownKeys: o => { seen.add('*'); return Reflect.ownKeys(o); },
+    });
   }
 
   /** The camera set as the view has it: perspective, or orthographic (isometric) when it gives how much it shows. */
@@ -368,11 +394,15 @@ export class Renderer3D {
 
   /**
    * The world's canvas sized for a canvas `target` px wide that it is laid into, in the frame's shape (QUALITY: `max`
-   * is its longer side), changed only when it must.
+   * is its longer side), changed only when it must: never for a picture (PICTURE) of a world a player has drawn.
    */
+  private sized = false;
   private fit(target: number) {
     const [FW, FH] = this.framePx, long = Math.max(FW, FH) / FW;
-    const fits = Math.min(QUALITY.max / long, Math.max(320, target || FW)), ss = fits * long * QUALITY.supersample <= QUALITY.max ? QUALITY.supersample : 1;
+    const small = !!target && target < PICTURE;
+    if (small && this.sized) return;
+    if (!small) this.sized = true;
+    const fits = Math.min(QUALITY.max / long, small ? PICTURE_WORLD : target || FW), ss = fits * long * QUALITY.supersample <= QUALITY.max ? QUALITY.supersample : 1;
     const w = Math.round(fits * ss / 2) * 2, h = Math.round(w * FH / FW / 2) * 2;
     if (this.canvas.width === w && this.canvas.height === h) return;
     this.canvas.width = w; this.canvas.height = h;

@@ -1,0 +1,35 @@
+{
+ "$name": "quote",
+ "about": "A quote card (a quoted record on screen, not a caption): a cream card facing the viewer, a question typing out in the mono face under a spaced caption (who asked, where, when), a pencilled rule, the quoted answer pencilling in with its caption; one phrase of the answer in the hero wash; a single pulse of the hero loop round the card.",
+ "size": [1400,640],
+ "params": {
+  "q": {
+   "kind": "text",
+   "default": "What is the most efficient way to sort a million 32-bit integers?",
+   "about": "the question"
+  },
+  "qby": {"kind":"text","default":"ERIC SCHMIDT · GOOGLE · NOVEMBER 2007","about":"the question's caption"},
+  "a": {
+   "kind": "text",
+   "default": "I think the bubble sort would be the wrong way to go.",
+   "about": "the answer (the card adds the quote marks)"
+  },
+  "aby": {"kind":"text","default":"BARACK OBAMA","about":"the answer's caption"},
+  "hero": {"kind":"text","default":"bubble sort","about":"a phrase of the answer in the hero wash"},
+  "as": {"kind":"number","default":44,"about":"the answer's type size"}
+ },
+ "channels": {
+  "in": {"about":"the card shows","min":0,"max":1,"default":1},
+  "type": {"about":"the question types out","min":0,"max":1,"default":1},
+  "ans": {"about":"the answer pencils in","min":0,"max":1,"default":1},
+  "wash": {"about":"the hero wash behind the phrase","min":0,"max":1,"default":0},
+  "pulse": {
+   "about": "one pulse: the hero loop draws round the card (0 to 0.6) and fades (0.6 to 1)",
+   "min": 0,
+   "max": 1,
+   "default": 0
+  }
+ },
+ "code": {"file":"parts/quote/quote.js"},
+ "made": {"by":"hand","at":1796995302867}
+}

@@ -1,0 +1,35 @@
+{
+ "$name": "s01",
+ "about": "SC 01 the-file, the machine: the taped envelope 42.zip · 42 KB at centre on the dark grid, the amber counter top right, standing large under the envelope while it climbs; a 3 MB phone photo beside it; the tape peels, the flap opens and amber grains pour out past the frame while the counter climbs to 4.5 PB; the counter eases back to its corner and the envelope shrinks to the top right beside it as the flood settles into rows of phone icons (each = 125 phones, tagged) filling with files like storage, a count reaching 17,000 on the words seventeen thousand, and a tag: 1 phone = 256 GB.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "env": {"kind":"progress","default":1,"about":"the envelope settles in"},
+  "count": {"kind":"progress","default":0,"about":"the counter types 42 KB"},
+  "photo": {"kind":"progress","default":0,"about":"the 3 MB photo slides in at the right"},
+  "photoOut": {"kind":"progress","default":0,"about":"the photo slides out"},
+  "tape": {"kind":"progress","default":1,"about":"the tape on the flap (0 peeled)"},
+  "flap": {"kind":"progress","default":0,"about":"the flap opens"},
+  "flood": {"kind":"progress","default":0,"about":"the amber grains pour out"},
+  "climb": {"kind":"progress","default":0,"about":"the counter climbs 42 KB to 4.5 PB"},
+  "phones": {"kind":"progress","default":0,"about":"rows of phone outlines take the flood's place"},
+  "fill": {"kind":"progress","default":0,"about":"the phones fill with amber, row by row"},
+  "num": {"kind":"progress","default":0,"about":"the count of phones runs to 17,000"},
+  "scale": {"kind":"progress","default":0,"about":"the tag: each icon = 125 phones"},
+  "each": {"kind":"progress","default":0,"about":"the tag: 1 phone = 256 GB"},
+  "shift": {"kind":"progress","default":0,"about":"the envelope steps left to make room for the photo"},
+  "hero": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the counter stands large at centre under the envelope while it climbs (0 in the corner)"
+  },
+  "shake": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the envelope strains before it opens: a tremble and a slight bulge (0 to 1 and it is still again)"
+  },
+  "land": {"kind":"progress","default":0,"about":"the counter lands on 4.5 PB with a pop that settles (0 to 1)"}
+ },
+ "code": {"file":"parts/s01/s01.js"},
+ "made": {"by":"hand","at":1796671917649}
+}

@@ -9,6 +9,8 @@ import { motionRoutes } from './storyboard-api/motion.ts';
 import { pageJobRoutes } from './storyboard-api/page-jobs.ts';
 import { lookTestRoutes } from './storyboard-api/look-tests.ts';
 import { lessonRoutes } from './storyboard-api/lesson.ts';
+import { stageRoutes } from './storyboard-api/stage.ts';
+import { revisionRoutes } from './storyboard-api/revisions.ts';
 import { newBoardRoutes } from './storyboard-api/new-board.ts';
 import { objectRoutes } from './storyboard-api/objects.ts';
 import { projectRoutes } from './storyboard-api/project.ts';
@@ -19,7 +21,7 @@ import { shotRoutes } from './storyboard-api/shots.ts';
 import { stillsRoutes } from './storyboard-api/stills.ts';
 
 // the project routes first: /api/storyboards/import-project would otherwise read as a board named so
-const ROUTES: Routes[] = [pageJobRoutes, projectRoutes, lessonRoutes, boardRoutes,newBoardRoutes, publishingRoutes, shortsRoutes, assetRoutes, objectRoutes, exploreRoutes, look2dRoutes, motionRoutes, stillsRoutes, reviewRoutes, animaticRoutes, shotRoutes, lookTestRoutes];
+const ROUTES: Routes[] = [pageJobRoutes, projectRoutes, lessonRoutes, stageRoutes, revisionRoutes, boardRoutes,newBoardRoutes, publishingRoutes, shortsRoutes, assetRoutes, objectRoutes, exploreRoutes, look2dRoutes, motionRoutes, stillsRoutes, reviewRoutes, animaticRoutes, shotRoutes, lookTestRoutes];
 
 /**
  * Storyboards and everything made from them: the plan and its review, the sketch, 2D looks, stills, assets,

@@ -1,0 +1,35 @@
+{
+ "$name": "merge-sort@pencil",
+ "scene": "merge-sort",
+ "length": 57.961,
+ "transition": {"kind":"dissolve","length":0.8},
+ "instances": [
+  {"params":{"orbit":[-30,100,0,0,0,2400,24,560]},"id":"camera","type":"camera","about":"Flat front view: the row; out to the tiers as it splits; close on the first merges; out for the rounds.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"memo":"? 114","tall":3.4,"dy":145},"id":"tiers","type":"tiers","about":"The race's 32 values split down five tiers and merged back up, a round at a time.","means":"merge sort: split to singles, merge sorted fronts","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"split to singles · merge sorted fronts","size":20,"dark":0},"id":"rule","type":"pill","about":"The rule tag above the row.","means":"the algorithm in one line","at":{"x":-60,"y":238,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"32 × 5 = 160","size":28,"dark":0},"id":"m160","type":"pill","about":"Merge sort's bound, worked out: 32 × 5 = 160.","means":"never more than n times log n comparisons","at":{"x":0,"y":-215,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"32 · 16 · 8 · 4 · 2 · 1","size":28,"dark":0},"id":"mhalf","type":"pill","about":"Merge sort's bound, worked out: 32 · 16 · 8 · 4 · 2 · 1.","means":"never more than n times log n comparisons","at":{"x":0,"y":-291,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"log_2 32 = 5","size":28,"dark":0},"id":"mlog","type":"pill","about":"Merge sort's bound, worked out: log_2 32 = 5.","means":"never more than n times log n comparisons","at":{"x":0,"y":-367,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"n × log_2 n","size":28,"dark":1},"id":"mnlogn","type":"pill","about":"Merge sort's bound, worked out: n × log_2 n.","means":"never more than n times log n comparisons","at":{"x":0,"y":-443,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"chase","type":"chase","about":"The chase tracker: race 1's counts so far under the ? lane's 114, in the frame's lower right corner.","means":"which textbook sort comes closest to the ? lane","params":{"rows":"bubble:496,selection:496,insertion:278,shell:149","add":"merge:122","q":114},"at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,4.482],"ids":["tiers"],"why":"merge sort: no sliding at all"},
+  {"at":[4.482,10.594],"ids":["tiers"],"why":"split in half, and in half again, down to single numbers: no comparisons yet"},
+  {"at":[10.594,15.855],"ids":["tiers"],"why":"a single number is already sorted"},
+  {"at":[15.855,19.365],"ids":["tiers"],"why":"compare the fronts, take the smaller"},
+  {"at":[19.365,29.974],"ids":["tiers"],"why":"each round: at most one comparison per number; five rounds"},
+  {"at":[29.974,34.062],"ids":["m160"],"why":"never more than 32 × 5 = 160"},
+  {"at":[34.062,43.941],"ids":["tiers"],"why":"122 on this row: eight behind the ? lane's 114"},
+  {"at":[43.941,47.267],"ids":["mlog"],"why":"five rounds: log₂ 32"},
+  {"at":[47.267,52.416],"ids":["mnlogn"],"why":"n × log₂ n: the shape of every fast sort by asking"},
+  {"at":[52.416,57.961],"ids":["tiers"],"why":"its price: a second row to copy into"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1797018459194,
+  "notes": "Scene 8 staged by hand from the creator's script v4 (scripts/sorting/takes/08-merge-sort.mjs)."
+ },
+ "dim": "3d"
+}

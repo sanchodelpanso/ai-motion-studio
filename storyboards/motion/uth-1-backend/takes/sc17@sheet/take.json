@@ -1,0 +1,29 @@
+{
+ "$name": "sc17@sheet",
+ "scene": "one-row",
+ "length": 48.347,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[-23.3,34.7,-0.5,-30,36,2093,16.1,0]},"about":"Rig 02, the intimate macro (85 mm, from the left), at the reference panel's angle (36° down) so the row reads.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"rain":false},"about":"The studio: its lights, lens and weather.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-pgrow-mx6ut1tp.glb"},"about":"Postgres: the cars' row and the rides, on a heavy slab.","id":"pg","type":"pgrow","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"POSTGRES","px":22,"col":"inkSoft","face":"strong","align":"left"},"about":"name","id":"name","type":"ink","at":{"x":-352,"y":0,"z":196,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"","px":20,"col":"inkFaint","face":"code","align":"center","kind":"ticks","w":170},"about":"ruler","id":"ruler","type":"ink","at":{"x":-600,"y":0,"z":-190,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"","px":20,"col":"inkFaint","face":"code","align":"center","kind":"spark","w":190,"seed":4},"about":"plot","id":"plot","type":"ink","at":{"x":-120,"y":0,"z":330,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-token-round-mx6ui2yk.glb"},"about":"The worker for rider 4821 (round, teal).","id":"round","type":"prop","at":{"x":-900,"y":0,"z":-100,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-token-square-mx6ui2by.glb"},"about":"The worker for rider 7103 (square, dark).","id":"square","type":"prop","at":{"x":-900,"y":0,"z":-10,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-lockbar-mx6ut1zx.glb"},"about":"The lock: SELECT … FOR UPDATE.","id":"bar","type":"lockbar","at":{"x":0,"y":160,"z":-130,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"COMMIT","px":29},"about":"The mark that presses both lines into the log.","id":"commit","type":"stamp","at":{"x":536,"y":0,"z":-64,"a":1,"rot":0.1,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"→ 809","px":28,"col":"ink","face":"code","align":"left"},"about":"next","id":"next","type":"ink","at":{"x":-514,"y":0,"z":266,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-rail-mx6ut274.glb"},"about":"UNIQUE INDEX ON rides (car) WHERE active.","id":"rule","type":"rail","at":{"x":0,"y":0,"z":192,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.1}},
+  {"params":{"src":"models/uth-card-mx6ui4fv.glb","title":"INSERT","text":"9043 · 714|active","alt":"duplicate|key","px":9.4},"about":"A write without a lock: a second active ride for car 714.","id":"stray","type":"card","at":{"x":290,"y":0,"z":610,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.75}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["one-row"],
+ "made": {
+  "by": "hand",
+  "at": 1796262271385,
+  "notes": "Scene 17 as the creator's reference (sheet 6): macro rig from the left, the row, the lock, the commit, the power cut, the rule."
+ }
+}

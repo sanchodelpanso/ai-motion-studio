@@ -14,6 +14,7 @@
 // the rows or the things to press; everything optional stays paper or navy. The
 // agent is a rig on the stage (showcases/english/v4/airport.js): the step tells it her state as she speaks, listens,
 // checks her screen, raises an eyebrow or nods.
+import { performance, setTimeout, clearTimeout, requestAnimationFrame, cancelAnimationFrame } from './clock.ts';
 import { checkSpeech, compare, onSpeech, recognise, retrySpeech, sentence, speechEngine, speechFailed, speechNow, systemEngine, type Compared, type Engine, type Speech, type SpeechPolicy } from './recognise.ts';
 import { STAGE } from './size.ts';
 import { esc, h } from './tools.ts';
@@ -988,7 +989,7 @@ export class EdStep {
   }
 
   // ---- shared pieces ----
-  private later(ms: number, f: () => void) { this.timers.push(window.setTimeout(() => { if (!this.disposed) f(); }, ms)); }
+  private later(ms: number, f: () => void) { this.timers.push(setTimeout(() => { if (!this.disposed) f(); }, ms)); }
   private wait(ms: number) { return new Promise<void>(r => this.later(ms, r)); }
   private add<T extends HTMLElement>(el: T, box: Box): T {
     for (const [k, v] of Object.entries(box)) if (v !== undefined) el.style.setProperty(k, `${v}px`);
@@ -1309,7 +1310,7 @@ export class EdStep {
       const hit = props.find(p => this.c.lesson.pins?.[p.pin] && this.c.on.hits(p.pin, x, y));
       if (!hit) return false;
       this.c.pins([hit.pin], true);
-      clearTimeout(timer); timer = window.setTimeout(() => { if (!this.disposed) this.c.pins([]); }, 2200); this.timers.push(timer);
+      clearTimeout(timer); timer = setTimeout(() => { if (!this.disposed) this.c.pins([]); }, 2200); this.timers.push(timer);
       void this.model(hit.word);
       return true;
     };

@@ -1,0 +1,19 @@
+{
+ "about": "SC 10 deflate on the mat, left to right: Hamlet's roll at the left, its tape through two large paper machines (a loop and a tree on their faces, plates LZ77 and HUFFMAN), thinner after each, out to the right; small ribbons at the first machine's mouth; a card over both: DEFLATE · 1993; slips 190 KB, 100 KB, 70 KB (orange) where each comes out; then a card Hamlet 2.7× and a red stamp 42.zip 100 billion×.",
+ "size": [1600, 900],
+ "params": {"style": {"kind": "text", "default": "zip", "about": "the look of the compression video"}},
+ "channels": {
+  "mach": {"kind": "progress", "default": 0, "about": "the roll rolls in, the machines drop in, the tape is pulled right through both"},
+  "flow": {"kind": "number", "default": 0, "about": "the tape's text runs right"},
+  "arcs": {"kind": "progress", "default": 0, "about": "ribbons flick back along the tape at the first machine's mouth"},
+  "on1": {"kind": "progress", "default": 0, "about": "the first machine's plate lights orange"},
+  "on2": {"kind": "progress", "default": 0, "about": "the second machine's plate lights orange"},
+  "tag": {"kind": "progress", "default": 0, "about": "the card DEFLATE over both, with a brace"},
+  "year": {"kind": "progress", "default": 0, "about": "· 1993 typed on the card"},
+  "c1": {"kind": "progress", "default": 0, "about": "the slip 190 KB under the tape going in"},
+  "c2": {"kind": "progress", "default": 0, "about": "the slip 100 KB between the machines"},
+  "c3": {"kind": "progress", "default": 0, "about": "the slip 70 KB after the second machine, orange"},
+  "r1": {"kind": "progress", "default": 0, "about": "the card Hamlet 2.7×"},
+  "r2": {"kind": "progress", "default": 0, "about": "the red stamp 42.zip 100 billion×"}
+ }
+}

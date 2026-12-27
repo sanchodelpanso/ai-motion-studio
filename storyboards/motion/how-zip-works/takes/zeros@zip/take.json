@@ -1,0 +1,23 @@
+{
+ "$name": "zeros@zip",
+ "scene": "zeros",
+ "length": 28.703,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,1058.5,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"s13","about":"A row of zeros off a roll; one 0 and the note ← 1 |— 258 —|; a stack of the same note × 16,647,160; cut to 1 0; 4.3 GB → 4.2 MB.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.918],"ids":["it"],"why":"the most patterned file: nothing but zeros"},
+  {"at":[3.918,7.338],"ids":["it"],"why":"4.3 GB of them"},
+  {"at":[7.338,9.342],"ids":["it"],"why":"write one zero"},
+  {"at":[9.342,16.238],"ids":["it"],"why":"a note: go back 1, copy 258"},
+  {"at":[16.238,20.163],"ids":["it"],"why":"millions of the same note"},
+  {"at":[20.163,26.55],"ids":["it"],"why":"trick two: a code of two bits"},
+  {"at":[26.55,28.703],"ids":["it"],"why":"4.3 GB → 4.2 MB"}
+ ],
+ "made": {"by":"hand","at":1796597968052,"notes":"SC 13 staged by hand (scripts/zip/takes/13-zeros.mjs)."},
+ "dim": "3d"
+}

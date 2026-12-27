@@ -1,0 +1,22 @@
+{
+ "$name": "pair",
+ "about": "A pair from the run (pack/heroes.json): the buyer's house and the renter's next door, rooms behind the big windows, a card in front of each with that month's own numbers.",
+ "size": [400,260],
+ "params": {
+  "hero": {"kind":"text","default":"detroit-2006","about":"detroit-2006, sf-2012 or dallas-today"},
+  "house": {
+   "kind": "text",
+   "default": "",
+   "about": "the Blender house GLB (not \"model\": the recorder would swap the whole node for its .blend); empty: the code house"
+  }
+ },
+ "channels": {
+  "m": {"kind":"number","default":0,"about":"months since the start"},
+  "cards": {"kind":"number","default":1,"about":"the cards shown, 0 → 1"},
+  "dim": {"kind":"number","default":0,"about":"the lights turned down, 0 → 1"},
+  "litBuy": {"kind":"number","default":1,"about":"the buyer's light on, 0 → 1"},
+  "litRent": {"kind":"number","default":1,"about":"the renter's light on, 0 → 1"}
+ },
+ "code": {"file":"parts/pair/pair.js"},
+ "made": {"by":"hand","at":1797206937688}
+}

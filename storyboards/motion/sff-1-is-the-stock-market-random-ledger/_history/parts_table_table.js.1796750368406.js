@@ -1,0 +1,21 @@
+// A ledger table.
+function draw(c, p, ch, x) {
+  const a = clamp(chv(ch.in, 1)); if (a <= 0) return;
+  const rows = Array.isArray(p.rows) ? p.rows : [], w = p.w || 760, rh = p.rowH || 64, fs = p.size || 34, h = rows.length * rh + 28, x0 = -w / 2, y0 = -h / 2, shown = Math.min(rows.length, chv(ch.rows, 99));
+  frame(c, x0, y0, w, h, { p: eio(a) });
+  const pk = clamp(chv(ch.pick, 0)), pi = p.pick === undefined ? -1 : Math.round(p.pick);
+  if (p.title) caps(c, p.title, x0, y0 - 26, { size: fs * .6, w: 700, col: P.inkSoft, a });
+  if (pk > 0 && pi >= 0 && pi < rows.length) { c.save(); c.fillStyle = alpha(P.cobalt, .16 * pk); c.fillRect(x0, y0 + 14 + rh * pi, w * eout(pk), rh); c.restore(); }
+  rows.forEach((r, i) => {
+    const q = clamp(shown - i) * clamp(a * 2 - .6); if (q <= 0) return;
+    const y = y0 + 14 + rh * (i + .5), tn = r[1] || 'ink', figs = r.slice(2, r.length - 1), dir = r[r.length - 1], fc = tn === 'crimson' ? P.crimson : P.ink, e = eout(q);
+    if (i > 0) hrule(c, x0 + 18, x0 + w - 18, y - rh / 2, { col: P.ink, lw: 1.5, p: e });
+    c.save(); c.beginPath(); c.rect(x0, y - rh / 2, w, rh); c.clip(); c.translate(0, rh * .6 * (1 - e)); c.globalAlpha *= e * (pk > 0 && pi >= 0 && i !== pi ? 1 - .62 * pk : 1);
+    const nw = put(c, String(r[0]).toUpperCase(), x0 + 24, y + 2, SERIF(fs, 800), { col: P.ink, track: fs * .02 });
+    disc(c, x0 + 24 + nw + fs * .6, y, fs * .2, tone(tn));
+    const c0 = x0 + w * .52, c1 = x0 + w - 78; figs.forEach((f, k) => mono(c, f, figs.length > 1 ? c0 + (c1 - c0) * k / (figs.length - 1) : c1, y + 1, { size: fs * .94, w: 500, col: fc, align: 'right' }));
+    if (dir === 'up' || dir === 'down') { const ax = x0 + w - 36, s = dir === 'up' ? -1 : 1, t = fs * .42; c.strokeStyle = fc; c.lineWidth = 3.5; c.beginPath(); c.moveTo(ax, y - s * t); c.lineTo(ax, y + s * t * .5); c.stroke(); arrowHead(c, ax, y + s * t, s * Math.PI / 2, fs * .4, fc); }
+    c.restore();
+  });
+  if (pk > 0 && pi >= 0 && pi < rows.length) strokeOn(c, [[x0, y0 + 14 + rh * pi], [x0 + w, y0 + 14 + rh * pi], [x0 + w, y0 + 14 + rh * (pi + 1)], [x0, y0 + 14 + rh * (pi + 1)], [x0, y0 + 14 + rh * pi]], pk, { col: P.cobalt, lw: 5, join: 'miter' });
+}

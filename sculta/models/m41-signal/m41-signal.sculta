@@ -1,0 +1,10 @@
+# A semaphore signal for the lines into Moscow: origin at the foot of the post, 1 unit = 1 km on the map, about 88 tall.
+# The stage turns arm about its pivot (level = stop, raised 45 degrees = clear) and lights "lamp". The arm runs along -x, faces -y (south).
+_iron = box(15, 15, 5, z0=0) | bevel(top_rim, 1.5, segs=2) | add(box(6, 6, 84, z0=4) | bevel(vertical, 1, segs=2)) | add(cone(5, 0.6, 9, at=(0, 0, 91)))
+_rungs = [cyl(0.8, 12, at=(0, 5, 14 + 9*i), axis=x, segs=10) for i in range(6)]
+post = _iron | add(_rungs) | add(box(1.4, 5, 52, at=(5, 5, 36))) | add(box(1.4, 5, 52, at=(-5, 5, 36))) | mat("iron", color=(0.16,0.17,0.19), metallic=0.6, roughness=0.5)
+arm = box(46, 2.6, 11, at=(-25, -5.5, 74)) | bevel(outer_rim, 0.8, segs=2) | mat("enamel", color=(0.62,0.07,0.06), roughness=0.35) | pivot((0, -5.5, 74))
+band = box(6, 3.4, 11.4, at=(-37, -5.5, 74)) | mat("white", color=(0.86,0.85,0.82), roughness=0.4) | pivot((0, -5.5, 74))
+boss = cyl(4.2, 6, at=(0, -5, 74), axis=y, segs=24) | mat("iron", color=(0.16,0.17,0.19), metallic=0.6, roughness=0.5)
+hood = cyl(9, 10, at=(11, -3.5, 74), axis=y, segs=28) | add(box(6, 4, 4, at=(4, -2, 74))) | mat("iron", color=(0.16,0.17,0.19), metallic=0.6, roughness=0.5)
+lamp = sphere(7, segs=24, at=(11, -8, 74)) | mat("lit", color=(1,0.3,0.2), emissive=(1,0.2,0.1))

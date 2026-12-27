@@ -2,6 +2,7 @@
 // unchanged. The lesson sets the take's clock; the channels the learner owns are written over what the take gives them.
 // The look and parts arrive as a module (built, never compiled from a string here, so a page that forbids eval runs it).
 import * as THREE from 'three';
+import { lessonClock } from './clock.ts';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
@@ -45,6 +46,7 @@ export class Stage {
       load: (u: string, done?: (m: THREE.Object3D) => void) => { wait(u); return MODELS.load(at(u), m => { done?.(m); got(u); }); },
     } as typeof MODELS;
     this.renderer = new Renderer3D(canvas, link(THREE, LINES, models, ADD), lesson.stage.frame);
+    this.renderer.reads = new Map();
     this.env = { timing: solveTiming(lesson.stage.scene.seq), defs: { ...KIT_DEFS, ...lesson.stage.scene.defs } };
   }
 
@@ -82,7 +84,29 @@ export class Stage {
     const fs = view ? { ...this.frameState, view3d: view.view3d, up3d: view.up3d ?? this.frameState.up3d } : this.frameState;
     this.lastView = fs.view3d ? { view3d: [...fs.view3d] as View3D, up3d: fs.up3d } : null;
     // (a narrow card frames the same view its own way: flights still start from the view as the take has it)
-    this.renderer.frame(adjust && fs.view3d ? { ...fs, view3d: adjust(fs.view3d) } : fs);
+    lessonClock.during(() => this.renderer.frame(adjust && fs.view3d ? { ...fs, view3d: adjust(fs.view3d) } : fs));
+  }
+
+  /**
+   * Whether a channel's moving can change the picture now: its node's component reads it, and something of the node
+   * shows where the last frame's camera looks. (What sits in many places at once, instances, counts as showing.)
+   */
+  shows(node: string, channel: string): boolean {
+    const reads = this.renderer.reads?.get(node), root = this.renderer.objectOf(node);
+    if (!root || (reads && !reads.has(channel) && !reads.has('*'))) return false;
+    for (let p: THREE.Object3D | null = root.parent; p; p = p.parent) if (!p.visible) return false;
+    const cam = this.renderer.camera, frustum = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)), ball = new THREE.Sphere();
+    const seen = (o: THREE.Object3D): boolean => {
+      if (!o.visible) return false;
+      const m = o as THREE.Mesh;
+      if ((m.isMesh || (o as THREE.Points).isPoints || (o as THREE.Line).isLine || (o as THREE.Sprite).isSprite) && m.geometry) {
+        if ((o as THREE.InstancedMesh).isInstancedMesh || !o.frustumCulled) return true;
+        if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere();
+        if (m.geometry.boundingSphere && frustum.intersectsSphere(ball.copy(m.geometry.boundingSphere).applyMatrix4(o.matrixWorld))) return true;
+      }
+      return o.children.some(seen);
+    };
+    return seen(root);
   }
 
   /** The camera as the take has it at t (a step's resting view, where a flight lands). */

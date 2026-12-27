@@ -1,0 +1,14 @@
+{
+ "$name": "dial",
+ "about": "A cardboard dial on a stand: a pointer, a plate per notch round its upper half, a title plate under it.",
+ "size": [400,400],
+ "params": {
+  "notches": {"kind":"list","default":["",""]},
+  "title": {"kind":"text","default":""},
+  "r": {"kind":"number","default":150},
+  "pw": {"kind":"number","default":230}
+ },
+ "channels": {"notch":{"kind":"number","default":0,"about":"where the pointer is"}},
+ "code": {"file":"parts/dial/dial.js"},
+ "made": {"by":"hand","at":1797202154173}
+}

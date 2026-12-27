@@ -4,6 +4,7 @@ import type { Silence } from '../editor/analysis.ts';
 import type { Cue } from './subtitles.ts';
 import type { RecordedTake, Recordings, TakeEdit } from './recording.ts';
 import type { SceneSplit } from './scene-take.ts';
+import type { BoardNoise, CleanedClip, NoiseVerdict } from './noise.ts';
 import { apiFetch, serverError } from '../api-fetch.ts';
 // The storyboard page's side of /api/voice (speaking the voice-over with Kokoro in the dev server) and
 // /api/video (muxing the frames the page encodes with that voice-over into an MP4).
@@ -43,6 +44,8 @@ export interface SpokenClip {
   generated?: GeneratedRead;
   /** The pauses inside its audio, from the audio analysis: where the Editor's pause edits cut it (src/editor/cut.ts). */
   silences?: Silence[];
+  /** Its noise taken out (tools/voice-noise.ts): how noisy it was and is; the audio as it came is kept in raw/ beside it. */
+  cleaned?: CleanedClip;
 }
 
 /** A voice engine's read of a line: what it said, in which voice, and its file beside the voice-over's clips. */
@@ -63,11 +66,11 @@ export interface VoiceManifest {
 /** The version of the whole track, for its URL: it changes whenever the track is written again. */
 export const trackVersion = (manifest: Pick<VoiceManifest, 'built' | 'mixed'>) => Math.max(manifest.built ?? 0, manifest.mixed ?? 0) || undefined;
 
-export interface VoiceJob { kind?: 'narration' | 'preview' | 'dub'; /** The dub a dub job speaks. */ dub?: string; id: string; board: string; started: number; total: number; done: SpokenClip[];
+export interface VoiceJob { kind?: 'narration' | 'preview' | 'dub' | /** Taking noise out of clips, or putting them back. */ 'noise'; /** The dub a dub job speaks. */ dub?: string; id: string; board: string; started: number; total: number; done: SpokenClip[];
   /** Once every clip is spoken: what the job does before it ends (the cut laid out on the new audio, the synced scenes solved again on it). */ phase?: string }
-/** A job speaking the board's own narration: not a preview, and not a dub. */
-export const narrationJob = (job?: VoiceJob | null) => !!job && job.kind !== 'preview' && job.kind !== 'dub';
-export interface VoiceDone { id: string; board: string; finished: number; error?: string }
+/** A job speaking the board's own narration: not a preview, not a dub, and not noise being taken out. */
+export const narrationJob = (job?: VoiceJob | null) => !!job && job.kind !== 'preview' && job.kind !== 'dub' && job.kind !== 'noise';
+export interface VoiceDone { /** Of a job that was not speaking. */ kind?: 'noise'; id: string; board: string; finished: number; error?: string }
 
 /** ElevenLabs runs spend characters: the most a run may use, and the clips to speak as a new take. */
 export interface GenerateOptions { budget?: number; newTake?: string[]; /** Recording: speak these lines, the ones without a take, in the narrator's cloned voice. */ cloned?: boolean;
@@ -161,6 +164,12 @@ export const voiceApi = {
   generateDub: (board: string, dub: string, which: { scene?: string; only?: string[] } = {}, options: GenerateOptions = {}) => apiFetch('/api/voice/dub/generate', send({ board, dub, ...which, ...options })).then(r => json<VoiceJob>(r)),
   /** Translate these scenes' narration into a dub's language, by clip id; nothing is saved. */
   translateDub: (board: string, dub: string, scenes: string[], language?: string) => apiFetch('/api/voice/dub/translate', send({ board, dub, scenes, ...(language && { language }) })).then(r => json<{ lines: Record<string, string> }>(r)),
+  /** How noisy each clip is in its pauses, the noisiest first (a dub's clips with `dub`). */
+  noise: (board: string, dub?: string) => apiFetch(`/api/voice/noise?board=${encodeURIComponent(board)}${dub ? `&dub=${encodeURIComponent(dub)}` : ''}`).then(r => json<BoardNoise>(r)),
+  /** The noise taken out of these clips, or of every clip as noisy as `verdict` or noisier; the audio as it came is kept. */
+  cleanNoise: (board: string, which: { clips?: string[]; verdict?: NoiseVerdict }, dub?: string) => apiFetch('/api/voice/noise/clean', send({ board, ...which, ...(dub && { dub }) })).then(r => json<VoiceJob>(r)),
+  /** The audio as it came, back in place of the cleaned clips (these, or all of them). */
+  restoreNoise: (board: string, clips?: string[], dub?: string) => apiFetch('/api/voice/noise/restore', send({ board, ...(clips && { clips }), ...(dub && { dub }) })).then(r => json<VoiceJob>(r)),
   elevenVoices: () => apiFetch('/api/voice/eleven/voices').then(r => json<ElevenVoice[]>(r)),
   studioVoices: () => apiFetch('/api/voice/voicestudio/voices').then(r => json<StudioCatalog>(r)),
   elevenQuota: () => apiFetch('/api/voice/eleven/quota').then(r => json<ElevenQuota>(r)),

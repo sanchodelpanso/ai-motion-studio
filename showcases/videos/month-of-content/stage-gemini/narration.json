@@ -1,0 +1,145 @@
+{
+ "board": "month-of-content",
+ "scenes": [
+  {
+   "id": "one-post",
+   "title": "One post, three hours",
+   "parts": [
+    {
+     "id": "p0101",
+     "say": "3 hours and 10 minutes, for 1 LinkedIn post."
+    },
+    {
+     "id": "p0102",
+     "say": "That was this design studio's founder last month: 11 open tabs, a blank draft, and whole weeks with nothing posted."
+    }
+   ]
+  },
+  {
+   "id": "four-in",
+   "title": "Four in, twenty-four out",
+   "parts": [
+    {
+     "id": "p0201",
+     "say": "Here's the system that replaced it. 4 real moments in, 24 posts out, in 30 minutes."
+    },
+    {
+     "id": "p0202",
+     "say": "4 stations, left to right, the same every month."
+    }
+   ]
+  },
+  {
+   "id": "capture",
+   "title": "Start from what happened",
+   "parts": [
+    {
+     "id": "p0301",
+     "say": "Station 1: don't start from a blank prompt. Start from 4 things that really happened this month."
+    },
+    {
+     "id": "p0302",
+     "say": "A hinge that snapped in testing. A client's lamp, now in 40 stores. The foam models on the bench. And one opinion the founder can't stop arguing about."
+    }
+   ]
+  },
+  {
+   "id": "real-detail",
+   "title": "Why it sounds like a person",
+   "parts": [
+    {
+     "id": "p0401",
+     "say": "AI posts sound fake when they start from nothing. These start from something: every post gets a real detail to stand on."
+    }
+   ]
+  },
+  {
+   "id": "multiply",
+   "title": "Three angles each",
+   "parts": [
+    {
+     "id": "p0501",
+     "say": "Station 2 multiplies them. Each moment gets 3 angles: proof, what it shows you can do; process, how you did it; and point of view, what you believe because of it."
+    },
+    {
+     "id": "p0502",
+     "say": "4 moments, 3 angles: 12 distinct pieces, before a single word is written."
+    }
+   ]
+  },
+  {
+   "id": "two-channels",
+   "title": "One idea, two channels",
+   "parts": [
+    {
+     "id": "p0601",
+     "say": "Station 3 drafts each angle twice, once for each channel."
+    },
+    {
+     "id": "p0602",
+     "say": "A LinkedIn post leads with its words. An Instagram caption sits under a photo, and says less. Same idea, never the same copy."
+    }
+   ]
+  },
+  {
+   "id": "slop-sharp",
+   "title": "Slop → Sharp",
+   "parts": [
+    {
+     "id": "p0701",
+     "say": "Then the part that matters most: 3 edits on every draft. The AI opened with hype; cut it."
+    },
+    {
+     "id": "p0702",
+     "say": "It said \"significantly reduced costs\"; swap in the real number from the notes, 30 percent."
+    },
+    {
+     "id": "p0703",
+     "say": "And add one detail only you know: 2 parts became one. 30 seconds a draft."
+    }
+   ]
+  },
+  {
+   "id": "approve",
+   "title": "Approve, and it's queued",
+   "parts": [
+    {
+     "id": "p0801",
+     "say": "Station 4. Mark a draft approved, and it lands in the month's queue by itself:"
+    },
+    {
+     "id": "p0802",
+     "say": "LinkedIn on Tuesdays, Wednesdays and Thursdays, Instagram on Mondays, Wednesdays and Fridays. No exports, no uploads."
+    }
+   ]
+  },
+  {
+   "id": "preflight",
+   "title": "Pre-flight",
+   "parts": [
+    {
+     "id": "p0901",
+     "say": "Before anything goes live, an automated pre-flight catches what slipped past a fast edit:"
+    },
+    {
+     "id": "p0902",
+     "say": "an Instagram caption still mirroring its LinkedIn post, and a LinkedIn first line that hides the hook below \"see more\"."
+    }
+   ]
+  },
+  {
+   "id": "next-month",
+   "title": "Next month",
+   "parts": [
+    {
+     "id": "p1001",
+     "say": "28 minutes and 40 seconds, for 24 posts."
+    },
+    {
+     "id": "p1002",
+     "say": "Next month, stations 2 to 4 are already set up. Only the first needs anything new: 4 things that happened."
+    }
+   ]
+  }
+ ]
+}

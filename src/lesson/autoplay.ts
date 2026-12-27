@@ -230,6 +230,12 @@ export async function autoplay(player: LessonPlayer, o: AutoplayOptions): Promis
         await turnKnob(g.knob, to);
         if (g.capture) {
           await sleep(600);
+          // a subject that must be sharp and is not: the picture tapped there (the camera focuses on it)
+          if (s.tapFocus) {
+            const soft = (s.viewfinder?.reticles ?? []).filter(r => (r.want ?? 'sharp') === 'sharp');
+            const r = soft.length === 1 ? soft[0] : null, at = r && all('.reticle').some(e => !e.classList.contains('good') && text(e).startsWith(r.label)) ? el.stage?.anchor(r.on, r.anchor) : null;
+            if (at) { await tap(() => canvasPoint(at[0], at[1])); await sleep(900); }
+          }
           const shutter = first('.cam-shutter') ?? first('.capture');
           if (shutter) await press(shutter);
         }

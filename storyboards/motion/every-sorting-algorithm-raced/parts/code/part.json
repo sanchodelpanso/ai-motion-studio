@@ -1,0 +1,21 @@
+{
+ "$name": "code",
+ "about": "A code card: a small cream card standing beside the row, an algorithm's Python in the mono face, the line being run washed in the hero colour. Facing the viewer.",
+ "size": [360,240],
+ "params": {
+  "lines": {
+   "kind": "text",
+   "default": "for end in range(len(a) - 1, 0, -1):\n    swapped = False\n    for i in range(end):\n        if a[i + 1] < a[i]:\n            a[i], a[i + 1] = a[i + 1], a[i]\n            swapped = True\n    if not swapped: break",
+   "about": "the code, one line per line"
+  },
+  "size": {"kind":"number","default":15,"about":"the code's size"},
+  "title": {"kind":"text","default":"","about":"a spaced caption over the code (the algorithm's name)"}
+ },
+ "channels": {
+  "in": {"about":"the card shows, sliding up a little","min":0,"max":1,"default":1},
+  "line": {"about":"the line lit (-1 none)","min":-1,"max":20,"default":-1},
+  "lit": {"about":"whether the lit line shows (above 0.5)","min":0,"max":1,"default":1}
+ },
+ "code": {"file":"parts/code/code.js"},
+ "made": {"by":"hand","at":1796996567180}
+}

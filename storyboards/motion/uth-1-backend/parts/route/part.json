@@ -1,0 +1,20 @@
+{
+ "$name": "route",
+ "about": "A path on the floor in flush ink: through pts (\"[[x, z]…]\" mm from the node), dashed (dash, gap; dash 0 solid), lw wide, in col. An arrowhead rides its front (head false: none). draw (0 → 1) lays it; march (mm) moves its dashes: data flows at a constant speed.",
+ "size": [400,200],
+ "params": {
+  "pts": {"kind":"text","default":"[[0,0],[200,0]]","about":"the path"},
+  "col": {"kind":"text","default":"inkSoft","about":"palette name"},
+  "lw": {"kind":"number","default":3,"about":"width, mm"},
+  "dash": {"kind":"number","default":14,"about":"dash, mm (0: solid)"},
+  "gap": {"kind":"number","default":10,"about":"gap, mm"},
+  "head": {"kind":"toggle","default":true,"about":"an arrowhead at its front"},
+  "glow": {"kind":"number","default":1,"about":"above 1 it glows"}
+ },
+ "channels": {
+  "draw": {"kind":"number","default":1,"about":"laid, 0 → 1"},
+  "march": {"kind":"number","default":0,"about":"dashes moved, mm"}
+ },
+ "code": {"file":"parts/route/route.js"},
+ "made": {"by":"hand","at":1796259796533}
+}

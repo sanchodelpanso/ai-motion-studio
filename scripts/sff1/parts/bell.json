@@ -39,7 +39,7 @@
   "share": {
    "kind": "number",
    "default": 0,
-   "about": "the share written in the fill: 1 ±1σ: 68% (with about 2 days in 3), 2 ±2σ: 95%, 3 ±3σ: 99.7%"
+   "about": "the share written in the fill: 1 ±1σ: 68%, 2 ±2σ: 95%, 3 ±3σ: 99.7%"
   },
   "pulse": {
    "kind": "progress",

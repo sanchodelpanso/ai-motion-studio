@@ -44,25 +44,27 @@ if (want('light')) {
   await pill('f/22'); await wait(800); await shot('05-light-f22');
   await pill('f/1.4'); await L('.cam-tele .mode').click(); await wait(900); await shot('05-light-f14-A');
 }
-if (want('isolate')) {
-  await jump('isolate'); await L('.cam-shutter').click(); await wait(1800); await shot('06-isolate-retake');
-  await pill('f/2'); await wait(700); await shot('06-isolate-f2');
-  await pill('f/1.4'); await wait(600); await L('.cam-shutter').click(); await wait(1800); await shot('06-isolate-keeper');
-  await L('.reticle span').first().click(); await wait(600); await shot('06-isolate-peek');
-}
-if (want('landscape')) { await jump('landscape'); await pill('f/22'); await wait(600); await L('.cam-shutter').click(); await wait(1800); await shot('07-landscape-keeper'); await L('.cam-film button').first().click(); await wait(900); await shot('07-landscape-viewer'); }
 if (want('match')) {
-  await jump('match'); await L('.cam-switch').first().click(); await wait(700); await shot('08-match-ghost'); await L('.cam-switch').first().click(); await pill('f/11'); await L('.cam-shutter').click(); await wait(2600); await shot('08-match-miss');
-  await pill('f/4'); await wait(500); await L('.cam-shutter').click(); await wait(2600); await shot('08-match-hit');
+  await jump('match'); await L('.cam-switch').first().click(); await wait(700); await shot('06-match-ghost'); await L('.cam-switch').first().click(); await pill('f/11'); await L('.cam-shutter').click(); await wait(2600); await shot('06-match-miss');
+  await pill('f/4'); await wait(500); await L('.cam-shutter').click(); await wait(2600); await shot('06-match-hit');
 }
 if (want('tradeoff')) {
-  await jump('tradeoff'); await shot('08-tradeoff-f28');
-  await pill('f/4'); await wait(500); await L('.cam-shutter').click(); await wait(1600); await shot('08-tradeoff-f4-miss');
-  await pill('f/1.4'); await L('.cam-switch').first().click(); await wait(700); await shot('08-tradeoff-f14-zebra');
-  await pill('f/22'); await wait(700); await shot('08-tradeoff-f22');
-  await pill('f/5.6'); await wait(700); await shot('08-tradeoff-f56'); await L('.cam-shutter').click(); await wait(1800); await shot('08-tradeoff-keeper');
+  await jump('tradeoff'); await shot('07-tradeoff-f28');
+  await pill('f/4'); await wait(500); await L('.cam-shutter').click(); await wait(1600); await shot('07-tradeoff-f4-miss');
+  await pill('f/1.4'); await L('.cam-switch').first().click(); await wait(700); await shot('07-tradeoff-f14-zebra');
+  await pill('f/22'); await wait(700); await shot('07-tradeoff-f22');
+  await pill('f/5.6'); await wait(700); await shot('07-tradeoff-f56'); await L('.cam-shutter').click(); await wait(1800); await shot('07-tradeoff-keeper');
 }
-if (want('portfolio')) { await jump('portfolio'); await wait(2500); await shot('09-portfolio'); await L('.cam-tray button').nth(3).click(); await wait(1500); await shot('09-portfolio-pick'); }
+if (want('freeze')) {
+  await jump('freeze'); await shot('08-freeze');
+  await L('.cam-shutter').click(); await wait(1600); await shot('08-freeze-miss');
+  await pill('f/2'); await wait(700); await shot('08-freeze-f2-unfocused');
+  { const [x, y] = await at(500 / 988, 290 / 570); await page.mouse.click(x, y); await wait(900); await shot('08-freeze-f2-focused'); }
+  await pill('f/22'); await wait(700); await shot('08-freeze-f22');
+  await pill('f/5.6'); await wait(700); await shot('08-freeze-f56');
+  await pill('f/2.8'); await wait(700); await L('.cam-shutter').click(); await wait(1800); await shot('08-freeze-keeper');
+}
+if (want('portfolio')) { await jump('portfolio'); await wait(2500); await shot('09-portfolio'); await L('.cam-tray button').nth(2).click(); await wait(1500); await shot('09-portfolio-pick'); }
 if (want('sandbox')) { await jump('sandbox'); await wait(800); await shot('10-sandbox'); }
 console.log(errs.slice(0, 12).join('\n'));
 await browser.close();

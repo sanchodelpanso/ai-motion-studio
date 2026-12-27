@@ -1,0 +1,14 @@
+{
+ "about": "SC 05 reading-it-back on the mat: scene 4's row; the callouts leave; an orange reader runs along the tiles to the note; it jumps back along the ribbon to the first t; five copies of to_be fly over into the dashed places and the note goes; the card counts 15 → 18 bytes; a teal tick over every tile; a teal stamp LOSSLESS.",
+ "size": [1600, 900],
+ "params": {"style": {"kind": "text", "default": "zip", "about": "the look of the compression video"}},
+ "channels": {
+  "tidy": {"kind": "progress", "default": 0, "about": "scene 4's callouts, braces and stamp leave; the ribbon dims"},
+  "walk": {"kind": "number", "default": 0, "about": "the reader runs along the tiles (0…13; 13 = at the note)"},
+  "hit": {"kind": "progress", "default": 0, "about": "the note lights, corner marks round it"},
+  "jump": {"kind": "progress", "default": 0, "about": "the reader jumps back along the ribbon to the first t"},
+  "copy": {"kind": "number", "default": 0, "about": "copies of the first five tiles fly into the places (0…5)"},
+  "ticks": {"kind": "number", "default": 0, "about": "a teal tick over each tile, left to right (0…18)"},
+  "stamp": {"kind": "progress", "default": 0, "about": "the stamp LOSSLESS lands under the row"}
+ }
+}

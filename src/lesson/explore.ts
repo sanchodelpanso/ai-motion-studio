@@ -1,6 +1,7 @@
 // The explore mode's interface (Lesson.mode 'explore', showcases/logistics/PLAN.md): a piece to explore, not a lesson.
 // Its controls (a timeline of stops with a play button; a row of chips), the counters over the picture, a pin's card, a
 // journey's panel, and the camera's flight from one step's view to another's. Real HTML in the player's shadow root.
+import { performance, setInterval, clearInterval, requestAnimationFrame, cancelAnimationFrame } from './clock.ts';
 import type { View3D } from '../mg/types.ts';
 import type { Counter, Knob, Lesson, Pin, Step } from './types.ts';
 
@@ -181,7 +182,7 @@ export function timelineOf(name: string, knob: Knob, value: number, on: ControlH
     if (timer) { stop(); return; }
     if (at >= n - 1) on.knob(name, 0);
     play.innerHTML = PAUSE; play.setAttribute('aria-label', `Pause ${knob.label}`);
-    timer = window.setInterval(() => { if (at >= n - 1) { stop(); return; } on.knob(name, at + 1); }, knob.playMs ?? 700);
+    timer = setInterval(() => { if (at >= n - 1) { stop(); return; } on.knob(name, at + 1); }, knob.playMs ?? 700);
   };
   input.addEventListener('input', () => { stop(); on.knob(name, Number(input.value)); });
   input.addEventListener('pointerdown', () => { stop(); on.drag(name, true); });

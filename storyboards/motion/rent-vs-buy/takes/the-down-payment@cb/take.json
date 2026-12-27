@@ -1,0 +1,21 @@
+{
+ "$name": "the-down-payment@cb",
+ "scene": "the-down-payment",
+ "length": 40.902,
+ "dim": "3d",
+ "transition": {"kind":"dissolve","length":0.7},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The table.","params":{"cx":-1782},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{"ym":2026.5},"id":"city-detroit","type":"city","about":"detroit's start districts.","at":{"x":0,"y":0,"z":0},"params":{"metro":"detroit","built":true,"skip":""}},
+  {"ch":{"i":0},"id":"pile","type":"pile","about":"Year 30 on the dial's ruler.","at":{"x":1218,"y":0,"z":2600},"params":{"group":"dial","keys":["base","haircut","mix","savings"],"titles":["YEAR 30","YEAR 30","YEAR 30","YEAR 30"],"titleAt":0.2}},
+  {"ch":{"notch":0},"id":"dial","type":"dial","about":"The one number.","at":{"x":2650,"y":0,"z":2480},"params":{"notches":["AS IT RAN","SHARES −2%","60 / 40","IN SAVINGS"],"title":"THE DOWN PAYMENT"}},
+  {"ch":{"up":0},"id":"spare","type":"plate","about":"6 IN 10 · IF ALL SURPLUS IS INVESTED","at":{"x":2650,"y":0,"z":3000},"params":{"lines":["6 IN 10","IF ALL SURPLUS IS INVESTED"],"w":380,"h":120}},
+  {"ch":{},"id":"camera","type":"camera","about":"The camera.","params":{"orbit":[1650,300,2620,0,15,2900,30]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797204946069,
+  "notes": "sweep.stress year 30, exact: 0.288 → 0.588 / 0.457 / 0.857; savings with all surplus invested 0.620."
+ }
+}

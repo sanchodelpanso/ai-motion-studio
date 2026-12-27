@@ -10,7 +10,9 @@
 //                     two sides cancel and what is left is one list (the mix), which tilts the odds, and the slice
 //                     chapter 3 took (step 3,025: 1,409) lands on "token"; two moments of the real song (126 s, 145 s) and 3 s of it alone; the tape shrinks to the song.
 //   the-voice         that ribbon opens into the song's spectrogram; into the sung line; its slices are the same chips;
-//                     left to Bark (three typed words in, three spoken bursts out) and back; the style words' rays
+//                     left to Bark (three typed words in, three spoken bursts out) and back; the nine words' rays come to
+//                     the playhead; down to the lyric line, typed by the song app out of our prompt, whose first word then
+//                     pulls as well, and back up; the style words' rays
 //                     hang over the playhead all through the line, the lyrics lie under it, each as long as it is
 //                     sung, and take the playhead in turn; it stays on the held "now".
 // Real data: every token number and token tone (tokens.js, at the step or second shown), the step numbers of the song's
@@ -20,10 +22,10 @@
 // Hand-overs: scenes 2 and 3 enter on 'match'; the picture they start on is drawn by the same functions the scene before
 // ended with (map items → board columns; songPair for the ribbon). Idle motion runs on t.
 import {
-  C, g, clamp, lerp, win, E, vis, pop, fmt, alpha, at, text, tag, chip, line, rr, measure, glow as glowFull, mix, SCR, specAt, INKD2,
+  C, g, clamp, lerp, win, E, vis, pop, fmt, alpha, at, text, tag, chip, card, highlight, line, rr, measure, glow as glowFull, mix, SCR, specAt, INKD2,
 } from '../kit.js';
 import { PROMPT, SONG, rnd, LAYER } from './common.js';
-import { NAVY, FAULT, PALE, DIMT, DARK, PANEL, TAU, settle, camMix, modelCard, promptWords, modelBox, oddsBars, shapeCurve, plot, sliceIds } from './parts.js';
+import { NAVY, FAULT, PALE, DIMT, DARK, PANEL, TAU, settle, camMix, modelCard, promptWords, speaker, modelBox, oddsBars, shapeCurve, plot, sliceIds } from './parts.js';
 import { tok, TOKN, SUNG } from '../tokens.js';
 
 const LINE = SCR.LINE, HOT = SCR.HOT;
@@ -161,7 +163,7 @@ const lut = stops => { const v = Array.from({ length: 256 }, (_, i) => { const x
 const BLUE = [[0, '#101726'], [.35, '#1B3260'], [.6, '#3468BE'], [.82, '#6DB2FF'], [1, '#E3F1FF']];
 const cvs = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
 let SONGC = null;
-/** The whole song: { blue, voice } canvases, 30 columns a second × 64 mel bands (voice = the same loudness in yellow). */
+/** The whole song: { blue, voice } canvases, 30 columns a second × 64 mel bands (voice = the same loudness in blue-white: a yellow tint over blue goes olive). */
 function songCanvas() {
   if (SONGC) return SONGC;
   const F = 4650, B = 64, bl = cvs(F, B), ye = cvs(F, B), cb = bl.getContext('2d'), cy = ye.getContext('2d'), ib = cb.createImageData(F, B), iy = cy.createImageData(F, B), T = lut(BLUE);
@@ -169,7 +171,7 @@ function songCanvas() {
   for (let f = 0; f < F; f++) for (let b = 0; b < B; b++) {
     const v = specAt((f + .01) / 30, b); any ||= v > 0; const o = ((B - 1 - b) * F + f) * 4, c = T[Math.round(Math.pow(v, 1.5) * 255)];
     ib.data[o] = c[0]; ib.data[o + 1] = c[1]; ib.data[o + 2] = c[2]; ib.data[o + 3] = 255;
-    iy.data[o] = 255; iy.data[o + 1] = 210; iy.data[o + 2] = 58; iy.data[o + 3] = 235 * clamp((v - .4) / .36) * clamp((b - 3) / 3) * clamp((36 - b) / 16);   // where a voice lies: about 200 Hz to 2 kHz, fading out above
+    iy.data[o] = 236; iy.data[o + 1] = 245; iy.data[o + 2] = 255; iy.data[o + 3] = 245 * clamp((v - .4) / .3) * clamp((b - 3) / 3) * clamp((36 - b) / 16);   // where a voice lies: about 200 Hz to 2 kHz, fading out above
   }
   cb.putImageData(ib, 0, 0); cy.putImageData(iy, 0, 0);
   if (!any) return { blue: bl, voice: ye };
@@ -271,9 +273,9 @@ const numK = s => { const { T, TE } = s; return {
   tTurns: T('turns'), tCompact: T('compact'), tNum: T('numbers'), tThose: T('Those'), tRecord: T('record'), tMeans: T('means'), tSo3: T('So', 3), tMean: T('mean'), tGet: T('get'), tAlmost: T('almost', 2), tList: TE('list', 2), tGr2: T('grunge', 2), tBeside: T('beside'), tPunk: T('punk'), tDist: T('distorted'), tLong: T('long'), tFrom: T('from'), tLu2: T('lullaby', 2) }; };
 /** The writing model of the start: box, odds, tape and step counter on the right, with no idea of the prompt. */
 function writerPic(t, K) {
-  const { box: B, odds: O, tape: P } = START, D = .74, k0 = 3014, f = (t - K.t0 + 1) / D, k = k0 + Math.floor(f), stop = E.io(win(t, K.tSo + .02, 1.15));
-  // "before the music starts": the tape empties from its writing edge back to nothing, the counter rolls to 0
-  const u = stop > 0 ? .1 : f % 1, HS = q => H0.map((v, j) => clamp(v + .3 * (rnd(q * 7 + j * 3) - .35))), H = jitter(mixs(HS(k - 1), HS(k), stop > 0 ? 1 : E.io(win(u, 0, .28))), k, stop > 0 ? 1 : u, .3).map(v => lerp(v, .16, stop)), left = Math.round(k * (1 - stop));
+  const { box: B, odds: O, tape: P } = START, D = .74, k0 = 3014, tE = K.tSo + .02, f = Math.min((t - K.t0 + 1) / D, Math.ceil((tE - K.t0 + 1) / D) + .1), k = k0 + Math.floor(f), stop = E.io(win(t, tE, 1.15));
+  // "before the music starts": the step in hand finishes, the counter leaves, and the tape empties from its writing edge back to nothing
+  const u = f % 1, HS = q => H0.map((v, j) => clamp(v + .3 * (rnd(q * 7 + j * 3) - .35))), H = jitter(mixs(HS(k - 1), HS(k), E.io(win(u, 0, .28))), k, u, .3).map(v => lerp(v, .16, stop));
   line(B.x + B.w / 2 + 6, B.y, O.x - 14, B.y, { color: SCR.DIM, lw: 4 });
   if (stop < .1) { const q = (t * 1.3) % 1; g.beginPath(); g.arc(lerp(B.x + B.w / 2 + 6, O.x - 14, q), B.y, 5, 0, TAU); g.fillStyle = '#BFE2FF'; g.fill(); }
   modelBox(B.x, B.y, B.w, B.h, { name: 'music model', t, busy: .7 * (1 - stop) });
@@ -282,8 +284,7 @@ function writerPic(t, K) {
   tape({ k, u, hx: P.hx, p: P.p, top: P.top, rp: P.rp, h: P.h, x0: P.x0, x1: P.x1, a: 1, from: stop >= 1 ? k + 1 : 0, row0: stop <= 0, ...(stop > 0 && stop < 1 ? { x1: wiped } : {}) });
   if (stop > 0) alpha(stop, () => { for (let x = P.hx - 7 * P.p; x < P.x1; x += P.p) for (let q = 0; q < 4; q++) if (x > wiped - 60) { rr(x - 41, P.top + q * P.rp, 82, P.h, 9); g.lineWidth = 1.6; g.strokeStyle = '#33466E'; g.stroke(); } });
   if (stop <= 0) fallingChip(H, k, u, { at: O, sx: P.hx, sy: P.top + P.h / 2, h: P.h });
-  text('step', 880, 942, { size: 34, weight: 700, upper: true, track: 2, color: SCR.TXT });
-  text(fmt(left), 1000, 942, { size: 54, weight: 800, track: -1, color: '#FFFFFF' });
+  alpha(1 - win(t, tE - .32, .3), () => { text('step', 880, 942, { size: 34, weight: 700, upper: true, track: 2, color: SCR.TXT }); text(fmt(k), 1000, 942, { size: 54, weight: 800, track: -1, color: '#FFFFFF' }); });
 }
 function startPic(t, K) {
   const open = io(t, K.tNine - .3, 1.0), { x, y, s } = START.card;
@@ -296,7 +297,7 @@ function startPic(t, K) {
       alpha(.55, () => line(xm + 40, Y, xb - 8, Y, { color: SCR.DIM, lw: 4, dash: [4, 14] }));
       if (xp > 0) at(xm, Y, xp * (1 + .05 * Math.sin(t * 5)), () => glow(FAULT, 14, () => { line(-23, -23, 23, 23, { color: FAULT, lw: 11 }); line(23, -23, -23, 23, { color: FAULT, lw: 11 }); }));
     });
-    alpha(1 - win(open, 0, .4), () => promptWords(x, y, s, { t, emph: [0, 0, E.out(win(t, K.tGr - .1, .4)), E.out(win(t, K.tLu - .1, .4))] }));
+    alpha(1 - win(open, 0, .4), () => promptWords(x, y, s, { t, emph: [0, 0, E.out(win(t, K.tGr - .1, .4)), E.out(win(t, K.tLu - .1, .4))].map(v => v * (1 - win(t, K.tNine - .5, .2))) }));
   }
   return open;
 }
@@ -381,33 +382,41 @@ const attK = s => { const { T, TE } = s; return {
   tWhen: T('When'), tGuit: T('distorted'), tLeans: T('leans'), tSlow: T('When', 2), tMel: T('slow'), tLull: T('lullaby'), cue: TE('wheel') + .12, tRes: T('Researchers'), tCA: T('cross-attention'), tHand: T('handful'), t36: T('thirty-six') }; };
 /** The step being written at t: { k, u } and how much it is racing (0..1, easing in and out). */
 const K1 = 3009, D1 = .7524, KG = 6300, KM = 7278, D2 = .84;
+/** Each race ends on the word that names what it arrives at: the guitar passage on "distorted", the melody on "slow". */
+const raceK = K => { const t1 = K.tTok + .03 - (3025 - K1 + LAND) * D1, gA = t1 + (3026 - K1 + .28) * D1, gB = K.tGuit - .04, mA = K.tSlow - .5, mB = K.tMel; return { t1, gA, gB, mA, mB, DG: (mA - gB) / 4.3 }; };   // t1: so that the sixteenth tick lands chapter 3's own slice on "token"
 function stepAt(t, K) {
-  const t1 = K.tTok + .03 - (3025 - K1 + LAND) * D1;                                      // the sixteenth tick lands chapter 3's own slice on "token"
+  const { t1, gA, gB, mA, mB, DG } = raceK(K);
   const ticks = (a, k0, D) => { const f = (t - a) / D; return { k: k0 + Math.floor(f), u: f % 1, race: 0 }; };
-  const race = (a, b, k0, k1) => ({ k: Math.round(lerp(k0, k1, E.io(win(t, a, b - a)))), u: .1, race: win(t, a, .2) * (1 - win(t, b - .3, .3)) });
+  // while it races: sk the step whose sound the wave shows, jk the step whose odds and shares show (where it left, then where it arrives)
+  const race = (a, b, k0, k1) => { const w = win(t, a, b - a); return { k: Math.round(lerp(k0, k1, E.io(w))), u: .1, race: win(t, a, .2) * (1 - win(t, b - .3, .3)), sk: w < .5 ? k0 : k1, jk: w < .5 ? Math.max(1, Math.floor(k0)) : k1 - 1 }; };
   if (t < K.tEvery - .1) return { k: 0, u: .1, race: 0 };
   if (t < t1) return race(K.tEvery - .1, t1, 0, K1);
-  if (t < K.tWhen + .1) return ticks(t1, K1, D1);
-  if (t < K.tGuit + .1) return race(K.tWhen + .1, K.tGuit + .1, 3026, KG);
-  if (t < K.tSlow + .05) return ticks(K.tGuit + .1, KG, D2);
-  if (t < K.tMel + .75) return race(K.tSlow + .05, K.tMel + .75, KG + 4, KM);
-  return ticks(K.tMel + .75, KM, D2);
+  if (t < gA) return ticks(t1, K1, D1);
+  if (t < gB) return race(gA, gB, 3026.28, KG);
+  if (t < mA) return ticks(gB, KG, DG);
+  if (t < mB) return race(mA, mB, KG + 4.3, KM);
+  if (t < K.cue + 3) return ticks(mB, KM, D2);
+  return ticks(K.cue + 3, PW[1] * 50, D2);                                                // the song played up to here: it goes on from there
 }
+/** The 3 s that play: song second 142.9 comes before the step being written (145.6 s), so a playhead goes back over what
+ *  is already written, plays it, and passes the writing edge; the step counter is away meanwhile. */
+const SCRUB = .34, WR = K => (KM + Math.floor((K.cue - SCRUB - raceK(K).mB) / D2)) / 50;
+const playAt = (t, K) => t < K.cue ? lerp(WR(K), PW[0], E.io(win(t, K.cue - SCRUB, SCRUB))) : PW[0] + clamp(t - K.cue, 0, 3);
 const mixs = (a, b, p) => p <= 0 ? a : p >= 1 ? b : a.map((v, i) => lerp(v, b[i], p));
 /** The nine shares at t. */
 function sharesAt(t, K) {
   let v = mixs(EQ, SA, io(t, K.tDec - .05, 1.0));
-  v = mixs(v, SG, io(t, K.tLeans - .15, .9)); v = mixs(v, SM, io(t, K.tLull - .3, .9));
-  v = mixs(v, SG, io(t, K.cue - .1, .45)); v = mixs(v, SM, io(t, K.cue + 1.0, .7));      // the song alone: guitars until 144.0, then the soft melody
+  v = mixs(v, SG, io(t, K.tLeans - .75, .8)); v = mixs(v, SM, io(t, K.tLull - .6, .8));
+  v = mixs(v, SG, io(t, K.cue - SCRUB, .55)); v = mixs(v, SM, io(t, K.cue + .95, 1.0));   // the song alone: back with the playhead to the guitars, which ring until 143.9, then the soft melody
   // from step to step they wander by a point or two (held still while they are being mixed)
-  const live = io(t, K.tDec + .6, .5) * (1 - win(t, K.tMixes - .6, .4)) + win(t, K.tLeans + .8, .4), { k, u } = stepAt(t, K);
-  if (live > 0) { const q = E.io(win(u, 0, .3)), n = kk => v.map((x, i) => (rnd(kk * 37 + i * 11) - .5) * Math.min(3.4, x * .24)), A = n(k - 1), B = n(k); v = v.map((x, i) => x + live * lerp(A[i], B[i], q)); const m = v.reduce((a, b) => a + b, 0); v = v.map(x => x * 100 / m); }
+  const { k, u, race, jk } = stepAt(t, K), live = (io(t, K.tDec + .6, .5) * (1 - win(t, K.tMixes - .6, .4)) + win(t, K.tLeans + .1, .4)) * (1 - race);
+  if (live > 0) { const q = E.io(win(u, 0, .3)), n = kk => v.map((x, i) => (rnd(kk * 37 + i * 11) - .5) * Math.min(3.4, x * .24)), A = n(jk ?? k - 1), B = n(jk ?? k); v = v.map((x, i) => x + live * lerp(A[i], B[i], q)); const m = v.reduce((a, b) => a + b, 0); v = v.map(x => x * 100 / m); }
   return v;
 }
 /** The odds at t as bar heights: with no words, or tilted by the mix of the moment. */
 function oddsAt(t, K) {
   let H = mixs(H0, HA, io(t, K.tTilts - .1, .75));
-  H = mixs(H, HG, io(t, K.tLeans + .1, .9)); H = mixs(H, HM, io(t, K.tLull - .1, .9)); H = mixs(H, HG, io(t, K.cue - .05, .45)); return mixs(H, HM, io(t, K.cue + 1.05, .7));
+  H = mixs(H, HG, io(t, K.tLeans - .45, .8)); H = mixs(H, HM, io(t, K.tLull - .35, .8)); H = mixs(H, HG, io(t, K.cue - SCRUB + .08, .55)); return mixs(H, HM, io(t, K.cue + 1.03, 1.0));
 }
 /** The nine lists, scaled by their shares, stacked into one inside the model, and that one list as the card it becomes. */
 const MR = { y: 446, pitch: 96, h: 72, u: 1500 };
@@ -429,7 +438,7 @@ function mixing(t, K, S, R, a) {
           const xa = Math.min(x, x + w), ww = Math.max(1, Math.abs(w) - 3 * f);
           P.push([f0, () => alpha(Math.min(1, f0 * 5), () => {
             g.fillStyle = wh > 0 ? mix(col, '#E8EEFA', wh) : col; g.fillRect(xa + 1.5 * f, y, ww, h);
-            if (f0 >= .9 && measure(PROMPT[i], 32, 800) + 18 < ww) alpha(win(f0, .9, .1) * (1 - wh), () => text(PROMPT[i], xa + ww / 2 + 1.5, y + h / 2 + 11.5, { size: 32, weight: 800, align: 'center', color: i === 8 ? '#FFFFFF' : DARK }));
+            if (f0 >= .9 && measure(PROMPT[i], 32, 800) + 18 < ww) alpha(win(f0, .9, .1) * (1 - win(t, K.tMix - .46, .24)), () => text(PROMPT[i], xa + ww / 2 + 1.5, y + h / 2 + 11.5, { size: 32, weight: 800, align: 'center', color: i === 8 ? '#FFFFFF' : DARK }));
           })]);
         }
       }
@@ -445,41 +454,44 @@ function crossAttention(s) {
   const { t } = s, K = attK(s);
   const home = io(t, K.t0 + .45, 1.05), S = sharesAt(t, K), pct = whole(S), st = stepAt(t, K);
   // m: the tape at the scale of the 3 s that play · out: from those 3 s to the whole song · rib: the machine gives way to it
-  const m = io(t, K.cue - .55, .6), out = io(t, K.tRes + .25, 3.4), rib = io(t, K.tHand - .75, 1.15), dy = 700 * (1 - E.out(win(t, K.t0 + .75, .8)));
+  const m = io(t, K.cue - .85, .5), strip = win(t, K.cue - .43, .1), out = io(t, K.tRes + .25, 3.4), rib = io(t, K.tHand - .75, 1.15), dy = 700 * (1 - E.out(win(t, K.t0 + .75, .8)));
   const o = io(t, K.tMixes - .3, .95) * (1 - io(t, K.tMix + .1, .9));                    // the camera inside the model
   const B = { x: lerp(BOX.x, INSIDE.x, o), y: lerp(BOX.y, INSIDE.y, o), w: lerp(BOX.w, INSIDE.w, o), h: lerp(BOX.h, INSIDE.h, o) };
   const sweep = lerp(SX + 24, SX + SW - 24, E.io(win(t, K.tHand - .1, 3))), footY = lerp(B.y, RIB.sp.y - 14, rib), foot = i => lerp(lerp(960 + (i - 4) * 35, CX(i), o), sweep + (i - 4) * 5, rib);
-  const live = t >= K.cue && t < K.cue + 3 ? PW[0] + (t - K.cue) : null;
+  const live = t >= K.cue - SCRUB && t < K.cue + 3 ? playAt(t, K) : null, away = win(t, K.cue - .85, .28) * (1 - win(t, K.tRes + .1, .35)), RC = raceK(K);   // away: the step counter, while the song plays
 
   // ── the machine: wave and step on the left, odds on the right, the tape along the foot; a camera push into the model
   // drives them out of the frame ──
   g.save(); if (o > 0) { const z = lerp(1, INSIDE.w / BOX.w, o); g.translate(960, B.y + B.h / 2); g.scale(z, z); g.translate(-960, -(BOX.y + BOX.h / 2)); }
   g.translate(0, dy);
   // what is not being talked about steps back: the shares first, then the odds, the tape, the sound
-  const back = (a, b, v = .36) => 1 - (1 - v) * io(t, a, .5) * (1 - io(t, b, .5)), fA = back(K.tGl - .3, K.tWhen - .1), fO = Math.min(back(K.tGl - .3, K.tTilts - .4), back(K.tLeans - .4, K.cue - .6, .5)), fT = Math.min(back(K.tGl - .3, K.tTok - .7), back(K.tLeans - .4, K.cue - .6, .5));
+  const back = (a, b, v = .36) => 1 - (1 - v) * io(t, a, .5) * (1 - io(t, b, .5)), fA = back(K.tGl - .3, K.tWhen - .5), fO = Math.min(back(K.tGl - .3, K.tTilts - .4), back(RC.gB + RC.DG, K.cue - .85, .5)), fT = Math.min(back(K.tGl - .3, K.tTok - .7), back(RC.gB + RC.DG, K.cue - .85, .5));
   const ma = (1 - win(o, .25, .5)) * (1 - win(rib, 0, .16)), tapeY = lerp(TAPE.top, PAUSE.sp.y, m);
   if (ma > 0) alpha(ma, () => {
-    const sec = live ?? (t > K.cue ? PW[1] - .06 + .02 * Math.min(3, t - K.cue - 3) : (st.k + (st.race ? 0 : st.u)) / 50), k = live !== null ? Math.floor(live * 50) : t >= K.cue ? PW[1] * 50 : lerp(st.k, PW[0] * 50, win(t, K.cue - .55, .5));
+    const sec = live ?? (t > K.cue ? PW[1] + .01 * Math.min(3, t - K.cue - 3) : (st.sk ?? st.k + st.u) / 50), k = t < K.cue ? st.k : Math.round(headOf(out) * 50);
     alpha(fA, () => {
     scopeBox(110, 470, 560, 176, sec);
     alpha(st.race, () => { rr(112, 472, 556, 172, 13); g.fillStyle = PANEL; g.fill(); g.fillStyle = LINE; for (let j = 0; j < 46; j++) { const hh = 14 + 90 * (.5 + .5 * Math.sin(t * (5 + 4 * rnd(j)) + j * 1.7)) * rnd(j * 3 + 1); g.fillRect(132 + j * 11.6, 558 - hh / 2, 5, hh); } });
+    if (live !== null) speakerOn(t, K);
+    alpha(1 - away, () => {
     text('step', 110, 744, { size: 34, weight: 700, upper: true, track: 2, color: SCR.TXT });
     text(fmt(k), 462, 748, { size: 84, weight: 800, track: -2, color: '#FFFFFF', align: 'right' });
     const n9 = E.back(win(t, K.tNineK - .05, .4)); if (n9 > 0) at(586, 730, n9, () => text('/ 9,000', 0, 18, { size: 54, weight: 800, track: -1, color: t < K.tNineK + 1.4 ? HOT : SCR.TXT, align: 'center' }));
     });
+    });
     // model → odds, tape → model
     const links = [[BOX.x + BOX.w + 6, 640, OD.x - 12, 640, 0], [960, tapeY - 8, 960, BOX.y + BOX.h + 6, .4]];
     for (const [xa, ya, xb, yb, r] of links) alpha(r ? fT : fO, () => { line(xa, ya, xb, yb, { color: SCR.DIM, lw: 4 }); if (st.k > 0) { const q = (t * 1.4 + r) % 1; g.beginPath(); g.arc(lerp(xa, xb, q), lerp(ya, yb, q), 5, 0, TAU); g.fillStyle = '#BFE2FF'; g.fill(); } });
-    const fast = live !== null || st.race > 0, F9 = t * 4, kk = live !== null ? 9000 + Math.floor(F9) : st.k, uu = live !== null ? F9 % 1 : st.u, quick = () => jitter(oddsAt(t, K), 9000 + Math.floor(F9), F9 % 1, .3), H = !st.k ? H0.map(() => .16) : live !== null ? quick() : st.race > 0 ? mixs(jitter(oddsAt(t, K), st.race < 1 && t > K.tEvery + 1 ? st.k : 1, 1), quick(), st.race) : jitter(oddsAt(t, K), st.k, st.u);
+    const fast = live !== null || st.race > 0, F9 = t * 4, kk = live !== null ? 9000 + Math.floor(F9) : st.k, uu = live !== null ? F9 % 1 : st.u, quick = () => jitter(oddsAt(t, K), 9000 + Math.floor(F9), F9 % 1, .3), lv = win(t, K.cue - SCRUB, .2) * (1 - win(t, K.cue + 2.8, .2)), H = !st.k ? H0.map(() => .16) : st.race > 0 ? mixs(jitter(oddsAt(t, K), st.jk, 1), quick(), st.race) : mixs(jitter(oddsAt(t, K), st.k, st.u), quick(), lv);
     odds(H, { a: fO, ghost: E.out(win(t, K.tTilts - .15, .3)), pick: st.k && fO > .8 && (!fast || live !== null) ? pickOf(H, kk) : -1, pickA: fast ? 1 : vis(uu, .3, .1, .88, .1), grey: st.k ? 0 : 1 });
     alpha(win(t, K.t0 + 1.4, .4) * (1 - win(t, K.tCA - .6, .35)) * fO, () => tag('12 of 2,048', OD.x + OD.w, 446, { size: 28, fill: NAVY, color: '#FFFFFF', weight: 700, align: 'right' }));
     if (!fast && st.k && m < .02 && fO > .8 && fT > .8) alpha(1, () => fallingChip(H, st.k, st.u, { sx: TAPE.hx, sy: TAPE.top + TAPE.h / 2 }));
-    // the tape while it steps, ninety-two pixels a column; it shrinks to the scale of the 3 s that play
-    if (m < 1) { const p = Math.exp(lerp(Math.log(TAPE.p), Math.log(SW / 150), m)), lay = { hx: lerp(TAPE.hx, SX + p / 2, m), p, top: lerp(TAPE.top, PAUSE.tk.top, m), rp: lerp(TAPE.rp, PAUSE.tk.rp, m), h: lerp(TAPE.h, PAUSE.tk.h, m) }; tape({ k: st.k, u: st.u, nums: 1 - st.race, a: (1 - win(m, .2, .3)) * fT, quiet: fT < .8, ...lay }); if (m > .2) tape({ k: PW[0] * 50, u: .1, a: win(m, .2, .3), row0: false, ...lay }); }
+    // the tape while it steps, ninety-two pixels a column; it shrinks, tokens and all, until the last 3 s of the song fit the frame
+    if (strip < 1) { const p = Math.exp(lerp(Math.log(TAPE.p), Math.log(SW / 150), m)), lay = { hx: lerp(TAPE.hx, SX + p / 2 + (st.k + E.io(win(st.u, .86, .14)) - PW[0] * 50) * p, m), p, top: lerp(TAPE.top, PAUSE.tk.top, m), rp: lerp(TAPE.rp, PAUSE.tk.rp, m), h: lerp(TAPE.h, PAUSE.tk.h, m) }; tape({ k: st.k, u: st.u, nums: 1 - st.race, a: (1 - strip) * fT, quiet: fT < .8 || m > .02, row0: m < .3, ...lay }); }
   });
   g.restore();
-  if (m >= 1) songNow(t, K, out, rib);
-  else if (m > .6) alpha(.3 * win(m, .6, .4), () => drawSec(songCanvas().blue, 0, 155, SX, PAUSE.sp.y, SW, PAUSE.sp.h, ...PW));
+  if (strip > 0) alpha(strip, () => songNow(t, K, out, rib));
+  if (strip < 1 && m > .6) alpha(win(m, .6, .4) * (1 - strip), () => drawSec(songCanvas().blue, 0, 155, SX, PAUSE.sp.y, SW, PAUSE.sp.h, ...PW));
 
   // ── the model, its rays, the mix in it ──
   const boxA = 1 - win(rib, 0, .2), flash = vis(t, K.tMix + .75, .25, K.tTilts + .5, .5);
@@ -517,22 +529,28 @@ function boardWords(t, K, S, pct, home, rib) {
 function mapRest() { GUESTS.forEach(w => wordCol(w, L[w], mapAt(w, WCAM), { guest: true })); mapSpans(WCAM, 1, 1, 1, '#93A3C4'); }
 /** The song on one time axis: its spectrogram over its tokens. The 3 s that play (out 0), then all of it (1). */
 const winOf = out => { if (out <= 0) return PW; if (out >= 1) return [0, SONG]; const c = camMix({ cx: SONG / 2, cy: 0, z: 1 }, { cx: (PW[0] + PW[1]) / 2, cy: 0, z: SONG / 3 }, 1 - out), h = SONG / c.z / 2; return [c.cx - h, c.cx + h]; };
+const headOf = out => lerp(PW[1], SONG, E.io(clamp(out * 1.1)));                          // the writing edge while the picture pulls out
+/** The song plays: a speaker under the wave, where the step counter stands the rest of the time. */
+function speakerOn(t, K) { const q = E.back(win(t, K.cue - .12, .3)) * (1 - win(t, K.cue + 2.85, .15)); if (q > 0) at(376, 728, 2.3 * q, () => speaker(0, 0, 1, t)); }
 function songNow(t, K, out, rib) {
-  const [w0, w1] = winOf(out), sp = ls(PAUSE.sp, RIB.sp, rib), tk = ls(PAUSE.tk, RIB.tk, rib), head = out > 0 ? lerp(PW[1], SONG, E.io(clamp(out * 1.1))) : PW[0] + clamp(t - K.cue, 0, 3), hx = SX + (head - w0) / (w1 - w0) * SW, im = songCanvas().blue;
+  const [w0, w1] = winOf(out), sp = ls(PAUSE.sp, RIB.sp, rib), tk = ls(PAUSE.tk, RIB.tk, rib), head = out > 0 ? headOf(out) : playAt(t, K), edge = Math.max(head, WR(K)), hx = SX + (head - w0) / (w1 - w0) * SW, im = songCanvas().blue;
   alpha(.3, () => drawSec(im, 0, 155, SX, sp.y, SW, sp.h, w0, w1));
   g.save(); g.beginPath(); g.rect(SX, sp.y, clamp(hx - SX, 0, SW), sp.h); g.clip(); drawSec(im, 0, 155, SX, sp.y, SW, sp.h, w0, w1); g.restore();
-  tokRows(SX, SW, tk.top, tk.rp, tk.h, w0, w1, { head: head - .01 });
+  if (edge > head) alpha(.36, () => tokRows(SX, SW, tk.top, tk.rp, tk.h, w0, w1, { head: edge - .01 }));                        // written, not played again yet
+  g.save(); if (edge > head) { g.beginPath(); g.rect(SX - 2, tk.top - 2, clamp(hx - SX, 0, SW) + 2, 3 * tk.rp + tk.h + 4); g.clip(); } tokRows(SX, SW, tk.top, tk.rp, tk.h, w0, w1, { head: edge - .01 }); g.restore();
   if (hx < SX + SW - 2) headLine(hx, sp.y - 8, tk.top + 3 * tk.rp + tk.h + 6, 1, HOT);
 }
 /** 36,000 tokens, under the ribbon: it counts on from the step the song had reached and lands on the word. */
 function count36(t, t36, a) {
   const p = win(t, t36 - 1.7, .4); if (p <= 0 || a <= 0) return;
-  const n = Math.round(lerp(29180, 36000, E.out(win(t, t36 - 1.7, 1.75)))), done = E.out(win(t, t36, .45)), w = measure('36,000', 150, 800, 'sans', -4), w2 = measure('tokens', 52, 700, 'sans', 3, true), x0 = 960 - (w + 30 + w2) / 2;
-  alpha(E.out(p) * a, () => { text(fmt(n), x0 + w, 960, { size: 150, weight: 800, track: -4, align: 'right', color: '#FFFFFF' }); text('tokens', x0 + w + 30, 960, { size: 52, weight: 700, track: 3, upper: true, color: LINE }); if (done > 0) line(x0, 1000, x0 + (w + 30 + w2) * done, 1000, { color: HOT, lw: 7 }); });
+  const n = Math.round(lerp(31000, 36000, E.out(win(t, t36 - 1.7, 1.75)))), done = E.out(win(t, t36, .45)), w = measure('36,000', 150, 800, 'sans', -4), w2 = measure('tokens', 52, 700, 'sans', 3, true), x0 = 960 - (w + 30 + w2) / 2;
+  alpha(E.out(p) * a, () => { text(fmt(n), x0 + w, 960, { size: 150, weight: 800, track: -4, align: 'right', color: '#FFFFFF' }); text('tokens', x0 + w + 30, 960, { size: 52, weight: 700, track: 3, upper: true, color: LINE }); if (done > 0) line(x0, 1000, x0 + (w + 30 + w2) * done, 1000, { color: a < 1 ? mix(HOT, '#E8F1FF', clamp((1 - a) * 5)) : HOT, lw: 7 }); });
 }
 crossAttention.dark = true; crossAttention.enter = 'match';
 
 // ── S15 · the-voice ─────────────────────────────────────────────────────────────────────────────────────────────
+// Steered: nine words' rays come to the playhead; the camera goes down to the lyric line, which the app writes from the
+// same nine words, and whose first word then pulls too; back up for the timing.
 // Where our lullaby is sung (renders/sound/ai-music/gemini/take-2-lyrics.txt), in song seconds.
 const SINGS = [[0, 8.5], [13, 22.4], [24, 28.1], [30, 34.1], [35.5, 39.4], [41, 45], [46.5, 50.9], [52, 56], [57.7, 66.3], [68.8, 77.5], [78.9, 90.2], [91.3, 106.7], [106.7, 111.6], [112.7, 122.7], [124.7, 128.4], [130.5, 133.2], [135.9, 139.4], [141.4, 144.5]];
 const PH = [136.35, 140.25], LN = SUNG[0][1], LE = SUNG[2][2], PX = sec => SX + (sec - PH[0]) / (PH[1] - PH[0]) * SW, SLW = SW / ((PH[1] - PH[0]) * 50);
@@ -541,7 +559,7 @@ const SPOKE = [19, 18, 21], SPGAP = 4;                                      // t
 const LAST = { sp: { y: 410, h: 236 }, tk: { top: 662, rp: 48, h: 42 }, y: 984, h: 78 };          // the last board: style words above the line, lyrics below it
 const voiK = s => { const { T, TE } = s; return {
   t0: s.start, tSinger: T('singer'), tWhere: T('where'), tTurns: T('Turns'), tVoice2: T('voice', 2), tTrick: T('trick'), tSuno: T("Suno's"), tBark: T('Bark'), tTyped: T('typed'), tLyr: T('lyrics'), tGo: T('go'), tIn: TE('in', 2), tTok: T('tokens'), tHuman: T('human'), tSaying: T('saying'),
-  tSing: T('singing'), tJust: T('just'), tTok2: T('tokens', 2), tSteer: T('steered'), tLyr2: T('lyrics', 2), tSame: T('same'), tStyle: T('style'), tStep: TE('step'), tTake: T('lyrics', 3), tTurn: TE('turns', 2), tHeld: T('held'), tCharge: TE('charge'), cue: TE('charge') + .12 }; };
+  tSing: T('singing'), tJust: T('just'), tTok2: T('tokens', 2), tSteer: T('steered'), tLyr2: T('lyrics', 2), tApp: T('app'), tWr: T('writes'), tOur: T('our', 2), tNineE: TE('words'), tDiff: T('difference'), tStyle: T('style'), tStep: TE('step'), tTake: T('lyrics', 3), tTurn: TE('turns', 2), tHeld: T('held'), tCharge: TE('charge'), cue: TE('charge') + .12 }; };
 /** The playhead on the sung line, in song seconds: through "Power" while the style words are named, on through "down"
  *  as lyrics take turns, along the held "now"; then once more at the song's own speed while it plays. */
 function headAt(t, K) {
@@ -596,12 +614,44 @@ function spokenRow(t, x0, y, rp, h, fill, wy, size) {
   });
   return out;
 }
+// the picture under the lyric line, in the last board's own coordinates: the app that writes it, and our prompt
+const WPAN = 350, APPB = { x: 960, y: 1158, w: 640, h: 92 }, PRM = { y: 1322, h: 88, size: 42 };
+/** When each lyric word is typed, and for how long. */
+const typeAt = (K, i) => [K.tWr - .02 + i * .4, .3];
+/** Our nine words, read by the app, out of which it types the lyric line. dn: how far the camera is down here. */
+function lyricWriter(t, K, dn) {
+  const a = win(dn, .15, .35); if (a <= 0) return;
+  alpha(a, () => {
+    const gap = 20, lw = measure('PROMPT', 24, 700, 'sans', 1.2), W = PROMPT.map(w => measure(w, PRM.size, 600)), sum = W.reduce((p, v) => p + v + gap, -gap), w = sum + lw + 120, x0 = 960 - w / 2;
+    let x = x0 + lw + 80; const cx = W.map(v => { const c = x + v / 2; x += v + gap; return c; });
+    const by = APPB.y + APPB.h / 2, ty = APPB.y - APPB.h / 2, busy = win(t, K.tApp - .1, .3) * (1 - win(t, K.tNineE - .1, .1)), py = PRM.y - PRM.h / 2;
+    // each word sends its light up into the app, again and again while it writes
+    PROMPT.forEach((_, i) => {
+      const fx = 960 + (i - 4) * 58, p = E.out(win(t, K.tLyr2 + .1 + i * .03, .45)); ray(fx, by + 4, cx[i], py - 4, { lw: 3.5, color: LINE, a: .9, p, light: 0 });
+      const t0 = K.tApp - .22 + i * .045, f = (t - t0) / .42, lap = Math.max(0, Math.floor((f - 1.4) / 1.9) + 1), v = f < 1.4 ? f : (f - 1.4) % 1.9; if (v < 0 || v > 1 || K.tApp + (lap ? 1.4 + 1.9 * (lap - 1) : 0) * .42 > K.tNineE - .4) return;   // the last round leaves together
+      const [X, Y] = rayPt(fx, by + 4, cx[i], py - 4, 1 - v); glow(HOT, 12, () => { g.beginPath(); g.arc(X, Y, 8, 0, TAU); g.fillStyle = HOT; g.fill(); });
+    });
+    // the app's answer goes up, word by word, into the line
+    SUNG.forEach(([, a, b], i) => {
+      const [t1, d] = typeAt(K, i), X = PX(a) + 5 + 110, fx = 960 + (i - 1) * 120, y1 = LAST.y + LAST.h / 2 + 4, p = E.out(win(t, t1 - .22, .22)); if (p <= 0) return;
+      ray(X, y1, fx, ty - 4, { lw: 3.5, color: LINE, a: .9, p, light: 0 });
+      const v = win(t, t1 - .16, .2); if (v > 0 && v < 1) { const [x, y] = rayPt(X, y1, fx, ty - 4, 1 - v); glow(HOT, 12, () => { g.beginPath(); g.arc(x, y, 8, 0, TAU); g.fillStyle = HOT; g.fill(); }); }
+    });
+    rr(APPB.x - APPB.w / 2, ty, APPB.w, APPB.h, 16); g.fillStyle = PANEL; g.fill(); g.lineWidth = 3; g.strokeStyle = PALE; g.stroke();
+    text('song app', 960, APPB.y + 14, { size: 40, weight: 800, track: 3, upper: true, align: 'center', color: '#FFFFFF' });
+    for (const sd of [-1, 1]) for (let k = 0; k < 3; k++) { g.beginPath(); g.arc(960 + sd * (190 + k * 26), APPB.y, 5.5, 0, TAU); g.fillStyle = busy > 0 && Math.floor(t * 7) % 3 === k ? HOT : '#4A5F8E'; g.fill(); }
+    // the prompt as the viewer knows it: dark words on the white card
+    card(x0, py, w, PRM.h, { r: 16 }); text('PROMPT', x0 + 36, PRM.y + 9, { size: 24, weight: 700, track: 1.2, color: C.INK2 });
+    PROMPT.forEach((s, i) => { const q = E.out(win(t, K.tOur - .1 + i * .07, .22)); if (q > 0) alpha(1 - win(t, K.tNineE + .05, .15), () => highlight(cx[i] - W[i] / 2 - 4, PRM.y - 28, W[i] + 8, 54, q, C.YEL)); text(s, cx[i], PRM.y + 15, { size: PRM.size, weight: 600, align: 'center' }); });
+  });
+}
 function theVoice(s) {
   const { t } = s, K = voiK(s);
   const open = io(t, K.t0 + .1, 1.15), zq = io(t, K.tWhere - .15, 1.4), drop = win(t, K.tTurns + .1, 2.3), mk = io(t, K.tTurns - .25, .7);
   const pan = io(t, K.tSuno - .25, 1.15) * (1 - io(t, K.tSing - .15, 1.2)), back = io(t, K.tSing - .15, 1.2), steer = io(t, K.tSteer - .1, 1.15);
-  const off = pan * 1920, head = headAt(t, K), lineOn = t > K.tSing - .3;
+  const off = pan * 1920, head = headAt(t, K), lineOn = t > K.tSing - .3, dn = io(t, K.tLyr2 - .4, .95) * (1 - io(t, K.tDiff - .1, 1.0)), tRun = K.tSteer - .1;
 
+  g.save(); g.translate(0, -WPAN * dn);
   // ── the board above: the nine words, dimmed under the open spectrogram, away for the close-ups, back for the end ──
   const wy = t < K.tSuno ? -320 * io(t, K.tWhere - .2, .9) : -320 * (1 - steer), wa = t < K.tSuno ? lerp(1, .5, open) : 1;
   if (wy > -318) { g.save(); g.translate(0, wy); PROMPT.forEach((w, i) => wordCol(w, LISTS[i], BOARD(i), { a: wa })); g.restore(); }
@@ -618,22 +668,23 @@ function theVoice(s) {
     const c = camMix({ cx: SONG / 2, cy: 0, z: 1 }, { cx: (PH[0] + PH[1]) / 2, cy: 0, z: SONG / (PH[1] - PH[0]) }, zq), hw = SONG / c.z / 2, w0 = c.cx - hw, w1 = c.cx + hw, near = win(zq, .8, .2), im = songCanvas();
     if (near < 1) {
       g.save(); g.beginPath(); g.rect(SX, sp.y, SW, sp.h); g.clip();
-      drawSec(im.blue, 0, 155, SX, sp.y, SW, sp.h, w0, w1);
-      // the voice: every sung line of the song, in its own band, lit from left to right
-      const lit = win(t, K.tSinger - .1, 1.2) * SONG * 1.05;
+      // the voice: every sung line of the song, in its own band, lit from left to right; the rest of the sound steps back
+      const lit = win(t, K.tSinger - .1, 1.2) * SONG * 1.05, lx = clamp((lit - w0) / (w1 - w0)) * SW, dim = lerp(.5, 1, win(zq, .35, .35));
+      if (lx > 0) alpha(dim, () => { g.save(); g.beginPath(); g.rect(SX, sp.y, lx, sp.h); g.clip(); drawSec(im.blue, 0, 155, SX, sp.y, SW, sp.h, w0, w1); g.restore(); });
+      if (lx < SW) { g.save(); g.beginPath(); g.rect(SX + lx, sp.y, SW - lx, sp.h); g.clip(); drawSec(im.blue, 0, 155, SX, sp.y, SW, sp.h, w0, w1); g.restore(); }
       for (const [a, b] of SINGS) if (lit > a) { const xa = SX + (a - w0) / (w1 - w0) * SW, xb = SX + (Math.min(b, lit) - w0) / (w1 - w0) * SW; if (xb < SX || xa > SX + SW) continue; g.save(); g.beginPath(); g.rect(xa, sp.y, xb - xa, sp.h); g.clip(); g.globalAlpha *= 1 - win(zq, .5, .25); drawSec(im.voice, 0, 155, SX, sp.y, SW, sp.h, w0, w1); g.restore(); }
       g.restore();
-      alpha(1 - win(zq, .3, .4), () => { for (const [a, b] of SINGS) { const p = win(lit, a, 4); if (p <= 0) continue; const xa = Math.max(SX, SX + (a - w0) / (w1 - w0) * SW), xb = Math.min(SX + SW, SX + (b - w0) / (w1 - w0) * SW); if (xb < SX || xa > SX + SW) continue; g.fillStyle = HOT; g.fillRect(xa + 1.5, sp.y + sp.h + 4, (xb - xa - 3) * E.out(p), 9); } });
-      const pq = E.back(win(t, K.tSinger - .05, .4)) * (1 - win(zq, .05, .3)); if (pq > 0) at(SX + 66, sp.y + 44, pq, () => tag('voice', 0, 0, { size: 34, fill: HOT, color: DARK, weight: 700 }));
+      alpha(1 - win(zq, .3, .4), () => { for (const [a, b] of SINGS) { const p = win(lit, a, 4); if (p <= 0) continue; const xa = Math.max(SX, SX + (a - w0) / (w1 - w0) * SW), xb = Math.min(SX + SW, SX + (b - w0) / (w1 - w0) * SW); if (xb < SX || xa > SX + SW) continue; g.fillStyle = mix(HOT, '#E8F1FF', win(zq, .12, .16)); g.fillRect(xa + 1.5, sp.y + sp.h + 4, (xb - xa - 3) * E.out(p), 9); } });
       alpha((1 - win(zq, 0, .3)), () => tokRows(SX, SW, tk.top, tk.rp, tk.h, 0, SONG));
       const hx = SX + ((t - K.t0 - .8) * 26 + 6) / SONG * SW; if (open > .7 && zq < .3) headLine(hx, sp.y - 6, tk.top + 3 * tk.rp + tk.h + 6, win(open, .7, .3) * (1 - win(zq, 0, .3)));
+      const pq = E.back(win(t, K.tSinger - .05, .4)) * (1 - win(zq, .05, .3)); if (pq > 0) at(SX + 66, sp.y + 44, pq, () => tag('voice', 0, 0, { size: 34, fill: HOT, color: DARK, weight: 700 }));
     }
     if (near > 0) alpha(near, () => {
-      const run = t > K.tStyle - .9, rest = 1 - io(t, K.tStyle - .9, .7);   // rest: what the playhead has not reached is still lit
+      const run = t > tRun, rest = 1 - io(t, tRun, .9);   // rest: what the playhead has not reached is still lit; to be steered, a token must not be written yet
       sungLine(t, K, sp, tk, { head: run ? head : 1e9, fall: lineOn ? 1 : drop, cols: 1 - win(steer, 0, .14), rest, words: lineOn ? win(back, .5, .5) : 0, pitch: lineOn ? 1 : 0, voice: 1, wipe: io(t, K.tWhere + 1.0, .85) });
       // while nothing else moves, a light crosses the line
-      if (!run) { const u = (t * .33) % 1; headLine(SX + u * SW, sp.y - 6, sp.y + sp.h + 6, .75 * Math.sin(u * Math.PI) ** .5 * (1 - win(pan, 0, .3)) * (1 - win(t, K.tSteer - .2, .4))); if (steer > .5) headLine(PX(LN + .12), sp.y - 10, tk.top + 3 * tk.rp + tk.h + 8, win(steer, .6, .4)); }
-      else headLine(PX(head), sp.y - 10, tk.top + 3 * tk.rp + tk.h + 8, 1);
+      if (!run) { const u = (t * .33) % 1; headLine(SX + u * SW, sp.y - 6, sp.y + sp.h + 6, .75 * Math.sin(u * Math.PI) ** .5 * (1 - win(pan, 0, .3)) * (1 - win(t, tRun - .35, .33))); }
+      else headLine(PX(head), sp.y - 10, tk.top + 3 * tk.rp + tk.h + 8, win(steer, .1, .4));
       if (lineOn && steer < 1) alpha(win(back, .55, .45) * (1 - win(steer, 0, .1)), () => SUNG.forEach(([w, a, b]) => { const x = i => (PX(a) + PX(b)) / 2, tw = measure(w, 44, 800); rr(x() - tw / 2 - 16, sp.y + 14, tw + 32, 60, 10); g.fillStyle = 'rgba(13,19,32,.86)'; g.fill(); text(w, x(), sp.y + 59, { size: 44, weight: 800, align: 'center', color: '#FFFFFF' }); }));
     });
   }
@@ -653,19 +704,24 @@ function theVoice(s) {
   // ── lyrics take turns: the style words pull from above, all of them, at every step; under the line lies one bar a
   // sung word, as long as it is held, and only the bar under the playhead pulls ──
   if (steer > 0) {
-    const run = t > K.tStyle - .1, hold = run ? holds(head) : [1, 0, 0], hx = PX(head), sp = LAST.sp.y, on = win(t, K.tSteer + .85, .5), lone = win(t, K.tSame - .15, .35), px = run ? hx : PX(LN + .12), foot = LAST.tk.top + 3 * LAST.tk.rp + LAST.tk.h + 10, py = LAST.y - LAST.h / 2;
-    if (on > 0) for (let i = 0; i < 9; i++) ray(CX(i), 202, px + (i - 4) * 6, sp - 12, { lw: 4.5, color: LINE, a: .8, p: E.out(on), t, i, speed: .6 });
+    const run = t > K.tStyle - .1, hold = run ? holds(head) : [1, 0, 0], hx = PX(head), sp = LAST.sp.y, on = win(t, K.tSteer + .6, .5), lone = win(t, K.tNineE + .03, .35), px = run ? hx : PX(LN + .12), foot = LAST.tk.top + 3 * LAST.tk.rp + LAST.tk.h + 10, py = LAST.y - LAST.h / 2;
+    if (on > 0) for (let i = 0; i < 9; i++) ray(CX(i), 202 + wy, px + (i - 4) * 6, sp - 12, { lw: 4.5, color: LINE, a: .8, p: E.out(on), t, i, speed: .6 });
+    if (dn > 0) lyricWriter(t, K, dn);
     SUNG.forEach(([w, a, b], i) => {
       const up = E.out(win(t, K.tLyr2 - .4 + i * .1, .5)); if (up <= 0) return;
+      const [t1, td] = typeAt(K, i), n = Math.round(w.length * win(t, t1, td)), full = win(t, t1 - .02, .16);   // an empty place as long as the word is sung, until the app has typed it
       const x0 = PX(a) + 5, x1 = PX(b) - 5, x = (x0 + x1) / 2, y = LAST.y + 50 * (1 - up), q = hold[i] * lone, hot = q > .45, done = run && hold.slice(i + 1).some(v => v > .5);
       if (q > 0) glow(HOT, 14, () => line(clamp(px, x0 + 14, x1 - 14), py, clamp(px, x0 + 14, x1 - 14), lerp(py, foot, E.out(lone)), { color: HOT, lw: 13 * q }));
-      alpha(up, () => { wordPill('', x, y, { w: x1 - x0, h: LAST.h, fill: q > .02 ? (q < .5 ? mix(done ? '#1B2740' : NAVY, '#FFFFFF', q * 2) : mix('#FFFFFF', HOT, q * 2 - 1)) : done ? '#1B2740' : NAVY }); text(w, x0 + 30, y + 17, { size: 48, weight: 700, color: hot ? DARK : done ? DIMT : '#FFFFFF' }); });
+      if (full < 1) alpha(up * (1 - full), () => { rr(x0, y - LAST.h / 2, x1 - x0, LAST.h, LAST.h * .24); g.fillStyle = PANEL; g.fill(); g.lineWidth = 2.5; g.strokeStyle = '#7F93BD'; g.setLineDash([12, 9]); g.stroke(); g.setLineDash([]); });
+      if (full > 0) alpha(up * full, () => { wordPill('', x, y, { w: x1 - x0, h: LAST.h, fill: q > .02 ? (q < .5 ? mix(done ? '#1B2740' : NAVY, '#FFFFFF', q * 2) : mix('#FFFFFF', HOT, q * 2 - 1)) : done ? '#1B2740' : NAVY }); if (n > 0) text(w.slice(0, n), x0 + 30, y + 17, { size: 48, weight: 700, color: hot ? DARK : done ? DIMT : '#FFFFFF' }); });
+      if (t > (i ? t1 - .1 : K.tLyr2) && t < (i < 2 ? typeAt(K, i + 1)[0] - .1 : K.tNineE - .3) && (n < w.length || (t * 2.2) % 1 < .6)) { g.fillStyle = HOT; g.fillRect(x0 + 30 + (n ? measure(w.slice(0, n), 48, 700) + 5 : 0), y - 24, 5, 48); }
       if (q > .5) { g.beginPath(); g.arc(clamp(px, x0 + 14, x1 - 14), lerp(py, foot, (t * 1.3) % 1), 9, 0, TAU); g.fillStyle = '#FFFFFF'; g.fill(); }
     });
     // how long it stays: slices written on this one word
     const n = clamp(Math.round((head - SUNG[2][1]) * 50), 0, 70), held = t > K.cue ? win(head, SUNG[2][1], .06) : win(t, K.tHeld - .05, .3) * (1 - win(t, K.tCharge - .05, .15));
     if (held > 0) alpha(held, () => tag(`${n} slices`, PX(SUNG[2][2]) - 17, LAST.y, { size: 38, fill: DARK, color: '#FFFFFF', weight: 700, align: 'right', padX: 16 }));
   }
+  g.restore();
 }
 /** Bark: its card, its box, the three words typed on the left and the voice it makes on the right. */
 function barkPic(t, K) {

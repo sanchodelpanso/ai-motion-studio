@@ -1,0 +1,23 @@
+{
+ "$name": "buying-today@cb",
+ "scene": "buying-today",
+ "length": 23.112,
+ "dim": "3d",
+ "transition": {"kind":"dissolve","length":0.7},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The table.","params":{"cx":-1782},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{"ym":2026.5},"id":"city-dallas","type":"city","about":"dallas's start districts.","at":{"x":-3000,"y":0,"z":0},"params":{"metro":"dallas","built":true,"skip":""}},
+  {"ch":{"m":0},"id":"pair-dallas-today","type":"pair","about":"The pair dallas-today.","at":{"x":-1782,"y":0,"z":650},"params":{"hero":"dallas-today","house":"/scenes/models/rvb-house-71b01461.glb"}},
+  {"ch":{"m":0},"id":"clock","type":"clock","about":"Years since buying.","at":{"x":-1997,"y":0,"z":900,"rot":0.2},"params":{"years":true,"w":110,"h":44}},
+  {"ch":{"up":0},"id":"odds0","type":"plate","about":"2 IN 10 · AS HISTORY RAN","at":{"x":-1782,"y":0,"z":990},"params":{"lines":["2 IN 10","AS HISTORY RAN"],"w":220,"h":72,"lean":0.35}},
+  {"ch":{"up":0},"id":"odds1","type":"plate","about":"4 IN 10 · SHARES −2%","at":{"x":-1782,"y":0,"z":990},"params":{"lines":["4 IN 10","SHARES −2%"],"w":220,"h":72,"lean":0.35}},
+  {"ch":{"up":0},"id":"odds2","type":"plate","about":"BETTER THAN EVEN · SHARES −2% · RENTER 60/40","at":{"x":-1782,"y":0,"z":990},"params":{"lines":["BETTER THAN EVEN","SHARES −2% · RENTER 60/40"],"w":220,"h":72,"lean":0.35}},
+  {"ch":{},"id":"camera","type":"camera","about":"The camera.","params":{"orbit":[-1782,105,720,0,10,1000,28]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797204946069,
+  "notes": "The dallas-today pair (pack/heroes.json, today's dollars) to year 30; plates stage2.pooled.today[30] 0.223, stress today haircut."
+ }
+}

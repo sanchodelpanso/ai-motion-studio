@@ -1,0 +1,45 @@
+{
+ "$name": "the-shape@ledger",
+ "scene": "the-shape",
+ "length": 72.898,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight on; pushes in on the histogram’s middle for the average.","at":{"x":0,"y":0,"z":0}},
+  {"params":{},"id":"paper","type":"paper","about":"Cream graph paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"Dow Jones Industrial Average","size":34,"bar":"ink"},"id":"title","type":"label","about":"What the line is.","at":{"x":-640,"y":0,"z":-354,"a":1,"rot":0,"sc":1}},
+  {"params":{"series":"dow10y","w":1280,"h":560,"rules":5,"tone":"ink","dot":"yes","lw":4.5},"id":"price","type":"linechart","about":"Ten years of the Dow’s closes, to the Friday before the crash.","at":{"x":0,"y":0,"z":-10,"a":1,"rot":0,"sc":1},"means":"ten years of prices"},
+  {"params":{"text":"1977","size":28,"weight":500},"id":"y77","type":"label","about":"Where it starts.","at":{"x":-640,"y":0,"z":310,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"Fri 16 Oct 1987","size":28,"weight":500,"align":"right"},"id":"y87","type":"label","about":"Where it ends.","at":{"x":640,"y":0,"z":310,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":300,"text":"800","tone":"cobalt","align":"right","size":32},"id":"lv800","type":"level","about":"The Dow at 800.","at":{"x":-470,"y":0,"z":217,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":300,"text":"2,000","tone":"cobalt","size":32},"id":"lv2000","type":"level","about":"The Dow at 2,000.","at":{"x":490,"y":0,"z":-77,"a":1,"rot":0,"sc":1}},
+  {"params":{"value":"2.5%","label":"+20 points at 800","tone":"cobalt","size":64,"from":"left"},"id":"p77","type":"callout","about":"Twenty points when the Dow sat at 800.","at":{"x":-350,"y":0,"z":50,"a":1,"rot":0,"sc":1},"means":"twenty points was a big day"},
+  {"params":{"value":"1.0%","label":"+20 points at 2,000","tone":"slate","size":64,"from":"right"},"id":"p87","type":"callout","about":"The same twenty points at 2,000.","at":{"x":260,"y":0,"z":-200,"a":1,"rot":0,"sc":1},"means":"the same twenty points, a ripple"},
+  {"params":{"text":"TODAY ÷ YESTERDAY − 1 = % RETURN","mark":"","size":46},"id":"rule","type":"equation","about":"A day’s return.","at":{"x":0,"y":0,"z":386,"a":1,"rot":0,"sc":1},"means":"every day becomes a percent return"},
+  {"params":{"text":"2,528 daily returns","size":40,"bar":"slate"},"id":"count","type":"label","about":"How many days.","at":{"x":-640,"y":0,"z":-366,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":1280,"h":640,"span":5.2},"id":"days","type":"daystack","about":"Every day’s return: in order as static, then stacked by size.","at":{"x":0,"y":0,"z":10,"a":1,"rot":0,"sc":1},"means":"the 2,528 days, in order and then by size"},
+  {"params":{"text":"Losses ← quarter-percent bins → gains","size":26,"weight":500,"align":"right","tone":"inkSoft"},"id":"bins","type":"label","about":"How they are sorted.","at":{"x":640,"y":0,"z":-366,"a":1,"rot":0,"sc":1}},
+  {"params":{"value":"77%","label":"of days within ±1%","tone":"slate","size":72,"from":"right"},"id":"mid","type":"callout","about":"How many days stay within one percent.","at":{"x":370,"y":0,"z":-200,"a":1,"rot":0,"sc":1},"means":"most days barely move"},
+  {"params":{"dir":"left","tone":"crimson","len":150},"id":"outL","type":"arrow","about":"Outward: big losses thin out.","at":{"x":-470,"y":0,"z":150,"a":1,"rot":0,"sc":1}},
+  {"params":{"dir":"right","tone":"crimson","len":150},"id":"outR","type":"arrow","about":"Outward: big gains thin out.","at":{"x":470,"y":0,"z":150,"a":1,"rot":0,"sc":1}},
+  {"params":{"value":"+0.04%","label":"the average day","tone":"cobalt","size":40,"from":"right"},"id":"avg","type":"callout","about":"The average day.","at":{"x":210,"y":0,"z":110,"a":1,"rot":0,"sc":1},"means":"the centre sits just right of zero"},
+  {"params":{"series":"dow10y","w":300,"h":200,"rules":0,"axis":"no","tone":"cobalt","dot":"yes","lw":4},"id":"dec","type":"linechart","about":"What that average did in ten years.","at":{"x":470,"y":0,"z":20,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"×2.7","size":120,"tone":"cobalt","caption":"the Dow in ten years"},"id":"x27","type":"bignum","about":"The decade.","at":{"x":470,"y":0,"z":-200,"a":1,"rot":0,"sc":1},"means":"it nearly tripled"}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,13.665],"ids":["price"],"why":"ten years of the Dow"},
+  {"at":[13.665,28.131],"ids":["p77","p87"],"why":"the same 20 points: 2.5% then, 1% later"},
+  {"at":[28.131,33.702],"ids":["rule"],"why":"so every day becomes a percent return"},
+  {"at":[33.702,40.572],"ids":["days","count"],"why":"2,528 daily returns: in order they are static"},
+  {"at":[40.572,49.712],"ids":["days"],"why":"stacked by size: losses left, gains right"},
+  {"at":[49.712,60.193],"ids":["days","mid"],"why":"a clear shape: crowded round zero, thin at the edges"},
+  {"at":[60.193,68.844],"ids":["days","avg"],"why":"its centre sits just right of zero"},
+  {"at":[68.844,72.898],"ids":["x27","dec"],"why":"compounded, that small average nearly tripled the Dow"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796765203694,
+  "notes": "Episode 1 in Ledger: prices to returns to the histogram, every day one mark."
+ },
+ "dim": "3d"
+}

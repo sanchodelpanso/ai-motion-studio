@@ -1,0 +1,33 @@
+{
+ "$name": "s13",
+ "about": "SC 13 zeros: a file of nothing but zeros (a row off a roll); one 0 and one note ← 1 |— 258 —|; the same note 16,647,160 times; trick two cuts it to a 2-bit code; 4.3 GB → 4.2 MB.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "warm": {"kind":"progress","default":1,"about":"the first 0 tile's last amber (1 as S12 left it, 0 gone)"},
+  "fill": {"kind":"progress","default":0,"about":"zeros ripple out from the two middle tiles to a row across the frame"},
+  "reel": {"kind":"progress","default":0,"about":"a paper roll rolls in at the left; the row runs off it on a tape"},
+  "scroll": {"kind":"number","default":0,"about":"the row moves right (px): the zeros keep coming"},
+  "lift": {"kind":"progress","default":0,"about":"the row lifts to the upper third"},
+  "ruler": {"kind":"progress","default":0,"about":"the ruler slides up: 4.3 GB"},
+  "mb": {"kind":"progress","default":0,"about":"the ruler slides to 4.2 MB"},
+  "one": {"kind":"number","default":0,"about":"tweezers: 0 off, 1 carrying one 0 tile in, 2 set down, 3 gone"},
+  "slip": {"kind":"progress","default":0,"about":"the note slip lands beside the 0"},
+  "kd": {"kind":"progress","default":0,"about":"the note's ← 1 written"},
+  "arc": {"kind":"progress","default":0,"about":"an amber arc from the note back to the 0"},
+  "kl": {"kind":"progress","default":0,"about":"the note's length |— 258 —| written"},
+  "under": {"kind":"progress","default":0,"about":"258 underlined amber"},
+  "stack": {"kind":"progress","default":0,"about":"the same note lands again and again: a stack"},
+  "count": {"kind":"progress","default":0,"about":"× 16,647,160 counted up beside the stack"},
+  "square": {"kind":"progress","default":0,"about":"the stack's slips square up: the same note"},
+  "cut": {"kind":"number","default":0,"about":"scissors: 0 off, 1 at the cut line, 2 two snips done, 3 gone"},
+  "morph": {"kind":"progress","default":0,"about":"the top note's right piece falls away; the left becomes the code 1 0"},
+  "shrink": {"kind":"progress","default":0,"about":"the rest of the stack becomes the code 1 0, thinner"},
+  "bombOut": {"kind":"progress","default":0,"about":"S12’s zip bomb label over the row goes (0 shown, 1 gone)"},
+  "caps": {"kind":"progress","default":0,"about":"the note's captions: back under ← 1, copy under |— 258 —|"},
+  "num": {"kind":"progress","default":0,"about":"the 258 on the first note, written whole (fades in)"},
+  "bits": {"kind":"progress","default":0,"about":"a tag \"2 bits each\" under the 1 0 card"}
+ },
+ "code": {"file":"parts/s13/s13.js"},
+ "made": {"by":"hand","at":1796671802937}
+}

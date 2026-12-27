@@ -1,0 +1,40 @@
+{
+ "$name": "sc08@sheet",
+ "scene": "seventeen-thousand",
+ "length": 45.311,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[-45.4,70,1000.4,35,16,1218,37.8,0]},"about":"Rig 04, the low angle (35 mm): one car first, then the block under the rain.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"rain":false},"about":"The studio: its lights, lens and weather.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-taxi-mx6uwhml.glb","text":"714"},"about":"Car 714, on the street.","id":"car0","type":"taxi","at":{"x":-31.74502896036708,"y":0,"z":1049.2405608713173,"a":1,"rot":2.181661564992912,"rx":0,"rz":0,"sc":1.15}},
+  {"params":{"src":"models/uth-taxi-mx6uwhml.glb","text":"846"},"about":"Another car on the street.","id":"car1","type":"taxi","at":{"x":-457.70409199064284,"y":0,"z":1347.500307773861,"a":1,"rot":2.181661564992912,"rx":0,"rz":0,"sc":1.15}},
+  {"params":{"src":"models/uth-taxi-mx6uwhml.glb","text":"883"},"about":"Another car on the street.","id":"car2","type":"taxi","at":{"x":-883.6631550209186,"y":0,"z":1645.7600546764052,"a":1,"rot":2.181661564992912,"rx":0,"rz":0,"sc":1.15}},
+  {"params":{"src":"models/uth-taxi-mx6uwhml.glb","text":"920"},"about":"Another car on the street.","id":"car3","type":"taxi","at":{"x":-1309.6222180511943,"y":0,"z":1944.019801578949,"a":1,"rot":2.181661564992912,"rx":0,"rz":0,"sc":1.15}},
+  {"params":{"text":"","r":215,"col":"teal"},"about":"Three seconds, running down round the car.","id":"every","type":"ring","at":{"x":-31.74502896036708,"y":0,"z":1049.2405608713173,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"3 s","px":23,"col":"ink","face":"code","align":"center","stand":true},"about":"every3","id":"every3","type":"ink","at":{"x":-31.74502896036708,"y":305,"z":1049.2405608713173,"a":1,"rot":0.6108652381980153,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"714 · FREE","px":31,"col":"teal","face":"code","align":"center","stand":true},"about":"rep","id":"rep","type":"ink","at":{"x":-31.74502896036708,"y":232,"z":1049.2405608713173,"a":1,"rot":0.6108652381980153,"rx":0,"rz":0,"sc":1}},
+  {"params":{"n":560,"w":640,"d":440,"h":540,"top":0,"top2":351,"size":7.5,"col":"ink","heap":320,"hr":330,"hh":175,"seed":3},"about":"The reports of fifty thousand cars.","id":"rain","type":"rain","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"16,667 A SECOND","px":46,"col":"ink","face":"code","align":"left","stand":true},"about":"rate","id":"rate","type":"ink","at":{"x":470,"y":590,"z":-60,"a":1,"rot":0.6108652381980153,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-pgblock-mx7chmtm.glb","on":"front","w":600,"d":56,"y":62,"off":230.6,"text":"riders · cars · rides · payments","px":21,"col":"inkSoft"},"about":"The database: one heavy block.","id":"pg","type":"slate","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.3}},
+  {"params":{"text":"POSTGRES // RELATIONAL_DB","px":37,"col":"ink","face":"strong","align":"left","stand":true},"about":"name","id":"name","type":"ink","at":{"x":-384,"y":236,"z":300.2,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"pts":"[[930,300],[700,330],[446,210]]","col":"teal","lw":4.2,"dash":17,"gap":12,"glow":1.2},"about":"One lookup, through the index.","id":"look","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"714","px":44,"col":"teal","face":"code","align":"center","stand":true},"about":"found","id":"found","type":"ink","at":{"x":960,"y":70,"z":300,"a":1,"rot":0.6108652381980153,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"LOG","px":46,"col":"inkSoft","face":"strong","align":"center","stand":true},"about":"w1","id":"w1","type":"ink","at":{"x":417.2,"y":272,"z":0,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"INDEX","px":46,"col":"inkSoft","face":"strong","align":"center","stand":true},"about":"w2","id":"w2","type":"ink","at":{"x":417.2,"y":190,"z":0,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"TABLE","px":46,"col":"inkSoft","face":"strong","align":"center","stand":true},"about":"w3","id":"w3","type":"ink","at":{"x":417.2,"y":108,"z":0,"a":1,"rot":1.5707963267948966,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"CPU #%","w":330,"px":44,"stand":true},"about":"How busy the block is.","id":"cpu","type":"gauge","at":{"x":640,"y":215,"z":130,"a":1,"rot":0.6108652381980153,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"PAUSED","px":29,"col":"crimson","face":"code","align":"center","stand":true},"about":"p0","id":"p0","type":"ink","at":{"x":1127.8793710169016,"y":212,"z":237.26281451532213,"a":1,"rot":0.6108652381980153,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"PAUSED","px":29,"col":"crimson","face":"code","align":"center","stand":true},"about":"p1","id":"p1","type":"ink","at":{"x":701.9203079866259,"y":212,"z":535.5225614178661,"a":1,"rot":0.6108652381980153,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"PAUSED","px":29,"col":"crimson","face":"code","align":"center","stand":true},"about":"p2","id":"p2","type":"ink","at":{"x":275.9612449563501,"y":212,"z":833.78230832041,"a":1,"rot":0.6108652381980153,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"PAUSED","px":29,"col":"crimson","face":"code","align":"center","stand":true},"about":"p3","id":"p3","type":"ink","at":{"x":-149.99781807392566,"y":212,"z":1132.0420552229539,"a":1,"rot":0.6108652381980153,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-tile-mx7chnrz.glb","on":"front","w":104,"d":104,"y":7,"off":7.4,"text":"PAYMENT","px":10.5,"valign":"top","pad":14,"col":"inkSoft","kind":"spin","spinr":0.17,"spiny":14,"spincol":"crimson"},"about":"A payment, waiting for the same machine.","id":"pay","type":"slate","at":{"x":-700,"y":0,"z":190,"a":1,"rot":0.6108652381980153,"rx":0,"rz":0,"sc":2.7}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["seventeen-thousand"],
+ "made": {
+  "by": "hand",
+  "at": 1796304908772,
+  "notes": "Scene 8 as the creator's reference (sheet 3 panel 4): the block under the rain, the heap, CPU 98%, the street stopped, a payment waiting."
+ }
+}

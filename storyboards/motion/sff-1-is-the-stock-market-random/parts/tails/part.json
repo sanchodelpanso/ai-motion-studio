@@ -1,6 +1,6 @@
 {
  "$name": "tails",
- "about": "Over the Dow's histogram at full size (axis x 222–1378, base y 770): the days beyond ±2.5% as dots on the axis at their exact returns (stacked where they meet); cobalt sigma ticks at ±3σ, ±4σ, ±5σ under the axis with dashed hairlines over it; the bell's ~7 days beyond 3σ as dashed cobalt outlines on a lane above; a readout at the top, THE BELL (cobalt) against THE MARKET (crimson): beyond 3σ ~7 against 20, beyond 4σ 1 in 63 years against 8, beyond 5σ 1 in 7,000 years against 3, within ±1σ 1,726 against 1,846; the days beyond 3σ turning crimson from the centre outward, the 8 beyond 4σ ringed, then only the 3 beyond 5σ; their dates; FRI 16 OCT 1987 · −4.6%, THE LAST TRADING DAY BEFORE THE CRASH; the middle columns' excess over the bell hatched crimson (MORE QUIET DAYS), the shoulders' shortfall hatched cobalt (FEWER IN BETWEEN); FAT TAILS with both tails hatched. Drawn in frame px (place it at 0, 0).",
+ "about": "Over the Dow's histogram at full size (axis x 222–1378, base y 770): the days beyond ±2.5% as dots on the axis at their exact returns (stacked where they meet); cobalt sigma ticks at ±3σ, ±4σ, ±5σ under the axis with dashed hairlines over it; the bell's ~7 days beyond 3σ as dashed cobalt outlines on a lane above; a readout at the top, THE BELL (cobalt) against THE MARKET (crimson): beyond 3σ ~7 against 20, beyond 4σ 1 in 63 years against 8, beyond 5σ 1 in 7,000 years against 3, within ±1σ 1,726 against 1,846; the days beyond 3σ turning crimson from the centre outward, the 8 beyond 4σ ringed, then only the 3 beyond 5σ; their dates; FRI 16 OCT 1987 · −4.6%, THE LAST TRADING DAY BEFORE THE CRASH; the middle columns' excess over the bell hatched crimson, the shoulders' shortfall hatched cobalt; FAT TAILS with both tails hatched. Drawn in frame px (place it at 0, 0).",
  "size": [1600,900],
  "params": {
   "top": {"kind":"number","default":160,"about":"the readout's top line (frame y)"},
@@ -44,17 +44,14 @@
   },
   "mk": {"kind":"progress","default":0,"about":"the readout's market column"},
   "mid": {"kind":"progress","default":0,"about":"the middle's excess over the bell, hatched crimson"},
-  "midTag": {"kind":"progress","default":0,"about":"MORE QUIET DAYS"},
   "shoulder": {"kind":"progress","default":0,"about":"the shoulders' shortfall under the bell, hatched cobalt"},
-  "shTag": {"kind":"progress","default":0,"about":"FEWER IN BETWEEN"},
   "fat": {"kind":"progress","default":0,"about":"both tails beyond 3σ hatched crimson"},
   "fatName": {"kind":"progress","default":0,"about":"FAT TAILS"},
   "out": {"kind":"progress","default":0,"about":"everything leaves"},
-  "last": {"kind":"progress","default":0,"about":"LAST DAY OF OUR DATA beside the Friday"},
   "date": {"kind":"progress","default":0,"about":"the Friday's date and fall replace it"},
   "mon": {"kind":"progress","default":0,"about":"an empty dashed ring one slot past the Friday, MON 19 OCT"},
   "ask": {"kind":"progress","default":0,"about":"a ? in the market's slot before the count"}
  },
  "code": {"file":"parts/tails/tails.js"},
- "made": {"by":"hand","at":1795991099038}
+ "made": {"by":"hand","at":1796080124401}
 }

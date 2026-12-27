@@ -4,6 +4,7 @@
 // one figure, joined by a leader line); callouts on a model (a label, a line to the part, the part lit on hover); office
 // pins (a glass label over an amber pin); a case study's panel, its waypoints and the switcher between stories; the
 // guided tour's pill; the quote form, filled from what is on screen. Real HTML in the player's shadow root.
+import { requestAnimationFrame } from './clock.ts';
 import type { Balloon, Dossier, Handle, Inspector, Lesson, Pin, Step, Track } from './types.ts';
 
 export const ATLAS_CSS = `

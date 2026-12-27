@@ -1,0 +1,21 @@
+{
+ "$name": "dots",
+ "about": "Four hundred shuffles as a dot plot facing the viewer: Timsort's comparisons on 400 shuffles of 32 values on an axis of counts, the floor as an orange dashed line at 118, the race's 114 as one orange dot, the dots raining into their stacks, the average's line at 120.",
+ "size": [980,420],
+ "params": {
+  "lo": {"kind":"number","default":108,"about":"the axis's first count"},
+  "hi": {"kind":"number","default":132,"about":"the axis's last count"},
+  "floor": {"kind":"number","default":118,"about":"the floor line's count"},
+  "w": {"kind":"number","default":900,"about":"the axis's width"},
+  "h": {"kind":"number","default":300,"about":"the plot's height"}
+ },
+ "channels": {
+  "in": {"about":"the axis shows","min":0,"max":1,"default":1},
+  "one": {"about":"the race's own 114, one orange dot","min":0,"max":1,"default":0},
+  "rain": {"about":"the 400 dots fall into their stacks","min":0,"max":1,"default":0},
+  "avg": {"about":"the average's line","min":0,"max":1,"default":0},
+  "fl": {"about":"the floor line at 118","min":0,"max":1,"default":0}
+ },
+ "code": {"file":"parts/dots/dots.js"},
+ "made": {"by":"hand","at":1797012452301}
+}

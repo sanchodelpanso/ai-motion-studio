@@ -109,7 +109,7 @@ function build() {
   const edge = new THREE.LineBasicMaterial({ color: new THREE.Color(P.amber).multiplyScalar(1.3), transparent: true, opacity: .4, toneMapped: false, fog: false });
   const capMats = new Map();
   const section = (profile, col) => {
-    if (!capMats.has(col)) capMats.set(col, new THREE.MeshStandardMaterial({ color: new THREE.Color(col).lerp(new THREE.Color('#8D949D'), .13), roughness: .7, metalness: .3, envMapIntensity: .45, side: THREE.DoubleSide, fog: false }));
+    if (!capMats.has(col)) capMats.set(col, new THREE.MeshStandardMaterial({ color: new THREE.Color(col).lerp(new THREE.Color('#8D949D'), .13), roughness: .75, metalness: .2, envMapIntensity: .2, side: THREE.DoubleSide, fog: false }));
     const s = new THREE.Shape(profile.map(([r, z]) => new THREE.Vector2(r, z))), geo = new THREE.ShapeGeometry(s);
     const line = new THREE.BufferGeometry().setFromPoints([...profile, profile[0]].map(([r, z]) => new THREE.Vector3(r, z, 0)));
     for (const cap of [capA, capB]) {
@@ -173,9 +173,25 @@ function build() {
   const rim = new THREE.Mesh(new THREE.RingGeometry(26.3, 30.9, 128), rimMat); rim.position.z = 10.6; body.add(named(rim, 'iris-rim'));
   const plate = new THREE.Mesh(new THREE.RingGeometry(26.6, 30.9, 128), nofog(mat(P.black, { rough: .8, env: .2, side: THREE.DoubleSide }).clone())); plate.position.z = 7.3; plate.userData.part = 'iris-rim'; body.add(plate);
   // the glass: the front element (its coating a green-gold sheen), one behind it, the rear group's two
+  // (the coating's green: the glass's depth a dark emerald, its rim and the softboxes' mirror in it brighter, one white highlight)
+  const green = new THREE.ShaderMaterial({
+    vertexShader: 'varying vec3 vN; varying vec3 vV; varying vec3 vP; void main() { vP = position; vec4 w = modelMatrix * vec4(position, 1.0); vN = normalize(mat3(modelMatrix) * normal); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }',
+    fragmentShader: `varying vec3 vN; varying vec3 vV; varying vec3 vP;
+      void main() {
+        vec3 n = normalize(vN), v = normalize(vV); if (dot(n, v) < 0.0) n = -n;
+        vec3 r = reflect(-v, n); float f = pow(1.0 - abs(dot(n, v)), 2.2), rim = smoothstep(16.0, 30.6, length(vP.xy));
+        // the top box mirrored green down one side of the bulge, and the small box's white highlight
+        float box = smoothstep(.28, .85, r.y), low = smoothstep(.1, .9, -r.y);
+        float hi = smoothstep(.985, .996, dot(r, normalize(vec3(.28, .62, .72))));
+        vec3 col = vec3(.010, .075, .052) + vec3(.02, .34, .23) * (.75 * box + .28 * low + .5 * rim * f) + vec3(.9, 1.0, .96) * hi * .9;
+        gl_FragColor = vec4(col, clamp(.12 + .3 * box + .22 * rim + .3 * f + hi, 0.0, .9));
+      }`,
+    transparent: true, depthWrite: false, side: THREE.FrontSide, fog: false, toneMapped: true,
+  });
   const coat = (col, op) => new THREE.MeshPhysicalMaterial({ color: col, roughness: .02, metalness: 0, transparent: true, opacity: op, envMapIntensity: 2.4, clearcoat: 1, clearcoatRoughness: .02, iridescence: .7, iridescenceIOR: 1.6, iridescenceThicknessRange: [380, 640], depthWrite: false, side: THREE.DoubleSide, fog: false });
   const glassFront = coat('#141A1E', .3), glassIn = coat('#2A8478', .0);
   body.add(named(__element(30.6, 22.4, 24.6, 3.4, 1.2, glassFront), 'glass'));
+  const sheen = __element(30.5, 24.2, 24.8, 3.6, 0, green); sheen.renderOrder = 3; body.add(sheen);
   const inner = [__element(26.4, 14.2, 16.6, 1.4, -1.6, glassIn), __element(21.8, -13.4, -8.6, 2.6, 2.2, glassIn), __element(21.8, -23.6, -19.4, -1.2, 2.4, glassIn)];
   inner.forEach(e => { e.visible = false; body.add(e); });
   const glint = new THREE.Mesh(new THREE.TorusGeometry(30.55, .32, 8, 128), new THREE.MeshBasicMaterial({ color: P.glint, transparent: true, opacity: .6, clippingPlanes: planes, clipIntersection: true, fog: false })); glint.position.z = 26.5; body.add(glint);
@@ -200,7 +216,7 @@ function build() {
   // (the sun's beam is brightest through its middle, a shaft of light; the path inside the barrel is brightest along its
   // edges, a sleeve of light, so the glass, the blades and the barrel it passes show through it)
   const beamMat = (sleeve) => new THREE.ShaderMaterial({
-    uniforms: { k: { value: 0 }, col: { value: new THREE.Color(P.glint) }, lo: { value: .55 }, hi: { value: .92 }, sleeve: { value: sleeve ? 1 : 0 } },
+    uniforms: { k: { value: 0 }, col: { value: new THREE.Color('#FFAE50') }, lo: { value: .55 }, hi: { value: .92 }, sleeve: { value: sleeve ? 1 : 0 } },
     vertexShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main() { vUv = uv; vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
     fragmentShader: 'uniform float k; uniform vec3 col; uniform float lo; uniform float hi; uniform float sleeve; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main() { float f = abs(dot(normalize(vN), normalize(vV))); float edge = mix(pow(f, 1.6), .16 + .84 * pow(1.0 - f, 2.2), sleeve); float along = smoothstep(0.0, lo, vUv.y) * (1.0 - smoothstep(hi, 1.0, vUv.y)); gl_FragColor = vec4(col * k * edge * along, 1.0); }',
     transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: true,
@@ -220,7 +236,8 @@ function build() {
   // the studio's table under it: dark satin that takes the softboxes' sheen and melts into the dark at its edge
   const tableMat = new THREE.MeshStandardMaterial({ color: '#111214', roughness: .4, metalness: .3, envMapIntensity: .6, transparent: true, fog: false, depthWrite: false,
     alphaMap: canvasTexture(256, 256, (x) => { const gr = x.createRadialGradient(128, 128, 20, 128, 128, 128); gr.addColorStop(0, '#fff'); gr.addColorStop(.3, '#fff'); gr.addColorStop(1, '#000'); x.fillStyle = gr; x.fillRect(0, 0, 256, 256); }) });
-  const table = new THREE.Mesh(new THREE.CircleGeometry(170, 96), tableMat); table.rotation.x = -Math.PI / 2; table.position.y = .12; table.userData.noPick = true; table.userData.flat = true; table.renderOrder = -2; g.add(table);
+  g.add(studioFloor(body));
+  const table = new THREE.Mesh(new THREE.CircleGeometry(170, 96), tableMat); table.rotation.x = -Math.PI / 2; table.position.y = .12; table.userData.noPick = true; table.userData.flat = true; table.renderOrder = -2; table.userData.outdoors = true; g.add(table);
   const shadow = contact(96, 132, .62); shadow.material.fog = false; g.add(shadow);
   const anchors = { frontGlass: [-12, CY + 13, 27.4], blades: [-7, CY - 5, 9.6], ring: [26.4, CY - 23, -2], ringTop: [-12.4, CY + 32.8, -2], sensor: [0, CY, Z_SENSOR + .4], axis: [0, CY, -2], caliper: [R_OPEN, CY, Z_IRIS + 1.1] };
   g.userData = { bladeMat, walls, outer, body, ring, blades: list, glow, glowMat, haloMat, beam, sunMat, light, planes, capA, capB, edge, cap, inner, glassIn, sensor, faceMat, haloS, path, rays, caliper, calMat, bar, ends, a: null, lit: -1, cutAt: -1, anchors };
@@ -268,7 +285,7 @@ function update(g, p, ch) {
     u.rays[2].material.uniforms.k.value = k * (.26 - .08 * open);
   }
   u.walls.forEach(([m, k]) => { m.emissiveIntensity = k * cut * (.4 + .6 * open); });
-  u.outer.forEach(([m, k]) => { m.envMapIntensity = k * (1 + 2.4 * cut); });
+  u.outer.forEach(([m, k]) => { m.envMapIntensity = k * (1 + .8 * cut); });
   u.bladeMat.emissiveIntensity = .2 * cut;
   u.faceMat.color.set('#FFD089').multiplyScalar(cut * (.3 + 1.7 * open * open));
   u.haloS.material.opacity = cut * Math.min(1, .15 + open * open);

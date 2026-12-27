@@ -1,0 +1,14 @@
+{
+ "about": "SC 07 letter-counts on the mat: the tab TRICK 2 · FREQUENCIES at the top; two large tiles, e and z, each with its eight bits under it and a price slip, 8 bits; then a tall pile of e tiles against a single z, 12.7% against 0.07%; a brace and a slip: e ≈ 180 × z; both price slips turn orange and a red stamp lands between them: SAME PRICE?",
+ "size": [1600, 900],
+ "params": {"style": {"kind": "text", "default": "zip", "about": "the look of the compression video"}},
+ "channels": {
+  "tab": {"kind": "progress", "default": 0, "about": "the tab TRICK 2 · FREQUENCIES slides in at the top"},
+  "tiles": {"kind": "progress", "default": 0, "about": "the two large tiles, e and z, land"},
+  "bitsE": {"kind": "progress", "default": 0, "about": "e's eight bits and its price slip"},
+  "bitsZ": {"kind": "progress", "default": 0, "about": "z's eight bits and its price slip"},
+  "pile": {"kind": "progress", "default": 0, "about": "e's pile grows tall; the percentages show"},
+  "times": {"kind": "progress", "default": 0, "about": "the brace and the slip: e ≈ 180 × z"},
+  "same": {"kind": "progress", "default": 0, "about": "both price slips turn orange; the stamp SAME PRICE?"}
+ }
+}

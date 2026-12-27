@@ -1,7 +1,7 @@
 {
  "$name": "the-coin@collage",
  "scene": "the-coin",
- "length": 49.753,
+ "length": 32.382,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the desk; a small push in on the answer.","at":{"x":0,"y":0,"z":0}},
@@ -9,19 +9,16 @@
   {"params":{"style":"collage"},"id":"title","type":"title","about":"SC 01's title, leaving.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"ruler","type":"ruler","about":"The nickel coin, large, with H / T under it; a brass ruler of DAILY RETURN slides in at the right; four dated days of the Dow on slips drop their days as pellets onto its scale.","means":"the coin makes predictions we can test against real days","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"verdict","type":"verdict","about":"A turned sheet of graph paper: the coin's chart from START $50, a cobalt trend line, the loop and BREAKOUT, CHARTIST'S VERDICT · BUY; then IT WAS A COIN.","means":"a professional chart reader bought a coin's chart","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
-  {"params":{"style":"collage"},"id":"pair","type":"pair","about":"Two slips of paper with a hundred days each in the same heavy ink; on the answer the left is named COIN FLIPS and the right turns pale blue with a cobalt line: REAL DOW, newsprint under them.","means":"a coin's chart and the market's cannot be told apart","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
   {"params":{"style":"collage"},"id":"light","type":"light","about":"The one window light, same angle all video; its place and size follow the words.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
-  {"at":[0,15.628],"ids":["pair"],"why":"two charts of a hundred days: one is the market, one a coin"},
-  {"at":[15.628,19.578],"ids":["pair"],"why":"the real market is the one on the right"},
-  {"at":[19.578,32.449],"ids":["verdict"],"why":"Malkiel's coin chart: the chartist saw a breakout and wanted to buy; it was a coin"},
-  {"at":[32.449,49.753],"ids":["ruler"],"why":"maybe prices are a coin toss: a coin makes strict predictions, and real days can test them"}
+  {"at":[0.8,15.078],"ids":["verdict"],"why":"Malkiel's coin chart: the chartist saw a breakout and wanted to buy; it was a coin"},
+  {"at":[15.078,32.382],"ids":["ruler"],"why":"maybe prices are a coin toss: a coin makes strict predictions, and real days can test them"}
  ],
  "made": {
   "by": "hand",
-  "at": 1796173041869,
+  "at": 1796669592798,
   "notes": "v4 SC 02 staged by hand after the creator's reference sheet 2 (scripts/sff3d/takes/02-the-coin.mjs)."
  },
  "dim": "3d"

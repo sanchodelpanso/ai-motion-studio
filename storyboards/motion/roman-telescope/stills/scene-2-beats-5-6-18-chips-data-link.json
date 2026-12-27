@@ -1,0 +1,41 @@
+{
+ "$name": "scene-2-beats-5-6-18-chips-data-link",
+ "scene": "the-spy-mirror",
+ "title": "Scene 2 · Beats 5–6: 18 Chips & Data Link",
+ "at": 21.5,
+ "seq": {
+  "scene": "the-spy-mirror",
+  "length": 1,
+  "dim": "3d",
+  "instances": [
+   {"id":"camera","type":"camera","about":"The camera of the-spy-mirror@hud at 21.5 s.","at":{"x":0,"y":0},"params":{"orbit":[7600,2450,-100,42,14,20500,26,0]}},
+   {"id":"studio","type":"studio","about":"The studio: the floor, its grid, the vignette.","params":{},"at":{"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":1,"x":0,"y":0}},
+   {"id":"roman-m","type":"prop","about":"Roman's main mirror, as 01 left it: the one mirror of 01–02.","params":{"src":"models/roman-mirror-202612090157.glb","skin":"","hide":"","hud":"roman-m","own":"1"},"at":{"z":0,"sc":1,"rot":1.5707963267948966,"rx":0,"rz":0,"a":1,"x":5500,"y":1870}},
+   {"id":"ota-a","type":"prop","about":"The cell, struts and secondary round Roman's mirror: one of the NRO's two spare telescopes.","params":{"src":"models/roman-ota-202612082355.glb","skin":"","hide":"ota.primary","hud":"ota-a","own":""},"at":{"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":0,"x":5500,"y":1350}},
+   {"id":"ota-b","type":"prop","about":"The NRO's other spare telescope, identical.","params":{"src":"models/roman-ota-202612082355.glb","skin":"","hide":"","hud":"ota-b","own":""},"at":{"z":-5900,"sc":1,"rot":0,"rx":0,"rz":0,"a":0,"x":2200,"y":1350}},
+   {"id":"pol-base","type":"prop","about":"The polishing machine's turntable and pillar.","params":{"src":"models/roman-polish-202612082355.glb","skin":"","hide":"polish.arm,polish.spindle,polish.head","hud":"pol-base","own":""},"at":{"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":0,"x":5500,"y":0}},
+   {"id":"pol-arm","type":"prop","about":"The polishing machine's arm, spindle and brass head, raised.","params":{"src":"models/roman-polish-202612082355.glb","skin":"","hide":"polish.table,polish.pillar","hud":"pol-arm","own":""},"at":{"z":0,"sc":1,"rot":0,"rx":0,"rz":0,"a":0,"x":5800,"y":450}},
+   {"id":"roman","type":"prop","about":"NASA's model of the Roman Space Telescope, its aperture toward the camera.","params":{"src":"models/roman-roman-202612090009.glb","skin":"","hide":"","hud":"roman","own":""},"at":{"z":100,"sc":1,"rot":0,"rx":0,"rz":0,"a":1,"x":6300,"y":2270}},
+   {"id":"chips-3d","type":"chip_array","about":"chips-3d","params":{},"at":{"y":2150,"z":1900,"x":11400,"rot":0.35}},
+   {"id":"link-3d","type":"data_link","about":"link-3d","params":{},"at":{"y":3450,"z":-2400,"x":9600,"rot":0}}
+  ],
+  "clips": [
+   {"id":"studio-floor","target":"studio","verb":"drive","channel":"floor","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"studio-cell","target":"studio","verb":"drive","channel":"cell","from":1200,"to":1200,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"studio-lift","target":"studio","verb":"drive","channel":"lift","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"roman-m-shine","target":"roman-m","verb":"drive","channel":"shine","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"ota-a-shine","target":"ota-a","verb":"drive","channel":"shine","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"ota-b-shine","target":"ota-b","verb":"drive","channel":"shine","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"pol-base-shine","target":"pol-base","verb":"drive","channel":"shine","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"pol-arm-shine","target":"pol-arm","verb":"drive","channel":"shine","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"},
+   {"id":"roman-shine","target":"roman","verb":"drive","channel":"shine","from":1,"to":1,"start":{"at":0},"length":0.05,"ease":"linear","by":"model"}
+  ]
+ },
+ "made": 1796812519568,
+ "from": {"key":"the-spy-mirror@hud","at":21.5},
+ "oneoffs": [
+  {"type":"chip_array","about":"3D 3x6 focal-plane array of 18 iridescent blue detector chips (filmMat) with gold leads on a dark ceramic plate, pulled out from Roman's instrument end."},
+  {"type":"data_link","about":"3D pulsing cyan data stream with discrete packet pulses flying from Roman's high-gain dish toward a small Earth target sphere."}
+ ],
+ "overlay": true
+}

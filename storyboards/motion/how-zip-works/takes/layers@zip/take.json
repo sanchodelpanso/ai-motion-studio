@@ -1,0 +1,24 @@
+{
+ "$name": "layers@zip",
+ "scene": "layers",
+ "length": 39.259,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[-20,0,40,0,90,2055.4,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"s14","about":"The 4.2 MB card opens on one code repeated; it zips again to 4 KB; 16 copies a layer, five layers; 16⁵ × 4.3 GB = 4.5 PB in 42 KB.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,2.943],"ids":["it"],"why":"4 MB, still too big"},
+  {"at":[2.943,8.82],"ids":["it"],"why":"inside: one tiny code, repeated"},
+  {"at":[8.82,14.681],"ids":["it"],"why":"it zips again, to a few KB"},
+  {"at":[14.681,17.21],"ids":["it"],"why":"sixteen copies in one zip"},
+  {"at":[17.21,23.702],"ids":["it"],"why":"five layers deep"},
+  {"at":[23.702,29.198],"ids":["it"],"why":"inside ×16 a layer; outside a little"},
+  {"at":[29.198,34.028],"ids":["it"],"why":"16⁵ files × 4.3 GB"},
+  {"at":[34.028,39.259],"ids":["it"],"why":"4.5 PB in 42 KB"}
+ ],
+ "made": {"by":"hand","at":1796602070022,"notes":"SC 14 staged by hand (scripts/zip/takes/14-layers.mjs)."},
+ "dim": "3d"
+}

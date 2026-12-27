@@ -1,0 +1,9 @@
+{
+ "$name": "set",
+ "about": "The table the film stands on: card tabletop, curved dark backdrop, card hills and plain blocks far behind.",
+ "size": [6000,4000],
+ "params": {"cx":{"kind":"number","default":3000,"about":"the backdrop's centre, x"}},
+ "channels": {},
+ "code": {"file":"parts/set/set.js"},
+ "made": {"by":"hand","at":1797206937687}
+}

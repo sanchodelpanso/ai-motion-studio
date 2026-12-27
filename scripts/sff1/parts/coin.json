@@ -31,11 +31,6 @@
    "kind": "progress",
    "default": 0,
    "about": "with seq: a blank dashed chip with ? after the trail"
-  },
-  "mem": {
-   "kind": "progress",
-   "default": 0,
-   "about": "with seq: NO MEMORY under the chips"
   }
  }
 }

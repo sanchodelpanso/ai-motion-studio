@@ -1,0 +1,22 @@
+{
+ "$name": "cluster",
+ "about": "Scene 19, Kubernetes' copies of one container (a Blender model drawn many times): cols a row, rows a layer, stacked in layers, dx / dz / dy apart. count: how many stand (they land in order, a row then a layer at a time); fresh: how many of pick (\"3,17,…\") are the new version, in teal.",
+ "size": [1700,420],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/….glb"},
+  "n": {"kind":"number","default":96,"about":"how many places"},
+  "cols": {"kind":"number","default":8,"about":"a row"},
+  "rows": {"kind":"number","default":4,"about":"rows a layer"},
+  "dx": {"kind":"number","default":205,"about":"mm"},
+  "dz": {"kind":"number","default":96,"about":"mm"},
+  "dy": {"kind":"number","default":88,"about":"mm"},
+  "sc": {"kind":"number","default":1,"about":"each one's size"},
+  "pick": {"kind":"text","default":"","about":"which turn teal, in order"}
+ },
+ "channels": {
+  "count": {"kind":"number","default":0,"about":"how many stand"},
+  "fresh": {"kind":"number","default":0,"about":"how many are the new version"}
+ },
+ "code": {"file":"parts/cluster/cluster.js"},
+ "made": {"by":"hand","at":1796303116281}
+}

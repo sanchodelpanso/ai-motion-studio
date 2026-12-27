@@ -11,7 +11,7 @@
 // draws the same function with END (every word long said) and moves it. Idle motion runs on t, never on scene time.
 import {
   C, g, clamp, lerp, win, E, vis, pop, fmt, alpha, at, text, tag, card, chip, line, arrow, rr, highlight,
-  measure, big, logo, pin, poly, sampleAt, glow as glowFull, mix, SCR, camera, INKD, INKD2,
+  measure, big, logo, pin, poly, sampleAt, spectro, glow as glowFull, mix, SCR, camera, INKD, INKD2,
 } from '../kit.js';
 import { SONG, rnd, LAYER, DEMO_ROUGH, DEMO_FULL, SQ, squeezeEnd } from './common.js';
 import ENC from '../encodec.js';
@@ -94,10 +94,12 @@ const WX = 150, WW = 1620, WY = 590, WH = 400, SW = WW / 50, PCX = WX + (PICK + 
 const SL = { x: 160, w: 600, y: 540, h: 250 };                                    // the slice in one-slice's world
 const BIG = { px: 220, pw: 1480, py: 540, ph: SL.h * 1480 / SL.w };              // the slice once it fills the frame
 const ZXE = BIG.pw / SW, ZYE = BIG.ph / WH;
+/** Which of the 32 places each of the 44 numbers slides to, and whether another has taken it already (12 of them go). */
+const TO32 = Array.from({ length: 44 }, (_, i) => Math.round((i + .5) * 32 / 44 - .5)), GOES = TO32.map((j, i) => i > 0 && TO32[i - 1] === j);
 const codecK = s => { const { T } = s; return { tInstead: T('Instead'), t44: T('forty-four'), tHundred: T('hundred'), t32: T('thirty-two'), tNum: T('numbers'), tChops: T('chops'), t50: T('50'), tSlices: T('slices') }; };
 function secondPic(t, K, q = 0) {
   const { tInstead, t44, tHundred, t32, tNum, tChops, t50, tSlices } = K;
-  const zs = E.io(win(t, tHundred + .1, 1.25)) * (1 - E.io(win(t, tNum + .6, 1.0))), rs = E.io(win(t, t32 + .1, .9)), rT = E.io(win(t, t32 - .1, .7));
+  const zs = E.io(win(t, tHundred + .1, 1.25)) * (1 - E.io(win(t, tNum + .6, 1.0))), rT = E.io(win(t, t32 - .1, .7));
   const zx = Math.exp(Math.log(ZXE) * q), zy = lerp(1, ZYE, q), ox = lerp(PCX, 960, q), oy = lerp(WY, BIG.py, q);
   const fx = x => ox + (x - PCX) * zx, fy = y => oy + (y - WY) * zy, ta = 1 - win(q, 0, .3);
   const one = E.io(win(t, tSlices + .05, .45)), sP = win(q, 0, .55);
@@ -133,21 +135,23 @@ function secondPic(t, K, q = 0) {
     g.restore();
     // the box around the 1 ms, which grows to the frame
     alpha(win(zs, .02, .15) * (1 - win(zs, .82, .15)), () => { rr(bx0 - 3, WY - WH / 2 - 20, bw + 6, WH + 40, 8); g.lineWidth = 4; g.strokeStyle = SCR.HOT; glow(SCR.HOT, 14, () => g.stroke()); });
-    // the numbers: 44 stems, then 32 (the same 1 ms at the lighter rate)
+    // the numbers: 44 stems, which respace to 32 on the same wave, left to right, as "thirty-two" lands: 12 slide onto
+    // their neighbour and are gone, and the count under them drops by one each time
+    const slid = i => win(t, t32 + .1 + .9 * i / 44 - .12, .24);
+    let n = 44; for (let i = 0; i < 44; i++) if (GOES[i] && slid(i) > .5) n--;
     if (sa > 0) alpha(sa, () => {
       const pos = (i, n) => TX(SLV + (i + .5) / (n === 44 ? 44100 : 32000));
-      let lastJ = -1;
       for (let i = 0; i < 44; i++) {
-        const j = Math.round((i + .5) * 32 / 44 - .5), merge = j === lastJ; lastJ = j;
-        const x = lerp(pos(i, 44), pos(j, 32), rs), v = lerp(S44[i], S32[j], rs) * .86, y = WY - v * WH / 2, a = merge ? 1 - rs : 1;
+        const j = TO32[i], sl = slid(i), rs = E.io(sl);
+        const x = lerp(pos(i, 44), pos(j, 32), rs), v = lerp(S44[i], S32[j], rs) * .86, y = WY - v * WH / 2, a = GOES[i] ? 1 - win(sl, .5, .4) : 1;
         if (a <= 0) continue;
         alpha(a, () => { line(x, WY, x, y, { color: SCR.LINE, lw: 3 }); g.beginPath(); g.arc(x, y, 7, 0, TAU); g.fillStyle = '#DCEBFF'; g.fill(); });
       }
       // a light running across the 1 ms, number to number
-      { const n = rs > .5 ? 32 : 44, A = rs > .5 ? S32 : S44, f = (t * .55 % 1) * (n - 1), x = TX(SLV + (f + .5) / (n === 44 ? 44100 : 32000)), y = WY - cr(A, f) * .86 * WH / 2;
+      { const f = (t * .55 % 1) * 43, x = TX(SLV + (f + .5) / 44100), y = WY - cr(S44, f) * .86 * WH / 2;
         glow('#FFFFFF', 16, () => { g.beginPath(); g.arc(x, y, 9, 0, TAU); g.fillStyle = SCR.HOT; g.fill(); }); }
       sdim(Math.max(WX, bx0), Math.min(WX + WW, bx1), 880, '0.001 s', win(bw, 1200, 300));
-      const n = rs > .5 ? 32 : 44; alpha(win(bw, 1300, 250), () => tag(`${n} numbers`, 960, 970, { size: 32, fill: rs > .5 ? SCR.HOT : NAVY, color: rs > .5 ? DARK : '#FFFFFF', weight: 700 }));
+      { const k = win(bw, 1300, 250) * (1 + .1 * Math.sin(Math.PI * win(t, t32 + .95, .3))); if (k > 0) at(960, 970, k, () => tag(`${n} numbers`, 0, 0, { size: 32, fill: n === 32 ? SCR.HOT : NAVY, color: n === 32 ? DARK : '#FFFFFF', weight: 700 })); }   // (it grows and shrinks: a yellow tag half faded is olive)
     });
     alpha(1 - win(zs, .05, .2), () => sdim(WX, WX + WW, 880, '1 second', 1));
     return;
@@ -173,7 +177,7 @@ function secondPic(t, K, q = 0) {
     const [xa, xb] = colX(PICK), y0 = fy(WY - WH / 2 - 18), y1 = fy(WY + WH / 2 + 18);
     alpha(one * (1 - win(q, .25, .4)), () => { g.fillStyle = 'rgba(255,210,58,.14)'; g.fillRect(xa - 3, y0, xb - xa + 6, y1 - y0); rr(xa - 3, y0, xb - xa + 6, y1 - y0, 6); g.lineWidth = 3.5; g.strokeStyle = SCR.HOT; glow(SCR.HOT, 16, () => g.stroke()); });
     alpha(one, () => { path(PICK, PICK); glow(SCR.HOT, 14, () => strokeNow(SCR.HOT, lerp(3.4, 4.2, q))); });
-    alpha(one * (1 - win(q, 0, .12)), () => tag('1/50 s', (xa + xb) / 2, y0 - 34, { size: 30, fill: SCR.HOT, color: DARK, weight: 700 }));
+    if (q < .12) alpha(one, () => at((xa + xb) / 2, y0 - 34, 1 - win(q, 0, .12), () => tag('1/50 s', 0, 0, { size: 30, fill: SCR.HOT, color: DARK, weight: 700 })));
   }
   // the numbers under it, streaming (fewer of them at 32,000), until the dividers fall
   const cut = win(t, tChops, .3);
@@ -196,23 +200,44 @@ function secondPic(t, K, q = 0) {
 // Starts on chapter 2's last picture. A box draws itself around the squeeze: the long ribbon of numbers enters on
 // the left, unlabelled chips leave on the right towards "?": the codec (≈ MP3, self-taught). Chapter 2's song leaves
 // and the row rises. Suno's is shut and padlocked; the recipe is traced back to three cards, one at a time (Jukebox,
-// MusicLM, MusicGen); MusicGen's is open, the shutter lifts, and the camera pushes in through the box's window onto
-// one real second of the song: 44,100 numbers, a zoom into 1 ms (44 of them, real), 32,000 instead (the same 1 ms
+// MusicLM, MusicGen); MusicGen's is open, the shutter lifts on an empty place, and the camera comes up to it. "Build our
+// lullaby its way": the whole lullaby comes along the row, waits at the wall and goes in; the camera follows it through
+// the window while its time stretches from the whole song to one real second of it: 44,100 numbers, a zoom into 1 ms (44 of them, real), 32,000 instead (the same 1 ms
 // respaced to 32); back out, and 50 dividers fall across the second. One slice near the middle is taken: 1/50 s.
 const IW = { w: 560, h: 315 }, WCX = 960, WCY = 700, CARD_Y = 280;
-const CAM_FLAT = { cx: 960, cy: 540, z: 1 }, CAM_PULLA = { cx: 960, cy: 520 - 70 / .78, z: .78 }, CAM_PULL = { cx: 960, cy: 520 - 160 / .6, z: .6 }, CAM_WIN = { cx: WCX, cy: WCY, z: 1920 / IW.w };
+const CAM_FLAT = { cx: 960, cy: 540, z: 1 }, CAM_PULLA = { cx: 960, cy: 520 - 70 / .78, z: .78 }, CAM_PULL = { cx: 960, cy: 520 - 160 / .6, z: .6 }, CAM_WIN = { cx: WCX, cy: WCY, z: 1920 / IW.w }, CAM_NEARBOX = { cx: 745, cy: 716, z: 1.5 };
+/** The lullaby's wave over the second's place (WX … WX + WW): z 0 = the whole song … 1 = the one second secondPic() is about. */
+let LAVG = 0;
+function songView(z) {
+  if (!LAVG) { let q = 0, k = 0; for (let sec = 0; sec < SONG; sec += .0117) { const v = sampleAt(sec); q += v * v; k++; } if (!q) return null; LAVG = Math.sqrt(q / k) * .92; }
+  const span = Math.pow(SONG, 1 - z), f = SEC0 * SONG / (SONG - 1), a = f - f / SONG * span, N = 900, dt = span / N, sp = dt * 600, dense = clamp((sp - 1.4) / 5), bl = clamp(Math.log(Math.max(1, sp / 14)) / Math.log(60 / 8));
+  g.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const ta = a + i * dt, X = WX + i / N * WW, v = clamp(sm600(ta) * 1.5, -1, 1), Y = q => WY - q * WH / 2;
+    if (dense <= 0) { i ? g.lineTo(X, Y(v)) : g.moveTo(X, Y(v)); continue; }
+    const m = Math.min(24, Math.ceil(sp)); let mn = 1, mx = -1, q = 0;
+    for (let k = 0; k < m; k++) { const w = sampleAt(ta + (k + .5) / m * dt); mn = Math.min(mn, w); mx = Math.max(mx, w); q += w * w; }
+    mn = clamp(mn * 1.5, -1, 1); mx = clamp(mx * 1.5, -1, 1);
+    if (bl > 0) { const l = .04 + .94 * Math.pow(clamp(Math.sqrt(q / m) / LAVG / 1.7), 1.5); mn = lerp(mn, -l, bl); mx = lerp(mx, l, bl); }
+    const p = Y(lerp(v, mn, dense)), r = Y(lerp(v, mx, dense)); i ? g.lineTo(X, p) : g.moveTo(X, p); g.lineTo(X, r);
+  }
+  glow(SCR.LINE, 10, () => strokeNow(SCR.LINE, 2.8));
+  return { x0: WX + (SEC0 - a) / span * WW, w: WW / span };
+}
 function theCodec(s) {
   const { t, lt, T } = s;
   const tCodec = T('codec'), tMP3 = T('MP3'), tItself = T('itself'), tSuno = T('Suno'), tLock = T('lock');
-  const tJuke = T('Jukebox'), tLM = T('L-M'), tGen = T('Music-Gen'), tGens = T("Music-Gen's"), tOpen = T('open'), tPop = T('pop');
+  const tJuke = T('Jukebox'), tLM = T('L-M'), tGen = T('Music-Gen'), tGens = T("Music-Gen's"), tOpen = T('open'), tPop = T('pop'), tBuild = T('build'), tOur = T('our'), tWay = T('way');
   const K = codecK(s);
-  const dol = E.io(win(t, tPop - .15, 1.9));
-  if (dol >= 1) { secondPic(t, K); return; }
+  const nearP = win(t, tPop - .15, 1.25), dive = win(t, tWay - .1, 1.12);
+  if (dive >= 1) { secondPic(t, K); return; }
+  // the lullaby: along the row to the box's wall, then in
+  const come = E.out(win(t, tBuild - .55, .75)), goIn = E.io(win(t, tOur - .05, .72)), tz = E.io(win(dive, .06, .88));
   const pb = E.io(win(lt, .15, 1.6)), box = E.io(win(lt, .3, 1.3)), flow = E.out(win(lt, .9, 1.1));
   const shut = E.io(win(t, tSuno + .7, tLock - tSuno - .6)) * (1 - E.io(win(t, tOpen + .1, .8)));
   const locked = vis(t, tLock - .15, .35, tOpen + .5, .45), unlock = win(t, tOpen - .05, .4), open = win(t, tOpen - .1, .4);
   const winA = E.out(win(t, tOpen + .2, .7));
-  const cam = camMix(CAM_FLAT, CAM_WIN, dol), pc = camPath([[CAM_FLAT, CAM_PULLA, pb], [CAM_PULLA, CAM_PULL, win(t, tJuke - 1.5, 1.1)]]);
+  const cam = camPath([[CAM_FLAT, CAM_NEARBOX, nearP], [CAM_NEARBOX, CAM_WIN, dive]]), pc = camPath([[CAM_FLAT, CAM_PULLA, pb], [CAM_PULLA, CAM_PULL, win(t, tJuke - 1.5, 1.1)]]);
   const PX = x => 960 + (x - pc.cx) * pc.z, PY = y => 540 + (y - pc.cy) * pc.z;
   const BX = { x: PX(450), y: PY(200), w: 1020 * pc.z, h: 640 * pc.z }, ROWY = PY(540), ps = pc.z / .6;
   camera(cam.cx, cam.cy, cam.z, () => {
@@ -247,9 +272,29 @@ function theCodec(s) {
       const wx = WCX - IW.w / 2, wy = WCY - IW.h / 2;
       alpha(winA, () => {
         g.save(); rr(wx, wy, IW.w, IW.h, 10); g.clip(); g.fillStyle = SCR.BG; g.fillRect(wx, wy, IW.w, IW.h);
-        at(wx, wy, IW.w / 1920, () => secondPic(t, K)); g.restore();
+        at(wx, wy, IW.w / 1920, () => {
+          if (goIn < 1) bay(WX - 50, WY - WH / 2 - 46, WW + 100, WH + 92, 1 - win(goIn, .75, .25), 26);
+          else {
+            // inside: the camera follows it in while its time stretches, from the whole song to the marked second
+            line(WX, WY, WX + WW, WY, { color: SCR.GRID, lw: 2 });
+            const M = songView(tz), mk = win(t, tWay - .2, .12) * (1 - win(tz, .82, .12));
+            if (M && mk > 0) alpha(mk, () => { rr(M.x0 - 3, WY - WH / 2 - 20, M.w + 6, WH + 40, 8); g.lineWidth = lerp(8, 4, win(dive, .1, .5)); g.strokeStyle = SCR.HOT; glow(SCR.HOT, 14, () => g.stroke()); });
+            alpha(win(tz, .8, .2), () => ticks(WX, WY + WH / 2 + 30, WW, 24, -t * 34, mix(SCR.DIM, SCR.LINE, .45), 4));
+          }
+        }); g.restore();
         rr(wx, wy, IW.w, IW.h, 10); g.lineWidth = 3 / Math.max(1, cam.z * .6); g.strokeStyle = SCR.HOT; glow(SCR.HOT, 14, () => g.stroke());
       });
+    }
+    // our lullaby, on its way along the row and in through the wall
+    if (come > 0) {
+      const k = IW.w / 1920, S0 = lerp(.78, 1, goIn), w = (WW + 100) * k * S0, fx1 = WCX - IW.w / 2 + (WX - 50 + WW + 100) * k, x1 = lerp(lerp(60, BX.x - 16, come), fx1, goIn), x0 = x1 - w;
+      const cy = WCY - IW.h / 2 + WY * k;
+      if (goIn < 1) at(x0, cy, k * S0, () => {
+        rr(0, -WH / 2 - 46, WW + 100, WH + 92, 26); g.fillStyle = PANEL; g.fill();
+        g.save(); g.translate(50 - WX, -WY); songView(0); g.restore();
+        alpha(1 - win(goIn, .7, .3), () => { rr(0, -WH / 2 - 46, WW + 100, WH + 92, 26); g.lineWidth = 8; g.strokeStyle = PALE; g.stroke(); });
+      });
+      alpha(1 - win(t, tWay - .25, .2), () => tag('our lullaby', (x0 + x1) / 2, cy - (WH / 2 + 46) * k * S0 - 26, { size: 20, fill: NAVY, weight: 700 }));
     }
     // the shutter and the padlock (Suno's: under lock and key)
     if (shut > 0) {
@@ -290,8 +335,9 @@ theCodec.dark = true; theCodec.enter = 'match';
 // Phase 1: the camera dollies into the slice that was taken until it fills the frame: its real curve, 640 dots, the
 // values streaming under it (32,000 ÷ 50 = 640 numbers). Pulled back, the dots flow through the encoder's four
 // narrowing gates (the count rolls down at each) and come out as the summary: 128 numbers with a curve through them.
-// The camera closes on it. Phase 2: the table slides in and the camera goes into it until five shapes span the frame;
-// the summary is laid over shape 312 (a wide red gap, a tall gap bar), then 904 (medium); the camera pulls back and
+// The camera closes on it. Phase 2: the table slides in; the summary itself flies into it while the camera goes in with
+// it until its shapes fill the frame, and steps along the row from shape to shape; held over shape 312 it is measured
+// (a wide red gap, a tall gap bar), then over 904 (medium); the camera pulls back and
 // it races along the rows, leaving dim shapes, and lands on 1,409; the camera closes on it as near as on the misses: a
 // sliver of red, the gap bar almost empty. One pull back to the whole chain (OV): 640 numbers struck, the slice folds shut, lines run from the shape to its row and column, and its number
 // travels to where the slice was. The token.
@@ -302,7 +348,7 @@ const HIT = { c: 30, r: 22 }, MISS = [{ c: 36, r: 18, n: '312' }, { c: 38, r: 18
 const camTile = (c, r, z) => ({ cx: TB.x + (c + .5) * TW, cy: TB.y + (r + .5) * TH, z });
 const ZT = 1920 / (5 * TW);
 const CAM_SLICE = { cx: SL.x + SL.w / 2, cy: SL.y, z: BIG.pw / SL.w }, CAM_CHAIN = { cx: 840, cy: 540, z: 1.28 }, CAM_CHAIN1 = { cx: 621, cy: 540, z: 1.45 }, CAM_SUM = { cx: 1340, cy: SM.y, z: 3.8 };
-const CAM_TWO = { cx: 1880, cy: 523, z: 1.16 }, CAM_M1 = camTile(36, 18, ZT), CAM_M2 = camTile(38, 18, ZT), CAM_RACE = { cx: TB.x + 34.5 * TW, cy: TB.y + 20.3 * TH, z: 5.2 };
+const CAM_TWO = { cx: 1880, cy: 523, z: 1.16 }, CAM_WALK = camTile(33, 18, ZT * .6), CAM_M1 = camTile(36, 18, ZT), CAM_M2 = camTile(38, 18, ZT), CAM_RACE = { cx: TB.x + 34.5 * TW, cy: TB.y + 20.3 * TH, z: 5.2 };
 // The close look at the shape that fits: at least as near as the misses were seen.
 const CAM_HIT = camTile(HIT.c, HIT.r, ZT * 1.12);
 // The last picture, the whole chain in frame pixels: slice, encoder, summary and table share one top (540 − half), one
@@ -312,6 +358,8 @@ const OV = { half: 239, slice: { x: 90, w: 365 }, enc: { x: 490, w: 165 }, sum: 
 const CAM_OVER = { cx: TB.x - (OV.table.x - 960) * TB.w / OV.table.w, cy: 540, z: OV.table.w / TB.w };
 const OVX = x => 960 + (x - CAM_OVER.cx) * CAM_OVER.z, OVY = y => 540 + (y - CAM_OVER.cy) * CAM_OVER.z, OVW = x => (x - 960) / CAM_OVER.z + CAM_OVER.cx;
 const TOK = { x: OV.slice.x + OV.slice.w / 2, y: 540, w: 300, h: 124, size: 58, tag: -98 };    // the token, in the slice's place
+/** The token never stands still once it is there: a slow float (leftovers carries it on from the same place). */
+const tokBob = t => 6 * Math.sin(t * 2.6);
 /** Where the slice, the encoder and the summary are (world units). tall = the encoder's half height; its openings follow. */
 function chainGeom(t, K) {
   if (t > K.tShapes + 1.2) {
@@ -322,10 +370,12 @@ function chainGeom(t, K) {
   const vm = lerp(lerp(1.3, 1, E.io(win(t, K.tSummary + .7, 1.4))), 1.75, E.io(win(t, K.tThen - .15, 1.2)));
   return { over: false, sx: SL.x, sw: SL.w, sh: SL.h * v, tall: SL.h * v * .8, g0: GATES[0], g3: GATES[3], mx: SM.x, mw: SM.w, mh: SM.h * vm };
 }
+/** The two misses' own curves in their tiles, so the red gap lies between the two lines that are seen. */
+const missTile = (c, r) => { const i = r === MISS[0].r ? MISS.findIndex(m => m.c === c) : -1; return i < 0 ? null : u => cr(MISSV[i], u * PTS); };
 const GAP0 = gapOf(MISSV[0]);                                                    // the gap bar is full at the widest miss
 const RACE = (() => { const p = []; for (let c = 39; c <= 44; c++) p.push([c, 18]); for (let c = 44; c >= 26; c--) p.push([c, 19]); for (let c = 26; c <= 44; c++) p.push([c, 20]); for (let c = 44; c >= 26; c--) p.push([c, 21]); for (let c = 26; c <= 30; c++) p.push([c, 22]); return p; })();
 const TRIED = (c, r) => (c === MISS[0].c && r === MISS[0].r) || (c === MISS[1].c && r === MISS[1].r) || RACE.some(([a, b], i) => i < RACE.length - 1 && a === c && b === r);
-const oneK = s => { const { T } = s; return { t0: s.start, tFift: T('fiftieth'), t640: T('640'), tFirst: T('first'), tEncoder: T('encoder'), tSqueezes: T('squeezes'), tSummary: T('summary—a'), tShorter: T('shorter'), tThen: T('Then'), tCarries: T('carries'), tTable: T('table'), t2048: T('forty-eight'), tShapes: T('shapes'), tMeasures: T('measures'), tMost: T('Most'), tAlmost: T('almost'), tSo: T('So'), t640b: T('640', 2), tNum2: T('numbers', 2), tWhere: T('where'), tTable2: T('table', 2), tNumber: T('number'), tNine: T('nine'), tSingle: T('single'), tToken: T('token') }; };
+const oneK = s => { const { T } = s; return { t0: s.start, tFift: T('fiftieth'), t640: T('640'), tFirst: T('first'), tEncoder: T('encoder'), tSqueezes: T('squeezes'), tSummary: T('summary—a'), tShorter: T('shorter'), tThen: T('Then'), tAlong: T('along'), tReady: T('ready-made'), tTable: T('table'), t2048: T('forty-eight'), tShapes: T('shapes'), tMeasures: T('measures'), tMost: T('Most'), tAlmost: T('almost'), tSo: T('So'), t640b: T('640', 2), tNum2: T('numbers', 2), tWhere: T('where'), tTable2: T('table', 2), tNumber: T('number'), tNine: T('nine'), tSingle: T('single'), tToken: T('token') }; };
 const gateOpen = x => { if (x <= GATES[0]) return SL.h; for (let k = 0; k < 3; k++) if (x < GATES[k + 1]) return lerp(GH[k], GH[k + 1], (x - GATES[k]) / (GATES[k + 1] - GATES[k])); return lerp(GH[3], SM.h * .9, clamp((x - GATES[3]) / (SM.x - GATES[3]))); };
 /**
  * o.carry 0..1: leftovers is taking the summary, the table, the closest shape and the token on to its own places; what
@@ -335,9 +385,9 @@ function oneSlicePic(t, K, o = {}) {
   const carry = o.carry ?? 0, keep = 1 - carry;
   const q = E.io(win(t, K.t0 + .1, 1.6));
   if (q < 1) { secondPic(t, END, q); return; }
-  const { tFift, t640, tFirst, tEncoder, tSqueezes, tSummary, tThen, tCarries, tTable, t2048, tShapes, tMeasures, tMost, tAlmost, tSo, t640b, tNum2, tWhere, tTable2, tNumber, tNine, tSingle, tToken } = K;
+  const { tFift, t640, tFirst, tEncoder, tSqueezes, tSummary, tThen, tAlong, tReady, tTable, t2048, tShapes, tMeasures, tMost, tAlmost, tSo, t640b, tNum2, tWhere, tTable2, tNumber, tNine, tSingle, tToken } = K;
   const cam = camPath([[CAM_SLICE, CAM_CHAIN1, win(t, tFirst - .35, 1.5)], [CAM_CHAIN1, CAM_CHAIN, win(t, tSqueezes - .2, 1.4)], [CAM_CHAIN, CAM_SUM, win(t, tSummary + .7, 1.4)], [CAM_SUM, CAM_TWO, win(t, tThen - .15, 1.2)],
-    [CAM_TWO, CAM_M1, win(t, tShapes - .4, 1.5)], [CAM_M1, CAM_M2, win(t, tMeasures + 1.0, .7)], [CAM_M2, CAM_RACE, win(t, tMost + .35, 1.0)], [CAM_RACE, CAM_HIT, win(t, tAlmost - .45, .8)], [CAM_HIT, CAM_OVER, win(t, tSo - .15, 1.5)]]);
+    [CAM_TWO, CAM_WALK, win(t, tTable - .1, 2.3)], [CAM_WALK, CAM_M1, win(t, tShapes - .4, 1.4)], [CAM_M1, CAM_M2, win(t, tMeasures + 1.0, .7)], [CAM_M2, CAM_RACE, win(t, tMost + .35, 1.0)], [CAM_RACE, CAM_HIT, win(t, tAlmost - .45, .8)], [CAM_HIT, CAM_OVER, win(t, tSo - .15, 1.5)]]);
   const G = chainGeom(t, K), z = cam.z, X = x => 960 + (x - cam.cx) * z, Y = y => 540 + (y - cam.cy) * z;
   const away = win(t, tSummary + .6, .4) * (1 - win(t, tSo - .1, .5));   // the slice's labels, while the camera is elsewhere
   // ── the table ──
@@ -345,38 +395,42 @@ function oneSlicePic(t, K, o = {}) {
   const ov = (c, r) => { const cw = tbw / TC, ch = cw * 9 / 16 * TC / TR; return { x: tbx + c * cw, y: tby + r * ch, cw, ch }; };
   // the tries: two misses held, a race, the closest
   const m2 = win(t, tMeasures + 1.0, .5), rc = win(t, tMost + .55, tAlmost - tMost - .6), found = win(t, tAlmost - .05, .3);
-  const raceI = rc > 0 && rc < 1 ? Math.floor(rc * (RACE.length - 1)) : -1;
-  const tried = (c, r) => (m2 > .5 && c === MISS[0].c && r === MISS[0].r) || (rc > 0 && c === MISS[1].c && r === MISS[1].r) || (rc > 0 && RACE.some(([a, b], i) => i < (rc >= 1 ? RACE.length - 1 : raceI) && a === c && b === r) && !(c === HIT.c && r === HIT.r));
+  const raceI = rc > 0 && rc < 1 ? Math.floor(Math.pow(rc, 1.8) * (RACE.length - 1)) : -1;   // (it gathers speed: the camera is still close when it starts)
+  // (pulled back, they light up again one by one: greyed they are only a smudge on the far table)
+  const relit = win(t, tSo + .1, .7), tried = (c, r) => (relit <= 0 || rnd(r * 64 + c) > relit) && triedNow(c, r);
+  const triedNow = (c, r) => (m2 > .5 && c === MISS[0].c && r === MISS[0].r) || (rc > 0 && c === MISS[1].c && r === MISS[1].r) || (rc > 0 && RACE.some(([a, b], i) => i < (rc >= 1 ? RACE.length - 1 : raceI) && a === c && b === r) && !(c === HIT.c && r === HIT.r));
   const lit = lerp(.55, 1, E.io(win(t, tThen + .2, .6)));
   const showHit = found > 0 || t > tSo;
-  if (tIn > 0) alpha(Math.min(1, tIn * 2) * (carry > 0 ? 0 : 1), () => tableObj(tbx, tby, tbw, { a: lit, dim: tried, special: showHit ? [{ ...HIT, v: null, hot: found }] : [] }));
+  if (tIn > 0) alpha(Math.min(1, tIn * 2) * (carry > 0 ? 0 : 1), () => tableObj(tbx, tby, tbw, { a: lit, dim: relit < 1 ? tried : null, bend: z > 2 ? missTile : null, special: showHit ? [{ ...HIT, v: null, hot: found }] : [] }));
   // the summary laid over the tile being tried
   const cur = rc >= 1 || found > 0 ? HIT : rc > 0 ? { c: RACE[raceI][0], r: RACE[raceI][1] } : m2 > 0 ? MISS[1] : MISS[0];
-  const curV = cur === HIT ? HITV[0] : cur === MISS[0] ? MISSV[0] : cur === MISS[1] ? MISSV[1] : shapeCurve(0, cur.r * TC + cur.c, 1, PTS);
-  const fly = E.io(win(t, t2048 + .4, tShapes - .3 - (t2048 + .4)));
+  const curV = cur === HIT ? HITV[0] : cur === MISS[0] || (cur === MISS[1] && m2 < .5) ? MISSV[0] : cur === MISS[1] ? MISSV[1] : shapeCurve(0, cur.r * TC + cur.c, 1, PTS);
+  // the summary itself (one curve, never a copy) leaves its place for the table, then steps from shape to shape
+  const tLand = tReady - .25, stepT = (tMeasures - .15 - tLand) / 5, fly = E.io(win(t, tAlong - .05, tLand - (tAlong - .05)));
+  let walkC = MISS[0].c - 5; for (let k = 1; k <= 5; k++) walkC += E.io(win(t, tLand + k * stepT - .34, .34));
   const lay = fly >= 1 ? (found > 0 ? win(ov(0, 0).cw, 16, 24) : 1) : 0;    // back at the overview the tile is a yellow square
   const SMx = X(G.mx), SMy = Y(SM.y), SMw = G.mw * z, SMh = G.mh * z;
   if (lay > 0 && carry <= 0) {
-    const T_ = ov(cur.c, cur.r), slide = m2 > 0 && m2 < 1 ? ov(lerp(MISS[0].c, MISS[1].c, E.io(m2)), MISS[0].r) : T_;
+    const T_ = ov(cur.c, cur.r), slide = m2 > 0 && m2 < 1 ? ov(lerp(MISS[0].c, MISS[1].c, E.io(m2)), MISS[0].r) : cur === MISS[0] ? ov(walkC, MISS[0].r) : T_;
     const px = slide.x + slide.cw * .14, pw = slide.cw * .72, py = slide.y + slide.ch / 2, ph = slide.ch * .76, gp = gapOf(curV);
     alpha(lay, () => {
-      const red = cur === HIT ? found : rc > 0 ? 1 : cur === MISS[0] ? E.out(win(t, tMeasures + .1, .6)) : 1;
+      const still = m2 > 0 && m2 < 1 ? Math.max(1 - m2 * 5, (m2 - .8) * 5, 0) : 1, red = cur === HIT ? found : rc > 0 ? 1 : still < 1 ? still : cur === MISS[0] ? E.out(win(t, tMeasures + .1, .6)) : 1;
       if (red > 0) alpha(red, () => between(SUMV, curV, px, py, pw, ph, 'rgba(255,90,72,.42)'));
       if (cur === HIT) glow(SCR.LINE, 12, () => plot(HITV[0], px, py, pw, ph, { lw: lerp(1.8, 5, win(slide.cw, 40, 360)) }));
       glow(SCR.HOT, 12, () => plot(SUMV, px, py, pw, ph, { color: SCR.HOT, lw: lerp(2, 4.5, win(slide.cw, 60, 300)) }));
       // the gap: a bar in the tile's corner
-      if (slide.cw > 40) {
+      if (slide.cw > 40 && t > tMeasures - .1) alpha(win(t, tMeasures - .1, .3) * still, () => {
         const bh = slide.ch * .78 * clamp(gp / GAP0) * (rc > 0 && rc < 1 ? .85 + .15 * Math.sin(t * 40) : 1) * red, bx = slide.x + slide.cw * .9, bw = Math.max(5, slide.cw * .045), b0 = slide.y + slide.ch * .9;
         rr(bx, b0 - slide.ch * .78, bw, slide.ch * .78, 4); g.fillStyle = 'rgba(255,255,255,.08)'; g.fill();
         rr(bx, b0 - bh, bw, bh, 4); g.fillStyle = FAULT; glow(FAULT, 10, () => g.fill());
         if (slide.cw > 220) alpha(win(slide.cw, 220, 80), () => text('gap', bx + bw / 2, slide.y + slide.ch * .09, { size: 24, fam: 'mono', weight: 700, color: '#FF8A7C', align: 'center' }));
-      }
-      if (slide.cw > 200 && cur !== HIT && rc <= 0) alpha(win(slide.cw, 200, 80), () => tag(m2 > .5 ? MISS[1].n : MISS[0].n, slide.x + slide.cw / 2, slide.y + slide.ch - 34, { size: 28, fill: NAVY }));
+      });
+      if (slide.cw > 200 && cur !== HIT && rc <= 0) alpha(win(slide.cw, 200, 80) * win(t, tMeasures - .1, .3) * still, () => tag(m2 > .5 ? MISS[1].n : MISS[0].n, slide.x + slide.cw / 2, slide.y + slide.ch - 34, { size: 28, fill: NAVY }));
     });
   }
   if (found > 0) {
-    const T_ = ov(HIT.c, HIT.r), pTag = pop(t, tAlmost, .45) * (1 - win(t, tWhere - .5, .4)) * keep;
-    if (pTag > 0) at(T_.x + T_.cw / 2, T_.y - 40, Math.min(1.05, pTag), () => alpha(Math.min(1, pTag), () => tag('closest · 1,409', 0, 0, { size: 28, fill: SCR.HOT, color: DARK, weight: 700 })));
+    const T_ = ov(HIT.c, HIT.r), pTag = pop(t, tAlmost, .45) * (1 - win(t, tWhere - .4, .2)) * keep;
+    if (pTag > 0) at(T_.x + T_.cw / 2, T_.y - 40, Math.min(1.05, pTag), () => alpha(Math.min(1, pTag * 5), () => tag('closest · 1,409', 0, 0, { size: 28, fill: SCR.HOT, color: DARK, weight: 700 })));
     // where it sits: a line along its row and one up its column
     const rl = E.out(win(t, tWhere - .15, 1.0)) * keep * (1 - win(t, tSingle + .6, .5));
     if (rl > 0) alpha(.9, () => {
@@ -387,7 +441,9 @@ function oneSlicePic(t, K, o = {}) {
     });
   }
   { const tg = E.out(win(t, tTable - .15, .4)) * keep;
-    if (tg > 0 && z < 2.5) alpha(tg * (1 - win(z, 1.25, .3)), () => tag(t > t2048 - .1 ? 'table · 2,048 sound shapes' : 'table', tbx, tby - 40, { size: 28, align: 'left', fill: NAVY })); }
+    // (while the camera goes in, the name stays in the frame's corner: the count is said over the shapes themselves)
+    const tA = t < tSo - .1 ? 1 - win(t, tMeasures - .5, .3) : 1 - win(z, 1.25, .3);
+    if (tg * tA > 0) alpha(tg * tA, () => tag(t > t2048 - .1 ? 'table · 2,048 sound shapes' : 'table', Math.max(tbx, 60), Math.max(tby - 40, 64), { size: 28, align: 'left', fill: NAVY })); }
 
   // ── the slice: its real curve and 640 numbers ──
   const fold = E.io(win(t, tNine - .35, .7)), sx = X(G.sx), sw = G.sw * z, sy = Y(SL.y), sh = G.sh * z, scx = sx + sw / 2;
@@ -406,7 +462,7 @@ function oneSlicePic(t, K, o = {}) {
   // its labels: 1/50 s, and 32,000 ÷ 50 = 640 numbers (struck, later)
   if (keep > 0) alpha(keep * (1 - win(t, tNine - .35, .5)) * (1 - away), () => {
     const ty = sy - sh / 2 - lerp(40, 70, win(z, 1, 1.4)), tx0 = G.over ? sx : Math.max(80, sx), tx1 = Math.min(1840, sx + sw);
-    alpha(win(tx0, 10, 40), () => tag('1/50 s', tx0, ty, { size: 28, align: 'left', fill: G.over ? NAVY : SCR.HOT, color: G.over ? '#FFFFFF' : DARK, weight: G.over ? 500 : 700 }));
+    alpha(win(tx0, 10, 40), () => tag('1/50 s', tx0, ty, { size: 28, align: 'left', fill: G.over || away > 0 ? NAVY : SCR.HOT, color: G.over || away > 0 ? '#FFFFFF' : DARK, weight: G.over ? 500 : 700 }));
     const p1 = win(t, tFift - .1, .35), p2 = win(t, t640 - .1, .35), st = win(t, t640b - .05, .8);
     if (p1 > 0) {
       const str = p2 > .5 ? '640 numbers' : '32,000 ÷ 50', w = measure(str, 28, 500, 'mono') + 28;
@@ -426,7 +482,7 @@ function oneSlicePic(t, K, o = {}) {
     // the count, rolling down as the flow passes each gate
     const F = E.io(win(t, tSqueezes - .25, tSummary - tSqueezes + .5)), fxp = lerp(SL.x + SL.w, SM.x, F);
     let n = 0; GATES.forEach(gx => { if (fxp > gx) n++; });
-    if (F > 0 && z < 2.6) alpha(1 - away, () => tag(`${COUNT[n]} numbers`, (gx0 + gx1) / 2, sy + tall + 40, { size: 28, fill: n === 4 && !G.over ? SCR.HOT : NAVY, color: n === 4 && !G.over ? DARK : '#FFFFFF', weight: G.over ? 500 : 700 }));
+    if (F > 0 && z < 2.6) alpha(1 - away, () => tag(`${COUNT[n]} numbers`, (gx0 + gx1) / 2, sy + tall + 40, { size: 28, fill: n === 4 && !G.over && away <= 0 ? SCR.HOT : NAVY, color: n === 4 && !G.over && away <= 0 ? DARK : '#FFFFFF', weight: G.over ? 500 : 700 }));
     // the flow: dots from the slice's right end, squeezed by each gate; most stop at a gate
     const fa = (F > 0 ? 1 : 0) * (1 - win(t, tSummary + 1.6, .8));
     if (fa > 0) alpha(fa, () => {
@@ -445,20 +501,23 @@ function oneSlicePic(t, K, o = {}) {
   const sIn = win(t, tSummary - .45, 1.1);
   if (sIn > 0 && carry > 0) alpha(keep, () => tag('summary', SMx, OVTAG, { size: 28, align: 'left', fill: NAVY }));
   if (sIn > 0 && carry <= 0) {
-    const sq = E.io(sIn), hot = 1 - .45 * win(t, tSo + .2, .6);
-    line(SMx, SMy, SMx + SMw, SMy, { color: SCR.GRID, lw: 2 });
-    alpha(hot, () => {
-      glow(SCR.HOT, 14, () => plot(SUMV, SMx, SMy, SMw, SMh, { color: SCR.HOT, lw: clamp(z * 2.4, 2.4, 5), b: sq }));
-      sumDots(SMx, SMy, SMw, SMh, clamp(z * 1.6, 2, 5), '#FFF4C2', sq);
+    // back in the whole chain it is white, as in leftovers: the number is the one yellow thing there
+    const sq = E.io(sIn), back = t > tSo - .15, home = fly <= 0 || back, sc_ = back ? PALE : SCR.HOT;
+    alpha(back ? 1 : 1 - win(fly, 0, .15), () => line(SMx, SMy, SMx + SMw, SMy, { color: SCR.GRID, lw: 2 }));
+    if (home) alpha(back ? .8 : 1, () => {
+      glow(sc_, back ? 6 : 14, () => plot(SUMV, SMx, SMy, SMw, SMh, { color: sc_, lw: clamp(z * 2.4, 2.4, 5), b: sq }));
+      sumDots(SMx, SMy, SMw, SMh, clamp(z * 1.6, 2, 5), back ? '#FFFFFF' : '#FFF4C2', sq);
       if (sq >= 1) runner(SUMV, SMx, SMy, SMw, SMh, (t * .28) % 1, '#FFFFFF', clamp(z * 2, 4, 7));
     });
     const tg = win(t, tSummary - .15, .35);
-    if (tg > 0) { tag('summary', SMx, G.over ? Y(540 - (OV.half + 40) / CAM_OVER.z) : SMy - SMh / 2 - lerp(40, 64, win(z, 1.3, 1)), { size: 28, align: 'left', fill: G.over ? NAVY : SCR.HOT, color: G.over ? '#FFFFFF' : DARK, weight: G.over ? 500 : 700 }); if (z > 2) alpha(win(z, 2, .6), () => tag('128 numbers', SMx + SMw, SMy - SMh / 2 - 64, { size: 28, align: 'right', fill: NAVY })); }
-    // a copy of it is carried into the table
+    if (tg > 0 && home) { tag('summary', SMx, G.over ? Y(540 - (OV.half + 40) / CAM_OVER.z) : SMy - SMh / 2 - lerp(40, 64, win(z, 1.3, 1)), { size: 28, align: 'left', fill: G.over ? NAVY : SCR.HOT, color: G.over ? '#FFFFFF' : DARK, weight: G.over ? 500 : 700 }); if (z > 2) alpha(win(z, 2, .6), () => tag('128 numbers', SMx + SMw, SMy - SMh / 2 - 64, { size: 28, align: 'right', fill: NAVY })); }
+    // carried into the table: from where it stood in the frame onto the first shape, wherever the camera has it by now
     if (fly > 0 && fly < 1) {
-      const T_ = ov(MISS[0].c, MISS[0].r), fx0 = T_.x + T_.cw * .14, fw = T_.cw * .72, fy0 = T_.y + T_.ch / 2, fh = T_.ch * .76;
-      const px = lerp(SMx, fx0, fly), pw = lerp(SMw, fw, fly), py = lerp(SMy, fy0, fly) - Math.sin(fly * Math.PI) * 120, ph = lerp(SMh, fh, fly);
-      glow(SCR.HOT, 14, () => plot(SUMV, px, py, pw, ph, { color: SCR.HOT, lw: 4 }));
+      const T_ = ov(walkC, MISS[0].r), C = CAM_TWO, fx0 = T_.x + T_.cw * .14, fw = T_.cw * .72, fy0 = T_.y + T_.ch / 2, fh = T_.ch * .76;
+      const px = lerp(960 + (SM.x - C.cx) * C.z, fx0, fly), pw = lerp(SM.w * C.z, fw, fly), py = lerp(540 + (SM.y - C.cy) * C.z, fy0, fly) - Math.sin(fly * Math.PI) * 50, ph = lerp(SM.h * 1.75 * C.z, fh, fly);
+      glow(SCR.HOT, 14, () => plot(SUMV, px, py, pw, ph, { color: SCR.HOT, lw: lerp(2.8, 4.2, fly) }));
+      alpha(1 - win(fly, 0, .2), () => sumDots(px, py, pw, ph, 2, '#FFF4C2'));
+      const ts = 1 - win(fly, .5, .12); if (ts > 0) at(px, py - ph / 2 - 41, ts, () => tag('summary', 0, 0, { size: 28, align: 'left', fill: SCR.HOT, color: DARK, weight: 700 }));
     }
   }
 
@@ -466,7 +525,7 @@ function oneSlicePic(t, K, o = {}) {
   const cIn = pop(t, tNumber - .1, .45);
   if (cIn > 0 && carry <= 0) {
     const T_ = ov(HIT.c, HIT.r), drop = E.io(win(t, tNumber + .55, tNine - tNumber - .45)), tok = win(t, tSingle - .3, .35);
-    const x = lerp(T_.x + T_.cw / 2, scx, drop), y = lerp(T_.y + T_.ch + 46, sy, drop) - Math.sin(drop * Math.PI) * 150;
+    const x = lerp(T_.x + T_.cw / 2, scx, drop), y = lerp(T_.y + T_.ch + 46, sy, drop) - Math.sin(drop * Math.PI) * 150 + tokBob(t) * win(t, tSingle + .2, .6);
     at(x, y, Math.min(cIn, 1.06) * (1 + .1 * Math.sin(drop * Math.PI)), () => glow(SCR.HOT, 20 + 6 * Math.sin(t * 5), () => tokenChip(0, 0, '1,409', { w: lerp(200, TOK.w, drop), h: lerp(76, TOK.h, drop), fill: SCR.HOT, color: DARK, size: lerp(36, TOK.size, drop) })));
     { const p = pop(t, tSingle - .1, .45); if (p > 0) at(x, y + TOK.tag, Math.min(p, 1.05), () => alpha(Math.min(1, p), () => tag('token', 0, 0, { size: 32, fill: C.BLUE, weight: 700 }))); }
   }
@@ -478,34 +537,41 @@ oneSlice.dark = true; oneSlice.enter = 'match';
 // Starts on one-slice's last picture: the summary (white) and shape 1,409 (blue) come together large in the middle,
 // TABLE 1 large on the right with its token (yellow → pale → blue), then into the first of four marked places. The song strip opens: the real lullaby through table 1 alone is heard, its real
 // spectrogram drawn as the head crosses it. A scanline subtracts: the red gaps drop to a second lane, the leftover.
-// The camera goes into TABLE 2 with a corner of table 1 in view (wide shapes there, small tight ones here); the
-// leftover locks onto shape 832; pulled back, 832 lifts out with a "+" and settles on the blue curve; the leftover
-// halves. Table 3, table 4. Four chips in a column: broad, fine, fine, fine; each table fixes the one above. The four
-// spin like a combination lock: 2,048 × 2,048 × 2,048 × 2,048. The strip opens again on the same passage: table 1 for
-// 2 s, then all four, the four-table spectrogram drawn on.
+// The camera goes into TABLE 2 with a row of table 1 in view (wide shapes there, small tight ones here); the leftover
+// itself goes in with it and steps along the row until a yellow frame locks around shape 832; held there, 832 lifts out
+// with a "+", and the camera pulls back while it travels onto the blue curve; the leftover halves. Table 3, table 4. Four chips in a column: broad, fine, fine, fine; each table fixes the one above. The four
+// spin like a combination lock: 2,048 × 2,048 × 2,048 × 2,048. The strip opens again on the same passage, its two parts
+// marked from the start: "table 1" (2 s), then "tables 1–4"; the light and the speaker pass on with the sound.
 const PA = { x: 130, w: 1040, y: 535, h: 680 }, PB = { x: 160, w: 1000, y: 330, h: 360 };
 const STRIP = { x: 160, y: 600, w: 1000, h: 340 }, LANE = { y: 800 };
 // Table 1 alone: large, centred in the frame's height with its token under it (T1C). Then it takes the first of four
 // places in a column (TS), which are marked from the start, so tables 2 to 4 fill places that were waiting for them.
 const T1A = { x: 1260, y: 300, w: 560 }, T1C = [1540, 730], TS = i => ({ x: 1290, y: 120 + i * 222, w: 360 }), CS = i => [1745, TS(i).y + 122];
 const LT_HIT = [[HIT.c, HIT.r], [8, 1], [47, 20], [12, 24]];
+// Into table 2: its first five rows fill the frame, table 1's last row is still in sight above them.
+const C2T = { cx: TS(0).x + 810 / 19, cy: TS(1).y + 95 / 19, z: 19 };
+// … then close on the row the leftover walks along, until the shape that fits is large in the middle.
+const C2L = { cx: TS(1).x + (LT_HIT[1][0] + .5) * TS(1).w / TC, cy: TS(1).y + (LT_HIT[1][1] + .42) * TS(1).w * 9 / 16 / TR, z: 46 };
+/** What table 1 missed, and the scale at which table 2 stores its shapes (HITV[1]'s): the leftover laid over a tile is drawn at it. */
+const LEFT1 = (() => { const a = approx(1), b = approx(2), v = new Float32Array(PTS + 1); let m = 0; for (let j = 0; j <= PTS; j++) { v[j] = SUMV[j] - a[j]; m = Math.max(m, Math.abs(b[j] - a[j])); } return { v, k: AMP[1] / m }; })();
 const LOCK = i => [300 + i * 240, 720];
-const leftK = s => { const { T } = s; return { t0: s.start, tRough: T('rough'), tHere: T('Here'), tAlone: T('alone'), tSo: T('So'), tSub: T('subtracts'), tRemains: T('remains'), tLeftover: T('leftover'), tMissed: T('missed'), tLooks: T('looks'), tSecond: T('second'), tSmaller: T('smaller'), tAdds: T('adds'), tTightens: T('tightens'), tShrinks: T('shrinks'), tThird: T('third'), tFourth: T('fourth'), tEach: T('Each'), tFour: T('four'), tBroad: T('broad'), tCorr: T('corrections'), tFixing: T('fixing'), tFour2: T('four', 2), tStacked: T('stacked'), t17: T('17'), tTrillion: T('trillion'), tNow: T('Now', 2), tHear: T('hear') }; };
+const leftK = s => { const { T } = s; return { t0: s.start, tRough: T('rough'), tHere: T('Here'), tAlone: T('alone'), tSo: T('So'), tSub: T('subtracts'), tRemains: T('remains'), tLeftover: T('leftover'), tMissed: T('missed'), tLooks: T('looks'), tSecond: T('second'), tSmaller: T('smaller'), tAdds: T('adds'), tTop: T('top'), tTightens: T('tightens'), tShrinks: T('shrinks'), tThird: T('third'), tFourth: T('fourth'), tEach: T('Each'), tFour: T('four'), tBroad: T('broad'), tCorr: T('corrections'), tFixing: T('fixing'), tFour2: T('four', 2), tStacked: T('stacked'), t17: T('17'), tTrillion: T('trillion'), tNow: T('Now', 2), tHear: T('hear') }; };
 function leftoversPic(t, K, o = {}) {
-  const { t0, tRough, tHere, tSo, tSub, tLeftover, tLooks, tSecond, tSmaller, tAdds, tTightens, tThird, tFourth, tFour, tBroad, tCorr, tFixing, tFour2, tStacked, t17, tTrillion, tNow } = K;
+  const { t0, tRough, tHere, tSo, tSub, tLeftover, tLooks, tSecond, tSmaller, tAdds, tTop, tTightens, tThird, tFourth, tFour, tBroad, tCorr, tFixing, tFour2, tStacked, t17, tTrillion, tNow } = K;
   const intro = clamp((t - t0) / 1.25), m = E.io(intro);
   if (intro < 1) oneSlicePic(t, END, { carry: m });
+  // table 2's shape: chosen, held, lifted (tLift) and on the curve by "on top"; the other two lift where they are
+  const tLift = tAdds - .2, FL = [[tAdds, tTop + .1 - tAdds], [tThird + .2, .9], [tFourth, .9]];
   // how many tables the match is built from right now: it only ever climbs
-  const adds = [tAdds + .9, tThird + .75, tFourth + .55];
-  let L = 1; for (const a of adds) L += E.io(win(t, a, .6));
+  const adds = [tTop - .2, tThird + .75, tFourth + .55];
+  let L = 1; for (const a of adds) L += E.io(win(t, a, a === adds[0] ? .45 : .6));
   const ap = approx(L), res = new Float32Array(PTS + 1); for (let j = 0; j <= PTS; j++) res[j] = SUMV[j] - ap[j];
   const nT = clamp(Math.round(L), 1, 4);
   // ── the camera: into TABLE 2 and back ──
-  const z2 = E.io(win(t, tSecond - .3, 1.3)) * (1 - E.io(win(t, tAdds, 1.2)));
-  const C2T = { cx: TS(0).x + 50, cy: (TS(0).y + TS(0).w * 9 / 16 + TS(1).y) / 2 + 12, z: 15 }, cam = z2 > 0 ? camMix(CAM_FLAT, C2T, z2) : CAM_FLAT;
+  const cam = camPath([[CAM_FLAT, C2T, win(t, tSecond - .45, 1.15)], [C2T, C2L, win(t, tSmaller - .75, .8)], [C2L, CAM_FLAT, win(t, tAdds + .05, 1.0)]]);
   const X = x => 960 + (x - cam.cx) * cam.z, Y = y => 540 + (y - cam.cy) * cam.z;
   // ── the two demos ──
-  const d1 = (t - DEMO_ROUGH) / 3.5, d2 = (t - DEMO_FULL) / 5;
+  const d1 = (t - DEMO_ROUGH) / 3.5, d2 = (t - DEMO_FULL) / 5, SW4 = .41;   // make-sound.mjs: table 1 gives way to all four 2 s in, over .25 s
   const s1 = E.out(win(t, tHere + .1, .6)) * (1 - E.io(win(t, tSo - .25, .5))), s2 = E.out(win(t, tNow, .6));
   const play1 = vis(t, DEMO_ROUGH - .3, .3, DEMO_ROUGH + 3.6, .4), play2 = vis(t, DEMO_FULL - .3, .3, DEMO_FULL + 5.05, .4);
   // ── the plot: summary and match ──
@@ -516,7 +582,7 @@ function leftoversPic(t, K, o = {}) {
   const gapA = 1 - win(t, tSub - .2, .6) + win(t, tSub + 2.6, .6) * .7;
   if (gapA > 0) alpha(Math.min(1, gapA) * m, () => between(SUMV, ap, px, py, pw, ph, 'rgba(255,90,72,.4)'));
   line(px, py, px + pw, py, { color: SCR.GRID, lw: 2 });
-  alpha(lerp(.55, 1, m), () => { glow(m < .5 ? SCR.HOT : PALE, m < .5 ? lerp(14, 0, m * 2) : 6 * (m * 2 - 1), () => plot(SUMV, px, py, pw, ph, { color: mix(SCR.HOT, PALE, m), lw: lerp(2.4, 2.8, m) })); if (m < .3) alpha(1 - m / .3, () => runner(SUMV, px, py, pw, ph, (t * .28) % 1, '#FFFFFF', 4)); sumDots(px, py, pw, ph, lerp(2, 3.4, m), mix('#FFF4C2', '#FFFFFF', m)); });
+  alpha(lerp(.8, 1, m), () => { glow(PALE, 6, () => plot(SUMV, px, py, pw, ph, { color: PALE, lw: lerp(2.4, 2.8, m) })); if (m < .3) alpha(1 - m / .3, () => runner(SUMV, px, py, pw, ph, (t * .28) % 1, '#FFFFFF', 4)); sumDots(px, py, pw, ph, lerp(2, 3.4, m), '#FFFFFF'); });
   // the match: shape 1,409 copied out of the table in the intro
   if (intro < 1) {
     const T_ = { x: OVX(TB.x + HIT.c * TW), y: OVY(TB.y + HIT.r * TH), cw: TW * CAM_OVER.z, ch: TH * CAM_OVER.z };
@@ -539,9 +605,12 @@ function leftoversPic(t, K, o = {}) {
     glow(FAULT, 14, () => line(sx, py - SUMV[k] * ph / 2, sx, py - ap[k] * ph / 2, { color: FAULT, lw: 6 }));
     for (let q = 0; q < 3; q++) { const u = (t * 2.4 + q / 3) % 1; g.beginPath(); g.arc(sx, lerp(py, ly, u), 5, 0, TAU); g.fillStyle = FAULT; g.globalAlpha *= 1 - u * .5; g.fill(); g.globalAlpha /= 1 - u * .5; }
   }
+  // (while it is away in table 2, its lane is empty: there is one leftover)
+  const tGo = tSecond - .4, away = t > tGo && t < tAdds + .3;
   if (laneA > 0) alpha(laneA, () => {
     const b = scan >= 1 ? 1 : scan, zero = new Float32Array(PTS + 1);
     line(px, ly, px + pw, ly, { color: SCR.GRID, lw: 2 });
+    if (away) return;
     between(res, zero, px, ly, pw, ph, 'rgba(255,90,72,.26)', b);
     glow(FAULT, 12, () => plot(res, px, ly, pw, ph, { color: FAULT, lw: 3.6, b }));
     if (b >= 1) runner(res, px, ly, pw, ph, (t * .33 + .4) % 1, '#FFFFFF', 5);
@@ -557,14 +626,14 @@ function leftoversPic(t, K, o = {}) {
     if (i > 0 && p < 1) bay(X(TS(i).x), Y(TS(i).y), TS(i).w * cam.z, TS(i).w * 9 / 16 * cam.z, win(col, .3, .7) * (1 - p) * (1 - win(cam.z, 1.5, 2)), 4);
     if (p <= 0) continue;
     const R = i === 0 ? T1 : TS(i), x = X(R.x + 36 * (1 - p)), y = Y(R.y), w = R.w * cam.z, h = w * 9 / 16, [hc, hr] = LT_HIT[i];
-    const fnd = i === 0 ? 1 : i === 1 ? win(t, tSmaller + .3, .3) : win(t, tAt[i - 1] + .6, .3), lift = i === 0 ? 0 : win(t, adds[i - 1] - .8, .4);
-    const litT = i === 0 ? Math.max(play1, play2) : play2 * win(d2, .4 + (i - 1) * .06, .05);
-    alpha(Math.min(1, p * 2), () => tableObj(x, y, w, { seed: i, lit: litT, special: [{ c: hc, r: hr, v: HITV[i], hot: fnd, col: fnd <= 0 ? SCR.LINE : mix(PALE, SCR.HOT, fnd) }], dim: i === 0 && intro < 1 ? TRIED : null, dimA: 1 - m }));
+    const fnd = i === 0 ? 1 : i === 1 ? win(t, tSmaller - .03, .07) : win(t, tAt[i - 1] + .6, .3), lift = i === 0 ? 0 : win(t, adds[i - 1] - .8, .4);
+    const litT = i === 0 ? Math.max(play1, play2) : play2 * win(d2, SW4, .03);
+    alpha(Math.min(1, p * 2), () => tableObj(x, y, w, { seed: i, lit: litT, special: [{ c: hc, r: hr, v: HITV[i], hot: fnd, col: fnd <= 0 ? SCR.LINE : mix(PALE, SCR.HOT, fnd) }], }));
     // its name, its token
     const nameA = i === 0 ? win(intro, .75, .25) : p;
     // the token chip one-slice ended on travels whole (no fade) to its place beside table 1, its 'token' tag with it
     if (i === 0 && cam.z < 2) {
-      const [cx, cy] = cAt(0), ox = TOK.x, oy = TOK.y, x_ = intro < 1 ? lerp(ox, cx, m) : cx, y_ = intro < 1 ? lerp(oy, cy, m) - Math.sin(m * Math.PI) * 80 : cy;
+      const [cx, cy] = cAt(0), ox = TOK.x, oy = TOK.y, x_ = intro < 1 ? lerp(ox, cx, m) : cx, y_ = intro < 1 ? lerp(oy, cy, m) - Math.sin(m * Math.PI) * 80 + tokBob(t) * (1 - m) : cy;
       // (yellow → pale → its table's blue: the two never mix)
       if (intro < 1) { const f = win(m, .05, .9); glow(f < .3 ? SCR.HOT : 'rgba(0,0,0,0)', (20 + 6 * Math.sin(t * 5)) * (1 - win(f, 0, .3)), () => tokenChip(x_, y_, '1,409', { w: lerp(TOK.w, 240, m), h: lerp(TOK.h, 88, m), fill: f < .42 ? mix(SCR.HOT, '#F4F6FB', f / .42) : mix('#F4F6FB', LAYER[0], (f - .42) / .58), color: f > .74 ? '#fff' : DARK, size: lerp(TOK.size, 40, m) })); }
       // the 'token' tag rides with the chip: from above it round to its right side, never across its number
@@ -589,26 +658,32 @@ function leftoversPic(t, K, o = {}) {
     if (i > 0) { const qa = E.out(win(t, tFixing - .25 + (i - 1) * .4, .5)) * (1 - win(t, tFour2 - .4, .5)); if (qa > 0) arrow(X(1262), Y(TS(i).y + 70), X(1262), Y(TS(i - 1).y + 140), { color: SCR.HOT, lw: 4.5, bend: -30, head: 16, p: qa, dash: [10, 7], dashOffset: -t * 36 }); }
     // the next table's shape, lifted out with a +, settling on the match
     if (i > 0) {
-      const fl = E.io(win(t, adds[i - 1] - .55, .9)); if (fl > 0 && fl < 1) {
+      // (832 first rises over its tile, while the camera holds: the rest of its table steps back)
+      if (i === 1) { const va = win(t, tSmaller + .02, .3) * (1 - win(t, tAdds + .3, .35)), qw = w / TC, qh = h / TR; if (va > 0) alpha(va, () => { g.beginPath(); g.rect(x + 2, y + 2, w - 4, h - 4); g.rect(x + hc * qw - 3, y + hr * qh - 3, qw + 6, qh + 6); g.fillStyle = 'rgba(13,19,32,.68)'; g.fill('evenodd'); }); }
+      const fl = E.io(win(t, ...FL[i - 1])), up = i === 1 ? E.out(win(t, tLift, .3)) : 0; if ((fl > 0 || up > 0) && fl < 1) {
         const tcw = w / TC, tch = h / TR, sx = x + hc * tcw + tcw * .14, sy = y + (hr + .5) * tch;
         const diff = new Float32Array(PTS + 1), A2 = approx(i + 1), A1 = approx(i); for (let j = 0; j <= PTS; j++) diff[j] = A1[j] + (A2[j] - A1[j]);
-        const fx_ = lerp(sx, px, fl), fw = lerp(tcw * .72, pw, fl), fy_ = lerp(sy, py, fl) - Math.sin(fl * Math.PI) * 90, fh = lerp(tch * .76, ph, fl);
+        const uk = 1 + .7 * up, fx_ = lerp(sx - tcw * .36 * (uk - 1), P.x, fl), fw = lerp(tcw * .72 * uk, P.w, fl), fy_ = lerp(sy - tch * .95 * up, P.y, fl) - Math.sin(fl * Math.PI) * 90, fh = lerp(tch * .76 * uk, P.h, fl);
         const v = fl < .5 ? HITV[i] : mixv(HITV[i], diff, (fl - .5) * 2);
         glow(SCR.HOT, 14, () => plot(v, fx_, fy_, fw, fh, { color: SCR.HOT, lw: 4 }));
-        if (fl < .7) alpha(1 - win(fl, .5, .2), () => tag('+', fx_ - 30, fy_ - 30, { size: 34, fill: SCR.HOT, color: DARK, weight: 700 }));
+        const ps = (1 - win(fl, .6, .12)) * (i === 1 ? up : 1); if (ps > 0) at(fx_ - 34, fy_, ps, () => tag('+', 0, 0, { size: 34, fill: SCR.HOT, color: DARK, weight: 700 }));
       }
     }
   }
-  // in the table: the leftover slides over and locks onto 832
-  if (z2 > .5) {
+  // the leftover goes into table 2: from its lane onto the first tile, then along the row until one fits (832)
+  if (away) {
     const R = TS(1), w = R.w * cam.z, cw_ = w / TC, ch_ = cw_ * 9 / 16 * TC / TR, x = X(R.x), y = Y(R.y), [hc, hr] = LT_HIT[1];
-    const sl = E.io(win(t, tSecond + .8, tSmaller + .3 - (tSecond + .8))), tx = x + hc * cw_ + cw_ * .14, ty = y + (hr + .5) * ch_;
-    const rx = lerp(-200, tx, sl), rw = lerp(560, cw_ * .72, sl), ry_ = lerp(860, ty, sl), rh = lerp(380, ch_ * .76, sl);
-    const res1 = new Float32Array(PTS + 1), A1 = approx(1); for (let j = 0; j <= PTS; j++) res1[j] = SUMV[j] - A1[j];
-    alpha(Math.min(1, (z2 - .5) * 4) * (1 - win(t, tAdds + .2, .4)), () => glow(FAULT, 12, () => plot(res1, rx, ry_, rw, rh, { color: FAULT, lw: 4 })));
-    if (sl >= 1) alpha(1 - win(t, tAdds + .6, .3), () => tag('832', tx + cw_ * .36, ty + ch_ * .62, { size: 28, fill: SCR.HOT, color: DARK, weight: 700 }));
-    alpha(win(z2, .7, .3), () => { const gx = X(TS(0).x) + 2; tag('table 1', gx, Y(TS(0).y + TS(0).w * 9 / 16) + 40, { size: 28, align: 'left', fill: NAVY }); tag('table 2', gx, Y(TS(1).y) - 40, { size: 28, align: 'left', fill: NAVY }); });
+    const lf = E.io(win(t, tGo, 1.3)), t1_ = tGo + 1.3, gap = (tSmaller - .03 - t1_) / 3;
+    let c = hc - 3; for (let k = 1; k <= 3; k++) c += E.io(win(t, t1_ + k * gap - .26, .26));
+    const tx = x + c * cw_ + cw_ * .14, ty = y + (hr + .5) * ch_, rx = lerp(PB.x, tx, lf), rw = lerp(PB.w, cw_ * .72, lf), ry_ = lerp(LANE.y, ty, lf), rh = lerp(PB.h, ch_ * .76 * LEFT1.k, lf);
+    alpha(1 - win(t, tLift, .22), () => {
+      alpha(1 - win(lf, 0, .3), () => between(LEFT1.v, new Float32Array(PTS + 1), rx, ry_, rw, rh, 'rgba(255,90,72,.26)'));
+      glow(FAULT, 12, () => plot(LEFT1.v, rx, ry_, rw, rh, { color: FAULT, lw: lerp(3.6, 4, lf) }));
+    });
+    const nt = pop(t, tSmaller + .02, .3) * (1 - win(t, tAdds + .1, .18));
+    if (nt > 0) at(x + (hc + .5) * cw_, y + (hr + 1) * ch_ + 40, nt, () => tag('832', 0, 0, { size: 38, fill: SCR.HOT, color: DARK, weight: 700 }));
   }
+  if (cam.z > 9) alpha(win(cam.z, 11, 6), () => { const gx = Math.max(60, X(TS(0).x) + 2); tag('table 1', gx, Y(TS(0).y + TS(0).w * 9 / 16) + 40, { size: 28, align: 'left', fill: NAVY }); tag('table 2', gx, Y(TS(1).y) - 40, { size: 28, align: 'left', fill: NAVY }); });
   // ── the combination lock: 2,048 a wheel, four wheels ──
   if (lockA > 0) alpha(lockA, () => {
     for (let i = 0; i < 4; i++) { const [lx, lyy] = LOCK(i); text('2,048', lx, lyy + 82, { size: 26, fam: 'mono', weight: 600, color: SCR.TXT, align: 'center' }); if (i < 3) text('×', lx + 120, lyy + 12, { size: 44, weight: 700, color: SCR.TXT, align: 'center' }); }
@@ -620,9 +695,14 @@ function leftoversPic(t, K, o = {}) {
     const two = s2 > 0, a = two ? s2 : s1, u = two ? clamp(d2) : clamp(d1), lx = STRIP.x, ly0 = STRIP.y;
     songStrip(lx, ly0 + 30 * (1 - a), STRIP.w, STRIP.h, { len: two ? 5 : 3.5, u, sw: two ? .4 : 9, t, a });
     alpha(a, () => {
-      const playing = two ? play2 : play1, four = two && d2 > .4;
-      if (playing > 0) speaker(lx + 22, ly0 - 34, 1.05, t);
-      tag(four ? 'tables 1–4' : 'table 1 only', lx + 60, ly0 - 34, { size: 28, align: 'left', fill: four ? SCR.HOT : NAVY, color: four ? DARK : '#FFFFFF', weight: 700 });
+      if (!two) { if (play1 > 0) speaker(lx + 22, ly0 - 34, 1.05, t); tag('table 1 only', lx + 60, ly0 - 34, { size: 28, align: 'left', fill: NAVY, color: '#FFFFFF', weight: 700 }); return; }
+      // the pair, over the strip's two parts: the one that sounds is lit; light and speaker pass on as the sound changes
+      const mx = lx + 14 + .4 * (STRIP.w - 28), ty = ly0 - 34, on1 = play2 > .5 && d2 < SW4, on2 = d2 >= SW4, mv = E.io(win(d2, SW4 - .02, .05));
+      if (d2 < .4) line(mx, ly0 + 6, mx, ly0 + STRIP.h - 6, { color: INKD2, lw: 2.5, dash: [8, 6] });
+      if (play2 > 0) alpha(play2, () => speaker(lerp(lx + 22, mx + 22, mv), ty, 1.05, t));
+      const pt = (str, x, on) => tag(str, x, ty, { size: 28, align: 'left', fill: on ? SCR.HOT : NAVY, color: on ? DARK : '#FFFFFF', weight: 700 });
+      const A = pt('table 1', lx + 60, on1); pt('tables 1–4', mx + 60, on2);
+      if (mv <= 0 || mv >= 1) arrow(A.x + A.w + 14, ty, mx - 12, ty, { color: INKD2, lw: 3, head: 14, dash: [9, 7], dashOffset: -t * 36 });
     });
   }
 }
@@ -633,20 +713,49 @@ leftovers.dark = true; leftovers.enter = 'match';
 // Starts on leftovers' last picture and dives into one shape of TABLE 1: a pencil draws it, and is crossed out. Pulled
 // back, all four tables are scribble (untrained). Back again to the loop, one row: a clip → the encoder → the four
 // tables → a column of four chips → the decoder; under it ORIGINAL, then the COPY the decoder makes: a mess, the
-// ERROR bar full. A yellow pulse runs back through decoder, tables and encoder. Into the chosen shape: it bends one
-// small step towards the summary it stands in for (the encoder and decoder shift at the frame's sides). Out: the copy
-// barely closer, ERROR down a notch. Millions of clips: the scribble settles into shapes (broad in table 1, finer
-// below), the copy closes on the original, ERROR sinks low but not to zero. The rest dims; the decoder is bookmarked.
+// ERROR bar full. A yellow pulse runs back through decoder, tables and encoder. Into the chosen shape: the summary it
+// stands in for is laid over it as a white outline and it bends a large step towards it, a ghost staying where it was;
+// then the encoder and the decoder come in at its sides and their inner bars change height. All three go back to their
+// places in the loop: the copy barely closer, ERROR down a notch. Millions of clips: the scribble settles into shapes (broad in table 1, finer
+// below), the copy closes on the original, ERROR sinks low but not to zero. The rest dims; the decoder is bookmarked, and
+// out of it come the lullaby's spectrogram and, over it, the evenly spaced red lines of the-promise: the fingerprint.
 const CLIP = { x: 150, y: 260, w: 300, h: 220 }, ENCB = { cx: 640, cy: 383, w: 190, h: 300 }, TL = i => ({ x: 830, y: 70 + i * 160, w: 260 });
 const CHX = 1180, DEC = { x: 1300, y: 200, w: 340, h: 370 }, CMP = { x: 260, w: 1300, y: 880, h: 220 }, ERR = { x: 1680, y: 770, w: 60, h: 230 };
 const PEN = { c: 20, r: 12 }, ZPEN = 95;
 const CAM_TABLES = { cx: 1285, cy: 383, z: 1.5 }, CAM_LOOP = { cx: 960, cy: 540, z: 1 };
 const CAM_PENL = { cx: TS(0).x + (PEN.c + .5) * TS(0).w / TC, cy: TS(0).y + (PEN.r + .5) * TS(0).w * 9 / 16 / TR, z: ZPEN };
 const CAM_PEN = { cx: TL(0).x + (PEN.c + .5) * TL(0).w / TC, cy: TL(0).y + (PEN.r + .5) * TL(0).w * 9 / 16 / TR, z: ZPEN * TS(0).w / TL(0).w };
-const CAM_CHOSEN = { cx: TL(0).x + (HIT.c + .5) * TL(0).w / TC + 1.1, cy: TL(0).y + (HIT.r + .5) * TL(0).w * 9 / 16 / TR, z: 110 };
+const CAM_CHOSEN = { cx: TL(0).x + (HIT.c + .5) * TL(0).w / TC, cy: TL(0).y + (HIT.r + .5) * TL(0).w * 9 / 16 / TR, z: 110 };
 const CAM_DEC = { cx: DEC.x + DEC.w / 2, cy: DEC.y + DEC.h / 2 + 2, z: 2.2 };
 const SPIKE = Float32Array.from({ length: PTS + 1 }, (_, j) => { const f = j / PTS * 34, i = Math.floor(f), p = f - i, a = rnd(i * 5 + 1) * 2 - 1, b = rnd(i * 5 + 6) * 2 - 1; return a + (b - a) * (p < .5 ? 0 : (p - .5) * 2); });
-const howK = s => { const { T } = s; return { t0: s.start, tDraws: T('draws'), tHand: T('hand'), tAt: T('At'), tNonsense: T('nonsense'), tTakes: T('takes'), tClip: T('clip'), tSqueezes: T('squeezes'), tTokens: T('tokens'), tHands: T('hands'), tDecoder: T('decoder'), tRebuilds: T('rebuilds'), tFirst: T('first'), tMess: T('mess'), tSo: T('So'), tNudges: T('nudges'), tEach: T('each'), tMoves: T('moves'), tSummary: T('summary'), tEncoder: T('encoder'), tDec2: T('decoder', 2), tShift: T('shift'), tOne: T('One'), tNudge: T('nudge'), tMillions: T('Millions'), tBecome: T('become'), tCopy2: T('copy', 2), tOriginal: T('original'), tKeep: T('Keep'), tDec3: T('decoder', 3), tMind: T('mind') }; };
+const howK = s => { const { T } = s; return { t0: s.start, tDraws: T('draws'), tHand: T('hand'), tAt: T('At'), tNonsense: T('nonsense'), tTakes: T('takes'), tClip: T('clip'), tSqueezes: T('squeezes'), tTokens: T('tokens'), tHands: T('hands'), tDecoder: T('decoder'), tRebuilds: T('rebuilds'), tFirst: T('first'), tMess: T('mess'), tSo: T('So'), tNudges: T('nudges'), tEach: T('each'), tMoves: T('moves'), tSummary: T('summary'), tEncoder: T('encoder'), tDec2: T('decoder', 2), tShift: T('shift'), tOne: T('One'), tNudge: T('nudge'), tMillions: T('Millions'), tBecome: T('become'), tCopy2: T('copy', 2), tOriginal: T('original'), tKeep: T('Keep'), tDec3: T('decoder', 3), tMind: T('mind'), tHidden: T('hidden'), tFinger: T('fingerprint') }; };
+/** The encoder and decoder of the loop with movable insides: sh 0 = as parts.js draws them, 1 = after the nudge (each bar
+ *  another height), hot = the bars while they move, ghost = the old heights left as outlines. */
+const ENC_D = [.07, -.05, .06, -.06];
+function encoderNow(cx, cy, w, h, { flash = 0, sh = 0, hot = 0, ghost = 0 } = {}) {
+  rr(cx - w / 2, cy - h / 2, w, h, 14); g.fillStyle = PANEL; g.fill(); g.lineWidth = 3; g.strokeStyle = mix(PALE, SCR.HOT, flash); g.stroke();
+  const bars = (q, f) => { for (let k = 0; k < 4; k++) { const x = cx - w * .3 + k * w * .2, tall = h * .36, bh = tall - h * (.25 - k * .045) + ENC_D[k] * h * q; f(x - 6 * w / 190, cy - tall, 12 * w / 190, bh); f(x - 6 * w / 190, cy + tall - bh, 12 * w / 190, bh); } };
+  bars(sh, (x, y, bw, bh) => { rr(x, y, bw, bh, 3); g.fillStyle = hot > 0 ? SCR.HOT : '#3A4A6E'; g.fill(); });
+  if (ghost > 0) alpha(ghost, () => bars(0, (x, y, bw, bh) => { rr(x, y, bw, bh, 3); g.lineWidth = 2; g.strokeStyle = PALE; g.stroke(); }));
+  text('encoder', cx, cy + h / 2 - 18, { size: 24, weight: 700, color: SCR.TXT, align: 'center', upper: true, track: 1 });
+}
+function decoderNow(x, y, w, h, { t = 0, hot = 0, flash = 0, sh = 0, live = 0, ghost = 0 } = {}) {
+  rr(x, y, w, h, 16); g.fillStyle = PANEL; g.fill();
+  const fc = mix(PALE, SCR.HOT, Math.max(hot, flash)); rr(x, y, w, h, 16); g.lineWidth = lerp(3, 4, hot); g.strokeStyle = fc; hot > 0 ? glowFull(SCR.HOT, 16 * hot, () => g.stroke()) : g.stroke();
+  const head = clamp(h * .15, 42, 84), pitch = (h - head - 14) / 4, rowH = pitch * .6;
+  text('decoder', x + w / 2, y + head * .72, { size: clamp(h * .06, 24, 34), weight: 700, color: mix(SCR.TXT, SCR.HOT, hot), align: 'center', upper: true, track: 1.5 });
+  const T0 = 58.55 + (t * .012) % 6, run = (t * 1.5) % 5.2;
+  for (let r = 0; r < 4; r++) {
+    const ww = (w - 44) * (.4 + .2 * r), x0 = x + w / 2 - ww / 2, cy = y + head + pitch * r + rowH / 2 + 4, n = 4 << r, bw = ww / n, hl = live > 0 ? 0 : clamp(1 - Math.abs(run - r - .5) * 1.5);
+    rr(x0 - 6, cy - rowH / 2 - 4, ww + 12, rowH + 8, 6); g.fillStyle = '#0B111E'; g.fill(); g.lineWidth = 1.5; g.strokeStyle = SCR.DIM; g.stroke();
+    const was = k => clamp(sampleAt(T0 + (k + .5) / n * .022) * 5, -1, 1), is = k => (sh <= 0 ? was(k) : lerp(was(k), clamp(sampleAt(T0 + 1.37 + (k + .5) / n * .022) * 5, -1, 1), sh));
+    g.fillStyle = live > 0 ? SCR.HOT : hl > .45 ? '#BFE2FF' : SCR.LINE;
+    for (let k = 0; k < n; k++) { const v = is(k), bh = Math.max(2, Math.abs(v) * rowH / 2); g.fillRect(x0 + k * bw + 1, v >= 0 ? cy - bh : cy, Math.max(1.5, bw - 2), bh); }
+    if (ghost > 0) alpha(ghost, () => { g.lineWidth = 1.5; g.strokeStyle = PALE; for (let k = 0; k < n; k++) { const v = was(k), bh = Math.max(2, Math.abs(v) * rowH / 2); g.strokeRect(x0 + k * bw + 1, v >= 0 ? cy - bh : cy, Math.max(1.5, bw - 2), bh); } });
+  }
+}
+// Where the two stand beside the chosen shape: [centre x, centre y, scale], in the frame.
+const ENC_BY = [330, 540, 1.42], DEC_BY = [1592, 540, 1.12];
 // ── the recordings it learns from: five real ones (clips.js, cut by make-sound.mjs, which plays the same excerpts) ──
 const CLIPD = CLIPS.map(c => ({ kind: c.kind, wave: dec8(c.wave), env: dec8(c.env) }));
 /** Which recording is on: the guitar, then four more while the count runs, then the guitar again for the good copy. */
@@ -696,7 +805,7 @@ function pencil() {
 const LENS = 120, LENS_R = PEN.r + 3, LENS_C = 18, LENS_K = LENS_R * TC + LENS_C;
 const PENV = Float32Array.from({ length: 61 }, (_, q) => { const u = q / 60; return Math.sin(u * Math.PI * 3) * .62 + Math.sin(u * 47) * .05; });
 function howPic(t, K) {
-  const { t0, tDraws, tHand, tAt, tNonsense, tTakes, tClip, tSqueezes, tTokens, tHands, tDecoder, tRebuilds, tMess, tSo, tNudges, tEach, tMoves, tSummary, tEncoder, tDec2, tShift, tOne, tNudge, tMillions, tBecome, tCopy2, tKeep, tDec3, tMind } = K;
+  const { t0, tDraws, tHand, tAt, tNonsense, tTakes, tClip, tSqueezes, tTokens, tHands, tDecoder, tRebuilds, tMess, tSo, tNudges, tEach, tMoves, tSummary, tEncoder, tDec2, tShift, tOne, tNudge, tMillions, tBecome, tCopy2, tKeep, tDec3, tMind, tHidden, tFinger } = K;
   // ── in: from leftovers' last picture into one shape of TABLE 1, where a pencil tries to draw one ──
   const pin0 = E.io(win(t, t0 + .02, 1.35));
   const pdraw = win(t, tDraws + .1, tHand - tDraws - .1), cross = win(t, tHand + .1, .3), byHand = 1 - win(t, tAt + .4, .6);
@@ -727,7 +836,13 @@ function howPic(t, K) {
   const dimR = 1 - .62 * E.io(win(t, tKeep - .1, .8));                          // the rest dims for the decoder
   const lIn = E.out(win(t, tTakes - .2, .7)), CL = clipAt(t, tMillions, tCopy2), ORIG_ = CL.wave;
   // the nudge: a step of the chosen shape towards the summary it stands in for
-  const step = E.io(win(t, tMoves - .2, 1.2)) * .22, chosenV = u => lerp(lerp(shapeV(0, HIT.r * TC + HIT.c, u, 0), cr(SUMV, u * PTS), step), cr(HITV[0], u * PTS), tr2);
+  // (a large one, so that it is seen; the two halves of the codec shift after it, and the shape a little more with them)
+  const step = E.io(win(t, tMoves - .05, 1.1)) * .56 + E.io(win(t, tShift - .1, .7)) * .1, chosenV = u => lerp(lerp(shapeV(0, HIT.r * TC + HIT.c, u, 0), cr(SUMV, u * PTS), step), cr(HITV[0], u * PTS), tr2);
+  // the encoder and decoder: brought to the shape's sides, their bars shift, then they travel back to their places
+  const encIn = E.out(win(t, tEncoder - .25, .5)), decIn = E.out(win(t, tDec2 - .25, .5)), home = E.io(win(t, tOne - .35, 1.2));
+  const shiftP = win(t, tShift - .1, .7), sh = E.io(shiftP), live = shiftP > 0 && shiftP < 1 ? 1 : 0, ghostB = win(t, tShift - .1, .15) * (1 - win(t, tOne - .45, .3)) * .55;
+  // (the decoder's slow drift waits while its bars are to be seen moving, and catches up afterwards)
+  const hold0 = tDec2 - .3, hold1 = tOne - .35, decT = t < hold0 ? t : t < hold1 ? hold0 : t - (hold1 - hold0) * (1 - E.io(win(t, hold1, 6)));
   // the pulse back, and the stream of millions
   const pulse = win(t, tSo + .1, tNudges + .3 - (tSo + .1)), many = win(t, tMillions - .1, .5) * (1 - win(t, tKeep - .2, .6));
   const BACK = [[ERR.x + ERR.w / 2, ERR.y - 40], [DEC.x + DEC.w / 2, DEC.y + DEC.h + 10], [CHX, 383], [TL(0).x + 130, 383], [ENCB.cx, ENCB.cy]];
@@ -771,7 +886,7 @@ function howPic(t, K) {
       g.restore();
       const nc = t < tMillions ? 1 : Math.round(Math.pow(10, 7 * clamp((t - tMillions) / 4.6)));
       if (nc > 1) alpha(win(cx, 10, 60), () => text(fmt(nc), cx, cy - 26, { size: 40, fam: 'mono', weight: 700, color: SCR.HOT }));
-      alpha(win(X(ENCB.cx - ENCB.w / 2), -60, 90), () => encoderIcon(X(ENCB.cx), Y(ENCB.cy), ENCB.w * z, ENCB.h * z, { flash: passed(4) }));
+      if (encIn <= 0 || home >= 1) alpha(win(X(ENCB.cx - ENCB.w / 2), -60, 90), () => encoderNow(X(ENCB.cx), Y(ENCB.cy), ENCB.w * z, ENCB.h * z, { flash: passed(4), sh }));
       // arrows of the row
       const ar = (x1, x2) => arrow(X(x1), Y(383), X(x2), Y(383), { color: INKD2, lw: 3, head: 13, dash: [8, 7], dashOffset: -t * 40 });
       ar(CLIP.x + CLIP.w + 14, ENCB.cx - ENCB.w / 2 - 12); ar(ENCB.cx + ENCB.w / 2 + 12, TL(0).x - 14); ar(TL(0).x + TL(0).w + 14, CHX - 50); ar(CHX + 50, DEC.x - 14);
@@ -785,11 +900,23 @@ function howPic(t, K) {
         for (let q = 0; q < (many > 0 ? 9 : 4); q++) { const [ax, ay] = along(PATH, (t * (many > 0 ? .5 : .32) + q / (many > 0 ? 9 : 4)) % 1); g.beginPath(); g.arc(X(ax), Y(ay), 6 * Math.max(1, z * .7), 0, TAU); g.fillStyle = SCR.LINE; glow(SCR.LINE, 10, () => g.fill()); }
       });
     });
+    // what comes out of the decoder: our lullaby's sound, and in it the fingerprint of the-promise, the same red lines
+    const sOut = E.out(win(t, tHidden - .25, .6)), fOut = win(t, tFinger - .1, .5), gone = win(t, tFinger + .72, .4);
+    if (sOut > 0 && gone < 1) {
+      const ox = X(DEC.x + DEC.w), sw = 460, sH = 640, sy = Y(DEC.y + DEC.h / 2) - sH / 2, sx = ox + 6 - sw * (1 - sOut), n = 9, pitch = 44, ly = sy + 74;
+      g.save(); g.beginPath(); g.rect(ox + 3, 0, 1920 - ox, 1080); g.clip();
+      alpha(1 - gone, () => { spectro(sx, sy, sw, sH, 58, 74); rr(sx, sy, sw, sH, 4); g.lineWidth = 1.5; g.strokeStyle = SCR.DIM; g.stroke(); });
+      if (fOut > 0) {
+        const x0 = lerp(ox, ox + sw + 20, E.io(gone)); glowFull(C.RED, 14, () => { for (let k = 0; k < n; k++) { const x1 = ox + (sw + 20) * E.out(clamp(fOut * 1.4 - k * .05)); if (x1 > x0 + 24) line(x0, ly + k * pitch, x1, ly + k * pitch, { color: '#FF5A48', lw: 4 }); } });
+        const tg = E.out(win(t, tFinger + .02, .25)) * (1 - win(gone, 0, .5)); if (tg > 0) alpha(tg, () => tag('fingerprint', ox + sw / 2 + 6, ly + (n - 1) * pitch + 62, { size: 32, fill: C.RED, weight: 700 }));
+      }
+      g.restore();
+    }
     // the decoder
     const dIn = win(t, tHands - .2, .6), mk = pop(t, tMind - .1, .5), hot = E.out(win(t, tDec3 - .15, .4));
     if (dIn < 1) bay(X(DEC.x), Y(DEC.y), DEC.w * z, DEC.h * z, 1 - win(dIn, 0, .6), 16);          // the other half's place, until it comes
-    if (dIn > 0) alpha(Math.min(1, dIn * 3), () => at(X(DEC.x + DEC.w / 2) + 90 * (1 - E.settle(dIn)), Y(DEC.y + DEC.h / 2), z, () => {
-      decoderBox(-DEC.w / 2, -DEC.h / 2, DEC.w, DEC.h, { t, hot, flash: passed(1) });
+    if (dIn > 0 && (decIn <= 0 || home >= 1)) alpha(Math.min(1, dIn * 3), () => at(X(DEC.x + DEC.w / 2) + 90 * (1 - E.settle(dIn)), Y(DEC.y + DEC.h / 2), z, () => {
+      decoderNow(-DEC.w / 2, -DEC.h / 2, DEC.w, DEC.h, { t: decT, hot, flash: passed(1), sh });
       if (mk > 0) at(DEC.w / 2 - 62, -DEC.h / 2 - 10, Math.min(1.1, mk), () => { const sw = 3 * Math.sin(t * 4); g.beginPath(); g.moveTo(-26, 0); g.lineTo(26, 0); g.lineTo(26, 104 + sw); g.lineTo(0, 80 + sw); g.lineTo(-26, 104 + sw); g.closePath(); g.fillStyle = C.YEL; g.fill(); });
     }));
     // ── the comparison: the original, then the copy the decoder makes; what it gets wrong in red ──
@@ -815,21 +942,29 @@ function howPic(t, K) {
       if (many > 0) for (let q = 0; q < 4; q++) { const [ax, ay] = along(BACK, (t * .45 + q / 4) % 1); alpha(many, () => glow(SCR.HOT, 14, () => { g.beginPath(); g.arc(X(ax), Y(ay), 7, 0, TAU); g.fillStyle = SCR.HOT; g.fill(); })); }
     });
   });
-  // ── close on the chosen shape: the summary beside it; the encoder and decoder shift at the frame's sides ──
+  // ── close on the chosen shape: the summary laid over it, and the step it takes towards it ──
   const near = win(z, 30, 40);
   if (near > 0) alpha(near, () => {
     const R = TL(0), w = R.w * z, cw = w / TC, ch = cw * 9 / 16 * TC / TR, tx = X(R.x) + HIT.c * cw, ty = Y(R.y) + HIT.r * ch;
-    const sx = tx + cw * 1.6, sy = ty + ch / 2, sw = cw * 1.0, sh = ch * .76;
-    alpha(win(t, tSummary - .4, .4), () => {
-      rr(sx - cw * .12, ty + 6, sw + cw * .24, ch - 12, 12); g.fillStyle = PANEL; g.fill();
-      glow(SCR.HOT, 14, () => plot(SUMV, sx, sy, sw, sh, { color: SCR.HOT, lw: 4.5 }));
-      tag('summary', sx, sy - sh / 2 - 50, { size: 30, align: 'left', fill: SCR.HOT, color: DARK, weight: 700 });
-      arrow(sx - 30, sy + sh * .7, tx + cw * .9, sy + sh * .7, { color: SCR.HOT, lw: 4, head: 16, bend: -40, p: E.out(win(t, tMoves - .3, .6)), dash: [10, 7], dashOffset: -t * 36 });
+    const sx = tx + cw * .14, sy = ty + ch / 2, sw = cw * .72, sh_ = ch * .76, out = 1 - win(t, tOne - .35, .3), sIn = E.out(win(t, tMoves - .5, .45));
+    const now = new Float32Array(PTS + 1), was = new Float32Array(PTS + 1); for (let j = 0; j <= PTS; j++) { now[j] = chosenV(j / PTS); was[j] = shapeV(0, HIT.r * TC + HIT.c, j / PTS, 0); }
+    // its neighbours step back
+    const va = win(t, tMoves - .5, .4) * lerp(.85, 1, encIn) * out; if (va > 0) alpha(va, () => { g.beginPath(); g.rect(-10, -10, 1940, 1100); g.rect(tx, ty, cw, ch); g.fillStyle = 'rgba(13,19,32,.94)'; g.fill('evenodd'); });
+    if (sIn * out > 0) alpha(sIn * out, () => between(SUMV, now, sx, sy, sw, sh_, 'rgba(255,90,72,.24)'));
+    const gh = win(step, .02, .1) * out; if (gh > 0) alpha(gh * .38, () => plot(was, sx, sy, sw, sh_, { color: SCR.LINE, lw: 3 }));
+    if (sIn * out > 0) alpha(sIn * out, () => {
+      plot(SUMV, sx, sy, sw, sh_, { color: PALE, lw: 3 });
+      line(tx + 6, ty - 34, tx + 58, ty - 34, { color: PALE, lw: 3 }); text('summary', tx + 72, ty - 25, { size: 28, weight: 700, color: SCR.TXT, upper: true, track: 1 });
     });
+    glow(SCR.LINE, 12, () => plot(now, sx, sy, sw, sh_, { lw: 5 }));
     rr(tx + 2, ty + 2, cw - 4, ch - 4, 12); g.lineWidth = 4; g.strokeStyle = SCR.HOT; glow(SCR.HOT, 14, () => g.stroke());
-    const sideTick = (x, str, a0, right) => { const a = vis(t, a0 - .1, .4, tOne - .4, .4); if (a <= 0) return; const wob = 8 * Math.sin(Math.PI * win(t, tShift - .1, .6)) * Math.sin(t * 20); alpha(a, () => { tag(str, x + wob, 800, { size: 28, align: right ? 'right' : 'left', fill: NAVY, weight: 700 }); glow(SCR.HOT, 10, () => line(right ? x - 4 + wob : x + 4 + wob, 844, right ? x - 60 + wob : x + 60 + wob, 844, { color: SCR.HOT, lw: 5 })); }); };
-    sideTick(110, 'encoder', tEncoder, false); sideTick(1810, 'decoder', tDec2, true);
+    // the codec's two halves on either side of it: this is what the table sits between
+    const ar = (x1, x2, a) => { if (a > 0) alpha(a * out, () => arrow(x1, sy, x2, sy, { color: INKD2, lw: 4, head: 16, dash: [10, 8], dashOffset: -t * 40 })); };
+    ar(ENC_BY[0] + ENCB.w * ENC_BY[2] / 2 + 18, tx - 18, win(encIn, .6, .4)); ar(tx + cw + 18, DEC_BY[0] - DEC.w * DEC_BY[2] / 2 - 18, win(decIn, .6, .4));
   });
+  const beside = (B, x, y, inn, from) => [lerp(lerp(from, B[0], inn), x, home), lerp(B[1], y, home), lerp(B[2], 1, home)];
+  if (encIn > 0 && home < 1) { const [x, y, k] = beside(ENC_BY, ENCB.cx, ENCB.cy, encIn, -200); at(x, y, k, () => encoderNow(0, 0, ENCB.w, ENCB.h, { sh, hot: live, ghost: ghostB })); }
+  if (decIn > 0 && home < 1) { const [x, y, k] = beside(DEC_BY, DEC.x + DEC.w / 2, DEC.y + DEC.h / 2, decIn, 2130); at(x, y, k, () => decoderNow(-DEC.w / 2, -DEC.h / 2, DEC.w, DEC.h, { t: decT, sh, live, ghost: ghostB })); }
 }
 const GREY_TAG = '#5E6675';
 function howItLearns(s) { howPic(s.t, howK(s)); }
@@ -838,15 +973,22 @@ howItLearns.dark = true; howItLearns.enter = 'match';
 // ── S09 · a-book-of-sound ───────────────────────────────────────────────────────────────────────────────────────
 // Out of the decoder into one real second, 32,000 numbers. A yellow line sweeps it and stamps a column of four chips
 // under each of its 50 slices: 200 tokens (50 × 4), 160× shorter. Then out to chapter 2's last picture: the song over
-// its fixed 0:00–3:00 bar, the second we made one cell of the squeezed ribbon; the ribbon fills with tokens and its
-// count runs from 7,938,000 down: "?" becomes 36,000 tokens; the bar does not move. The short ribbon folds into an open
-// book, a slice of four chips a column; under it the alphabet: 4 tables × 2,048 shapes.
+// its fixed 0:00–3:00 bar, and under it the list as chapter 2 left it before the squeeze: as wide as the song, 7,938,000
+// numbers, the second we made one cell of it. On "shrinks" the brackets close and it collapses to a tiny strip of tokens
+// while the count runs down with it to 36,000; the bar does not move. The strip goes into the spine of an open book, a slice of four chips a column; under it the alphabet: 4 tables × 2,048 shapes.
 const BW = { x: 150, w: 1620, y: 420, h: 300 }, GRID = { y: 712, pitch: 52, h: 40 };
 // into the decoder's widest row (at y 529 of the loop's world), 5.48 times its size there, wherever how-it-learns' camera ends
 const CAM_ROW = { cx: 960, cy: 540 + (529.3 - CAM_DEC.cy) * CAM_DEC.z, z: 5.4775 / CAM_DEC.z };
 const bookK = s => { const { T } = s; return { t0: s.start, tLook: T('Look'), tFifty: T('Fifty'), tDrops: T('drops'), t32: T('thirty-two'), t200: T('200'), tHundred: T('hundred'), tAnd: T('And', 2), tWhole: T('whole'), tStays: T('stays'), tLong: T('long'), tList: T('list'), tShrinks: T('shrinks'), t36: T('thirty-six'), tTokens3: T('tokens', 3), tRoughly: T('Roughly'), tBook: T('book—written'), tAlpha: T('alphabet') }; };
+/** The whole song's list as a bar centred on x: all its numbers (fine lines) as wide as the song's own bar at n = N0, and
+ *  its width is its count; a strip of real token chips, four rows, once it is short (tok 0 → 1). */
+const smooth = x => x * x * (3 - 2 * x), N0 = 7938000, N1 = 36000, LISTW = C2.X1 - C2.X0, LISTMIN = 72, listW = n => lerp(LISTMIN, LISTW, (n - N1) / (N0 - N1));
+function listBar(x, y, w, h, tok) {
+  if (tok < 1) ribbonSq(x - w / 2, w, y, h, { tok: 0 });
+  if (tok > 0) alpha(tok, () => { const n = Math.max(1, Math.round(w / 9)), cw = w / n; g.fillStyle = PANEL; g.fillRect(x - w / 2, y - h / 2, w, h); for (let r = 0; r < 4; r++) { g.fillStyle = LAYER[r]; g.beginPath(); for (let k = 0; k < n; k++) g.roundRect(x - w / 2 + k * cw + 1, y - h / 2 + r * h / 4 + 1.5, cw - 2, h / 4 - 3, 2); g.fill(); } });
+}
 function bookPic(t, K) {
-  const { t0, tLook, tFifty, tDrops, t32, t200, tHundred, tAnd, tStays, tLong, tList, t36, tTokens3, tRoughly, tAlpha } = K;
+  const { t0, tLook, tFifty, tDrops, t32, t200, tHundred, tAnd, tStays, tLong, tShrinks, t36, tRoughly, tAlpha } = K;
   const lt = t - t0;
   // ── in: out of the decoder's last row, into the whole second ──
   const p0 = E.io(win(lt, .02, 1.5));
@@ -858,30 +1000,29 @@ function bookPic(t, K) {
   const zo = E.io(win(t, tAnd - .2, 2.2));                                    // out to chapter 2's picture
   const sec = win(p0, .3, .7);
   // the second's place in the whole song and in the ribbon
-  const sx0 = C2.X0 + SEC0 / SONG * (C2.X1 - C2.X0), rx0 = C2.xL + SEC0 / SONG * C2.wR, cell = C2.wR / SONG;
+  const sx0 = C2.X0 + SEC0 / SONG * (C2.X1 - C2.X0), rx0 = sx0, cell = LISTW / SONG;
   const lz = u => Math.exp(lerp(0, Math.log(u), zo));                         // even in scale
   const wsc = lz((C2.X1 - C2.X0) / SONG / BW.w), gsc = lz(cell / BW.w);
   const wx = lerp(BW.x, sx0, zo), wy = lerp(BW.y, C2.WY, zo), gx = lerp(BW.x, rx0, zo), gy = lerp(GRID.y, C2.RY - C2.RH / 2 + 4, zo);
   // ── chapter 2's picture comes back around it ──
   const c2 = win(zo, .35, .5), fold = E.io(win(t, tRoughly - .2, 1.4));
+  const sq = smooth(win(t, tShrinks - .2, t36 + .3 - (tShrinks - .2))), count = Math.round(lerp(N0, N1, sq)), lw_ = listW(count), done = win(t, t36 + .25, .2);
   if (c2 > 0) {
-    const fill = E.io(win(t, tList - .2, t36 - tList + .2)), bar = 1 - win(fold, 0, .5);
-    alpha(c2 * bar, () => { songWave(C2.X0, C2.X1, C2.WY, C2.HH, { hot: [sx0 - 2, sx0 + 6] }); songBar(1, vis(t, tStays - .15, .35, tLong + .3, .5)); });
+    // the song over its bar, which stays as long as it is
+    alpha(c2 * (1 - win(fold, 0, .35)), () => { songWave(C2.X0, C2.X1, C2.WY, C2.HH, { hot: c2 >= 1 ? [sx0 - 2, sx0 + 6] : null }); songBar(1, vis(t, tStays - .15, .35, tLong + .3, .5)); });
     alpha(c2, () => {
-      if (fold < 1) alpha(1 - fold, () => { ribbonSq(C2.xL, C2.wR, C2.RY, C2.RH, { tok: fill });
-      brackets(C2.xL, C2.wR, C2.RY - C2.RH / 2 - 34, C2.RY + C2.RH / 2 + 34, 14 + 4 * Math.sin(t * 3));
-      glow(SCR.HOT, 12, () => { g.fillStyle = SCR.HOT; g.fillRect(rx0, C2.RY - C2.RH / 2 - 6, Math.max(4, cell), C2.RH + 12); }); });
-      // the count: ? → 7,938,000 numbers, running down to 36,000 tokens
-      const run = win(t, tList - .1, t36 + .3 - (tList - .1)), done = win(t, t36 + .25, .2);
-      const val = Math.round(Math.exp(lerp(Math.log(7938000), Math.log(36000), E.io(run)))), str = run <= 0 ? '? numbers' : done > .5 ? '36,000 tokens' : `${fmt(val)} numbers`;
-      const hot = run <= 0 || done > .5, pp = 1 + .12 * Math.sin(Math.PI * done);
-      at(960, lerp(C2.RY + C2.RH / 2 + 74, 118, fold), pp, () => glowFull(done > .5 ? SCR.HOT : 'rgba(0,0,0,0)', 18, () => tag(str, 0, 0, { size: 32, fill: hot ? SCR.HOT : NAVY, color: hot ? DARK : '#FFFFFF', weight: 700 })));
+      // its list: whole, then squeezed between the brackets (the second's place in it marked until then)
+      if (fold <= 0) {
+        const bp = t > tShrinks - .5 ? pop(t, tShrinks - .5, .35) * (1 - E.io(win(t, tRoughly - .45, .25))) : 0; if (sq < 1) listBar(960, C2.RY, lw_, C2.RH, win(sq, .8, .15)); else listBar(960, C2.RY, lw_, C2.RH, 1);
+        const mk = win(c2, .85, .15) * (1 - win(t, tShrinks - .6, .12)); if (mk > 0) glow(SCR.HOT, 12, () => { g.fillStyle = SCR.HOT; const h = (C2.RH + 12) * mk; g.fillRect(rx0, C2.RY - h / 2, Math.max(4, cell), h); });
+        if (bp > .02) { const e = lerp(-C2.RH / 2, 34, bp); brackets(960 - lw_ / 2, lw_, C2.RY - C2.RH / 2 - e, C2.RY + C2.RH / 2 + e, 14 + 4 * Math.sin(t * 3), Math.min(40, 14 + lw_ * .2)); }
+      }
     });
   }
   // ── the second: its wave, 32,000 numbers, and the 50 × 4 tokens ──
   const sa = sec * (1 - win(zo, .55, .4));
   if (sa > 0) alpha(sa, () => {
-    const c = win(t, tFifty - .1, t200 - tFifty - .3), cutX = BW.x + c * BW.w, strike = win(t, t32 - .05, .4), ta = 1 - win(zo, 0, .25);
+    const c = win(t, tFifty - .1, t200 - tFifty - .3), cutX = BW.x + c * BW.w, strike = win(t, t32 - .05, .4), ta = 1 - win(zo, 0, .25), yOut = 1 - E.io(win(t, tAnd - .25, .25));   // (the yellow ones leave at once: half gone they are olive)
     // the wave
     at(wx, wy, 1, () => {
       g.save(); g.scale(wsc, wsc);
@@ -897,13 +1038,13 @@ function bookPic(t, K) {
       text('numbers / s', BW.x + w + 22, 200, { size: 36, weight: 600, color: SCR.TXT });
       if (strike > 0) line(BW.x - 6, 166, lerp(BW.x - 6, BW.x + w + 6, strike), 166, { color: '#C9D6EE', lw: 7 });
       const p2 = pop(t, t200 - .1, .45);
-      if (p2 > 0) at(BW.x + 1010, 166, Math.min(1.05, p2), () => alpha(Math.min(1, p2), () => {
+      if (p2 > 0 && yOut > 0) at(BW.x + 1010, 166, Math.min(1.05, p2) * yOut, () => alpha(Math.min(1, p2), () => {
         const w2 = measure('200', 96, 800, 'sans', -2); glow(SCR.HOT, 16, () => big('200', 0, 34, { size: 96, color: SCR.HOT }));
         text('tokens / s', w2 + 22, 34, { size: 36, weight: 600, color: SCR.TXT });
         tag('50 × 4', w2 + 64, 84, { size: 28, fill: NAVY });
       }));
       const p3 = pop(t, tHundred - .1, .45);
-      if (p3 > 0) at(BW.x + BW.w - 6, 100, Math.min(1.05, p3), () => tag('160× shorter', 0, 0, { size: 32, align: 'right', fill: SCR.HOT, color: DARK, weight: 700 }));
+      if (p3 > 0 && yOut > 0) at(BW.x + BW.w - 6, 100, Math.min(1.05, p3) * yOut, () => tag('160× shorter', 0, 0, { size: 32, align: 'right', fill: SCR.HOT, color: DARK, weight: 700 }));
       if (c > 0 && c < 1) glow(SCR.HOT, 26, () => line(cutX, BW.y - BW.h / 2 - 20, cutX, GRID.y + 4 * GRID.pitch, { color: SCR.HOT, lw: 4.5 }));
     });
     // the 50 × 4 places waiting for them
@@ -911,22 +1052,30 @@ function bookPic(t, K) {
     // the chips: a column of four under each slice, one colour a row
     at(gx, gy, 1, () => {
       g.save(); g.scale(gsc, gsc);
-      tokenTape(0, 0, { cols: 50, cs: BW.w / 50, n: c * 50, pitch: GRID.pitch, h: GRID.h, t, writing: c < 1, wob: zo <= 0, run: c >= 1 && zo <= 0 });
+      tokenTape(0, 0, { cols: 50, cs: BW.w / 50, n: c * 50 + 2.5 * win(t, t200 - .4, .15), pitch: GRID.pitch, h: GRID.h, t, writing: c < 1, wob: zo <= 0, run: c >= 1 && zo <= 0 });
       g.restore();
     });
   });
   // ── the book: the short ribbon folds into its pages, a slice of four chips a column ──
   if (fold > 0) {
-    const BY = 170, BH = 520;
-    alpha(win(fold, 0, .3), () => book({ cx: 960, top: BY, h: BH, pw: 700, cols: 40, lines: 7, open: E.settle(win(t, tRoughly + .2, .8)), fill: win(t, tRoughly + .3, 1.6), t }));
-    // the ribbon, flying in on the pages as they open
-    alpha(1 - win(fold, .25, .35), () => { const s = lerp(1, .4, fold); at(960, lerp(C2.RY, BY + BH / 2, fold), s, () => { ribbonSq(-C2.wR / 2, C2.wR, 0, C2.RH, { tok: 1 }); }); });
+    const BY = 170, BH = 520, open = E.settle(win(t, tRoughly + .2, .8)), tight = win(t, tRoughly + .2, .8) < 1;
+    // (its pages clip what is written on them while they open)
+    g.save(); if (tight) { g.beginPath(); g.rect(960 - 700 * open - 1, 0, 1400 * open + 2, 1080); g.clip(); }
+    if (open > 0) alpha(win(fold, 0, .3), () => book({ cx: 960, top: BY, h: BH, pw: 700, cols: 40, lines: 7, open, fill: win(t, tRoughly + .3, 1.6), t }));
+    g.restore();
+    // the strip, flying into its spine as it opens
+    alpha(1 - win(fold, .55, .25), () => listBar(960, lerp(C2.RY, BY + BH / 2, fold), LISTMIN, C2.RH, 1));
     // the alphabet it is written in
     const aIn = E.out(win(t, tAlpha - .5, .7));
     if (aIn > 0) alpha(aIn, () => at(0, 50 * (1 - E.settle(win(t, tAlpha - .5, .7))), 1, () => {
       alphabetStrip(960, 840, t);
     }));
   }
+  // the count, on top: the count runs down with it (and goes up over the book's place before the book is there)
+  if (c2 > 0) alpha(c2, () => {
+    const hot = done > .5, pp = 1 + .12 * Math.sin(Math.PI * done), str = hot ? '36,000 tokens' : `${fmt(count)} numbers`;
+    at(960, lerp(C2.RY + C2.RH / 2 + 74, 118, E.io(win(t, tRoughly - .35, .75))), pp, () => glowFull(hot ? SCR.HOT : 'rgba(0,0,0,0)', 18, () => tag(str, 0, 0, { size: 32, fill: hot ? SCR.HOT : NAVY, color: hot ? DARK : '#FFFFFF', weight: 700 })));
+  });
 }
 function aBookOfSound(s) { bookPic(s.t, bookK(s)); }
 aBookOfSound.dark = true; aBookOfSound.enter = 'match';

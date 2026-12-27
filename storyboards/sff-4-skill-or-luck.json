@@ -2,14 +2,14 @@
   "version": 1,
   "id": "sff-4-skill-or-luck",
   "title": "How Many Years Prove a Trader Isn't Just Lucky?",
-  "kicker": "Outline · 15 minutes · the Sharpe ratio, its error band, and the survivors",
-  "lede": "The Sharpe ratio is signal over noise, and every measured Sharpe has an error band that narrows only with the square root of the years. A Sharpe of 0.5 needs about 16 years to stand clear of zero. And among thousands of managers, some streaks are luck alone.",
-  "source": "Outline written by hand on 2026-11-28 from docs/statistics-for-finance/series-plan.md (episode 4). Beats only: no narration yet, and the times are a first split of the target length. The full plan is written when the episode's turn comes.",
-  "duration": 900,
+  "kicker": "Full plan · about 7 min · the push and the swing, the band that narrows with √years, and the survivors",
+  "lede": "One fund beat the market fifteen years in a row, then lost 55% in 2008. A record is a small steady push inside a large swing; the Sharpe ratio is the push divided by the swing. Its error band narrows only with the square root of the years, so a truly good manager needs sixteen years to stand clear of zero, and of a thousand managers with no skill, 193 look like stars after three. Among thousands of funds whose losers vanish, a fifteen-year streak was more likely than not to happen to somebody.",
+  "source": "Full plan written by hand on 2026-12-01 from the outline of 2026-11-28 and docs/statistics-for-finance/series-plan.md (episode 4). The sentence-and-picture sheet is docs/statistics-for-finance/ep4/plan.md; this board carries the same nine scenes with their narration. Scene times are estimates at the narrator's measured pace in episode 1 (about 0.42 s a written word). Nothing voiced, drawn or rendered yet.",
+  "duration": 419.1,
   "legend": [
-    { "color": "#1E4D8C", "label": "Cobalt blue: the model, the average, the expectation" },
-    { "color": "#9A958C", "label": "Warm stone: what actually happened, the typical outcome" },
-    { "color": "#C2272D", "label": "Deep crimson (hatched on zones): the tail, the loss, ruin" },
+    { "color": "#1E4D8C", "label": "Cobalt blue: skill, the true ratio, the error band" },
+    { "color": "#9A958C", "label": "Warm stone: luck and what actually happened: a year, a measured record, a fund" },
+    { "color": "#C2272D", "label": "Deep crimson (hatched on zones): a losing year, the fall" },
     { "color": "#14171F", "label": "Deep ink and warm greys on sunlit alabaster: editorial serif, axes, labels" }
   ],
   "categories": {
@@ -22,134 +22,271 @@
   },
   "chapters": [
     { "id": "hook", "name": "Hook", "title": "Fifteen years in a row" },
-    { "id": "mechanism", "name": "Mechanism", "title": "Signal, noise and the band" },
+    { "id": "mechanism", "name": "Mechanism", "title": "The push, the swing and the band" },
     { "id": "twist", "name": "Twist", "title": "Only the survivors are visible" },
     { "id": "close", "name": "Close", "title": "The fact sheet: Sharpe ratio" }
   ],
   "entities": [
-    { "id": "sharpe-estimate", "name": "The Sharpe estimate", "means": "a measured Sharpe of 0.5 drawn as a line across the years" },
-    { "id": "error-band", "name": "The error band", "means": "a cobalt band of ±2 / √years (about 95%) round the estimate, narrowing as years are added" },
-    { "id": "managers", "name": "The crowd of managers", "means": "1,024 dots that halve each step until one is left" },
-    { "id": "formula-card", "name": "The formula card", "means": "a slip of paper on which the episode's one formula assembles term by term" },
-    { "id": "fact-sheet", "name": "The fund fact sheet", "means": "the imaginary fund's tearsheet; this episode stamps the Sharpe ratio and the length of the track record" }
+    { "id": "page", "name": "The studio ground", "means": "warm sunlit alabaster with the faint warm grid for the whole episode, exactly as in episode 1; no obsidian here", "states": ["alabaster"] },
+    { "id": "sphere-sting", "name": "The cobalt sphere & curve", "means": "the series signature sting (2.5 s, the title on screen, not spoken): a rising cobalt S-curve, the matte cobalt ceramic sphere rolling in and settling on the right, the serif title + STATISTICS FOR FINANCE on the left" },
+    { "id": "streak", "name": "The fifteen years", "means": "fifteen year tiles, 1991 to 2005, each with a tick for beating the S&P 500 after fees; no yearly figures are drawn" },
+    { "id": "board", "name": "The board of nails", "means": "episode 1's board: one year is one ball, the nails are luck; a manager with no skill drops the ball above the centre, a skilled one half a year's swing to the right" },
+    { "id": "push-and-swing", "name": "The push and the swing", "means": "two dimension lines under the board: the short cobalt push (skill, the same every year) and the long stone swing (luck); their ratio is the Sharpe ratio" },
+    { "id": "error-band", "name": "The error band", "means": "a cobalt band of ±2 / √years (about 95%) round a true Sharpe of 0.5; its lower edge reaches the dashed SHARPE = 0 line at year 16" },
+    { "id": "managers", "name": "The thousand managers", "means": "a crowd of stone figurines with no skill; their measured Sharpe ratios pile round zero, and 193 lie at 0.5 or better after three years" },
+    { "id": "letters", "name": "The 1,024 letters", "means": "a thought experiment, shown as one: card slips that halve each week, 1,024 → 1 in ten steps" },
+    { "id": "formula-card", "name": "The formula card", "means": "the Sharpe ratio with its error band: S = (r − r_f) / σ ± 2 / √years" },
+    { "id": "fact-sheet", "name": "The fund fact sheet", "means": "the imaginary fund's seven-row tearsheet; this episode stamps Sharpe ratio 0.54 over ten years" }
   ],
   "brief": {
-    "topic": "Skill or luck? The Sharpe ratio as signal over noise; every measured Sharpe has an error band that narrows only with the square root of the years; with thousands of managers some long streaks are luck, and only the survivors are visible.",
-    "objective": "The viewer can read a Sharpe ratio as signal over noise, say why a few good years prove almost nothing, use the 16-year rule of thumb for a Sharpe of 0.5, and explain survivorship.",
+    "topic": "Skill or luck? A record is a small steady push inside a large swing; the Sharpe ratio is their ratio; every measured Sharpe has an error band that narrows only with the square root of the years; with thousands of managers some long streaks are luck, and only the survivors are visible.",
+    "objective": "The viewer can read a Sharpe ratio as push over swing, say why a few good years prove almost nothing, use the 16-year rule of thumb for a Sharpe of 0.5, and explain survivorship.",
     "minutes": 15,
     "language": "English",
-    "hook": { "mode": "supplied", "text": "Bill Miller's fund beat the S&P 500 fifteen years in a row, 1991 to 2005. Then it lost more than half its value in 2008. Was the streak skill?" },
+    "hook": { "mode": "supplied", "text": "From nineteen ninety-one to two thousand five, one mutual fund beat the American stock market every single year. Fifteen years in a row, after fees. If beating the market were a coin flip, the odds of that are one in 32,768. Its manager, Bill Miller, became famous for it. Then, in two thousand eight, the fund lost 55%, in a year when the market lost 37. So was the streak skill, or was it luck? There is a proper way to ask that, and the answer is a number of years." },
     "notes": [
-      "SERIES RULES (docs/statistics-for-finance/series-plan.md): stands alone, no series number in the title; one mechanism, one twist, one formula; opens on a real event, never a definition; every sentence has its picture and reads with the sound off; education, not advice.",
-      "MECHANISM: the Sharpe ratio as signal over noise → every measured Sharpe has an error band → the band narrows only with the square root of the years. A Sharpe of 0.5 needs about 16 years to stand two error bands above zero.",
-      "TWIST: with thousands of managers, some will have long streaks by luck alone, and only the survivors are visible.",
-      "FORMULA: Sharpe ratio, with its error band (one error width is about 1 / √years; the drawn band is two).",
-      "NAMED IN PASSING: regression to the mean, as the closing line on what tends to follow a streak.",
-      "MID-VIDEO BEAT: the letter trick, a thought experiment presented as one. 1,024 people get a stock prediction; half are told up, half down. After ten weeks one person has seen ten correct calls in a row.",
-      "FRAME: the narrowing band around Sharpe = 0.5 on the page; the 1,024 managers thinning to one as a slip. The band is labelled ±2 / √years (about 95%), the axis starts at year 1, and a dashed SHARPE = 0 line shows what the band clears at year 16. The funnel halves each step, 1,024 → 512 → … → 1 in ten steps, in flat colour.",
-      "FACT SHEET STAMP: Sharpe ratio 0.54 and length of track record. Blind spot: three good years prove almost nothing.",
-      "LOOK: sunlit alabaster ground, flat 2D vector charts; cobalt for the band, warm stone for the measured record, crimson for the fall.",
+      "THE FULL SHEET is docs/statistics-for-finance/ep4/plan.md (first draft, 2026-12-01). This board carries the same nine scenes.",
+      "SERIES RULES (docs/statistics-for-finance/series-plan.md): stands alone, no series or episode number spoken or shown; one mechanism, one twist, one formula; opens on a real event, never a definition; every sentence has its picture and reads with the sound off; education, not advice.",
+      "ONE STYLE ACROSS THE SERIES (the creator, 2026-11-30 and 2026-12-01): episode 1's art direction as built. Same look code (scripts/sff1/style.head.js + scripts/sff/kit2d), sprites, shared parts and design rules; put on the board with scripts/sff.mjs setup. A new picture is a new part drawn with the series' helpers, never a new look.",
+      "ART DIRECTION: Sunlit Alabaster Editorial Hybrid. Sunlit alabaster ground with the sun's wedge from the upper left, crisp 2D vector charts in ink; Cobalt (#1E4D8C) for skill, the true ratio and the band; Warm Stone (#9A958C) for luck and every real or measured thing; Deep Crimson (#C2272D) for a losing year and the fall. No obsidian: the series keeps it for a model that breaks.",
+      "EPISODE 1'S SCREEN GRAMMAR, KEPT: a serif heading for the scene's question; the nickel coin; the board of nails and its ceramic balls; piles on a ruler; small mono slips; a crimson-ruled slip for the one heavy figure; the crowd of figurines; the formula card; a plainly typeset archive card; the seven-row fact sheet with the stamp's mark inside its row.",
+      "SIGNATURE OPENING STING (2.5 s): straight after the cold open, the title on screen and not spoken; cobalt S-curve, cobalt sphere, STATISTICS FOR FINANCE.",
+      "THROUGH-LINE: a record is skill plus luck, and luck shrinks only with the square root of the years.",
+      "MECHANISM: a year is one ball through the nails; skill moves the hopper half a swing → the Sharpe ratio is push ÷ swing → averaging four years halves the luck, sixteen quarters it → the band ±2 / √years round 0.5 clears zero at year 16.",
+      "TURNED AROUND: a thousand managers with no skill: 193 show 0.5 or better after three years, 57 after ten, 23 after sixteen.",
+      "TWIST: funds that fall behind are closed or merged, so only survivors are visible; among 3,000 coin-flipping funds over 40 years the chance that at least one has fifteen heads in a row is 71%.",
+      "MID-VIDEO BEAT: the letter trick, a thought experiment and tagged as one on screen: 1,024 → 1 in ten weeks.",
+      "FORMULA: S = (r − r_f) / σ ± 2 / √years. One error width is about 1 / √years; the drawn band is two (about 95%). The fuller figure √((1 + S² / 2) / years) gives 18 years for 0.5; the episode uses the round rule and says about.",
+      "NAMED IN PASSING: regression to the mean: only the skill carries over, the luck is drawn fresh.",
+      "FAIRNESS: the episode never says Miller had no skill. It says a streak cannot settle the question; his own words on luck are quoted with their source.",
+      "FACT SHEET STAMP: Sharpe ratio 0.54 over ten years = (9.4 − 0.9) / 15.8, so the sheet's cash rate is 0.9%. Its band is ±0.63: from −0.09 to 1.17. Blind spot: THREE GOOD YEARS PROVE LITTLE.",
+      "WORDS: push and swing; years as words, plus / minus written out, no dashes. Nothing is narrated that the picture already shows.",
       "TITLES TO TEST: \"How Many Years Prove a Trader Isn't Just Lucky?\" · \"Skill or Luck?\"."
     ],
     "facts": [
-      { "statement": "Bill Miller's Legg Mason Value Trust beat the S&P 500 in fifteen consecutive calendar years, 1991 to 2005, and lost more than half its value in 2008.", "source": "To verify before scripting", "status": "supplied" }
+      { "statement": "Legg Mason Capital Management Value Trust, managed by Bill Miller, beat the S&P 500 after fees for 15 consecutive years, 1991 through 2005. Miller handed the fund to Sam Peters in 2012.", "source": "Wikipedia, Bill Miller (investor), read 2026-12-01.", "status": "checked" },
+      { "statement": "Miller, on the streak: \"As for the so-called streak, that's an accident of the calendar. If the year ended on different months it wouldn't be there and at some point the mathematics will hit us. We've been lucky. Well, maybe it's not 100% luck, maybe 95% luck.\"", "source": "Wikipedia, citing Ian McDonald, The Wall Street Journal, 6 January 2005. To read in the Journal itself before publishing", "status": "supplied" },
+      { "statement": "The fund's primary class returned −55.05% in the year to 31 December 2008; the S&P 500 returned −37.00%. Its assets fell from $16.5 billion to $4.3 billion in the year to December 2008, after losses and redemptions.", "source": "Fund return: Legg Mason Value Trust's report filed with the SEC (found by search, not opened). S&P 500: Callan Periodic Table 1989–2008. Assets: Columbia Journalism Review, December 2008, citing Morningstar (found by search). To read at the source before publishing", "status": "supplied" },
+      { "statement": "Fifteen coin flips in a row: 1 in 32,768. One fund over 40 fair yearly flips has a run of 15 or more with probability 1 in 2,427; among 3,000 such funds the chance of at least one is 71% (34% for 1,000 funds, 92% for 6,000).", "source": "Calculation, 2026-12-01. Leonard Mlodinow's The Drunkard's Walk puts a similar question at about 75% (as reported on Wikipedia).", "status": "checked" },
+      { "statement": "With one error width of 1 / √years: the two-width band is ±1.0 at 4 years, ±0.63 at 10, ±0.5 at 16. Years for the band to clear zero: 4 for a Sharpe of 1.0, 16 for 0.5, 64 for 0.25. A true 0.5 has a losing year 31% of the time.", "source": "Calculation, 2026-12-01.", "status": "checked" },
+      { "statement": "Of 1,000 managers with a true Sharpe of zero, 193 measure 0.5 or better after 3 years, 57 after 10, 23 after 16.", "source": "Normal tail, calculation 2026-12-01.", "status": "checked" },
+      { "statement": "Over 20 years, nearly 70% of US domestic equity funds were merged or liquidated.", "source": "S&P Dow Jones Indices, SPIVA U.S. Scorecard, year-end 2020 and 2021 (found by search). To read in the scorecard before publishing", "status": "supplied" },
+      { "statement": "The US stock market's long-run Sharpe ratio is about 0.4: (11.9% − about 3.3% for Treasury bills) / 19.3%, 1928–2025.", "source": "S&P 500 figures from episode 2's data (Damodaran); the Treasury bill average is from memory. To verify before scripting", "status": "supplied" },
+      { "statement": "The fact sheet: (9.4 − 0.9) / 15.8 = 0.54; ±2 / √10 = ±0.63.", "source": "Calculation, 2026-12-01.", "status": "checked" }
     ],
     "leaveOut": [
-      "Formal hypothesis tests beyond skill-or-luck",
-      "p-values and t-statistics by name",
-      "Anything that reads as a recommendation for or against a fund"
+      "Formal hypothesis tests, p-values and t-statistics by name",
+      "Mauboussin's 1 in 2.3 million figure and the argument over it",
+      "Fees and whether funds beat the market on average",
+      "Anything that reads as a recommendation for or against a fund or a manager"
     ]
   },
   "scenes": [
     {
-      "id": "hook-bill-miller", "title": "Fifteen years in a row", "short": "The streak",
-      "start": 0, "end": 70, "category": "hook", "chapter": "hook", "hero": true,
-      "camera": { "shot": "Full page: fifteen yearly bars above the index, then the fall", "angle": "Flat, straight on", "move": "Holds", "transition": "Opens on the bars" },
-      "narration": [],
-      "purpose": "Open on the puzzle: fifteen winning years, then more than half gone. Skill or luck?",
-      "visuals": ["Fifteen warm stone bars, 1991 to 2005, each above the index line.", "2008: one crimson-hatched bar far below it."],
-      "motion": [], "onScreen": ["[ 15 YEARS · THEN 2008 ]", "1991", "2005"],
-      "keep": ["Fifteen years in a row, 1991 to 2005", "Lost more than half its value in 2008"],
-      "composition": "The row of bars across the page, the fall at the right.",
-      "link": "How long does a record have to be before it means anything?", "thumb": 0.8
+      "id": "the-streak", "title": "Fifteen years in a row", "short": "The streak",
+      "start": 0, "end": 41, "category": "hook", "chapter": "hook", "hero": true,
+      "camera": { "shot": "Straight on the sunlit alabaster ground (no obsidian in this episode).", "angle": "Flat, straight on", "move": "Creeps in slowly; holds where the picture explains.", "transition": "Opens on the first year tile." },
+      "narration": [
+        { "id": "p0101", "say": "From nineteen ninety-one to two thousand five, one mutual fund beat the American stock market every single year. Fifteen years in a row, after fees." },
+        { "id": "p0102", "say": "If beating the market were a coin flip, the odds of that are one in 32,768. Its manager, Bill Miller, became famous for it." },
+        { "id": "p0103", "say": "Then, in two thousand eight, the fund lost 55%, in a year when the market lost 37." },
+        { "id": "p0104", "say": "So was the streak skill, or was it luck? There is a proper way to ask that, and the answer is a number of years." },
+        { "id": "p0105", "pause": "The sphere sting, short: `HOW MANY YEARS PROVE A TRADER ISN'T JUST LUCKY?`", "seconds": 2.5 }
+      ],
+      "purpose": "Open on the documented record: fifteen years ahead of the S&P 500, odds of 1 in 32,768 by coin, then −55% against −37%. The question, and the promise that the answer is a number of years. Title by about 38 s.",
+      "visuals": [
+        "On \"From nineteen ninety-one…\": the serif heading `Fifteen years in a row`. Fifteen year tiles land one by one, `1991` to `2005`, each with a tick: `BEAT THE S&P 500`. Under the row: `LEGG MASON VALUE TRUST · AFTER FEES`.",
+        "On \"If beating the market…\": the nickel coin lands heads fifteen times, one over each tile; a tally: `½ × ½ × … × ½ = 1 IN 32,768`. The name `BILL MILLER` under the fund's.",
+        "On \"Then, in two thousand eight…\": a crimson-ruled slip: `2008`, two bars to scale hanging below zero: `THE FUND −55%`, `S&P 500 −37%`.",
+        "On \"So was the streak…\": the heading changes to `Skill or luck?`; the fifteen ticks stay, greyed.",
+        "Sting: the row of tiles flattens into the rising cobalt S-curve, the sphere rolls in and settles; the title on the left, not spoken."
+      ],
+      "motion": [], "onScreen": ["Fifteen years in a row", "1991 … 2005", "BEAT THE S&P 500", "LEGG MASON VALUE TRUST · AFTER FEES", "1 IN 32,768", "BILL MILLER", "2008 · THE FUND −55% · S&P 500 −37%", "Skill or luck?", "HOW MANY YEARS PROVE A TRADER ISN'T JUST LUCKY?"],
+      "keep": ["1991 through 2005, after fees; no yearly return figures are drawn, only ticks", "2¹⁵ = 32,768", "2008: fund −55.05%, S&P 500 −37.00%", "The title stays on screen through the 2.5 s sting; it is not spoken"],
+      "composition": "The row of fifteen tiles across the middle of the frame; the 2008 slip under its right end.",
+      "link": "Hands its end state to signal-and-noise.", "thumb": 0.3
     },
     {
-      "id": "signal-over-noise", "title": "Signal over noise", "short": "Signal / noise",
-      "start": 70, "end": 210, "category": "mechanism", "chapter": "mechanism",
-      "camera": { "shot": "Home frame: a return path with its average lifted out of its wobble", "angle": "Flat, straight on", "move": "Holds", "transition": "The bars fold into a return path" },
-      "narration": [],
-      "purpose": "A record is a small steady push (the extra return) inside a large wobble (volatility). The ratio of the two is what matters.",
-      "visuals": ["A jagged return path.", "Its average extra return is lifted out as a cobalt arrow; its wobble as a warm stone band.", "The arrow is set over the band as a fraction."],
-      "motion": [], "onScreen": ["EXTRA RETURN", "VOLATILITY", "SIGNAL / NOISE"],
-      "establishes": ["The same return is more convincing when the wobble is small."],
-      "composition": "The path on the page, arrow and band beside it.", "thumb": 0.7
+      "id": "signal-and-noise", "title": "A small push inside a large swing", "short": "Push and swing",
+      "start": 41, "end": 88.2, "category": "mechanism", "chapter": "mechanism",
+      "camera": { "shot": "Straight on the sunlit alabaster ground (no obsidian in this episode).", "angle": "Flat, straight on", "move": "Creeps in slowly; holds where the picture explains.", "transition": "Carries the previous scene's end state; no hard cut." },
+      "narration": [
+        { "id": "p0201", "say": "Every investment record is two things mixed together. One is skill: a small, steady push in the manager's favor, the same every year. The other is luck: a swing that's different every year, and far larger than the push." },
+        { "id": "p0202", "say": "Think of a year as one ball falling through a board of nails. Luck is the nails. A manager with no skill drops the ball above the centre. A skilled manager drops it slightly to one side." },
+        { "id": "p0203", "say": "From one ball, you can't tell which manager dropped it. Even the skilled one lands on the losing side three years in ten." },
+        { "id": "p0204", "say": "So what matters is how big the push is next to the swing." }
+      ],
+      "purpose": "One unit event: a year is one ball through the nails. Skill only moves where the ball is dropped, by much less than the nails scatter it, so one year says nothing.",
+      "visuals": [
+        "On \"Every investment record…\": one year's return as a bar in two pieces: a short cobalt piece, `SKILL · THE SAME EVERY YEAR`, and a long stone piece that changes length and side as five years flick by, `LUCK`.",
+        "On \"Think of a year…\": episode 1's board of nails. A stone ball is dropped from a hopper above the centre line, `NO SKILL`. The hopper slides a little to the right, a cobalt marker on it, `SKILL`, and a second ball is dropped. A ruler under the bins in units of one year's swing; the hopper stands at `+0.5`.",
+        "On \"From one ball…\": the two balls lie in their bins, unlabelled. Then thirty years from the skilled hopper: nine land left of zero, ringed crimson. `3 YEARS IN 10 · A LOSING YEAR`.",
+        "On \"So what matters…\": two dimension lines under the board: `PUSH`, short, cobalt; `SWING`, long, stone. Between them: `PUSH ÷ SWING`."
+      ],
+      "motion": [], "onScreen": ["SKILL · THE SAME EVERY YEAR", "LUCK", "NO SKILL", "SKILL", "+0.5", "3 YEARS IN 10 · A LOSING YEAR", "PUSH", "SWING", "PUSH ÷ SWING"],
+      "keep": ["The skilled hopper is half of one year's swing from the centre", "A true 0.5 has a losing year 31% of the time: 9 of 30 drawn", "Skill is cobalt, luck and every landed year stone"],
+      "establishes": ["A record is skill plus luck.", "One year cannot tell a skilled manager from an unskilled one."],
+      "composition": "The board in the middle of the frame, the ruler directly under its bins.",
+      "link": "Hands its end state to the-ratio.", "thumb": 0.5
     },
     {
-      "id": "sharpe-formula", "title": "The Sharpe ratio", "short": "The formula",
-      "start": 210, "end": 330, "category": "formula", "chapter": "mechanism",
-      "camera": { "shot": "Home frame: the path at the left, the formula card at the right", "angle": "Flat, straight on", "move": "Holds", "transition": "The formula card slides in" },
-      "narration": [],
-      "purpose": "Build the one formula from the picture: extra return over volatility, with its error width of about 1 / √years.",
-      "visuals": ["The formula card assembles: the arrow over the band.", "A second line adds the error width, 1 / √years."],
-      "motion": [], "onScreen": ["SHARPE", "± 1 / √YEARS"],
-      "keep": ["One error width is about 1 / √years; the drawn band is two"],
-      "composition": "Chart left, formula card right.", "thumb": 0.7
+      "id": "the-ratio", "title": "The Sharpe ratio", "short": "The ratio",
+      "start": 88.2, "end": 121.7, "category": "formula", "chapter": "mechanism",
+      "camera": { "shot": "Straight on the sunlit alabaster ground (no obsidian in this episode).", "angle": "Flat, straight on", "move": "Creeps in slowly; holds where the picture explains.", "transition": "Carries the previous scene's end state; no hard cut." },
+      "narration": [
+        { "id": "p0301", "say": "That's what the Sharpe ratio measures. Take the fund's average yearly return, subtract what plain cash earned, and divide by the fund's volatility, its typical yearly swing." },
+        { "id": "p0302", "say": "A fund that averages 10% while cash pays 2, with a 16% swing, has a Sharpe ratio of one half. Each year, its edge is half the size of its noise." },
+        { "id": "p0303", "say": "One half is a good record. The stock market as a whole has earned something near 0.4 over the long run." }
+      ],
+      "purpose": "Name the ratio and give it a scale: return over cash, divided by volatility. A half is good; the market itself is near 0.4.",
+      "visuals": [
+        "On \"That's what the Sharpe ratio…\": the formula card, first in words, `(AVERAGE RETURN − CASH) ÷ VOLATILITY`, then the symbols set over them, `S = (r − r_f) / σ`, underlined: the return in stone, σ in cobalt. Thin lines from its top to `PUSH` and from its bottom to `SWING`.",
+        "On \"A fund that averages…\": a ledger under the card: `(10% − 2%) / 16% = 0.5`. Under the board the push and swing lines redraw to scale, one half the other.",
+        "On \"One half is a good…\": a ruler of Sharpe ratios from 0 to 1 with three marks: `NO SKILL · 0`, `THE STOCK MARKET, LONG RUN · ABOUT 0.4`, `0.5`."
+      ],
+      "motion": [], "onScreen": ["(AVERAGE RETURN − CASH) ÷ VOLATILITY", "S = (r − r_f) / σ", "(10% − 2%) / 16% = 0.5", "NO SKILL · 0", "THE STOCK MARKET, LONG RUN · ABOUT 0.4", "0.5"],
+      "keep": ["(10 − 2) / 16 = 0.5", "The market's 0.4 is marked about; its source is in the facts"],
+      "establishes": ["Sharpe ratio = return above cash, divided by volatility."],
+      "composition": "The board steps back to the left; the card and its ledger in the right third.",
+      "link": "Hands its end state to more-years.", "thumb": 0.4
     },
     {
-      "id": "error-band", "title": "The band that narrows too slowly", "short": "The error band",
-      "start": 330, "end": 480, "category": "mechanism", "chapter": "mechanism", "hero": true,
-      "camera": { "shot": "Full page: Sharpe = 0.5 with its band across the years", "angle": "Flat, straight on", "move": "Holds", "transition": "The slips slide away; no hard cut" },
-      "narration": [],
-      "purpose": "The episode's main picture: the band round a Sharpe of 0.5 narrows with the square root of the years and clears zero only at year 16.",
-      "visuals": ["A line at SHARPE = 0.5; a dashed line at SHARPE = 0.", "The cobalt band starts wide at year 1 and narrows year by year.", "At year 16 its lower edge lifts off the dashed line."],
-      "motion": [], "onScreen": ["SHARPE = 0.5", "SHARPE = 0", "± 2 / √YEARS", "YEAR 16"],
-      "keep": ["Band labelled ±2 / √years (about 95%)", "The axis starts at year 1", "The band clears zero at year 16"],
-      "establishes": ["Four times the years only halves the doubt."],
-      "composition": "The chart takes the whole page.", "thumb": 0.8
+      "id": "more-years", "title": "The band narrows with the square root of the years", "short": "The band",
+      "start": 121.7, "end": 213, "category": "mechanism", "chapter": "mechanism", "hero": true,
+      "camera": { "shot": "Straight on the sunlit alabaster ground (no obsidian in this episode).", "angle": "Flat, straight on", "move": "Creeps in slowly; holds where the picture explains.", "transition": "Carries the previous scene's end state; no hard cut." },
+      "narration": [
+        { "id": "p0401", "say": "But a measured Sharpe ratio is an estimate, built from a handful of years, and every one of those years carries a full dose of luck." },
+        { "id": "p0402", "say": "Averaging helps, slowly. The luck in an average of four years is half the luck in one. To halve it again takes sixteen. Noise shrinks with the square root of the number of years." },
+        { "id": "p0403", "say": "For a Sharpe ratio that gives a simple rule: the uncertainty is about one over the square root of the years, and to be reasonably sure, you allow twice that on either side." },
+        { "id": "p0404", "say": "So take a manager whose true Sharpe ratio is one half, and watch the band around the measurement. After four years it runs from minus a half to one and a half. It doesn't clear zero until year sixteen." },
+        { "id": "p0405", "say": "Sixteen years of data before a genuinely good manager can be told from one with no skill at all. Halve the skill, and it takes sixty-four." },
+        { "id": "p0406", "say": "And looking more often doesn't help. Sixteen years is four thousand trading days, but each day carries one two hundred and fiftieth of the push and about a sixteenth of the swing. Four thousand of those tiny ratios add up to exactly the same band. What narrows it is the length of the record, not how often you read it." }
+      ],
+      "purpose": "The episode's main picture: the luck in an average shrinks with the square root of the years, so the band round a true Sharpe of 0.5 is ±2 / √years and clears zero only at year 16.",
+      "visuals": [
+        "On \"But a measured Sharpe…\": the skilled manager's first years land one by one on the ruler; a marker for their running average jumps about with each: `MEASURED SHARPE`, changing.",
+        "On \"Averaging helps, slowly…\": three piles of averages from the same hopper, one above the other: `1 YEAR`, `AVERAGE OF 4`, `AVERAGE OF 16`; dimension lines across them read `1`, `½`, `¼`. `LUCK ∝ 1 / √YEARS`.",
+        "On \"For a Sharpe ratio…\": the formula card gains its second half: `± 2 / √years`; small under it: `ABOUT 95% OF THE TIME`.",
+        "On \"So take a manager…\": the chart: years 1 to 20 across, Sharpe ratio up. A cobalt dashed line at `TRUE 0.5`, an ink dashed line at `SHARPE = 0`. The cobalt band draws year by year: at year 4 its edges read `−0.5` and `1.5`; at year 16 its lower edge meets the zero line: `YEAR 16`.",
+        "On \"Sixteen years of data…\": a slip: `SHARPE 1.0 · 4 YEARS` · `0.5 · 16 YEARS` · `0.25 · 64 YEARS`.",
+        "On \"And looking more often…\": the chart's sixteen years subdivide into `4,000 TRADING DAYS`. Beside it one day on the board: the hopper a hair from the centre. `ONE DAY · PUSH 0.03% · SWING 1%`. Then `4,000 DAYS · THE SAME BAND`, the band unchanged."
+      ],
+      "motion": [], "onScreen": ["MEASURED SHARPE", "1 YEAR", "AVERAGE OF 4", "AVERAGE OF 16", "LUCK ∝ 1 / √YEARS", "S = (r − r_f) / σ ± 2 / √years", "ABOUT 95% OF THE TIME", "TRUE 0.5", "SHARPE = 0", "YEAR 16", "1.0 · 4 YEARS · 0.5 · 16 YEARS · 0.25 · 64 YEARS", "ONE DAY · PUSH 0.03% · SWING 1%", "4,000 DAYS · THE SAME BAND"],
+      "keep": ["Band labelled ±2 / √years (about 95%)", "The axis starts at year 1", "Year 4: −0.5 to 1.5; year 16: 0 to 1.0", "1.0 → 4 years, 0.5 → 16, 0.25 → 64", "One day: push 8% / 250 = 0.03%, swing 16% / √250 = 1.0%, ratio 0.03; × √4,000 = 2.0, the same two error widths"],
+      "establishes": ["A measured Sharpe ratio is uncertain by about 1 / √years.", "A Sharpe of 0.5 needs about sixteen years to stand clear of zero."],
+      "composition": "The chart owns the page for its line; the three piles before it are stacked on one ruler so their widths compare by eye.",
+      "link": "Hands its end state to three-good-years.", "thumb": 0.6
     },
     {
-      "id": "letter-trick", "title": "Ten correct calls in a row", "short": "The letter trick",
-      "start": 480, "end": 590, "category": "beat", "chapter": "twist",
-      "camera": { "shot": "Home frame: the funnel of 1,024 as a slip", "angle": "Flat, straight on", "move": "Holds", "transition": "The funnel slip slides in" },
-      "narration": [],
-      "purpose": "A thought experiment, said to be one: send 1,024 people a prediction, half up, half down; keep only those who got the right call. After ten weeks one person has seen ten in a row.",
-      "visuals": ["1,024 dots; each week half are told UP and half DOWN.", "The wrong half greys out: 512, 256, … 1."],
-      "motion": [], "onScreen": ["1,024", "512", "256", "…", "1"],
-      "keep": ["Halves each step, 1,024 → 1 in ten steps", "Presented as a thought experiment"],
-      "composition": "The funnel on a slip at the right.", "thumb": 0.8
+      "id": "three-good-years", "title": "A thousand managers, no skill", "short": "Three good years",
+      "start": 213, "end": 242.3, "category": "mechanism", "chapter": "mechanism", "hero": true,
+      "camera": { "shot": "Straight on the sunlit alabaster ground (no obsidian in this episode).", "angle": "Flat, straight on", "move": "Creeps in slowly; holds where the picture explains.", "transition": "Carries the previous scene's end state; no hard cut." },
+      "narration": [
+        { "id": "p0501", "say": "Now turn it around. Take a thousand managers with no skill whatsoever, and give them three years." },
+        { "id": "p0502", "say": "193 of them show a Sharpe ratio of one half or better. Nearly one in five looks like a star, on luck alone." },
+        { "id": "p0503", "say": "After ten years, 57 still do. After sixteen, 23." },
+        { "id": "p0504", "say": "A three year record tells you almost nothing about the manager. It mostly tells you which way the nails fell." }
+      ],
+      "purpose": "The same rule from the other side: with no skill at all, 193 managers in a thousand show a Sharpe of 0.5 or better after three years, 57 after ten, 23 after sixteen.",
+      "visuals": [
+        "On \"Now turn it around…\": the serif heading `A thousand managers, no skill`. A crowd of a thousand stone figurines; over them the hopper stands on the centre line; each gets three balls.",
+        "On \"193 of them…\": their measured Sharpe ratios pile as stone balls on the ruler round `0`. A line at `0.5`; the pile beyond it is ringed and counted: `193`. Those figurines step forward out of the crowd.",
+        "On \"After ten years…\": the pile narrows: `10 YEARS · 57`; and again: `16 YEARS · 23`. Figurines step back into the crowd each time.",
+        "On \"A three year record…\": the three-year pile once more with the band `± 2 / √3 = ± 1.15` laid across it, wider than the pile's ringed part is far from zero."
+      ],
+      "motion": [], "onScreen": ["A thousand managers, no skill", "TRUE SHARPE 0", "3 YEARS · 193 AT 0.5 OR BETTER", "10 YEARS · 57", "16 YEARS · 23", "± 2 / √3 = ± 1.15"],
+      "keep": ["193, 57, 23 of 1,000", "All thousand are stone: none of them has the cobalt marker"],
+      "establishes": ["A few good years are what luck alone produces in one manager out of five."],
+      "composition": "The pile on its ruler in the upper two thirds, the crowd under it; the counted figurines step into the gap between.",
+      "link": "Hands its end state to the-letters.", "thumb": 0.4
+    },
+    {
+      "id": "the-letters", "title": "Ten right calls in a row", "short": "The letters",
+      "start": 242.3, "end": 276.2, "category": "beat", "chapter": "twist",
+      "camera": { "shot": "Straight on the sunlit alabaster ground (no obsidian in this episode).", "angle": "Flat, straight on", "move": "Creeps in slowly; holds where the picture explains.", "transition": "Carries the previous scene's end state; no hard cut." },
+      "narration": [
+        { "id": "p0601", "say": "A thought experiment shows how far luck alone can go. Send a letter to 1,024 people predicting next week's market: tell half of them up, and half of them down." },
+        { "id": "p0602", "say": "The week after, write only to the half who got the right call, and split them again. Ten weeks on, one person has received ten correct predictions in a row, from someone who never knew anything." },
+        { "id": "p0603", "say": "That person sees a perfect record. What they can't see is the 1,023 others." }
+      ],
+      "purpose": "A thought experiment, said and tagged as one: halve 1,024 people ten times and one of them holds a perfect record made of nothing. What the last person cannot see is the twist's subject.",
+      "visuals": [
+        "On \"A thought experiment…\": the tag `A THOUGHT EXPERIMENT`. A block of 1,024 small card slips; half turn face up as `UP`, half as `DOWN`.",
+        "On \"The week after…\": each week the wrong half falls away: `1,024 → 512 → 256 → 128 → 64 → 32 → 16 → 8 → 4 → 2 → 1`, a week counter running to 10.",
+        "On \"That person sees…\": the last slip, large, with ten ticks on it. Behind it the 1,023 discarded slips return, greyed."
+      ],
+      "motion": [], "onScreen": ["A THOUGHT EXPERIMENT", "UP", "DOWN", "1,024 → 512 → 256 → 128 → 64 → 32 → 16 → 8 → 4 → 2 → 1", "WEEK 10", "1,023 OTHERS"],
+      "keep": ["Halves each step, 1,024 → 1 in ten steps, in flat colour", "Tagged as a thought experiment for as long as it is on screen"],
+      "composition": "The block of slips in the middle of the frame, shrinking towards its centre as it halves.",
+      "link": "Hands its end state to survivors.", "thumb": 0.6
     },
     {
       "id": "survivors", "title": "Only the survivors are visible", "short": "Survivors",
-      "start": 590, "end": 740, "category": "twist", "chapter": "twist", "hero": true,
-      "camera": { "shot": "Full page: a crowd of managers thinning year by year", "angle": "Flat, straight on", "move": "Holds", "transition": "The funnel grows to fill the page" },
-      "narration": [],
-      "purpose": "The twist: with thousands of managers and no skill at all, a few long streaks are certain, and those few are the ones we hear about.",
-      "visuals": ["Thousands of manager dots, each flipping a coin a year.", "Losers fade; a few stars remain, circled.", "The faded ones are still on the page, in warm grey."],
-      "motion": [], "onScreen": ["LUCK ALONE", "THE STARS"],
-      "establishes": ["A streak in a big crowd is expected, not evidence."],
-      "composition": "The crowd across the page, the survivors at the right.", "thumb": 0.7
+      "start": 276.2, "end": 341.3, "category": "twist", "chapter": "twist", "hero": true,
+      "camera": { "shot": "Straight on the sunlit alabaster ground (no obsidian in this episode).", "angle": "Flat, straight on", "move": "Creeps in slowly; eases back for the strip of three thousand funds.", "transition": "Carries the previous scene's end state; no hard cut." },
+      "narration": [
+        { "id": "p0701", "say": "Fund records work the same way, with nobody running the scheme. Thousands of funds start. The ones that fall behind are closed or merged into others, and their records leave the tables." },
+        { "id": "p0702", "say": "Over twenty years, about seven in ten American stock funds disappear like that. What's left to look at is the survivors." },
+        { "id": "p0703", "say": "So ask the streak question again, the right way round. Not: what are the odds that this fund beats the market fifteen years running? But: among every fund there has been, what are the odds that some fund does?" },
+        { "id": "p0704", "say": "Give three thousand funds a coin and forty years. The chance that at least one of them flips fifteen heads in a row is 71%." },
+        { "id": "p0705", "say": "A streak like that was more likely than not to happen to somebody. It happened to Bill Miller, and he said so himself: he called it an accident of the calendar, and put it at maybe 95% luck." }
+      ],
+      "purpose": "The twist: losers leave the tables, so what is visible is the survivors, and the right question is whether some fund would have such a streak. For 3,000 coin-flipping funds over 40 years: 71%. Miller's own words.",
+      "visuals": [
+        "On \"Fund records work…\": the crowd of figurines as funds, each on a small card with its record; a year counter runs. Each year some sink under the page's edge and their cards go with them: `CLOSED OR MERGED`.",
+        "On \"Over twenty years…\": at `20 YEARS` seven figurines in ten are gone, their outlines left on the page. `ABOUT 7 IN 10 GONE`; source line `S&P SPIVA U.S. SCORECARD`.",
+        "On \"So ask the streak question…\": two slips: `THIS FUND, THESE 15 YEARS · 1 IN 32,768`, which steps back; and `ANY FUND, ANY 15 YEARS · ?`.",
+        "On \"Give three thousand funds…\": a strip of 3,000 rows by 40 years of coin flips as small ticks; the camera eases back over it and finds one row with fifteen in a row, lit. `3,000 FUNDS · 40 YEARS · 71%`.",
+        "On \"A streak like that…\": a plainly typeset archive card on warmer stock: `We've been lucky. Well, maybe it's not 100% luck, maybe 95% luck.` · `BILL MILLER · THE WALL STREET JOURNAL · 6 JANUARY 2005`."
+      ],
+      "motion": [], "onScreen": ["CLOSED OR MERGED", "20 YEARS · ABOUT 7 IN 10 GONE", "S&P SPIVA U.S. SCORECARD", "THIS FUND, THESE 15 YEARS · 1 IN 32,768", "ANY FUND, ANY 15 YEARS · ?", "3,000 FUNDS · 40 YEARS · 71%", "BILL MILLER · THE WALL STREET JOURNAL · 6 JANUARY 2005"],
+      "keep": ["3,000 fair coins, 40 years, a run of 15 or more: 71%", "The 3,000 and the 40 are a stated thought experiment, on screen as such", "The quotation is set plainly with its source, never as a faked newspaper"],
+      "establishes": ["A record is only evidence once you count the records you cannot see."],
+      "composition": "The crowd thinning across the page; then the strip of flips wide and shallow, the lit row near its middle.",
+      "link": "Hands its end state to after-the-streak.", "thumb": 0.7
     },
     {
       "id": "after-the-streak", "title": "What follows a streak", "short": "After the streak",
-      "start": 740, "end": 810, "category": "close", "chapter": "twist",
-      "camera": { "shot": "Home frame: Miller's bars again with the band over them", "angle": "Flat, straight on", "move": "Holds", "transition": "The crowd folds back into the fifteen bars" },
-      "narration": [],
-      "purpose": "Back to the hook with the band laid over the record, and one closing line naming regression to the mean.",
-      "visuals": ["The fifteen bars with the error band drawn over them.", "The years after drift back towards the index line."],
-      "motion": [], "onScreen": ["REGRESSION TO THE MEAN"],
-      "composition": "The opening picture, now with the band.", "thumb": 0.6
+      "start": 341.3, "end": 382.7, "category": "close", "chapter": "twist",
+      "camera": { "shot": "Straight on the sunlit alabaster ground (no obsidian in this episode).", "angle": "Flat, straight on", "move": "Creeps in slowly; holds where the picture explains.", "transition": "Carries the previous scene's end state; no hard cut." },
+      "narration": [
+        { "id": "p0801", "say": "None of this says he had no skill. It says a streak can't settle the question." },
+        { "id": "p0802", "say": "And what tends to come after one has a name: regression to the mean. A record is skill plus luck, and only the skill carries over. After an extreme run, the luck is drawn fresh, so the next years tend to sit closer to average." },
+        { "id": "p0803", "say": "For this fund, they sat well below it. Its assets fell from sixteen and a half billion dollars to just over four in a single year, and in two thousand twelve Miller handed it to another manager." }
+      ],
+      "purpose": "Fairness, then the name: a streak cannot settle skill; what follows is regression to the mean, because only the skill carries over. The fund's documented end.",
+      "visuals": [
+        "On \"None of this says…\": the fifteen ticks from the opening with the band from the main picture laid behind them; a slip: `A STREAK CAN'T SETTLE IT`.",
+        "On \"And what tends to come…\": `Regression to the mean` large in the serif. The record's bar in two pieces again: the short cobalt piece carries over to each next year unchanged; the long stone piece is drawn fresh each year, and the running average slides back towards the cobalt line.",
+        "On \"For this fund…\": a crimson-ruled slip: `ASSETS · $16.5 BILLION → $4.3 BILLION IN ONE YEAR` · `LOSSES AND WITHDRAWALS`; then `2012 · A NEW MANAGER`."
+      ],
+      "motion": [], "onScreen": ["A STREAK CAN'T SETTLE IT", "Regression to the mean", "SKILL CARRIES OVER", "LUCK IS DRAWN FRESH", "ASSETS · $16.5 BILLION → $4.3 BILLION IN ONE YEAR", "2012 · A NEW MANAGER"],
+      "keep": ["The episode never says the manager had no skill", "Assets fell through losses and withdrawals together; the slip says so"],
+      "establishes": ["After an extreme run, expect the next years closer to average."],
+      "composition": "One subject at a time in the middle of the frame; the term large, as `Independent` is in episode 1.",
+      "link": "Hands its end state to fact-sheet-sharpe.", "thumb": 0.5
     },
     {
       "id": "fact-sheet-sharpe", "title": "Sharpe ratio, stamped", "short": "Fact sheet",
-      "start": 810, "end": 900, "category": "close", "chapter": "close",
-      "camera": { "shot": "The fund fact sheet laid on the page", "angle": "Flat, straight on", "move": "Holds", "transition": "The sheet slides onto the page" },
-      "narration": [],
-      "purpose": "Stamp the Sharpe ratio and the track record's length with their blind spot, then the closing lines.",
-      "visuals": ["The fact sheet with three rows filled.", "SHARPE 0.54 and the track record's length are stamped in."],
-      "motion": [], "onScreen": ["SHARPE 0.54", "TRACK RECORD", "THREE GOOD YEARS PROVE ALMOST NOTHING"],
-      "keep": ["Sharpe 0.54", "Blind spot: three good years prove almost nothing"],
-      "composition": "The fact sheet as a slip, centred.",
-      "link": "Closes the video; the playlist carries on.", "thumb": 0.5
+      "start": 382.7, "end": 419.1, "category": "close", "chapter": "close",
+      "camera": { "shot": "Straight on the sunlit alabaster ground (no obsidian in this episode).", "angle": "Flat, straight on", "move": "Creeps in slowly; pulls back on the last line.", "transition": "Carries the previous scene's end state; no hard cut." },
+      "narration": [
+        { "id": "p0901", "say": "So here is how to read the number on a fact sheet. Sharpe ratio: 0.54, over ten years." },
+        { "id": "p0902", "say": "Ten years puts the band at 0.63 on either side. This fund's true Sharpe ratio could be above one. It could also be zero." },
+        { "id": "p0903", "say": "The number is real. The record is just too short to say what it means, and nearly every record is." },
+        { "id": "p0904", "say": "Fifteen winning years look like proof. Among thousands of funds, they are also what luck looks like, when you only ever meet the winner." }
+      ],
+      "purpose": "Stamp the Sharpe ratio with the length of its record, lay the band over it (0.54 ± 0.63 still includes zero), and close on the hook.",
+      "visuals": [
+        "On \"So here is how…\": the seven-row fact sheet, `Global Equity Fund`, four rows filled with their marks. In the fifth, `SHARPE RATIO · 10 YEARS`, `0.54` is written. A ledger card beside it: `(9.4 − 0.9) / 15.8 = 0.54`, `CASH 0.9%`.",
+        "On \"Ten years puts the band…\": beside the row, the band at year 10 as a bar: `0.54 ± 0.63`, from `−0.09` to `1.17`, with the `SHARPE = 0` line inside it.",
+        "On \"The number is real…\": the rubber stamp leaves `THREE GOOD YEARS PROVE LITTLE` inside the row.",
+        "On \"Fifteen winning years…\": the opening's fifteen ticks; the camera pulls back and they are one lit row among the three thousand."
+      ],
+      "motion": [], "onScreen": ["Global Equity Fund", "SHARPE RATIO · 10 YEARS 0.54", "(9.4 − 0.9) / 15.8 = 0.54", "0.54 ± 0.63", "−0.09 … 1.17", "SHARPE = 0", "THREE GOOD YEARS PROVE LITTLE"],
+      "keep": ["Sharpe 0.54 over ten years; the band reaches from −0.09 to 1.17", "Blind spot: three good years prove almost nothing", "The stamp's mark stays inside its row", "The last picture is the first one, seen among the others"],
+      "composition": "The fact sheet centred and large, the band's bar close to the row it belongs to; the strip of funds for the last line.",
+      "link": "Ends the episode; the playlist carries on.", "thumb": 0.3
     }
   ]
 }

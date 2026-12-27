@@ -1,0 +1,16 @@
+{
+ "$name": "stamp",
+ "about": "A stamp pressed onto the floor in flush ink: a word in a ruled box (text; col teal). in (0 → 1) it lands; glow (0 → 1) it lights and stays lit in the dark.",
+ "size": [220,60],
+ "params": {
+  "text": {"kind":"text","default":"COMMIT","about":"the word"},
+  "px": {"kind":"number","default":26,"about":"type size, mm"},
+  "col": {"kind":"text","default":"teal","about":"palette name"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"pressed, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"}
+ },
+ "code": {"file":"parts/stamp/stamp.js"},
+ "made": {"by":"hand","at":1796259796534}
+}

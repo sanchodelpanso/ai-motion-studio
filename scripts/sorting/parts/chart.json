@@ -1,0 +1,70 @@
+{
+ "about": "A cream board standing on the ground line, ruled pencil axes: comparisons against values in the row. Bubble's n² curve and merge's n log n curve draw on (the one the voice is on in orange, the other graphite), the race's eight results at 32 values as dots with names (the ? lane's orange), an x range that grows to 1,000 values, and a dashed marker reading both curves' counts at one n.",
+ "size": [
+  760,
+  480
+ ],
+ "params": {},
+ "channels": {
+  "in": {
+   "about": "the board stands up",
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  "axes": {
+   "about": "the axes and their words rule on",
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  "c1": {
+   "about": "the n squared curve draws on",
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  "c2": {
+   "about": "the n log n curve draws on",
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  "hot": {
+   "about": "which curve is orange: 1 n squared, 2 n log n, 0 neither",
+   "min": 0,
+   "max": 2,
+   "default": 0
+  },
+  "dots": {
+   "about": "the race's eight results at 32 values",
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  "xmax": {
+   "about": "the x axis's last value count (32 to 1000)",
+   "min": 32,
+   "max": 1000,
+   "default": 32
+  },
+  "at": {
+   "about": "the marker's value count",
+   "min": 0,
+   "max": 1000,
+   "default": 0
+  },
+  "atK": {
+   "about": "the marker shows",
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  "gap": {
+   "about": "at the marker, a brace between the two counts and how many times more n² is",
+   "min": 0,
+   "max": 1,
+   "default": 0
+  }
+ }
+}

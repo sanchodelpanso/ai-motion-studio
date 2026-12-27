@@ -1,0 +1,21 @@
+{
+  "about": "Rent vs buy in Blender (scripts/model-trip/blender_take.py reads it; the WebGL look is library/looks3d/cardboard): a warm studio over a cardboard model city, one warm key from the upper left (TUNE.keyYaw -40, keyPitch 48), the room's warm light in the shadows, the windows' light as emission with a soft bloom, corners falling off to warm brown. The set part brings its own card tabletop, so the studio's floor is shrunk to nothing (floor_size 1).",
+  "world": "sunlit",
+  "floor_size": 1,
+  "paper": "#c4b5a0",
+  "pale": "#ddd0be",
+  "key": { "yaw": -40, "pitch": 48, "strength": 2.4, "angle": 8, "color": "#fff0de" },
+  "room": { "color": "#e8d6c2", "strength": 0.55 },
+  "softboxes": { "key": [0.4, 0.6], "overhead": [0.2, 1], "strip": 0 },
+  "grain": 0,
+  "emission": 3.0,
+  "exposure": { "cycles": 0, "eevee": 0 },
+  "view": "AgX",
+  "view_look": "None",
+  "finish": {
+    "bloom": { "strength": 0.5, "threshold": 1.0, "size": 0.55 },
+    "vignette": { "strength": 0.3, "color": "#3e2c1f", "size": 1, "blur": 0.25, "x": 0.56, "y": 0.58 }
+  },
+  "tune": { "key": 1.7, "keyYaw": -40, "keyPitch": 48, "keyColor": "#fff0de", "shadowSoft": 6, "exposure": 1.12, "vignette": 0.3, "bloom": 0.7 },
+  "tune_about": "The cardboard look's TUNE this studio was matched to (2026-12-14)."
+}

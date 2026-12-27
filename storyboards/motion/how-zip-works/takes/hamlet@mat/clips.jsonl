@@ -1,0 +1,12 @@
+{"id":"ground-dark-m1","target":"ground","verb":"keys","channel":"dark","keys":[[0,1]],"start":{"at":0},"length":21.138,"by":"hand","moment":"at-0"}
+{"id":"ground-mat-m2","target":"ground","verb":"keys","channel":"mat","keys":[[0,1]],"start":{"at":0},"length":21.138,"by":"hand","moment":"at-0"}
+{"id":"camera-orbit-m3","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[0,0,0,0,90,2060,24]],[1,[0,0,0,0,90,1990,24],"linear"]],"start":{"at":0},"length":21.138,"by":"hand","moment":"at-0"}
+{"id":"it-away-m4","target":"it","verb":"keys","channel":"away","keys":[[0,0],[0.014192,0],[0.070962,1,"linear"]],"start":{"at":0},"length":21.138,"by":"hand","moment":"at-0"}
+{"id":"it-roll-m5","target":"it","verb":"keys","channel":"roll","keys":[[0,0],[0.11354,0],[0.146655,1,"eout"]],"start":{"at":0},"length":21.138,"by":"hand","moment":"at-0"}
+{"id":"it-pull-m6","target":"it","verb":"keys","channel":"pull","keys":[[0,0],[0.137194,0],[0.23181,1,"eout"]],"start":{"at":0},"length":21.138,"by":"hand","moment":"at-0"}
+{"id":"it-name-m7","target":"it","verb":"keys","channel":"name","keys":[[0,0],[0.203425,0],[0.23181,1,"eout"]],"start":{"at":0},"length":21.138,"by":"hand","moment":"at-0"}
+{"id":"it-arcs-m8","target":"it","verb":"keys","channel":"arcs","keys":[[0,0],[0.416312,0],[0.501467,1,"linear"],[0.508563,1],[0.532217,0,"eio"]],"start":{"at":0},"length":21.138,"by":"hand","moment":"at-0"}
+{"id":"it-c1-m9","target":"it","verb":"keys","channel":"c1","keys":[[0,0],[0.52039,0],[0.539313,1,"eout"]],"start":{"at":0},"length":21.138,"by":"hand","moment":"at-0"}
+{"id":"it-c2-m10","target":"it","verb":"keys","channel":"c2","keys":[[0,0],[0.553506,0],[0.572429,1,"eout"]],"start":{"at":0},"length":21.138,"by":"hand","moment":"at-0"}
+{"id":"it-c3-m11","target":"it","verb":"keys","channel":"c3","keys":[[0,0],[0.610275,0],[0.629199,1,"eout"]],"start":{"at":0},"length":21.138,"by":"hand","moment":"at-0"}
+{"id":"it-shrink-m12","target":"it","verb":"keys","channel":"shrink","keys":[[0,0],[0.832624,0],[0.965087,1,"eio"]],"start":{"at":0},"length":21.138,"by":"hand","moment":"at-0"}

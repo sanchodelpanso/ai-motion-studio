@@ -1,0 +1,36 @@
+{
+ "$name": "city",
+ "about": "Scene 3, the city round the corner: blocks on a street grid (a Blender model drawn many times; cols × rows cells, pitch apart, block wide; the node's cell is left for the corner, skip \"i,j|i,j\" cells stay empty), cars on the streets, riders as ink dots on the pavements. in (0 → 1) it rises in a wave outward; run (mm) the cars drive; fade (0 → 1) everyone but the one rider (mark \"x,z\", lit by the mark channel) and the one car (pick \"x,z\") steps back.",
+ "size": [9000,9000],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/….glb"},
+  "cols": {"kind":"number","default":9,"about":"cells across"},
+  "rows": {"kind":"number","default":9,"about":"cells deep"},
+  "pitch": {"kind":"number","default":1820,"about":"mm"},
+  "block": {"kind":"number","default":1200,"about":"mm"},
+  "skip": {"kind":"text","default":"","about":"empty cells: i,j|i,j"},
+  "front": {
+   "kind": "text",
+   "default": "",
+   "about": "cells with i × .64 + j × .77 over this stay empty (open paper toward the viewer)"
+  },
+  "cars": {"kind":"number","default":160,"about":"how many cars"},
+  "riders": {"kind":"number","default":620,"about":"how many riders"},
+  "car": {"kind":"number","default":300,"about":"a car's length, mm"},
+  "dot": {"kind":"number","default":34,"about":"a rider's dot, mm"},
+  "pave": {"kind":"number","default":135,"about":"pavement, mm"},
+  "mark": {"kind":"text","default":"-198,-62","about":"the one rider: x,z"},
+  "mr": {"kind":"number","default":130,"about":"its size"},
+  "my": {"kind":"number","default":0,"about":"its height, mm"},
+  "pick": {"kind":"text","default":"","about":"the one car: x,z"},
+  "seed": {"kind":"number","default":4,"about":"the layout"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":0,"about":"risen, 0 → 1"},
+  "run": {"kind":"number","default":0,"about":"driven, mm"},
+  "fade": {"kind":"number","default":0,"about":"the rest steps back, 0 → 1"},
+  "mark": {"kind":"number","default":0,"about":"the one rider lit, 0 → 1"}
+ },
+ "code": {"file":"parts/city/city.js"},
+ "made": {"by":"hand","at":1796291168031}
+}

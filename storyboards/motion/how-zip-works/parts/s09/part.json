@@ -1,0 +1,37 @@
+{
+ "$name": "s09",
+ "about": "SC 09 where-it-ends: S8's stacks go; the codes join into one gapless strip; x = 01 and y = 010 both fit its start; the codebook card (S8's e t o a z, and _ space and b marked new); every other code held against 010, a cross on its first differing square and \"≠ 010\"; a new strip read a square at a time into to_be.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "out": {
+   "kind": "progress",
+   "default": 0,
+   "about": "S8's tag (8 → 4.5 bits, its caption, the weights), dashed outlines and stacks go"
+  },
+  "join": {"kind":"progress","default":0,"about":"the five codes slide together into one strip with no gaps"},
+  "slips": {"kind":"progress","default":0,"about":"two slips drop: x = 01, y = 010"},
+  "bx": {"kind":"progress","default":0,"about":"x's bracket over 01, its line and ?"},
+  "by": {"kind":"progress","default":0,"about":"y's bracket over 010, its line and ?"},
+  "broke": {"kind":"progress","default":0,"about":"the slips lift away, the strip leaves right"},
+  "card": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the codebook comes in from the left and is taped: e t o a z as S8 gave them, then _ (space) and b, new"
+  },
+  "rows": {"kind":"progress","default":0,"about":"its seven rows written"},
+  "ringE": {"kind":"progress","default":0,"about":"e's 010 rings amber"},
+  "fpos": {
+   "kind": "number",
+   "default": 0,
+   "about": "a frame steps down the rows over their first three squares (0 at e … 1 t, 2 o, 3 a, 4 z, 5 _, 6 b): squares agreeing with 010 warm, an amber cross on the first that differs, \"≠ 010\" at the row's end"
+  },
+  "checkOut": {"kind":"progress","default":0,"about":"the copy fades; slashes and ring dim"},
+  "strip": {"kind":"progress","default":0,"about":"a new strip 011100001010010 lays down"},
+  "read": {"kind":"number","default":0,"about":"the frame reads it, bits 0…15"},
+  "pops": {"kind":"number","default":0,"about":"matches 0…5: t, o, _, b, e pop above"},
+  "gather": {"kind":"progress","default":0,"about":"the five tiles slide together: to_be"}
+ },
+ "code": {"file":"parts/s09/s09.js"},
+ "made": {"by":"hand","at":1796597052299}
+}

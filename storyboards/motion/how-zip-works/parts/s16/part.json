@@ -1,0 +1,66 @@
+{
+ "$name": "s16",
+ "about": "SC 16 jpeg: lossless so far; a halftone lighthouse print (12 MP, 36 MB, zip barely dents it: camera noise); JPEG cuts it into 8 × 8 blocks, keeps each block's overall tone and broad shading and drops the fine detail; block after block goes soft (amber = detail dropped); the QUALITY slider's knob sets how much: down, blockier and fewer MB; up, sharper and more; settled at 2 MB; up close the blocks show, from here they don't: the original beside it looks the same. 36 MB → 2 MB.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "leave": {"kind":"progress","default":0,"about":"S15's columns, tubes and magnifiers fall away; the counter goes"},
+  "strip": {"kind":"progress","default":0,"about":"a strip of sixteen bits runs in from the left"},
+  "ticks": {"kind":"progress","default":0,"about":"a tick under every square, left to right"},
+  "stripOut": {"kind":"progress","default":0,"about":"the strip runs out to the left"},
+  "print": {"kind":"progress","default":0,"about":"the halftone lighthouse print slides in from the right"},
+  "tape": {"kind":"progress","default":0,"about":"four tapes, one corner after another"},
+  "mp": {"kind":"progress","default":0,"about":"tag 12 MP at its lower right"},
+  "ruler": {"kind":"progress","default":0,"about":"the ruler slides up: 36 MB"},
+  "icons": {"kind":"progress","default":0,"about":"zip's two icons on the ruler"},
+  "dent": {"kind":"progress","default":0,"about":"the ruler creeps 36 → 34 MB"},
+  "shift": {"kind":"progress","default":0,"about":"the print slides left to x 640"},
+  "patch": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a patch of sky grows out of its square on the print to the right: grain"
+  },
+  "jpeg": {"kind":"progress","default":0,"about":"tag JPEG pins to the print's top edge (12 MP goes)"},
+  "unzip": {"kind":"progress","default":0,"about":"zip's icons go; the ruler back to 36 MB"},
+  "toss": {"kind":"progress","default":0,"about":"the patch is thrown away to the right"},
+  "grid": {"kind":"progress","default":0,"about":"cuts between the 8 × 8-dot blocks, down then across"},
+  "pick": {
+   "kind": "number",
+   "default": 0,
+   "about": "the tweezers: 0 → 1 in to the block, 1 → 2 lift it out and set it down enlarged, 2 → 3 let go and leave"
+  },
+  "kept": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a copy slides out under it and flattens to its overall tone (an arrow to it)"
+  },
+  "shade": {"kind":"progress","default":0,"about":"the copy takes on its broad shading"},
+  "drop": {"kind":"progress","default":0,"about":"the original, fine detail and all, is thrown away"},
+  "back": {"kind":"progress","default":0,"about":"the copy goes back into the hole"},
+  "wave": {
+   "kind": "progress",
+   "default": 0,
+   "about": "block after block goes soft, sky first (amber outlines while it does, and their key: detail dropped); the ruler steps down to the knob's size"
+  },
+  "year": {"kind":"progress","default":0,"about":"the tag reads JPEG · 1992"},
+  "slider": {"kind":"progress","default":0,"about":"a QUALITY slider slides in at the right"},
+  "knob": {
+   "kind": "number",
+   "default": 6,
+   "about": "the QUALITY knob's notch, 0 (left, lowest) … 6: what each soft block keeps and the ruler's size follow it; 5 is 2 MB, still looks like the original"
+  },
+  "sliderOut": {"kind":"progress","default":0,"about":"the slider leaves"},
+  "move": {"kind":"progress","default":0,"about":"the print back to the middle; the ruler goes"},
+  "outline": {"kind":"progress","default":0,"about":"every block outlined in amber"},
+  "outlineOff": {"kind":"progress","default":0,"about":"the outlines fade"},
+  "pair": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the original print slides in at the left, the JPEG print moves right: side by side, they look alike"
+  },
+  "sum": {"kind":"progress","default":0,"about":"the counter: 36 MB"},
+  "down": {"kind":"progress","default":0,"about":"the counter types → 2 MB"}
+ },
+ "code": {"file":"parts/s16/s16.js"},
+ "made": {"by":"hand","at":1796671919307}
+}

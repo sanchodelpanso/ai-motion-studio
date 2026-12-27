@@ -1,0 +1,42 @@
+{
+ "$name": "the-mystery-lane@pencil",
+ "scene": "the-mystery-lane",
+ "length": 66.564,
+ "transition": {"kind":"dissolve","length":0.8},
+ "instances": [
+  {"params":{"orbit":[10,250,0,0,0,2400,24,790]},"id":"camera","type":"camera","about":"Flat front view: the row under the card and logos; close on its left end; both rows; the skylines.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"tim","kind":"shuffled","n":32,"seed":5,"tall":8,"plane":"front","verdictAs":"word","name":"?","name2":"tim","memo":"merge: 122|race 2 · insertion: 69"},"id":"row","type":"stage","about":"The race's 32 shuffled values, sorted by Timsort (the ? lane).","means":"the ? lane was Timsort","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"tim","kind":"almost","n":32,"seed":5,"tall":8,"plane":"front","verdictAs":"word","chips":2,"dropH":0,"name":"tim · race 2"},"id":"row2","type":"stage","about":"Race 2's almost-sorted row, sorted by Timsort: 118.","means":"Timsort asks about four questions a number, even for numbers in place","at":{"x":0,"y":-300,"z":0,"a":1,"rot":0,"sc":0.5}},
+  {"params":{"lines":"a.sort()","size":30},"id":"code","type":"code","about":"The one line that calls Timsort in Python.","means":"a.sort() is Timsort","at":{"x":-60,"y":390,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"2002","size":22,"dark":0},"id":"y2002","type":"pill","about":"The year Tim Peters wrote Timsort for Python.","means":"Timsort is from 2002","at":{"x":150,"y":430,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"ids":"python-logo,java-logo,android-logo,google-chrome-logo","size":130,"gap":34},"id":"logos","type":"logos","about":"Python, Java, Android and Chrome: their sorts are Timsort.","means":"Timsort sorts inside Python, Java, Android and Chrome","at":{"x":0,"y":420,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"under 64 numbers · binary insertion","size":30,"dark":0},"id":"mode1","type":"pill","about":"Timsort on a small row: binary insertion.","means":"under 64 numbers Timsort is binary insertion sort","at":{"x":10,"y":-100,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"64 numbers and up · find runs, merge them","size":32,"dark":0},"id":"mode2","type":"pill","about":"Timsort on a big row: it finds the runs and merges them.","means":"from 64 numbers up Timsort merges runs","at":{"x":0,"y":420,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"tim","kind":"runs","name":"tim · runs","w":1000},"id":"skyR","type":"skyline","about":"A thousand values in stretches already in order, sorted by Timsort.","means":"Timsort finds the runs and merges them","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"tim","kind":"shuffled","name":"tim · shuffled","w":1000},"id":"skTs","type":"skyline","about":"A thousand shuffled values, sorted by tim sort.","means":"on a thousand shuffled values Timsort ties merge sort","at":{"x":0,"y":200,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"merge","kind":"shuffled","name":"merge · shuffled","w":1000},"id":"skMs","type":"skyline","about":"A thousand shuffled values, sorted by merge sort.","means":"on a thousand shuffled values Timsort ties merge sort","at":{"x":0,"y":-150,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"tim","kind":"reversed","name":"tim · reversed","w":1000},"id":"skTr","type":"skyline","about":"A thousand reversed values, sorted by tim sort.","means":"reversed, Timsort needs 999 comparisons, merge sort 5,044","at":{"x":0,"y":200,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"merge","kind":"reversed","name":"merge · reversed","w":1000},"id":"skMr","type":"skyline","about":"A thousand reversed values, sorted by merge sort.","means":"reversed, Timsort needs 999 comparisons, merge sort 5,044","at":{"x":0,"y":-150,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,5.11],"ids":["row","code"],"why":"the ? lane is Timsort: a.sort() in Python since 2002"},
+  {"at":[5.11,17.575],"ids":["logos"],"why":"Python, Java, Android, Chrome: all Timsort"},
+  {"at":[17.575,21.506],"ids":["row"],"why":"the first run: 21, 17, 2, falling; flipped"},
+  {"at":[21.506,26.376],"ids":["row"],"why":"the rest inserted one at a time"},
+  {"at":[26.376,30.462],"ids":["row"],"why":"each spot found by halving: left half or right"},
+  {"at":[30.462,33.646],"ids":["row"],"why":"four or five questions a number: 114"},
+  {"at":[33.646,39.834],"ids":["row"],"why":"edged out merge sort's 122"},
+  {"at":[39.834,46.443],"ids":["row2"],"why":"the rematch: 118, beside insertion sort's 69"},
+  {"at":[46.443,50.848],"ids":["skyR"],"why":"a thousand values with runs already in order"},
+  {"at":[50.848,55.174],"ids":["skyR"],"why":"the runs merged: like merge sort, from what is already sorted"},
+  {"at":[55.174,58.657],"ids":["skTs","skMs"],"why":"a thousand shuffled: tim 8,632, merge 8,661"},
+  {"at":[58.657,66.564],"ids":["skTr","skMr"],"why":"reversed: tim done at 999; merge sort on to 5,044"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1797023652328,
+  "notes": "Scene 11 staged by hand from the creator's script v4 (scripts/sorting/takes/11-the-mystery-lane.mjs)."
+ },
+ "dim": "3d"
+}

@@ -1,0 +1,17 @@
+{
+ "$name": "plate",
+ "about": "A cardboard plate standing on the table with one or two printed lines.",
+ "size": [300,100],
+ "params": {
+  "lines": {"kind":"list","default":[""],"about":"[big] or [big, small]"},
+  "w": {"kind":"number","default":300},
+  "h": {"kind":"number","default":100},
+  "lean": {"kind":"number","default":0.15}
+ },
+ "channels": {
+  "up": {"kind":"number","default":1,"about":"0 lying flat → 1 standing"},
+  "face": {"kind":"number","default":1,"about":"0 its blank back to the camera → 1 its print"}
+ },
+ "code": {"file":"parts/plate/plate.js"},
+ "made": {"by":"hand","at":1797206937689}
+}

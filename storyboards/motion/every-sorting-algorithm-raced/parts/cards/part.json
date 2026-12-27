@@ -1,0 +1,12 @@
+{
+ "$name": "cards",
+ "about": "A hand of playing cards in a fan facing the viewer: 2, 4, 7, 9; a fifth card, 5 (orange edge), lifted at the right end, slides left along the fan and drops in between 4 and 7 (insertion sort, the way you'd sort a hand of cards).",
+ "size": [620,380],
+ "params": {},
+ "channels": {
+  "in": {"about":"the cards dealt in, one after another","min":0,"max":1,"default":1},
+  "slot": {"about":"the 5: lifted (0…0.25), slid left (0.25…0.85), dropped in (0.85…1)","min":0,"max":1,"default":0}
+ },
+ "code": {"file":"parts/cards/cards.js"},
+ "made": {"by":"hand","at":1797018201791}
+}

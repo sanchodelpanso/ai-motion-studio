@@ -1,0 +1,15 @@
+{
+ "$name": "ref-crash@ledger",
+ "scene": "ref-crash",
+ "length": 6,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"id":"camera","type":"camera","about":"Straight on the page, holding.","params":{"view":[800,450,1]},"at":{"x":0,"y":0}},
+  {"id":"paper","type":"paper","about":"Cream graph paper.","params":{},"space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"id":"wedge","type":"wedge","about":"The dark ground sweeping in.","params":{"head":0,"foot":0.52},"space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"id":"fall","type":"linechart","about":"The day’s fall.","params":{"kind":"crash","seed":9,"n":38,"w":820,"h":800,"tone":"crimson","night":"yes","rules":0,"axis":"no"},"space":"screen","at":{"x":720,"y":440,"a":1,"rot":0,"sc":1}},
+  {"id":"figure","type":"bignum","about":"The day’s loss.","params":{"text":"−22.6%","size":190,"night":"yes"},"space":"screen","at":{"x":1210,"y":230,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1796739397127}
+}

@@ -1,0 +1,21 @@
+{
+ "$name": "hamlet@zip",
+ "scene": "hamlet",
+ "length": 22.289,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,2,0,90,2055.4,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"s06","about":"The line (15 bytes); the roll and the Hamlet tape; the reader and its arcs; the goal note; 190 → 100 KB.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,2.871],"ids":["it"],"why":"on one line: three bytes saved"},
+  {"at":[2.871,9.264],"ids":["it"],"why":"a real file: Hamlet on a tape"},
+  {"at":[9.264,11.955],"ids":["it"],"why":"thousands of repeats in a blink"},
+  {"at":[11.955,17.559],"ids":["it"],"why":"the · my lord · runs of spaces"},
+  {"at":[17.559,22.289],"ids":["it"],"why":"pointers alone: 190 → 100 KB"}
+ ],
+ "made": {"by":"hand","at":1796595085963,"notes":"SC 06 staged by hand (scripts/zip/takes/06-hamlet.mjs)."},
+ "dim": "3d"
+}

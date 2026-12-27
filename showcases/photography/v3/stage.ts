@@ -93,7 +93,7 @@ function throughKeys(from: number[], to: number[], o: { inward: boolean; side: b
 
 // what the camera looks at: the lens, or the town through it. The town stands TOWN mm farther than its own origin.
 const TOWN = 220;
-const CAR: V3 = [-12, 26, 305 + TOWN], TRAIN: V3 = [-363, 38, 810 + TOWN];
+const CAR: V3 = [-12, 26, 305 + TOWN], TRAIN: V3 = [-363, 38, 810 + TOWN], WHEEL: V3 = [257, 74, 672 + TOWN], CABIN: V3 = [430, 40, 1240 + TOWN];
 interface View { orbit: number[]; photo: 0 | 1; focus?: number; dusk?: 0 | 1 }
 const photo = (eye: V3, subject: V3, at: [number, number], lens: number, o: { dusk?: 0 | 1; focusOn?: V3 } = {}): View => {
   const t = aim(eye, subject, at, lens);
@@ -103,17 +103,20 @@ const lensView = (eye: V3, at: V3, where: [number, number], lens: number): View 
 const VIEWS: Record<string, View> = {
   start: { orbit: orbit([-1100, 900, -800], [-60, 60, 900 + TOWN], 34), photo: 0 },
   // the lens three-quarters on, its front to the picture's left: what the cutaway opens towards
-  lensCut: lensView([172, 104, 128], [0, 35, -8], [494, 262], 26),
+  lensCut: lensView([172, 104, 128], [0, 35, -8], [512, 244], 27.5),
   // nearer its face: the iris, the measure across it, the ring to turn; the viewfinder card at the top left
   lensFace: lensView([112, 86, 184], [0, 36.6, 6], [505, 300], 27),
   photoCar: photo([0, 40, 210], CAR, [480, 388], 27),
   photoTrain: photo([-40, 78, 600], TRAIN, [545, 345], 38),
   photoLight: photo([-150, 60, 760], TRAIN, [500, 300], 33),
-  photoMission: photo([-118, 47, 716], TRAIN, [575, 318], 36),
   photoMatch: photo([40, 50, 260], CAR, [500, 398], 32),
   // (far enough back that the cabins stand at about 1.6 times the train's distance: sharp with it from f/5.6, not before)
   photoDusk: photo([20, 30, 698], TRAIN, [560, 372], 23, { dusk: 1 }),
+  // the garden pinwheel by the road, the village behind it: the focus opens on the far cabin
+  photoSpin: photo([200, 56, 670], WHEEL, [520, 262], 28, { focusOn: CABIN }),
 };
+/** How far the pinwheel is in its own view (the photo the portfolio makes when the learner has none). */
+const SPIN_FOCUS = photo([200, 56, 670], WHEEL, [520, 262], 28).focus!;
 
 const STOPS = ['f/1.4', 'f/2', 'f/2.8', 'f/4', 'f/5.6', 'f/8', 'f/11', 'f/16', 'f/22'];
 type StepIn = LessonFile['steps'][number] & { view: string };
@@ -170,27 +173,7 @@ const STEPS: StepIn[] = [
     passed: 'Eight stops from end to end: 256 times the light.',
   },
   {
-    id: 'isolate', title: 'Mission 1: isolation', move: 1.2, view: 'photoMission', layout: 'split', set: { aperture: 'f/8' },
-    card: { title: 'Make the train the star', body: 'The cabins and lights behind the train compete for attention. Choose an aperture that melts them away while the train stays crisp, then press **Capture**.' },
-    prompt: 'Blur the background, keep the train sharp, then capture.',
-    controls: ['aperture'], viewfinder: vf([{ anchor: 'train', label: 'Train', want: 'sharp' }, { anchor: 'houseTeal', label: 'Background', want: 'blurred', up: true }]), af: { on: 'town', anchor: 'train' }, tapFocus: true, film: true,
-    goal: { kind: 'range', knob: 'aperture', from: 'f/1.4', to: 'f/2', capture: true },
-    passed: 'A keeper: opening up melted the clutter and made the train the star.',
-    retry: { above: 'The cabins are still too clear. A smaller f-number opens the lens and blurs them more.' },
-    print: { ok: 'Train isolated, background melted', no: 'Background still competing' },
-  },
-  {
-    id: 'landscape', title: 'Mission 2: landscape', move: .5, view: 'photoMission', layout: 'split', set: { aperture: 'f/4' },
-    card: { title: 'Now keep it all', body: 'Same scene, new brief: a landscape photographer wants the train **and** the far peaks sharp. Choose the aperture that stretches the focus from front to back, then press **Capture**.' },
-    prompt: 'Keep the focus on the train. Use the aperture alone to make the peaks sharp too, then capture.',
-    controls: ['aperture'], viewfinder: vf([{ anchor: 'train', label: 'Train', want: 'sharp' }, { anchor: 'peak1', label: 'Peaks', want: 'sharp' }], true), af: { on: 'town', anchor: 'train' }, tapFocus: true, film: true,
-    goal: { kind: 'range', knob: 'aperture', from: 'f/16', to: 'f/22', capture: true },
-    passed: 'A keeper: the small opening pulled the far peaks into focus. It needed 1/15 s, though: too slow for a moving train. That is the next lesson.',
-    retry: { below: 'Look at the peaks: they\'re still soft. Raise the f-number to shrink the opening.' },
-    print: { ok: 'Sharp from train to peaks', no: 'Peaks still soft' },
-  },
-  {
-    id: 'match', title: 'Mastery: match the blur', move: 1.8, view: 'photoMatch', layout: 'split', set: { aperture: 'f/22' },
+    id: 'match', title: 'Task 1: match the blur', move: 1.8, view: 'photoMatch', layout: 'split', set: { aperture: 'f/22' },
     target: { stop: 'f/4', label: 'TARGET REFERENCE', caption: 'Match this background blur. Its settings are hidden.', ghost: 'ghost' },
     prompt: 'Dial the aperture until your viewfinder matches the target, then capture.',
     controls: ['aperture'], viewfinder: vf([{ anchor: 'car', label: 'Car', want: 'sharp' }]), af: { on: 'town', anchor: 'car' }, tapFocus: true, film: true, switches: [{ knob: 'ghost', label: 'TARGET SPLIT' }],
@@ -199,7 +182,7 @@ const STEPS: StepIn[] = [
     retry: { below: 'Too blurry: your lights are bigger orbs than the reference\'s. Close down a little.', above: 'Too sharp: the reference\'s background is softer than yours. Open up.' },
   },
   {
-    id: 'tradeoff', title: 'Mastery: the trade-off', move: 1.8, view: 'photoDusk', layout: 'split', sub: true, set: { aperture: 'f/2.8' }, hold: { mode: 'M' },
+    id: 'tradeoff', title: 'Task 2: match the exposure', move: 1.8, view: 'photoDusk', layout: 'split', set: { aperture: 'f/2.8' }, hold: { mode: 'M' },
     card: { title: 'Balance focus and light', body: 'Dusk, **M** mode, shutter fixed at **1/250 s**. Too wide and the picture is too bright and the cabins blur; too narrow and it goes dark.' },
     prompt: 'Turn both checks green, then capture.',
     controls: ['aperture'], meter: { knob: 'aperture', zero: 'f/5.6' }, switches: [{ knob: 'zebra', label: 'ZEBRA' }],
@@ -214,24 +197,39 @@ const STEPS: StepIn[] = [
     print: { ok: 'Sharp and well exposed', no: 'Not balanced yet' },
   },
   {
-    id: 'portfolio', title: 'Your portfolio', move: .4, view: 'photoDusk', layout: 'split', celebrate: true, end: true,
+    // the third way a stop shows in a photo, after depth and light: time. The camera opens focused on the cabin behind
+    id: 'freeze', title: 'Task 3: freeze the wind', move: 1.6, view: 'photoSpin', layout: 'split', set: { aperture: 'f/11' }, enter: ['spin'],
+    card: { title: 'Wide open is fast, too', body: 'The pinwheel spins four times a second. In **A** mode the camera sets the shutter: the more light, the faster. The dial shows how far the sails turn while the shutter is open.' },
+    prompt: 'Click the pinwheel to focus on it, open up until its sails freeze, then capture.',
+    controls: ['aperture'], sweep: { turns: 4, max: 2, blades: 4, name: 'The pinwheel' },
+    viewfinder: vf([{ anchor: 'pinwheel', label: 'Pinwheel', want: 'sharp' }]), af: { on: 'town', anchor: 'cabinFar' }, tapFocus: true,
+    checks: [
+      { label: 'Focus', reticles: ['Pinwheel'], ok: 'on the pinwheel', no: 'not on the pinwheel', miss: 'The focus is not on the pinwheel: click it.' },
+      { label: 'Motion', sweep: true, ok: 'sails frozen at {shutter}', no: 'sails smear at {shutter}', miss: 'The sails turned {deg} while the shutter was open: open up for a faster one.' },
+    ],
+    goal: { kind: 'range', knob: 'aperture', from: 'f/1.4', to: 'f/2.8', capture: true },
+    passed: 'A keeper: the wide opening bought a fast shutter, as it does for sports photographers.',
+    print: { ok: 'Sails frozen mid-turn', no: 'Not frozen yet' },
+  },
+  {
+    id: 'portfolio', title: 'Your portfolio', move: .4, view: 'photoSpin', layout: 'split', celebrate: true, end: true,
     card: { title: 'You mastered aperture', body: '' },
     checklist: [
       '**Size:** a low f-number is a wide opening, a high one a narrow one.',
       '**Focus:** wide open blurs the background; closed down keeps it all sharp.',
       '**Light:** each stop wider doubles the light; each narrower halves it.',
-      '**Balance:** the middle stops, f/5.6 to f/8, give depth and enough light.',
+      '**Time:** more light lets the shutter be faster, and motion freezes.',
     ],
-    portfolio: { views: { isolate: 'train', landscape: 'train', match: 'car', tradeoff: 'dusk' }, labels: { isolate: 'Isolation', landscape: 'Landscape', match: 'Matched blur', tradeoff: 'Balanced at dusk' }, fill: [{ step: 'isolate', stop: 'f/1.4' }, { step: 'landscape', stop: 'f/22' }, { step: 'match', stop: 'f/4' }, { step: 'tradeoff', stop: 'f/5.6' }] },
+    portfolio: { views: { match: 'car', tradeoff: 'dusk', freeze: 'wind' }, labels: { match: 'Matched blur', tradeoff: 'Balanced at dusk', freeze: 'Frozen wind' }, fill: [{ step: 'match', stop: 'f/4' }, { step: 'tradeoff', stop: 'f/5.6' }, { step: 'freeze', stop: 'f/2', focus: SPIN_FOCUS }] },
     cta: { label: 'Launch Sandbox Mode', id: 'go:sandbox' },
     secondary: { label: 'Next lesson: Shutter speed →', id: 'next-lesson' },
   },
   {
-    id: 'sandbox', title: 'Sandbox', move: 1.6, view: 'photoCar', layout: 'split', hidden: true, modes: true,
+    id: 'sandbox', title: 'Sandbox', move: 1.6, view: 'photoCar', layout: 'split', hidden: true, modes: true, enter: ['spin'],
     card: { title: 'Play freely', body: 'Every control is yours: turn the aperture, **click** to focus, switch **A** and **M**, change the view. Nothing to pass here.' },
     prompt: 'Try f/1.4 on the car, then f/16 at dusk.',
     controls: ['aperture'], viewfinder: vf(), tapFocus: true, switches: [{ knob: 'plane', label: 'SHARP SLICE' }, { knob: 'zebra', label: 'ZEBRA' }],
-    views: [{ label: 'Lens', step: 'scale' }, { label: 'Car', step: 'shallow' }, { label: 'Train', step: 'isolate' }, { label: 'Dusk', step: 'tradeoff' }],
+    views: [{ label: 'Lens', step: 'scale' }, { label: 'Car', step: 'shallow' }, { label: 'Train', step: 'deep' }, { label: 'Dusk', step: 'tradeoff' }, { label: 'Pinwheel', step: 'freeze' }],
   },
 ] as StepIn[];
 
@@ -272,24 +270,26 @@ const lesson: LessonFile = {
     mode: 'mode', zero: 'f/5.6', scene: 'town', focus: 'fx.focus', coc: .024, band: .09, sharp: .002, blurred: .006, reset: ['mode', 'zebra', 'plane', 'cutaway', 'caliper', 'ghost'],
   },
   knobs: {
-    aperture: { label: 'Aperture', stops: STOPS, drives: ['lens.aperture', 'fx.aperture'], start: 'f/4', ends: ['Large opening', 'Small opening'],
+    aperture: { label: 'Aperture', stops: STOPS, drives: ['lens.aperture', 'fx.aperture', 'town.aperture'], start: 'f/4', ends: ['Large opening', 'Small opening'],
       notes: ['36 mm opening', '25 mm opening', '18 mm opening', '12.5 mm opening', '9 mm opening', '6 mm opening', '4.5 mm opening', '3 mm opening', '2.3 mm opening'] },
     cutaway: { label: 'Cutaway', stops: ['Whole', 'Cutaway'], drives: ['lens.cut'], ms: 900, sound: 'toggle' },
     caliper: sw('Caliper', 'lens.caliper', 260),
     plane: sw('Focus plane', 'fx.plane', 260),
     zebra: sw('Zebra', 'fx.zebra', 200),
-    mode: { label: 'Exposure mode', stops: ['A', 'M'], drives: ['fx.light'], ms: 320, sound: 'toggle' },
+    mode: { label: 'Exposure mode', stops: ['A', 'M'], drives: ['fx.light', 'town.mode'], ms: 320, sound: 'toggle' },
     ghost: { label: 'Reference ghost', stops: ['Off', 'On'], drives: [], sound: 'toggle' },
   },
   pins: {
     frontGlass: { on: 'lens', anchor: 'frontGlass', n: 1, text: 'Front glass', tip: 'Gathers the light from the scene and bends it toward the opening. Its coating gives the green-gold sheen.', offset: [-120, 150], set: { cutaway: 'Cutaway' } },
     blades: { on: 'lens', anchor: 'blades', n: 2, text: 'Diaphragm blades', tip: 'Nine blades slide over each other like the iris of your eye. The hole they leave is the aperture.', offset: [70, 190], hit: ['blades', 'light', 'iris-rim'], set: { cutaway: 'Cutaway' } },
     ring: { on: 'lens', anchor: 'ringTop', n: 3, text: 'Aperture ring', tip: 'Turn it to move the blades. Each click halves or doubles the light.', offset: [-150, -110], hit: ['aperture-ring'] },
-    sensor: { on: 'lens', anchor: 'sensor', n: 4, text: 'Sensor plane', tip: 'The camera\'s light-sensitive surface, just behind the lens. A wider opening lets more light land on it.', offset: [110, -130], hit: ['sensor'], set: { cutaway: 'Cutaway' } },
+    sensor: { on: 'lens', anchor: 'sensor', n: 4, text: 'Sensor plane', tip: 'The camera\'s light-sensitive surface, just behind the lens. A wider opening lets more light land on it.', offset: [96, 84], hit: ['sensor'], set: { cutaway: 'Cutaway' } },
   },
   moves: {
     'breathe-once': { drives: ['lens.breathe'], keys: [[0, 0], [.9, -1], [2, .8], [3, 0]] },
     glow: { drives: ['lens.glow'], keys: [[0, 0], [.25, 1], [1.6, 1], [2.4, 0]] },
+    // the pinwheel, slowed down for the eye (its smear is the real thing's: four turns a second over the shutter)
+    spin: { drives: ['town.spin'], keys: [[0, 0], [2.8, 1]], loop: true },
     beam: { drives: ['lens.beam'], keys: [[0, 0], [.9, 1]], hold: true },
   },
   steps: STEPS.map(({ view: _view, ...s }) => s),

@@ -1,0 +1,1887 @@
+/* Local bundled fonts (Latin subsets: arrows & ticks are inline SVG) */
+@font-face {
+  font-family: "Inter";
+  src: url("fonts/inter-var.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jbmono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jbmono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jbmono-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("fonts/jbmono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+/* Base reset — strictly zero CSS transitions, zero CSS animations, zero 3D transforms, zero will-change */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--ground, #F7F6F2);
+  color: var(--ink, #141413);
+  font-family: var(--font-sans, "Inter", sans-serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+#stage {
+  /* Palette tokens populated dynamically from brand.json at boot */
+  --ground: #F7F6F2;
+  --grid: #E5E3DC;
+  --hairline: #E5E3DC;
+  --card: #FFFFFF;
+  --ink: #141413;
+  --slate: #68665F;
+  --muted: #A3A199;
+  --accent: #1F6F54;
+  --accent-soft: #E3EFE9;
+  --slop: #C93B3B;
+  --slop-soft: #F8E5E3;
+  --linkedin: #0A66C2;
+  --instagram: #D94F5C;
+
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --radius-card: 14px;
+  --radius-photo: 10px;
+  --radius-pill: 999px;
+  --shadow-card: 0 1px 2px rgba(20, 20, 19, 0.06), 0 12px 32px -8px rgba(20, 20, 19, 0.10);
+  --shadow-card-lifted: 0 2px 4px rgba(20, 20, 19, 0.07), 0 20px 44px -10px rgba(20, 20, 19, 0.14);
+
+  position: relative;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: var(--ground);
+}
+
+/* Single camera-transformed world container */
+#world {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6360px;
+  height: 1100px;
+  transform-origin: 0 0;
+}
+
+/* Architectural drafting grid: 40 px minor hairlines (~45%) + 200 px stronger lines */
+#world-grid {
+  position: absolute;
+  left: -3200px;
+  top: -2200px;
+  width: 13200px;
+  height: 6000px;
+  pointer-events: none;
+  background-color: var(--ground);
+  background-image:
+    linear-gradient(to right, rgba(206, 203, 193, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(206, 203, 193, 0.45) 1px, transparent 1px),
+    linear-gradient(to right, rgba(188, 184, 172, 0.58) 2px, transparent 2px),
+    linear-gradient(to bottom, rgba(188, 184, 172, 0.58) 2px, transparent 2px);
+  background-size: 40px 40px, 40px 40px, 200px 200px, 200px 200px;
+  background-position: 0 0;
+}
+
+/* Shared typography helpers */
+.mono-caps {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.card-surface {
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+}
+
+.channel-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.channel-dot.linkedin { background: var(--linkedin); }
+.channel-dot.instagram { background: var(--instagram); }
+
+/* ==========================================================================
+   SCREEN-SPACE LAYER (HUD): Title, tucked header, promise chip, 30:00 track
+   ========================================================================== */
+#hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Top bar holding tucked title header (left) and 30:00 track (right/center) */
+.hud-header-tucked {
+  position: absolute;
+  left: 64px;
+  top: 36px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 24px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.05), 0 10px 24px -8px rgba(20, 20, 19, 0.09);
+  transform-origin: left center;
+}
+
+.hud-header-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.hud-header-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Hero S02 Title & Promise Chip */
+.hud-hero-title-wrap {
+  position: absolute;
+  left: 0;
+  top: 140px;
+  width: 1920px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  transform-origin: center top;
+}
+
+.hud-hero-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 64px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.hud-promise-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding: 14px 32px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.hud-promise-side {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.hud-promise-num {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-promise-num.accent {
+  color: var(--accent);
+}
+
+.hud-promise-arrow {
+  display: inline-flex;
+  align-items: center;
+  color: var(--accent);
+}
+
+/* 30:00 Track (top >= 32 px from top edge) */
+.hud-track {
+  position: absolute;
+  top: 36px;
+  left: 368px; /* glides smoothly to 672px when title tucks */
+  width: 1184px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 28px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.05), 0 10px 24px -8px rgba(20, 20, 19, 0.09);
+}
+
+.hud-track-segments {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  height: 42px;
+  padding-bottom: 2px;
+}
+
+.hud-track-seg {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.hud-track-seg + .hud-track-seg::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 4px;
+  bottom: 0;
+  width: 1px;
+  background: var(--hairline);
+}
+
+.hud-track-seg-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  line-height: 1;
+}
+
+.hud-track-seg-num {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.hud-track-seg-mark {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  color: var(--slate);
+}
+
+.hud-track-seg.is-active .hud-track-seg-num,
+.hud-track-seg.is-done .hud-track-seg-num,
+.hud-track-seg.is-done .hud-track-seg-mark {
+  color: var(--accent);
+}
+
+.hud-track-bar-bg {
+  position: relative;
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--hairline);
+  overflow: hidden;
+}
+
+.hud-track-bar-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 0%;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
+.hud-track-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--hairline);
+  flex-shrink: 0;
+}
+
+.hud-track-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.hud-track-elapsed {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.hud-track-elapsed.is-running {
+  color: var(--accent);
+}
+
+.hud-track-sep,
+.hud-track-total {
+  font-weight: 500;
+  color: var(--slate);
+}
+
+/* ==========================================================================
+   S01: ONE POST, THREE HOURS (centered in #world at 3180, 405)
+   ========================================================================== */
+#s01-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6360px;
+  height: 1100px;
+  pointer-events: none;
+}
+
+.s01-eyebrow {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.05);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+  white-space: nowrap;
+  transform-origin: center center;
+}
+
+.s01-eyebrow-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+/* S01 Hero Time Chip Cluster */
+.s01-time-cluster {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  transform-origin: center center;
+}
+
+.s01-time-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: 28px 44px;
+  width: 632px;
+  height: 204px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card-lifted);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.s01-clock-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.s01-time-digits {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 24px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 120px;
+  line-height: 1.0;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.s01-arrow-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 104px;
+  color: var(--slate);
+  flex-shrink: 0;
+}
+
+.s01-post-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 24px 36px;
+  width: 344px;
+  height: 204px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card-lifted);
+  transform-origin: left center;
+  flex-shrink: 0;
+}
+
+.s01-post-channel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+  white-space: nowrap;
+}
+
+.s01-post-result {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 76px;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* S01 Tabs Counter & 11 Pills */
+.s01-tabs-counter {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  background: var(--ink);
+  color: var(--card);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  box-shadow: var(--shadow-card);
+  white-space: nowrap;
+}
+
+.s01-tab-pill {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 50px;
+  padding: 0 22px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-pill);
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.06), 0 8px 20px -6px rgba(20, 20, 19, 0.10);
+  transform-origin: center center;
+  white-space: nowrap;
+}
+
+.s01-tab-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--slate);
+  flex-shrink: 0;
+}
+
+.s01-tab-label {
+  font-family: var(--font-sans);
+  font-weight: 450;
+  font-size: 20px;
+  line-height: 1.1;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* S01 Blank Draft Card (morphs smoothly into Station 3 during S02 fold) */
+.s01-draft-card {
+  position: absolute;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transform-origin: center center;
+}
+
+/* Morphing wireframe ghost inside S01 draft & calendar cards during S02 fold */
+.s01-morph-ghost {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.s01-draft-ghost {
+  padding: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1.6fr;
+  gap: 18px;
+  height: 100%;
+}
+
+.s01-ghost-col {
+  border: 2px solid var(--hairline);
+  border-radius: 12px;
+  background: #FAF9F6;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.s01-ghost-bar {
+  height: 10px;
+  border-radius: 999px;
+  background: #E6E4DC;
+  width: 78%;
+}
+
+.s01-ghost-bar.short {
+  width: 52%;
+}
+
+.s01-cal-ghost {
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  height: 100%;
+}
+
+.s01-ghost-lane {
+  flex: 1;
+  border: 2px solid var(--hairline);
+  border-radius: 14px;
+  background: #FAF9F6;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.s01-ghost-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.s01-ghost-grid {
+  flex: 1;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.s01-ghost-cell {
+  border: 2px dashed #D3D1C8;
+  border-radius: 8px;
+  background: var(--card);
+}
+
+.s01-tab-ghost-bar {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  top: 50%;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: #E2E0D7;
+  opacity: 0;
+  pointer-events: none;
+}
+.s01-draft-inner {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.s01-draft-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.s01-draft-chan {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.s01-draft-badge {
+  padding: 5px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--ground);
+  border: 1px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.s01-draft-body {
+  flex: 1;
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.s01-draft-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 32px;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.s01-draft-editor {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.35;
+  color: var(--slate);
+}
+
+.blink-caret {
+  display: inline-block;
+  width: 2.5px;
+  height: 30px;
+  border-radius: 1px;
+  background: var(--ink);
+  flex-shrink: 0;
+}
+
+.s01-draft-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  border-top: 1px solid #EFECE6;
+}
+
+.s01-draft-words {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--slate);
+}
+
+.s01-draft-lines {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.s01-draft-line-bar {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--hairline);
+}
+
+/* S01 January Calendar Card (morphs smoothly into Station 4 during S02 fold) */
+.s01-cal-card {
+  position: absolute;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transform-origin: center center;
+}
+
+.s01-cal-inner {
+  width: 100%;
+  height: 100%;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.s01-cal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.s01-cal-month-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+
+.s01-cal-month {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.s01-cal-count {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--slate);
+}
+
+.s01-cal-dow-row {
+  display: flex;
+  align-items: center;
+}
+
+.s01-cal-dow-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 54px);
+}
+
+.s01-cal-dow {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--slate);
+}
+
+.s01-cal-weeks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.s01-cal-week {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 70px;
+}
+
+.s01-cal-days {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(7, 54px);
+  align-items: center;
+  width: 378px;
+  height: 62px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.s01-cal-hatch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.s01-cal-day {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 62px;
+  gap: 4px;
+}
+
+.s01-cal-day-num {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 19px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.s01-cal-day.is-posted .s01-cal-day-num {
+  font-weight: 700;
+}
+
+.s01-cal-post-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--linkedin);
+}
+
+.s01-cal-zero-badge {
+  margin-left: 16px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: #F0EFE9;
+  border: 1px solid #DFDDD4;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--slate);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   WORKBENCH: 4 STATIONS (1440 x 810 each, 200 px gaps), RAILS, MACRO HEADERS
+   ========================================================================== */
+#workbench {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6360px;
+  height: 1100px;
+}
+
+/* Macro headers above each station (authored huge -> >= 20 px rendered at scale 0.28) */
+.station-macro-head {
+  position: absolute;
+  top: -188px;
+  width: 1440px;
+  height: 148px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.station-macro-left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.station-macro-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-width: 160px;
+  height: 112px;
+  padding: 0 32px;
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  border: 4px solid var(--hairline);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 72px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  color: var(--slate);
+  box-shadow: 0 4px 16px rgba(20, 20, 19, 0.06);
+}
+
+.station-macro-head.is-lit .station-macro-num {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--card);
+  box-shadow: 0 8px 28px -4px rgba(31, 111, 84, 0.35);
+}
+
+.station-macro-name {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 80px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.station-macro-min {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--slate);
+  white-space: nowrap;
+}
+
+.station-macro-head.is-lit .station-macro-min {
+  color: var(--accent);
+}
+
+/* Macro architectural spec footer beneath the 4 stations */
+.workbench-macro-footer {
+  position: absolute;
+  left: 0;
+  top: 868px;
+  width: 6360px;
+  height: 152px;
+  border-top: 3px solid var(--hairline);
+  display: flex;
+  align-items: center;
+}
+
+.workbench-macro-foot-col {
+  position: absolute;
+  top: 32px;
+  width: 1440px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+}
+
+.workbench-macro-foot-verb {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 72px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+  white-space: nowrap;
+}
+
+.workbench-macro-foot-out {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 72px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+/* Station Card Frame (exactly 1440 x 810 at 1:1) */
+.station-frame {
+  position: absolute;
+  top: 0;
+  width: 1440px;
+  height: 810px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  overflow: visible;
+}
+
+.station-frame.is-accent-border {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(31, 111, 84, 0.16), var(--shadow-card);
+}
+
+.station-frame-clip {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+/* Data Rails SVG connecting stations */
+.rails-svg {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6360px;
+  height: 810px;
+  pointer-events: none;
+  z-index: 6;
+  overflow: visible;
+}
+
+/* ==========================================================================
+   STATION 1: RAW INPUTS (macro idle, macro done, micro capture + detail)
+   ========================================================================== */
+.s1-macro-slots {
+  position: absolute;
+  inset: 0;
+  padding: 96px 40px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 32px;
+}
+
+.s1-macro-slot {
+  border: 5px dashed #CECCC2;
+  border-radius: 16px;
+  background: #FAF9F6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.s1-macro-slot-bar {
+  width: 62%;
+  height: 18px;
+  border-radius: 999px;
+  background: #EAE8E0;
+}
+
+.s1-macro-slot-bar.short {
+  width: 38%;
+}
+
+/* Station 1 Macro Done Overlay (visible after cards travel to Station 2 in S04) */
+.s1-macro-done {
+  position: absolute;
+  inset: 0;
+  background: #FAFDFB;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+}
+
+.s1-macro-done-circle {
+  width: 176px;
+  height: 176px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 6px solid var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+}
+
+.s1-macro-done-label {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 96px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* Station 1 Micro Layer (only visible at micro scale >= 0.94) */
+.s1-micro-layer {
+  position: absolute;
+  inset: 0;
+  background: var(--card);
+}
+
+.s1-micro-head {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  height: 76px;
+  padding: 0 32px;
+  border-bottom: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.s1-micro-head-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.s1-micro-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: 0.05em;
+}
+
+.s1-micro-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 26px;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+}
+
+.s1-micro-verb {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.s1-micro-min {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--accent);
+}
+
+/* S03 Blank Prompt Box (struck through in slate on start(2)) */
+.s1-prompt-wrap {
+  position: absolute;
+  left: 240px;
+  top: 300px;
+  width: 960px;
+  z-index: 8;
+  transform-origin: center center;
+}
+
+.s1-prompt-box {
+  position: relative;
+  padding: 28px 36px 32px;
+  background: var(--card);
+  border: 1px solid #D4D1C8;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card-lifted);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.s1-prompt-eyebrow {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.s1-prompt-line {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.s1-prompt-icon {
+  display: inline-flex;
+  color: var(--slate);
+  flex-shrink: 0;
+}
+
+.s1-prompt-text-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.s1-prompt-text {
+  font-family: var(--font-sans);
+  font-weight: 450;
+  font-size: 27px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.s1-prompt-strike {
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  width: calc(100% + 12px);
+  height: 12px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* S03 Four Dashed Slots */
+.s1-slots-row {
+  position: absolute;
+  left: 32px;
+  top: 184px;
+  width: 1376px;
+  height: 504px;
+  display: grid;
+  grid-template-columns: repeat(4, 320px);
+  gap: 32px;
+}
+
+.s1-slot {
+  position: relative;
+  width: 320px;
+  height: 504px;
+  border: 1.5px dashed #C7C4BA;
+  border-radius: var(--radius-card);
+  background: #FAF9F6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  transform-origin: center center;
+}
+
+.s1-slot-num {
+  position: absolute;
+  left: 20px;
+  top: 18px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  color: var(--slate);
+}
+
+.s1-slot-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  color: var(--muted);
+}
+
+.s1-slot-kind {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 23px;
+  line-height: 1.2;
+  color: var(--slate);
+}
+
+/* S04 Forest Detail Chips Shelf above the 4 cards */
+.s1-chips-row {
+  position: absolute;
+  left: 32px;
+  top: 108px;
+  width: 1376px;
+  height: 60px;
+  display: grid;
+  grid-template-columns: repeat(4, 320px);
+  gap: 32px;
+  z-index: 6;
+}
+
+.s1-chip-slot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+  height: 60px;
+  padding-bottom: 4px;
+}
+
+.detail-chip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: var(--card);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 19px;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 6px rgba(31, 111, 84, 0.22), 0 8px 20px -4px rgba(31, 111, 84, 0.30);
+  white-space: nowrap;
+  transform-origin: center bottom;
+}
+
+.detail-chip::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 12px;
+  margin-left: -1px;
+  background: var(--accent);
+  opacity: 0.55;
+}
+
+/* S03/S04 Four Input Cards */
+.s1-cards-row {
+  position: absolute;
+  left: 32px;
+  top: 184px;
+  width: 1376px;
+  height: 504px;
+  display: grid;
+  grid-template-columns: repeat(4, 320px);
+  gap: 32px;
+  z-index: 4;
+}
+
+.input-card {
+  position: relative;
+  width: 320px;
+  height: 504px;
+  padding: 16px;
+  background: var(--card);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  transform-origin: center center;
+}
+
+.input-card.is-highlighted {
+  border-color: rgba(31, 111, 84, 0.45);
+  box-shadow: 0 1px 2px rgba(31, 111, 84, 0.08), 0 14px 34px -8px rgba(31, 111, 84, 0.16);
+}
+
+.input-photo-frame {
+  position: relative;
+  width: 288px;
+  height: 216px; /* exact 4:3 */
+  border-radius: var(--radius-photo);
+  overflow: hidden;
+  background: #ECEAE3;
+  border: 1px solid rgba(20, 20, 19, 0.06);
+  flex-shrink: 0;
+}
+
+.input-photo-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+}
+
+.input-photo-img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+}
+
+.input-photo-img.is-loaded {
+  opacity: 1;
+}
+
+.input-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #EFECE6;
+}
+
+.input-kind {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 18.5px;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.input-date {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 18.5px;
+  line-height: 1.1;
+  letter-spacing: 0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--slate);
+  white-space: nowrap;
+}
+
+.input-note {
+  margin-top: 14px;
+  font-family: var(--font-sans);
+  font-weight: 450;
+  font-size: 24px;
+  line-height: 1.38;
+  letter-spacing: -0.008em;
+  color: var(--ink);
+}
+
+/* Real detail highlight sweep (clean architectural sweep across single or multi-line spans) */
+.detail-phrase {
+  display: inline;
+  padding: 1px 4px 2px;
+  border-radius: 5px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  background-repeat: no-repeat;
+  background-image:
+    linear-gradient(to right, var(--accent), var(--accent)),
+    linear-gradient(to right, var(--accent-soft), var(--accent-soft));
+  background-position: 0 100%, 0 0;
+  background-size: 0% 2.5px, 0% 100%;
+}
+
+.detail-phrase.is-short {
+  white-space: nowrap;
+}
+
+/* Station 1 Micro Footer */
+.s1-micro-foot {
+  position: absolute;
+  left: 32px;
+  right: 32px;
+  bottom: 24px;
+  height: 52px;
+  border-top: 1px solid #EFECE6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.s1-micro-brand {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--slate);
+}
+
+.s1-micro-status {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.s1-micro-pips {
+  display: flex;
+  gap: 8px;
+}
+
+.s1-micro-pip {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--hairline);
+}
+
+.s1-micro-pip.is-lit {
+  background: var(--accent);
+}
+
+.s1-micro-count {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+  color: var(--slate);
+}
+
+.s1-micro-count.is-done {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   STATION 2: 3x4 MATRIX (macro clean architectural skeleton)
+   ========================================================================== */
+.s2-layout {
+  position: absolute;
+  inset: 0;
+  padding: 56px;
+  display: flex;
+  gap: 44px;
+}
+
+.s2-rows-col {
+  width: 248px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.s2-row-slot {
+  flex: 1;
+  border: 5px dashed #C7C4BA;
+  border-radius: 16px;
+  background: #FAF9F6;
+}
+
+.s2-row-slot.is-filled {
+  border-style: solid;
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.s2-matrix-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.s2-matrix-cell {
+  border: 4px solid var(--hairline);
+  border-radius: 16px;
+  background: #FAF9F6;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.s2-matrix-cell.is-row-ready {
+  border-color: #B4D4C7;
+  background: #F6FBF8;
+}
+
+.s2-cell-bar {
+  height: 14px;
+  border-radius: 999px;
+  background: #E9E7DF;
+  width: 78%;
+}
+
+.s2-cell-bar.short {
+  width: 48%;
+}
+
+/* ==========================================================================
+   STATION 3: DRAFT & SHARPEN (macro split architectural skeleton)
+   ========================================================================== */
+.s3-layout {
+  position: absolute;
+  inset: 0;
+  padding: 56px;
+  display: flex;
+  gap: 40px;
+}
+
+.s3-queue-col {
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.s3-queue-item {
+  flex: 1;
+  border: 4px solid var(--hairline);
+  border-radius: 14px;
+  background: #FAF9F6;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.s3-queue-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.s3-queue-bar {
+  height: 16px;
+  flex: 1;
+  border-radius: 999px;
+  background: #E6E4DC;
+}
+
+.s3-editor-cols {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+
+.s3-editor-card {
+  border: 4px solid var(--hairline);
+  border-radius: 16px;
+  background: #FAF9F6;
+  padding: 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.s3-editor-top {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 24px;
+  border-bottom: 3px solid var(--hairline);
+}
+
+.s3-editor-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+}
+
+.s3-editor-titlebar {
+  height: 22px;
+  width: 55%;
+  border-radius: 999px;
+  background: #DFDDD4;
+}
+
+.s3-editor-media {
+  height: 256px;
+  border-radius: 12px;
+  background: #EAE8E0;
+}
+
+.s3-editor-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.s3-editor-line {
+  height: 20px;
+  border-radius: 999px;
+  background: #E6E4DC;
+}
+
+/* ==========================================================================
+   STATION 4: LIVE QUEUE (two empty lanes: LinkedIn & Instagram)
+   ========================================================================== */
+.s4-layout {
+  position: absolute;
+  inset: 0;
+  padding: 64px 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.s4-lane {
+  flex: 1;
+  border: 4px solid var(--hairline);
+  border-radius: 18px;
+  background: #FAF9F6;
+  padding: 32px 36px;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.s4-lane-badge {
+  width: 96px;
+  height: 96px;
+  border-radius: 20px;
+  background: var(--card);
+  border: 4px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.s4-lane-dot {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+}
+
+.s4-lane-slots {
+  flex: 1;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 18px;
+}
+
+.s4-slot {
+  border: 4px dashed #D1CFC6;
+  border-radius: 12px;
+  background: var(--card);
+}
+
+/* ==========================================================================
+   TRAVELING THUMBNAIL CARDS (S04 rail transfer Station 1 -> Station 2)
+   ========================================================================== */
+.travel-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6360px;
+  height: 810px;
+  pointer-events: none;
+  z-index: 12;
+}
+
+.travel-card {
+  position: absolute;
+  width: 248px;
+  height: 156px;
+  padding: 12px;
+  background: var(--card);
+  border: 4px solid var(--accent);
+  border-radius: 16px;
+  box-shadow: 0 8px 28px -4px rgba(31, 111, 84, 0.28), 0 2px 6px rgba(20, 20, 19, 0.08);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  transform-origin: center center;
+}
+
+.travel-card-photo {
+  position: relative;
+  width: 152px;
+  height: 124px;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ECEAE3;
+  flex-shrink: 0;
+}
+
+.travel-card-photo img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+}
+
+.travel-card-photo img.is-loaded {
+  opacity: 1;
+}
+
+.travel-card-bars {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.travel-card-bar {
+  height: 14px;
+  border-radius: 999px;
+  background: #D8E7E0;
+}
+
+.travel-card-bar.dark {
+  background: var(--accent);
+  width: 72%;
+}
+
+.travel-card-bar.short {
+  width: 58%;
+}

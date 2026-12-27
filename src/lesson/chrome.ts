@@ -3,6 +3,7 @@
 // the learner's progress: the header's story clock counting down to the lesson's deadline, its points, its run of
 // right answers and the ticket earned; points rising from where they were won; confetti; a picture flying from one
 // place to another (a thing into the carry-on); a boarding pass printed and flown up to the header.
+import { performance, setTimeout, requestAnimationFrame, cancelAnimationFrame } from './clock.ts';
 import { esc, h } from './tools.ts';
 import { geoFor, STAGE, type Geo } from './size.ts';
 import type { Lesson } from './types.ts';

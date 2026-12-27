@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<!-- Look 2 for video D (decision 6): the 3D paper desk. A real three.js world: a cream paper desk in window light seen
+     from above, real sheets, slips, a tally counter, gauges and trays with shadows; memory is a wall of real drawers in
+     the dark. Palette from library/looks3d/paper-desk: ink, cobalt (recall), crimson (re-reading). ?m=s01 | s05 | s08 -->
+<html><head><meta charset="utf-8"><title>D · 3D paper desk</title>
+<style>
+@font-face { font-family: 'Source Serif 4'; src: url('/node_modules/@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2') format('woff2'); font-weight: 200 900; }
+@font-face { font-family: 'DM Sans'; src: url('/node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 100 1000; }
+@font-face { font-family: 'JetBrains Mono'; src: url('/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'JetBrains Mono'; src: url('/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #F3EFE6; }
+canvas { display: block; }
+#vig { position: fixed; inset: 0; pointer-events: none; }
+</style>
+<script type="importmap">{ "imports": { "three": "/node_modules/three/build/three.module.js", "three/addons/": "/node_modules/three/examples/jsm/" } }</script>
+</head><body><div id="vig"></div>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+
+const M = new URLSearchParams(location.search).get('m') || 's01';
+const P = { paper: '#F3EFE6', ink: '#14171F', inkSoft: '#3B3F48', muted: '#7A756C', faint: '#B9B3A8', cobalt: '#1E4D8C', crimson: '#C2272D', brass: '#B08D57', night: '#0E121B' };
+const SERIF = (s, w = 700) => `${w} ${s}px "Source Serif 4", Georgia, serif`;
+const SANS = (s, w = 600) => `${w} ${s}px "DM Sans", sans-serif`;
+const MONO = (s, w = 500) => `${w} ${s}px "JetBrains Mono", monospace`;
+await Promise.all([SERIF(40), SERIF(40, 400), SANS(40), SANS(40, 700), MONO(40), MONO(40, 700)].map(f => document.fonts.load(f)));
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(1920, 1080);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.NoToneMapping;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = .15;
+const camera = new THREE.PerspectiveCamera(24, 1920 / 1080, 10, 20000);
+const MAXA = renderer.capabilities.getMaxAnisotropy();
+
+// ── helpers ──
+function rnd(seed) { let s = seed >>> 0; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 0x9E3779B9 >>> 0) / 4294967296); }
+function tex(w, h, draw, k = 2) {
+  const c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+  const g = c.getContext('2d'); g.scale(k, k); draw(g, w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = MAXA; return t;
+}
+const std = o => new THREE.MeshStandardMaterial(o);
+function put(m, { x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0, cast = true, recv = true } = {}, parent = scene) {
+  m.position.set(x, y, z); m.rotation.set(rx, ry, rz); m.castShadow = cast; m.receiveShadow = recv; parent.add(m); return m;
+}
+const mesh = (geo, mat, o, parent) => put(new THREE.Mesh(geo, mat), o, parent);
+function grain(g, w, h, base, seed = 1, amt = .04) {
+  g.fillStyle = base; g.fillRect(0, 0, w, h);
+  const r = rnd(seed);
+  for (let i = 0; i < w * h / 70; i++) { const v = r() < .5 ? 40 : 255; g.fillStyle = `rgba(${v},${v - 6},${v - 14},${amt * r()})`; g.fillRect(r() * w, r() * h, 1 + r() * 2.4, .8 + r()); }
+}
+function wrap(g, text, x, y, maxW, lh) {
+  let line = '';
+  for (const word of text.split(' ')) {
+    const t = line ? line + ' ' + word : word;
+    if (g.measureText(t).width > maxW && line) { g.fillText(line, x, y); y += lh; line = word; } else line = t;
+  }
+  g.fillText(line, x, y); return y;
+}
+
+// ── the desk world: a cream desk, the sun from the upper right, a window's frame in soft shade ──
+const SUN = new THREE.Vector3(.512, .616, -.599).normalize();
+function deskWorld(inkDraw) {
+  scene.background = new THREE.Color(P.paper);
+  camera.fov = 14; camera.updateProjectionMatrix(); camera.position.set(0, 4250, 1140); camera.lookAt(0, 0, 10);
+  scene.add(new THREE.HemisphereLight('#FFFFFF', '#D8CFBF', Math.PI * .36));
+  const sun = new THREE.DirectionalLight('#FFF1DC', Math.PI * .40 / SUN.y);
+  sun.position.copy(SUN).multiplyScalar(3000); sun.target.position.set(0, 0, 0);
+  sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096);
+  Object.assign(sun.shadow.camera, { left: -1700, right: 1700, top: 1700, bottom: -1700, near: 100, far: 6000 });
+  sun.shadow.radius = 9; sun.shadow.blurSamples = 20; sun.shadow.bias = -.0004; sun.shadow.normalBias = .6;
+  scene.add(sun, sun.target);
+  // the window's frame, high up and out of sight: it only casts shade (a blocker at height h lands (−.83h, +.97h) away)
+  const hide = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false });
+  const h = 900, off = (x, z) => ({ x: x + .831 * h, y: h, z: z - .972 * h });
+  mesh(new THREE.BoxGeometry(2600, 4, 900), hide, { ...off(-1150, -760), ry: .62, recv: false });
+  mesh(new THREE.BoxGeometry(3400, 4, 40), hide, { ...off(980, -120), ry: .62, recv: false });
+  const W = 3000, H = 1900;
+  const map = tex(W, H, g => { grain(g, W, H, P.paper, 11, .055); g.save(); g.translate(W / 2, H / 2); inkDraw && inkDraw(g); g.restore(); }, 1.4);
+  mesh(new THREE.PlaneGeometry(W, H), std({ map, roughness: .95 }), { rx: -Math.PI / 2, cast: false });
+  document.getElementById('vig').style.background = 'radial-gradient(ellipse 75% 70% at 50% 48%, transparent 60%, rgba(70,55,35,.16) 100%)';
+}
+
+// a sheet of paper lying on the desk, one corner lifting
+function sheet(x, z, w, h, ry, draw, { curl = 7, seed = 1 } = {}) {
+  const geo = new THREE.PlaneGeometry(w, h, 30, 30); geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) { const u = pos.getX(i) / w + .5, v = .5 - pos.getZ(i) / h; pos.setY(i, curl * 8 * Math.max(0, u + v - 1.35) ** 2); }
+  geo.computeVertexNormals();
+  const map = tex(w, h, (g) => { grain(g, w, h, '#FCFAF5', seed, .03); draw && draw(g, w, h); });
+  return mesh(geo, std({ map, roughness: .88, side: THREE.DoubleSide }), { x, y: .8, z, ry });
+}
+const OTTERS = 'Sea otters live along the cold coasts of the North Pacific, where the water rarely rises above ten degrees. Unlike seals and whales they carry almost no blubber. They keep warm with the densest fur of any animal, close to a million hairs in a square inch, which holds a layer of air against the skin. An otter grooms for hours a day to keep that air in place, and it eats about a quarter of its weight in food each day to stay warm.';
+function otterPage(g, w, h) {
+  g.fillStyle = P.ink; g.font = SERIF(31); g.fillText('Sea otters', 28, 56);
+  g.fillStyle = P.muted; g.font = SANS(12, 600); g.fillText('READING 4 · 280 WORDS', 30, 80);
+  g.fillStyle = P.faint; g.fillRect(28, 94, w - 56, 1.5);
+  g.fillStyle = P.inkSoft; g.font = SERIF(15.5, 400);
+  wrap(g, OTTERS, 28, 124, w - 56, 23.5);
+}
+
+// idea slips: a small white strip with one printed line
+const slipSide = std({ color: '#D6CFC2', roughness: .9 });
+const slipTops = [0, 1, 2, 3].map(i => std({ roughness: .85, map: tex(72, 28, g => { g.fillStyle = '#FFFFFF'; g.fillRect(0, 0, 72, 28); const r = rnd(i + 5); g.strokeStyle = '#E2DCD0'; g.lineWidth = 1.2; g.strokeRect(.6, .6, 70.8, 26.8); g.fillStyle = '#ADA597'; g.fillRect(9, 12, 30 + r() * 24, 3.6); }, 4) }));
+const slipGeo = new THREE.BoxGeometry(72, 2.2, 28);
+function slip(x, y, z, { ry = 0, rx = 0, rz = 0, i = 0 } = {}) {
+  return mesh(slipGeo, [slipSide, slipSide, slipTops[i % 4], slipSide, slipSide, slipSide], { x, y: y + 1.1, z, rx, ry, rz });
+}
+function pile(cx, cz, n, cols, seed, y0 = 0) {
+  const r = rnd(seed), out = [];
+  for (let i = 0; i < n; i++) {
+    const c = i % cols, row = Math.floor(i / cols), x = cx + (c - (cols - 1) / 2) * 80 + (r() - .5) * 10, z = cz + row * 36 + (r() - .5) * 6;
+    slip(x, y0, z, { ry: (r() - .5) * .16, i }); out.push([x, z]);
+  }
+  return out;
+}
+
+// a hand tally counter: chrome body, a window of digits, the button and the finger ring
+const chrome = std({ color: '#CDD0D5', metalness: 1, roughness: .26 });
+function tally(x, z, n) {
+  const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = Math.PI / 2; scene.add(g);
+  mesh(new THREE.CylinderGeometry(62, 64, 30, 72), chrome, { y: 15 }, g);
+  const face = tex(124, 124, c => {
+    const gr = c.createRadialGradient(46, 40, 8, 62, 62, 64); gr.addColorStop(0, '#F2F3F5'); gr.addColorStop(1, '#9EA3AA');
+    c.fillStyle = gr; c.fillRect(0, 0, 124, 124);
+    c.translate(62, 62); c.rotate(Math.PI / 2); c.translate(-62, -62);
+    c.fillStyle = '#14171F'; c.beginPath(); c.roundRect(12, 43, 100, 38, 5); c.fill();
+    c.font = MONO(28, 700); c.textAlign = 'center'; c.textBaseline = 'middle';
+    const s = String(n).padStart(4, '0');
+    for (let i = 0; i < 4; i++) { c.fillStyle = i < 4 - String(n).length ? '#6E737C' : '#F7F4EC'; c.fillText(s[i], 26 + i * 24, 63); }
+    c.fillStyle = 'rgba(255,255,255,.18)'; for (let i = 1; i < 4; i++) c.fillRect(13 + i * 24, 45, 1.5, 34);
+  }, 4);
+  mesh(new THREE.CircleGeometry(57, 72), std({ map: face, metalness: .55, roughness: .32 }), { y: 30.3, rx: -Math.PI / 2 }, g);
+  mesh(new THREE.TorusGeometry(58, 3.2, 12, 72), chrome, { y: 30, rx: Math.PI / 2 }, g);
+  mesh(new THREE.CylinderGeometry(15, 15, 22, 36), chrome, { y: 16, z: -72, rx: Math.PI / 2 }, g);
+  mesh(new THREE.CylinderGeometry(17, 17, 6, 36), std({ color: '#2A2D33', metalness: .2, roughness: .5 }), { y: 16, z: -84, rx: Math.PI / 2 }, g);
+  mesh(new THREE.TorusGeometry(30, 6, 16, 56), chrome, { y: 7, z: 100, rx: Math.PI / 2 }, g);
+  mesh(new THREE.BoxGeometry(14, 8, 18), chrome, { y: 7, z: 66 }, g);
+  return g;
+}
+
+// a block calendar: pages stacked under a top page
+function calendar(x, z) {
+  const W = 176, D = 150, Hh = 52;
+  const top = std({ roughness: .8, map: tex(W, D, c => {
+    c.fillStyle = '#FFFFFF'; c.fillRect(0, 0, W, D);
+    c.fillStyle = P.crimson; c.fillRect(0, 0, W, 38);
+    c.fillStyle = '#FFFFFF'; c.font = SANS(16, 700); c.textAlign = 'center'; c.letterSpacing = '3px'; c.fillText('DAYS LATER', W / 2 + 1, 25);
+    c.letterSpacing = '0px'; c.fillStyle = P.ink; c.font = SERIF(76, 700); c.fillText('+7', W / 2, 120);
+  }, 3) });
+  const side = std({ roughness: .9, map: tex(W, Hh, c => { c.fillStyle = '#F6F3EC'; c.fillRect(0, 0, W, Hh); c.fillStyle = 'rgba(120,110,95,.22)'; for (let y = 3; y < Hh; y += 2.4) c.fillRect(0, y, W, .7); }) });
+  mesh(new THREE.BoxGeometry(W, Hh, D), [side, side, top, side, side, side], { x, y: Hh / 2, z });
+  for (const dx of [-44, 44]) mesh(new THREE.TorusGeometry(9, 2.4, 10, 28), chrome, { x: x + dx, y: Hh + 2, z: z - D / 2 + 4, ry: Math.PI / 2 });
+}
+
+// a confidence gauge: a dark body, a brass bezel, a printed face and a needle
+function gauge(x, z, k, col) {
+  const R = 112, H = 22;
+  mesh(new THREE.CylinderGeometry(R + 10, R + 13, H, 96), std({ color: '#22262E', roughness: .5, metalness: .25 }), { x, y: H / 2, z });
+  mesh(new THREE.TorusGeometry(R + 4, 5.5, 16, 120), std({ color: P.brass, metalness: 1, roughness: .32 }), { x, y: H + 1, z, rx: Math.PI / 2 });
+  const face = tex(2 * R, 2 * R, c => {
+    c.fillStyle = '#FBF8F1'; c.fillRect(0, 0, 2 * R, 2 * R);
+    const cx = R, cy = R + 14, r = R - 26;
+    c.lineCap = 'round'; c.lineWidth = 14; c.strokeStyle = '#E6E0D4'; c.beginPath(); c.arc(cx, cy, r, Math.PI, 0); c.stroke();
+    c.strokeStyle = col; c.beginPath(); c.arc(cx, cy, r, Math.PI, Math.PI * (1 + k)); c.stroke();
+    c.strokeStyle = P.ink; c.lineWidth = 2.5;
+    for (let i = 0; i <= 6; i++) { const a = Math.PI * (1 + i / 6); c.beginPath(); c.moveTo(cx + Math.cos(a) * (r - 14), cy + Math.sin(a) * (r - 14)); c.lineTo(cx + Math.cos(a) * (r - 24), cy + Math.sin(a) * (r - 24)); c.stroke(); }
+    c.fillStyle = P.muted; c.font = SANS(12.5, 700); c.textAlign = 'center'; c.letterSpacing = '2.5px'; c.fillText('CONFIDENCE', cx + 1, cy + 44);
+  }, 4);
+  mesh(new THREE.CircleGeometry(R, 96), std({ map: face, roughness: .6 }), { x, y: H + .4, z, rx: -Math.PI / 2 });
+  const a = Math.PI * (1 - k), L = R - 40;
+  const ng = new THREE.BoxGeometry(L, 3, 6); ng.translate(L / 2, 0, 0);
+  mesh(ng, std({ color: P.ink, roughness: .4 }), { x, y: H + 6, z: z + 14, ry: a });
+  mesh(new THREE.CylinderGeometry(10, 10, 9, 32), std({ color: P.brass, metalness: 1, roughness: .3 }), { x, y: H + 5, z: z + 14 });
+}
+
+// the lesson map: a small card with four drawn objects and their tick boxes
+function lessonCard(x, z, ticked) {
+  const W = 420, D = 112;
+  const top = std({ roughness: .85, map: tex(W, D, c => {
+    grain(c, W, D, '#FCFAF5', 21, .03);
+    c.strokeStyle = P.ink; c.fillStyle = P.ink; c.lineWidth = 4; c.lineCap = 'round'; c.lineJoin = 'round';
+    const ic = [
+      (x0) => { c.beginPath(); c.moveTo(x0 - 22, 44); c.bezierCurveTo(x0 - 10, 18, x0 + 4, 62, x0 + 22, 30); c.stroke(); },
+      (x0) => { c.strokeRect(x0 - 22, 36, 44, 18); c.fillRect(x0 - 14, 29, 10, 8); c.fillRect(x0 + 2, 26, 10, 11); },
+      (x0) => { c.strokeRect(x0 - 15, 20, 30, 40); c.beginPath(); c.moveTo(x0 - 7, 32); c.lineTo(x0 + 7, 32); c.moveTo(x0 - 7, 42); c.lineTo(x0 + 7, 42); c.stroke(); },
+      (x0) => { c.strokeRect(x0 - 18, 22, 28, 36); c.beginPath(); c.moveTo(x0 + 2, 52); c.lineTo(x0 + 22, 26); c.lineWidth = 7; c.stroke(); c.lineWidth = 4; },
+    ];
+    ic.forEach((f, i) => {
+      const x0 = 60 + i * 100; f(x0);
+      c.lineWidth = 3; c.strokeStyle = i < ticked ? P.cobalt : P.faint; c.fillStyle = i < ticked ? P.cobalt : '#FFFFFF';
+      c.beginPath(); c.roundRect(x0 - 12, 72, 24, 24, 5); c.fill(); c.stroke();
+      if (i < ticked) { c.strokeStyle = '#FFFFFF'; c.lineWidth = 3.5; c.beginPath(); c.moveTo(x0 - 6, 84); c.lineTo(x0 - 1, 89); c.lineTo(x0 + 7, 78); c.stroke(); }
+      c.strokeStyle = P.ink; c.fillStyle = P.ink; c.lineWidth = 4;
+    });
+  }, 3) });
+  mesh(new THREE.BoxGeometry(W, 3, D), [slipSide, slipSide, top, slipSide, slipSide, slipSide], { x, y: 1.5, z });
+}
+
+// a shallow card tray
+function tray(cx, cz, w, d) {
+  const mat = std({ color: '#E2DCD0', roughness: .82 }), h = 30, t = 9;
+  mesh(new THREE.BoxGeometry(w, 4, d), mat, { x: cx, y: 2, z: cz });
+  mesh(new RoundedBoxGeometry(w, h, t, 2, 3), mat, { x: cx, y: h / 2, z: cz - d / 2 + t / 2 });
+  mesh(new RoundedBoxGeometry(w, h, t, 2, 3), mat, { x: cx, y: h / 2, z: cz + d / 2 - t / 2 });
+  mesh(new RoundedBoxGeometry(t, h, d, 2, 3), mat, { x: cx - w / 2 + t / 2, y: h / 2, z: cz });
+  mesh(new RoundedBoxGeometry(t, h, d, 2, 3), mat, { x: cx + w / 2 - t / 2, y: h / 2, z: cz });
+}
+function thread(points, col, r = 1.8) {
+  const curve = new THREE.CatmullRomCurve3(points.map(p => new THREE.Vector3(...p)));
+  return mesh(new THREE.TubeGeometry(curve, Math.max(40, points.length * 24), r, 8), std({ color: col, roughness: .7 }), { });
+}
+
+// ── S01: fourteen readings against three, a week later ──
+function s01() {
+  deskWorld(g => {
+    g.fillStyle = P.muted; g.font = MONO(17, 500); g.textAlign = 'center'; g.letterSpacing = '3px';
+    g.fillText('AVG', -260, -168); g.fillText('AVG', 620, -168);
+  });
+  sheet(-560, -55, 340, 440, .05, otterPage, { seed: 3 });
+  sheet(320, -55, 340, 440, -.04, otterPage, { seed: 4, curl: 5 });
+  tally(-260, -262, 14); tally(620, -262, 3);
+  calendar(20, 40);
+  gauge(-260, 70, .78, P.crimson); gauge(620, 70, .55, P.cobalt);
+  pile(-560, 280, 12, 4, 7);
+  pile(320, 280, 18, 4, 8);
+  // the readers' ideas lifting off the pile and blowing away to the left
+  camera.fov = 12.8; camera.updateProjectionMatrix();
+  const fly = [[-740, 40, 300], [-790, 110, 220], [-820, 180, 130], [-840, 250, 40], [-730, 150, 360], [-800, 300, -40], [-690, 80, 200]];
+  fly.forEach(([x, y, z], i) => slip(x, y, z, { ry: .3 + i * .7, rx: .4 - i * .2, rz: .3 * Math.sin(i * 2.1), i }));
+  slip(560, 70, 470, { ry: 1.1, rx: .3, rz: .2, i: 2 });
+}
+
+// ── S05: memory as a wall of drawers; the third pull, the thread now a rope ──
+function s05() {
+  scene.background = new THREE.Color(P.night);
+  camera.fov = 25; camera.updateProjectionMatrix();
+  camera.position.set(-140, 150, 2350); camera.lookAt(0, -20, 0);
+  scene.environmentIntensity = .12;
+  scene.add(new THREE.HemisphereLight('#7387B8', '#07090E', Math.PI * .16));
+  const key = new THREE.SpotLight('#FFE6C4', Math.PI * 1.25, 0, .46, .85, 0);
+  key.position.set(-600, 800, 1800); key.target.position.set(60, -20, 120);
+  key.castShadow = true; key.shadow.mapSize.set(4096, 4096); key.shadow.radius = 8; key.shadow.blurSamples = 16; key.shadow.bias = -.0003;
+  scene.add(key, key.target);
+  const fill = new THREE.DirectionalLight('#5C7CC0', Math.PI * .10); fill.position.set(600, 300, 1200); scene.add(fill);
+  document.getElementById('vig').style.background = 'radial-gradient(ellipse 70% 72% at 52% 50%, transparent 45%, rgba(5,7,12,.75) 100%)';
+
+  const cols = 15, rows = 9, dw = 150, dh = 112, step = [164, 126], X0 = -(cols - 1) / 2 * step[0], Y0 = -20 + (rows - 1) / 2 * step[1];
+  mesh(new THREE.BoxGeometry(cols * step[0] + 80, rows * step[1] + 80, 220), std({ color: '#131822', roughness: .8 }), { x: 0, y: -20, z: -110 });
+  const front = std({ color: '#2C3341', roughness: .5, metalness: .12 });
+  const brass = std({ color: P.brass, metalness: 1, roughness: .34 });
+  const label = std({ roughness: .9, map: tex(60, 26, c => { c.fillStyle = P.brass; c.fillRect(0, 0, 60, 26); c.fillStyle = '#E9E3D6'; c.fillRect(4, 4, 52, 18); }, 3) });
+  const frontGeo = new RoundedBoxGeometry(dw, dh, 18, 3, 5), pullGeo = new THREE.CylinderGeometry(4.5, 4.5, 48, 16);
+  const open = [9, 3];
+  const drawerFront = (x, y, z, parent) => {
+    mesh(frontGeo, front, { x, y, z }, parent);
+    mesh(new THREE.PlaneGeometry(60, 26), label, { x, y: y + 26, z: z + 9.2, cast: false }, parent);
+    mesh(pullGeo, brass, { x, y: y - 28, z: z + 20, rz: Math.PI / 2 }, parent);
+    for (const dx of [-20, 20]) mesh(new THREE.CylinderGeometry(3, 3, 12, 10), brass, { x: x + dx, y: y - 28, z: z + 14, rx: Math.PI / 2 }, parent);
+  };
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    if (c === open[0] && r === open[1]) continue;
+    drawerFront(X0 + c * step[0], Y0 - r * step[1], 9);
+  }
+  // the pulled drawer: its dark slot, the box run out on its sides, and the front with the pull
+  const sx = X0 + open[0] * step[0], sy = Y0 - open[1] * step[1], out = 300;
+  mesh(new THREE.BoxGeometry(dw, dh, 4), std({ color: '#030406', roughness: 1 }), { x: sx, y: sy, z: 1 });
+  const body = std({ color: '#3A4252', roughness: .6 });
+  mesh(new THREE.BoxGeometry(6, dh - 24, out), body, { x: sx - dw / 2 + 9, y: sy - 8, z: out / 2 });
+  mesh(new THREE.BoxGeometry(6, dh - 24, out), body, { x: sx + dw / 2 - 9, y: sy - 8, z: out / 2 });
+  mesh(new THREE.BoxGeometry(dw - 12, 6, out), body, { x: sx, y: sy - dh / 2 + 10, z: out / 2 });
+  drawerFront(sx, sy, out + 9);
+  // the answer, lifted out of the drawer
+  const W = 290, H = 150;
+  const card = std({ roughness: .85, side: THREE.DoubleSide, map: tex(W, H, c => {
+    grain(c, W, H, '#FBF8F1', 31, .03);
+    c.fillStyle = P.cobalt; c.fillRect(0, 0, 6, H);
+    c.fillStyle = P.ink; c.font = SERIF(30, 600); wrap(c, 'the densest fur of any animal', 26, 52, W - 46, 38);
+  }, 3) });
+  mesh(new THREE.BoxGeometry(W, H, 1.5), card, { x: sx - 20, y: sy + dh / 2 + H / 2 + 26, z: out - 40, rx: -.16, rz: .05 });
+  // the question card on the left
+  const QW = 400, QH = 220;
+  const q = std({ roughness: .85, map: tex(QW, QH, c => {
+    grain(c, QW, QH, '#FBF8F1', 41, .03);
+    c.fillStyle = P.ink; c.beginPath(); c.roundRect(28, 26, 44, 32, 8); c.fill();
+    c.fillStyle = '#FBF8F1'; c.font = MONO(19, 700); c.textAlign = 'center'; c.fillText('Q', 50, 49); c.textAlign = 'left';
+    c.fillStyle = P.ink; c.font = SERIF(37, 700); wrap(c, 'How do sea otters keep warm?', 28, 112, QW - 56, 46);
+  }, 3) });
+  const qx = -470, qy = -60, qz = 300;
+  mesh(new THREE.BoxGeometry(QW, QH, 3), q, { x: qx, y: qy, z: qz, ry: .14, rz: .02 });
+  // the way back after the third pull: a rope from the card to the drawer's pull
+  // three strands laid round the rope: one tile is one turn, and a turn advances about one diameter
+  const ropeMap = tex(48, 48, c => {
+    c.fillStyle = '#244F8E'; c.fillRect(0, 0, 48, 48);
+    for (let s = 0; s < 3; s++) for (let k = -1; k <= 1; k++) {
+      const x0 = s * 16 + k * 48;
+      const gr = c.createLinearGradient(x0, 0, x0 + 16, 0); gr.addColorStop(0, '#173A6C'); gr.addColorStop(.45, '#3E72B8'); gr.addColorStop(1, '#173A6C');
+      c.fillStyle = gr; c.beginPath(); c.moveTo(x0, 48); c.lineTo(x0 + 16, 48); c.lineTo(x0 + 64, 0); c.lineTo(x0 + 48, 0); c.closePath(); c.fill();
+    }
+  }, 4);
+  ropeMap.wrapS = ropeMap.wrapT = THREE.RepeatWrapping;
+  const curve = new THREE.CatmullRomCurve3([[qx + QW / 2 - 6, qy - 20, qz + 30], [qx + QW / 2 + 140, qy - 170, qz + 120], [sx - 260, sy - 250, out + 160], [sx - 90, sy - 80, out + 70], [sx, sy - 28, out + 30]].map(p => new THREE.Vector3(...p)));
+  ropeMap.repeat.set(Math.round(curve.getLength() / 84), 1);
+  mesh(new THREE.TubeGeometry(curve, 320, 13, 18), std({ map: ropeMap, roughness: .8 }), {});
+}
+
+// ── S08: a week later; the trays have slid along the desk and the lines cross ──
+function s08() {
+  const Z = p => 640 - p * 11, AX = -560, TX = 330, TW = 500, TD = 176;
+  deskWorld(g => {
+    g.lineCap = 'round';
+    g.strokeStyle = P.inkSoft; g.lineWidth = 3; g.beginPath(); g.moveTo(AX, Z(95)); g.lineTo(AX, Z(25)); g.stroke();
+    for (const [p0, p1, col] of [[83, 40, P.crimson], [71, 61, P.cobalt]]) {
+      g.strokeStyle = col; g.lineWidth = 5; g.setLineDash([2, 13]);
+      g.beginPath(); g.moveTo(AX + 16, Z(p0)); g.lineTo(TX - TW / 2 - 10, Z(p1)); g.stroke(); g.setLineDash([]);
+      g.lineWidth = 4; g.strokeStyle = col; g.fillStyle = P.paper; g.beginPath(); g.arc(AX, Z(p0), 13, 0, 7); g.fill(); g.stroke();
+      g.fillStyle = P.ink; g.font = MONO(26, 500); g.textAlign = 'right'; g.fillText(p0 + '%', AX - 28, Z(p0) + 9);
+    }
+    g.textAlign = 'center'; g.fillStyle = P.muted; g.font = SANS(19, 700); g.letterSpacing = '3px';
+    g.fillText('5 MIN LATER', AX, Z(25) + 44); g.fillStyle = P.ink; g.fillText('1 WEEK LATER', TX, Z(25) + 44);
+    g.textAlign = 'left'; g.letterSpacing = '3px'; g.font = SANS(20, 700);
+    g.fillStyle = P.cobalt; g.fillText('RECALL', TX + TW / 2 + 50, Z(61) - 52);
+    g.fillStyle = P.crimson; g.fillText('RE-READ', TX + TW / 2 + 50, Z(40) - 52);
+    g.letterSpacing = '0px'; g.font = SERIF(104, 700);
+    g.fillStyle = P.ink; g.fillText('61%', TX + TW / 2 + 44, Z(61) + 46); g.fillText('40%', TX + TW / 2 + 44, Z(40) + 46);
+  });
+  lessonCard(0, -440, 1);
+  calendar(760, -380);
+  tray(TX, Z(61), TW, TD); tray(TX, Z(40), TW, TD);
+  // recall: 18 slips, each row held by a thread tied over both walls
+  pile(TX, Z(61) - 40, 18, 6, 4, 4);
+  for (let row = 0; row < 3; row++) {
+    const z = Z(61) - 40 + row * 36;
+    thread([[TX - TW / 2 - 2, 2, z + 4], [TX - TW / 2 + 4, 32, z + 2], [TX - 200, 9.5, z], [TX, 9, z + 1], [TX + 200, 9.5, z], [TX + TW / 2 - 4, 32, z + 2], [TX + TW / 2 + 2, 2, z + 4]], P.cobalt);
+  }
+  // re-read: 12 slips loose, the rest of the 25 lifting out and blowing away
+  pile(TX, Z(40) - 22, 12, 6, 5, 4);
+  const fly = [[60, 50, 120], [-30, 110, 70], [-130, 170, 20], [-230, 225, -40], [-340, 280, -90], [-80, 60, 190]];
+  fly.forEach(([x, y, z], i) => slip(x, y, z, { ry: .5 + i * .8, rx: .5 - i * .25, rz: .25 * Math.sin(i * 1.7), i }));
+}
+
+({ s01, s05, s08 })[M]();
+renderer.render(scene, camera);
+requestAnimationFrame(() => { renderer.render(scene, camera); window.__ready = true; });
+</script></body></html>

@@ -24,12 +24,12 @@ export function build() {
   const rd = T('random', 0, 'p1001');
   go('charts', 'q', rd - .3, rd + .3, 0, 1);
   go('charts', 'in', .5, 1.3, 0, 1); go('charts', 'names', .7, 1.4, 0, 1); k('charts', 'tint', 0, 1);
-  k('charts', 'draw', T('from', 0, 'p1001') - .1, 0); k('charts', 'draw', T('go', 0, 'p1001') + .2, 1, 'linear');
-  go('charts', 'pass', T('pass') - .2, T('pass') + .3, 0, 1);
-  X.beat(S('p1001').t, ['charts'], 'is the stock market random? day to day, a coin can pass for it');
+  k('charts', 'draw', T('day', 0, 'p1001') - .1, 0); k('charts', 'draw', T('direction', 0, 'p1001') + .3, 1, 'linear');
+  go('charts', 'pass', T('impersonate') - .2, T('impersonate') + .3, 0, 1);
+  X.beat(S('p1001').t, ['charts'], 'is the stock market random? day to day, a coin can impersonate a chart');
   // 2: pull back to ten years of days
-  const pb = T('pull');
-  go('charts', 'pull', pb - .1, T('days', 0, 'p1002') + .2, 0, 1);
+  const pb = T('zoom');
+  go('charts', 'pull', pb - .1, T('decade', 0, 'p1002') + .5, 0, 1);
   go('charts', 'q', T('coin\'s', 0, 'p1002') - .4, T('coin\'s', 0, 'p1002'), 1, 0);
   // 3: the coin's worst day, about −3%; the market's, −22.6%
   const wd = T('worst', 0, 'p1002'), c3 = T('3', 0, 'p1002'), mk = T('market\'s', 0, 'p1002'), p226 = T('226', 0, 'p1002');

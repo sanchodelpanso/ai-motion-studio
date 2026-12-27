@@ -115,12 +115,12 @@
   "mid": {
    "kind": "progress",
    "default": 0,
-   "about": "a dashed cobalt line up the middle, MIDDLE over it"
+   "about": "the cobalt μ and its dashed line at the bell's middle"
   },
   "wide": {
    "kind": "progress",
    "default": 0,
-   "about": "a cobalt double arrow across the bell at ±1σ, HOW WIDE?"
+   "about": "the double-headed width arrow at one sigma with a cobalt ? beside it"
   },
   "band": {
    "kind": "progress",

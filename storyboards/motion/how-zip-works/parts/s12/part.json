@@ -1,0 +1,40 @@
+{
+ "$name": "s12",
+ "about": "SC 12 counting: every 3-bit file dealt in a row (8); every shorter file a slot under one card, counted by group (4, 2, 1 = 7), none under 111; an arrow from each card into its slot, 111's bends into the empty file's (red); the arrows turn back, ? over 110 and 111; a cross where 111 has no place; then one 0, two, a row of zeros past the frame, zip bomb.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "out": {"kind":"progress","default":0,"about":"S11's card, counter and bars go"},
+  "noiseOff": {"kind":"progress","default":0,"about":"the noise square slides off right"},
+  "deal": {"kind":"number","default":0,"about":"the eight 3-bit cards dealt in a row, one by one (0…8)"},
+  "eight": {"kind":"progress","default":0,"about":"a bracket over the cards and an amber 8"},
+  "shorter": {"kind":"progress","default":0,"about":"seven dashed slots, each under one card, none under 111"},
+  "g2": {"kind":"progress","default":0,"about":"the four 2-bit slots' digits, their bracket, 4, '2 bits'"},
+  "g1": {"kind":"progress","default":0,"about":"the two 1-bit slots' digits, their bracket, 2, '1 bit'"},
+  "g0": {"kind":"progress","default":0,"about":"the empty file's slot flashes; its bracket, 1, 'empty file'"},
+  "seven": {"kind":"progress","default":0,"about":"a bracket under all seven slots and an amber 7"},
+  "pulse8": {"kind":"progress","default":0,"about":"the 8 pulses"},
+  "pulse7": {"kind":"progress","default":0,"about":"the 7 pulses"},
+  "map": {
+   "kind": "number",
+   "default": 0,
+   "about": "arrows from each card into the slot under it (0…7: 000…110), each slot claimed; 7…8: 111's arrow bends into the empty file's slot"
+  },
+  "clash": {"kind":"progress","default":0,"about":"the empty file's slot and its two arrows go red"},
+  "back": {"kind":"progress","default":0,"about":"the two red arrows turn back up to 110 and 111"},
+  "ask": {"kind":"progress","default":0,"about":"a red ? over 110 and over 111"},
+  "cross": {"kind":"progress","default":0,"about":"a taped red cross lands in the place under 111"},
+  "away": {"kind":"progress","default":0,"about":"the whole argument slides away left"},
+  "zero": {"kind":"progress","default":0,"about":"one 0 tile drops at centre"},
+  "pulse": {"kind":"progress","default":0,"about":"the 0 pulses amber"},
+  "zero2": {"kind":"progress","default":0,"about":"a second 0 slides in beside it (S13’s two tiles)"},
+  "run": {
+   "kind": "number",
+   "default": 0,
+   "about": "zeros ripple out from the two tiles into a row (as S13 fill: 0.307 is ten tiles, across the close frame)"
+  },
+  "bomb": {"kind":"progress","default":0,"about":"zip bomb, amber, over the row"}
+ },
+ "code": {"file":"parts/s12/s12.js"},
+ "made": {"by":"hand","at":1796740010368}
+}

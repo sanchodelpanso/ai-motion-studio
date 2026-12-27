@@ -1,0 +1,19 @@
+{
+ "$name": "card",
+ "about": "A request card: a ceramic tile lying on the floor, printed by the look: title at its head, then two address rules (lit 0 → 1 brightens the first) or text (lines split by \"|\"). sealed (1 → 0): its face is sealed (hatched, a padlock) until the door opens it. alt (0 → 1): the print swaps to alt in crimson (a refusal).",
+ "size": [105,135],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/….glb"},
+  "title": {"kind":"text","default":"REQUEST","about":"small, at its head"},
+  "text": {"kind":"text","default":"","about":"lines, split by |"},
+  "alt": {"kind":"text","default":"","about":"the refusal's lines"},
+  "px": {"kind":"number","default":10,"about":"type size, mm"}
+ },
+ "channels": {
+  "sealed": {"kind":"number","default":0,"about":"sealed, 1 → 0"},
+  "lit": {"kind":"number","default":0,"about":"its address lit"},
+  "alt": {"kind":"number","default":0,"about":"refused, 0 → 1"}
+ },
+ "code": {"file":"parts/card/card.js"},
+ "made": {"by":"hand","at":1796259796534}
+}

@@ -75,6 +75,11 @@ function bootLog(msg: string) {
     appendFileSync(file, `${new Date().toISOString()} ${msg}\n`);
   } catch { /* nowhere to write: nothing else to do */ }
 }
+// The terminal the app was started from can go before the app does: what it prints then has nowhere to go, which is no
+// reason for an error (an unheard EPIPE on stdout or stderr came up as a dialog).
+for (const out of [process.stdout, process.stderr]) out.on('error', (e: NodeJS.ErrnoException) => {
+  if (e.code !== 'EPIPE' && e.code !== 'EIO') bootLog(`printing failed: ${e.stack ?? e}`);
+});
 process.on('uncaughtException', e => {
   bootLog(`uncaught: ${e.stack ?? e}`);
   try { dialog.showErrorBox('The studio hit an error', String(e.stack ?? e)); } catch { /* before ready */ }

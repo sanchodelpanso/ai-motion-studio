@@ -18,7 +18,6 @@ function draw(c, p, ch, x) {
       else { c.fillStyle = P.stoneLight; c.fillRect(cx - cw / 2, cy - cw / 2, cw, cw); serif(c, seq[j], cx, cy + 2, { size: 30, col: P.stoneDark, align: 'center', w: 700 }); }
       c.restore();
     }
-    caps(c, 'No memory', 0, cy + 62, { size: 22, col: P.ink, align: 'center', track: 4, w: 700, a: eout(clamp(ch.mem || 0)) });
   }
   const rl = clamp(ch.rule || 0);
   if (rl > 0) { slip(c, 0, 150, 300, 64, { a: rl }); num(c, 'H +½    T −½', 0, 151, { size: 26, col: P.ink, align: 'center', a: rl }); }

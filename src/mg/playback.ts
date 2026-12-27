@@ -15,7 +15,7 @@ import { focusPlan, type FocusPlan } from './focus.ts';
 import { paintFocus3d, paintFocusFlat, type FocusReport } from './focus-view.ts';
 import { overlapPlan, type OverlapPlan } from './overlap.ts';
 import { paintOverlap3d, paintOverlapFlat, type OverlapReport } from './overlap-view.ts';
-import { Renderer3D, compile3D, onModelLanded, type Compiled3D } from './render3d.ts';
+import { PICTURE, Renderer3D, compile3D, onModelLanded, type Compiled3D } from './render3d.ts';
 import { solveTiming, type Timing } from './time.ts';
 import type { ComponentDef, LookPatch, MotionPart, Sequence } from './types.ts';
 import { lookPatchSource } from './source3d.ts';
@@ -130,6 +130,8 @@ export function motionScene(p: PlayedScene, board?: string, worlds?: Worlds): Mo
  */
 const LIVE_WORLDS: World[] = [];
 const MAX_WORLDS = 3;
+/** The world a player drew last: pictures of other scenes (the timeline's) never let it go, or its next frame builds it again. */
+let shownWorld: World | null = null;
 
 /**
  * A take's 3D world, shared by every scene that plays the take (the scenes of a span): built when first drawn, and let
@@ -145,19 +147,20 @@ const MAX_WORLDS = 3;
 class World {
   private r: Renderer3D | null = null;
   constructor(private readonly source: string, private readonly frame: [number, number], private compiled: Compiled3D | null) {}
-  /** Its renderer, built if it is not, and marked as drawn last. */
-  get(): Renderer3D {
+  /** Its renderer, built if it is not, and marked as drawn last; `target` is the width it is drawn for (under PICTURE: a picture). */
+  get(target = Infinity): Renderer3D {
     if (!this.r) {
       const glc = document.createElement('canvas'); [glc.width, glc.height] = this.frame;
       this.r = new Renderer3D(glc, this.compiled ??= compile3D(this.source), this.frame);
     }
     // (not in the list yet is -1, as is the last place of an empty list: until 2026-11-19 the first world was never put
     // in, nor any after it, so none was ever let go)
+    if (target >= PICTURE) shownWorld = this;
     const i = LIVE_WORLDS.indexOf(this);
     if (i < 0 || i !== LIVE_WORLDS.length - 1) {
       if (i >= 0) LIVE_WORLDS.splice(i, 1);
       LIVE_WORLDS.push(this);
-      while (LIVE_WORLDS.length > MAX_WORLDS) LIVE_WORLDS.shift()!.release();
+      while (LIVE_WORLDS.length > MAX_WORLDS) (LIVE_WORLDS.find(w => w !== shownWorld && w !== this) ?? LIVE_WORLDS[0]).release();
     }
     return this.r;
   }
@@ -166,6 +169,7 @@ class World {
   release() {
     const i = LIVE_WORLDS.indexOf(this);
     if (i >= 0) LIVE_WORLDS.splice(i, 1);
+    if (shownWorld === this) shownWorld = null;
     this.compiled = null;
     if (!this.r) return;
     this.r.dispose(); this.r.renderer.forceContextLoss(); this.r = null;
@@ -192,11 +196,11 @@ function motionScene3d(p: PlayedScene, board?: string, worlds: Worlds = new Map(
   // compiled at once, so a take that does not compile plays as before
   if (!shared) { shared = new World(source, frame, compile3D(source)); worlds.set(wkey, shared); }
   const timing: Timing = { laid: new Map(p.laid), solved: new Map(p.solved), dropped: [] }, off = p.span?.offset ?? 0;
-  const held3d = shared, world = () => held3d.get();
+  const held3d = shared, world = (target?: number) => held3d.get(target);
   let now = { seq: p.seq, timing }, last: ReturnType<typeof evaluate> | null = null;
   const beats = planOf<FocusPlan>(() => now, focusPlan), fits = planOf<OverlapPlan>(() => now, overlapPlan);
   // (a scene of a span draws the shot from where it has got to: s seconds into the scene is off + s into the take)
-  const paint = (c: CanvasRenderingContext2D, s: number) => { last = evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }); world().draw(c, last, blenderPictures?.(p.key, s + off)); };
+  const paint = (c: CanvasRenderingContext2D, s: number) => { last = evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }); world(c.canvas.width).draw(c, last, blenderPictures?.(p.key, s + off)); };
   // the look's sky, round the scene while a zoom grows it out of the scene before
   const ground = () => { const sky = world().scene.background as { getHexString?(): string } | null; return sky?.getHexString ? `#${sky.getHexString()}` : '#000'; };
   // the camera's cuts inside the take, each through its transition (Sequence.cuts): the last frame in the old place
@@ -225,7 +229,7 @@ function motionScene3d(p: PlayedScene, board?: string, worlds: Worlds = new Map(
     // (no list of where its nodes show after this one: the picture is the frame with a margin round it)
     overlap: (c, s) => { last = null; return paintOverlap3d(c, world(), evaluate(now.seq, s + off, { timing: now.timing, defs: p.defs }), fits()); },
     nodes: () => { const r = held3d.peek(); return last && r ? r.nodes(last) : []; },
-    world,
+    world: () => world(),
     background: () => {},
     palette: {},
     release: () => held3d.release(),
@@ -299,6 +303,30 @@ const EMPTY = new Map<string, MotionScene>();
 export function playedMotionScene(board: string, sceneId: string): MotionScene | null {
   const b = boards.get(board);
   return b && b !== 'loading' ? b.scenes.get(sceneId) ?? null : null;
+}
+
+/** A fetched take's text, hashed once: the same for a take fetched again unchanged. */
+const contents = new WeakMap<PlayedScene, string>();
+function contentOf(p: PlayedScene): string {
+  let h = contents.get(p);
+  if (h === undefined) {
+    const text = JSON.stringify(p);
+    let a = 0x811c9dc5, b = 0x1000193;
+    for (let i = 0; i < text.length; i++) { const c = text.charCodeAt(i); a = Math.imul(a ^ c, 0x01000193); b = Math.imul(b + c, 0x85ebca6b) ^ (b >>> 13); }
+    contents.set(p, h = `${(a >>> 0).toString(36)}${(b >>> 0).toString(36)}.${text.length}`);
+  }
+  return h;
+}
+/**
+ * What a scene's pictures show, for a cache of them: its take as fetched, the look tried on its board, and a clip being
+ * dragged. A board saved bumps motionGeneration for all its scenes; this changes only for the scenes it changed. Null for a
+ * scene that plays no graph.
+ */
+export function motionContent(board: string, sceneId: string): string | null {
+  const ms = playedMotionScene(board, sceneId);
+  if (!ms) return null;
+  const trial = trials.get(board);
+  return `${contentOf(ms.played)}${trial ? JSON.stringify(trial) : ''}${ms.shown().seq === ms.played.seq ? '' : `|${generation}`}`;
 }
 
 /**

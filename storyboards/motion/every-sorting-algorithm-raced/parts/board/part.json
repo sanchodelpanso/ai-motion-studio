@@ -1,0 +1,24 @@
+{
+ "$name": "board",
+ "about": "A results card facing the viewer: a spaced caption over a ranked list, one row per algorithm (rank, dark name chip, comparisons); one row can be orange with a pencil loop; it can flip over to a second list.",
+ "size": [300,400],
+ "params": {
+  "rows": {"kind":"text","default":"tim:114,merge:122","about":"the ranked rows, name:count, comma-separated"},
+  "rows2": {"kind":"text","default":"","about":"the second list, shown after the flip"},
+  "title": {"kind":"text","default":"","about":"the caption over the list"},
+  "title2": {"kind":"text","default":"","about":"the second list's caption"},
+  "hero": {"kind":"text","default":"?","about":"the name of the row washed orange on hot"},
+  "size": {"kind":"number","default":40,"about":"a row's height"}
+ },
+ "channels": {
+  "in": {"about":"the card shows","min":0,"max":1,"default":1},
+  "rows": {"about":"how many rows show, top first","min":0,"max":99,"default":99},
+  "flip": {"about":"the card flips over to the second list","min":0,"max":1,"default":0},
+  "hot": {"about":"the hero row in orange","min":0,"max":1,"default":0},
+  "loop": {"about":"a pencil loop round the hero row","min":0,"max":1,"default":0},
+  "hot2": {"about":"the second hero row (params.hero 'a,b') in orange","min":0,"max":1,"default":0},
+  "loop2": {"about":"a pencil loop round the second hero row","min":0,"max":1,"default":0}
+ },
+ "code": {"file":"parts/board/board.js"},
+ "made": {"by":"hand","at":1797013442472}
+}

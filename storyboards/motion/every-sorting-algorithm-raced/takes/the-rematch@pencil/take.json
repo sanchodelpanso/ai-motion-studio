@@ -1,0 +1,32 @@
+{
+ "$name": "the-rematch@pencil",
+ "scene": "the-rematch",
+ "length": 46.416,
+ "transition": {"kind":"dissolve","length":0.8},
+ "instances": [
+  {"params":{"orbit":[24,92,0,0,0,2400,24,420]},"id":"camera","type":"camera","about":"Flat front view: on each row as it plays; out to all three; on the results card.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"insertion","kind":"almost","n":32,"seed":5,"tall":8,"plane":"front","verdictAs":"word","mark":"31,23","dropH":0,"tally":"slides","tally2":"stops"},"id":"insertion","type":"stage","about":"Race 2's almost-sorted row, sorted by insertion sort.","means":"insertion sort on an almost-sorted list","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":0.6}},
+  {"params":{"algo":"bubble","kind":"almost","n":32,"seed":5,"tall":8,"plane":"front","verdictAs":"word","mark":"31,23","dropH":0},"id":"bubble","type":"stage","about":"Race 2's almost-sorted row, sorted by bubble sort.","means":"bubble sort on an almost-sorted list","at":{"x":0,"y":-235,"z":0,"a":1,"rot":0,"sc":0.6}},
+  {"params":{"algo":"selection","kind":"almost","n":32,"seed":5,"tall":8,"plane":"front","verdictAs":"word","mark":"31,23","dropH":0},"id":"selection","type":"stage","about":"Race 2's almost-sorted row, sorted by selection sort.","means":"selection sort on an almost-sorted list","at":{"x":0,"y":-470,"z":0,"a":1,"rot":0,"sc":0.6}},
+  {"params":{"rows":"insertion:69,bubble:90,merge:106,quick:110,?:118,shell:119,heap:225,selection:496","title":"race 2 · almost sorted","rows2":"?:114,merge:122,quick:138,shell:149,heap:224,insertion:278,bubble:496,selection:496","title2":"race 1 · shuffled","hero":"?","size":40},"id":"card","type":"board","about":"Race 2's results, flipping to race 1's.","means":"the ? lane: fifth on the almost-sorted row, first on the shuffle","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"chase","type":"chase","about":"The chase tracker: race 1's counts so far under the ? lane's 114, in the frame's lower right corner.","means":"which textbook sort comes closest to the ? lane","params":{"rows":"bubble:496,selection:496,insertion:278","add":"","q":114},"at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,7.858],"ids":["insertion"],"why":"race 2: the same 32, in order but for two"},
+  {"at":[7.858,16.423],"ids":["insertion"],"why":"insertion sort: no number has more than two places to go: 69"},
+  {"at":[16.423,20.799],"ids":["insertion"],"why":"how far the numbers travel: barely at all"},
+  {"at":[20.799,24.239],"ids":["bubble"],"why":"bubble sort carries the strays home in two passes"},
+  {"at":[24.239,28.1],"ids":["bubble"],"why":"the third pass swaps nothing: it stops at 90"},
+  {"at":[28.1,34.419],"ids":["selection"],"why":"selection sort: 496, as always"},
+  {"at":[34.419,40.241],"ids":["insertion","bubble","selection"],"why":"insertion sort owns almost-sorted lists"},
+  {"at":[40.241,42.944],"ids":["card"],"why":"race 2: the ? lane fifth"},
+  {"at":[42.944,46.416],"ids":["card"],"why":"race 1: the ? lane first"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1797018523582,
+  "notes": "Scene 6 staged by hand from the creator's script v4 (scripts/sorting/takes/06-the-rematch.mjs)."
+ },
+ "dim": "3d"
+}

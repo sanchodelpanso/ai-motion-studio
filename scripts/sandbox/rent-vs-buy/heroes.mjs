@@ -16,6 +16,11 @@ export const HEROES = [
   { key: 'sf-2012', label: 'San Francisco, bought in 2012, never sold', at: 10,
     of: x => x.q.metro === 'sf' && x.q.mode === 'cohort' && x.q.startYear === 2012,
     pick: x => x.q.metro === 'sf' && x.q.mode === 'cohort' && x.q.startYear === 2012 && !x.b.flags.forcedSale },
+  // cut 3 (beats-v3.md): the rewind. The Detroit pair that started in March 2012, the month of the opening pair six
+  // years on, at the median of those that never sold (the same story as sf-2012).
+  { key: 'detroit-2012', label: 'Detroit, bought in March 2012, never sold', at: 10,
+    of: x => x.q.metro === 'detroit' && x.q.mode === 'cohort' && x.q.startDate === '2012-03',
+    pick: x => x.q.metro === 'detroit' && x.q.mode === 'cohort' && x.q.startDate === '2012-03' && !x.b.flags.forcedSale },
   { key: 'dallas-today', label: 'Dallas, buying today: ahead at year 10, behind at year 30', at: 30,
     of: x => x.q.metro === 'dallas' && x.q.mode === 'today',
     pick: x => x.q.metro === 'dallas' && x.q.mode === 'today' && x.b.nwAt[10] > x.r.nwAt[10] && x.b.nwAt[30] < x.r.nwAt[30] },

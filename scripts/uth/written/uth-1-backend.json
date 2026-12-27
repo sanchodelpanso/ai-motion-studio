@@ -1,0 +1,387 @@
+[
+ [
+  "two-taps",
+  "p0101",
+  "A wet Friday, just before six. Two strangers on one corner ask for a ride, twelve milliseconds apart."
+ ],
+ [
+  "two-taps",
+  "p0102",
+  "Both phones light up with the same promise: car seven-fourteen, three minutes away."
+ ],
+ [
+  "two-taps",
+  "p0103",
+  "There is only one car seven-fourteen."
+ ],
+ [
+  "flexcoin",
+  "p0201",
+  "The same mistake once closed a bank."
+ ],
+ [
+  "flexcoin",
+  "p0202",
+  "On the second of March, twenty fourteen, thousands of requests reached a bitcoin bank called Flexcoin at the same moment, all moving the same coins."
+ ],
+ [
+  "flexcoin",
+  "p0203",
+  "Each one checked the balance before the others had changed it. Eight hundred ninety-six bitcoins left through that gap, and Flexcoin closed its doors."
+ ],
+ [
+  "the-question",
+  "p0301",
+  "What decides who gets that car is under the street. It is called a backend."
+ ],
+ [
+  "the-question",
+  "p0302",
+  "One thing wrong in it, and two strangers are promised the same car. Tonight a hundred eighty thousand people want one of fifty thousand, most of them in the same minute."
+ ],
+ [
+  "the-question",
+  "p0303",
+  "So how does it give one car to exactly one of them, before anyone gives up? Follow one tap all the way down. You will meet nearly everything people mean by backend, each piece at the moment something breaks without it."
+ ],
+ [
+  "the-request",
+  "p0401",
+  "The tap leaves the phone as a few hundred bytes: a ride, from this corner, for rider four eight two one."
+ ],
+ [
+  "the-request",
+  "p0402",
+  "A few milliseconds later it arrives at the company's machines, together with everything else anyone sent in that moment."
+ ],
+ [
+  "one-door",
+  "p0501",
+  "Not all of it comes from riders. A script on a rented machine is asking for thousands of rides a second, and every fake request takes a turn that a real one was waiting for."
+ ],
+ [
+  "one-door",
+  "p0502",
+  "So nothing from outside reaches the servers directly. It all comes through one door, a reverse proxy: NGINX, Envoy or Kong."
+ ],
+ [
+  "one-door",
+  "p0503",
+  "The door undoes the encryption, reads the address on each request, and sends rides one way and payments another."
+ ],
+ [
+  "one-door",
+  "p0504",
+  "It also counts. Ask too often and you get four twenty-nine, too many requests. Up on the street, a crowd that was never there disappears."
+ ],
+ [
+  "who-are-you",
+  "p0601",
+  "The next question is who is asking. The message says rider four eight two one, but anyone can type a number."
+ ],
+ [
+  "who-are-you",
+  "p0602",
+  "So when you signed in, the app was given a token, often a JWT: your number and your role, sealed with a signature only the company can make. From here on, only the sealed number counts."
+ ],
+ [
+  "who-are-you",
+  "p0603",
+  "No token, or a broken seal, and the answer is four-oh-one. I don't know who you are."
+ ],
+ [
+  "who-are-you",
+  "p0604",
+  "Then comes a different question. A rider with a perfect seal asks to accept trips as a driver. The answer is four-oh-three. I know exactly who you are, and no."
+ ],
+ [
+  "who-are-you",
+  "p0605",
+  "Who you are is called authentication. What you may do is authorization."
+ ],
+ [
+  "the-code",
+  "p0701",
+  "Both riders get through. Behind the gate sits the code that knows what a ride is. It reads the request, checks the rules, asks other systems for what it is missing, and answers."
+ ],
+ [
+  "the-code",
+  "p0702",
+  "It can be written in Spring Boot, in FastAPI, in ASP.NET, in Go. The rider will never know which."
+ ],
+ [
+  "the-code",
+  "p0703",
+  "Tonight it is missing one thing. Which free cars are near this corner?"
+ ],
+ [
+  "seventeen-thousand",
+  "p0801",
+  "Every three seconds every car reports where it is, and whether it is free. Fifty thousand cars, so almost seventeen thousand reports every second."
+ ],
+ [
+  "seventeen-thousand",
+  "p0802",
+  "The obvious home for them is the database that already keeps the riders, the cars, the rides and the payments. Say it is Postgres."
+ ],
+ [
+  "seventeen-thousand",
+  "p0803",
+  "Finding a car is not the problem. With the right index, Postgres answers that quickly. What wears it out is the writing."
+ ],
+ [
+  "seventeen-thousand",
+  "p0804",
+  "Everything you give it, it promises to keep: logged to disk, indexed, safe from a crash. Seventeen thousand promises a second, and it is ninety-eight percent busy."
+ ],
+ [
+  "seventeen-thousand",
+  "p0805",
+  "On the street every car freezes where it last was. And payments slow down with them, because they share the machine."
+ ],
+ [
+  "three-seconds",
+  "p0901",
+  "Now look at what it is working so hard to keep. A report is worth something for three seconds. Then the car sends another, and the old one is worth nothing."
+ ],
+ [
+  "three-seconds",
+  "p0902",
+  "Nobody needs that kept safe from a crash. It has to be fast, and it has to be overwritten."
+ ],
+ [
+  "three-seconds",
+  "p0903",
+  "So the reports move into memory: into Redis, or its fork, Valkey. Postgres keeps what has to last, and drops to fourteen percent."
+ ],
+ [
+  "three-seconds",
+  "p0904",
+  "The cars move again."
+ ],
+ [
+  "quarters",
+  "p1001",
+  "Now find the nearest free car out of fifty thousand, in about a millisecond. The trick is never to look at fifty thousand."
+ ],
+ [
+  "quarters",
+  "p1002",
+  "Cut the city into four. Cut each piece into four again, and keep cutting. Every cut adds a digit, so a square's number works like an address."
+ ],
+ [
+  "quarters",
+  "p1003",
+  "Cars that share the first digits are in the same square. Sort the free cars by that number, and neighbors on the street mostly end up close together in the list."
+ ],
+ [
+  "quarters",
+  "p1004",
+  "So Redis reads one square and the eight around it, measures the few cars inside, and skips the rest of the city."
+ ],
+ [
+  "quarters",
+  "p1005",
+  "One point two milliseconds. For both riders the nearest free car is seven-fourteen, eleven hundred meters away. The next is eight-oh-nine, at fifteen hundred."
+ ],
+ [
+  "everyone-reads",
+  "p1101",
+  "Memory has a price: it forgets. Pull the plug, and every report is gone."
+ ],
+ [
+  "everyone-reads",
+  "p1102",
+  "Three seconds later every car has reported again, and the map is whole. For this job, forgetting is fine."
+ ],
+ [
+  "everyone-reads",
+  "p1103",
+  "And reading takes nothing away. A thousand riders can ask about the same car in the same instant, and every one of them is told the same thing: seven-fourteen, free."
+ ],
+ [
+  "everyone-reads",
+  "p1104",
+  "Before this ride is over, that is going to matter."
+ ],
+ [
+  "four-errands",
+  "p1201",
+  "A ride comes with errands: lock in a car, hold eighteen euros fifty on a card, tell the driver, update the prices."
+ ],
+ [
+  "four-errands",
+  "p1202",
+  "Do them in a row while the phone waits, and each request takes four tenths of a second. That sounds quick, until you count the crowd."
+ ],
+ [
+  "four-errands",
+  "p1203",
+  "Three thousand taps a second, each one staying four tenths, means twelve hundred requests inside at any moment."
+ ],
+ [
+  "four-errands",
+  "p1204",
+  "Then the bank has a slow evening, and one hold takes almost four seconds. Nothing has crashed. But now there are twelve thousand inside, all of them waiting for a bank."
+ ],
+ [
+  "four-errands",
+  "p1205",
+  "On the corner, people stare at a spinner while free cars drive past."
+ ],
+ [
+  "the-line",
+  "p1301",
+  "The way out is to stop making people wait for the work. Check the request, write it down, put it in a line, and answer."
+ ],
+ [
+  "the-line",
+  "p1302",
+  "The line is a message queue: Kafka, or RabbitMQ. It is kept on disk. Requests join at one end, and workers take them off the other, as fast as they can manage."
+ ],
+ [
+  "the-line",
+  "p1303",
+  "The phone gets its answer in twenty-eight milliseconds. Two-oh-two: accepted, not finished. Matching."
+ ],
+ [
+  "the-line",
+  "p1304",
+  "Three thousand a second, each staying twenty-eight milliseconds, makes eighty-four inside. If the bank slows down now, the line gets longer, and the building stays almost empty."
+ ],
+ [
+  "double-tap",
+  "p1401",
+  "People in the rain don't trust a spinner. After a second, they tap again."
+ ],
+ [
+  "double-tap",
+  "p1402",
+  "So before the phone sends a ride, it stamps a key on it, and a second tap carries the same key. The server has seen that key. Same ride, no second car."
+ ],
+ [
+  "double-tap",
+  "p1403",
+  "That stops one rider from booking two cars. It does nothing about two riders booking one."
+ ],
+ [
+  "both-free",
+  "p1501",
+  "Which brings us back to the corner. Two workers take two rides off the line at the same moment."
+ ],
+ [
+  "both-free",
+  "p1502",
+  "Time has passed, so each asks Redis again for the nearest free car, and each gets a true answer: seven-fourteen. If each now simply wrote that down, both phones would light up."
+ ],
+ [
+  "both-free",
+  "p1503",
+  "Nobody has lied, and nothing is broken. There is a gap between reading and writing, a few thousandths of a second wide, and a second request has stepped into it."
+ ],
+ [
+  "both-free",
+  "p1504",
+  "That is a race condition. It is what emptied Flexcoin."
+ ],
+ [
+  "smaller-gap",
+  "p1601",
+  "The first thing everyone tries is to look again, just before writing. The gap gets thinner. It is still there."
+ ],
+ [
+  "smaller-gap",
+  "p1602",
+  "The second is to lock the car in Redis, in one step: set it only if nobody has. That works, most nights. But Redis copies itself to its standby a moment late. If it dies in that moment, the standby wakes up without the lock, and hands it out again."
+ ],
+ [
+  "smaller-gap",
+  "p1603",
+  "The final answer has to come from something that cannot forget it."
+ ],
+ [
+  "one-row",
+  "p1701",
+  "So the last word goes to Postgres, slower and more careful. To Postgres, car seven-fourteen is one row in a table."
+ ],
+ [
+  "one-row",
+  "p1702",
+  "Before a worker may change that row, it has to lock it. One worker gets the lock. The other one waits."
+ ],
+ [
+  "one-row",
+  "p1703",
+  "The first one looks: the car is free. It marks it taken, writes ride nine oh four two among the rides, and commits. Postgres does not say yes until that is on disk, so cut the power now, and the ride is still there."
+ ],
+ [
+  "one-row",
+  "p1704",
+  "The lock opens. The second worker finally sees the row, and now it says taken. So it asks for the next car, and gets eight-oh-nine."
+ ],
+ [
+  "one-row",
+  "p1705",
+  "And in case a programmer ever forgets the lock, the rides have a rule of their own: one active ride per car. A second one is simply refused."
+ ],
+ [
+  "who-tapped-first",
+  "p1801",
+  "So who got the car? Rider four eight two one. And the other one tapped first."
+ ],
+ [
+  "who-tapped-first",
+  "p1802",
+  "Twelve milliseconds earlier. But that message went through a crowded mast, waited at a busy server, and came into the line behind."
+ ],
+ [
+  "who-tapped-first",
+  "p1803",
+  "A backend cannot know who asked first. It knows who reached the row first, because the row is where it makes everyone take turns."
+ ],
+ [
+  "who-tapped-first",
+  "p1804",
+  "Redis finds. Postgres decides. The fast answer is allowed to be wrong, because there is one place that is not."
+ ],
+ [
+  "pull-back",
+  "p1901",
+  "One point four seconds after the tap, the card is held, the phone buzzes, and seven-fourteen turns around. Now pull back, because all of this has to run somewhere."
+ ],
+ [
+  "pull-back",
+  "p1902",
+  "Every box you saw travels in a container, usually Docker, packed with everything it needs, so it runs the same on any machine."
+ ],
+ [
+  "pull-back",
+  "p1903",
+  "One copy of each would have drowned tonight. Kubernetes had eight copies of the ride code running when the rain began, and ninety-six a minute later."
+ ],
+ [
+  "pull-back",
+  "p1904",
+  "They run on rented machines, in a cloud, in more than one building, because buildings burn."
+ ],
+ [
+  "pull-back",
+  "p1905",
+  "New versions come in on a belt that builds each change, tests it, and lets it out a little at a time."
+ ],
+ [
+  "pull-back",
+  "p1906",
+  "And all of it is watched, because the first to know that something broke should not be someone standing in the rain."
+ ],
+ [
+  "final-answer",
+  "p2001",
+  "Rider four eight two one gets in. A minute later, eight-oh-nine pulls up for the other one."
+ ],
+ [
+  "final-answer",
+  "p2002",
+  "And that is a backend: thousands of fast guesses a second, and one place where the answer is final."
+ ]
+]

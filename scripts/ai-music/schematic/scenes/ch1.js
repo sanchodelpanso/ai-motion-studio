@@ -4,7 +4,7 @@
 // waterfall, which turns out to be "song A" in a blind test on cream paper; 97 owns the frame; on "So" the camera goes
 // back into song A, the prompt returns, and the promise plays out full-bleed: 9,000 guesses, the hidden fingerprint).
 import {
-  C, g, clamp, lerp, win, E, vis, alpha, at, text, label, tag, line, rr, person, camera,
+  C, g, clamp, lerp, win, E, vis, fmt, alpha, at, text, measure, label, tag, line, rr, person, camera,
   ridge, ridgeRow, scope, spectro, specAt, glow, SCR, INKD, INKD2,
 } from '../kit.js';
 import { PROMPT, SONG, CHORUS1, CUE1, promptCard, fan, chipTone, rnd } from './common.js';
@@ -15,6 +15,27 @@ const hexMix = (a, b, p) => { const h = c => [1, 3, 5].map(i => parseInt(c.slice
 const CAN_TELL = new Set([23, 58, 86]);
 const ORDER = Array.from({ length: 100 }, (_, i) => i).sort((a, b) => rnd(a + 7) - rnd(b + 7));
 const RANK = new Map(ORDER.map((v, k) => [v, k]));
+// The blind test's whole crowd: 9,000 figures, 200 × 45, under the two songs. Its middle 20 × 5 are the hundred of the
+// "97 out of 100": the view closes in on them until they stand where the hundred stand (HX, HY, 62 × 104 apart).
+const HX = 262, HY = 520, CRW = { cols: 200, rows: 45, w: 7.4, h: 7.4 * 104 / 62, top: 474, c0: 90, r0: 20 }, CRK = 62 / CRW.w, RINGS = 48;
+const CRO = [960 + (CRW.c0 + .5 - CRW.cols / 2) * CRW.w, CRW.top + (CRW.r0 + .67) * CRW.h], CRF = [(HX - CRK * CRO[0]) / (1 - CRK), (HY - CRK * CRO[1]) / (1 - CRK)];
+/** Where the hundred's first figure stands at zoom k (1 = the whole crowd … CRK = the hundred). */
+const crowdAt = k => [CRF[0] + (CRO[0] - CRF[0]) * k, CRF[1] + (CRO[1] - CRF[1]) * k];
+/** The other 8,900 as rings from the middle outwards (one path a ring, around the hundred's first figure, at zoom 1). */
+let RING = null;
+function crowdRings() {
+  if (RING) return RING;
+  RING = Array.from({ length: RINGS }, () => new Path2D());
+  const z = 56 / CRK;
+  for (let r = 0; r < CRW.rows; r++) for (let c = 0; c < CRW.cols; c++) {
+    if (c >= CRW.c0 && c < CRW.c0 + 20 && r >= CRW.r0 && r < CRW.r0 + 5) continue;
+    const u = Math.hypot((c + .5) / CRW.cols - .5, (r + .5) / CRW.rows - .5) / Math.SQRT1_2 + .05 * (rnd(r * 211 + c) - .5);
+    const q = RING[clamp(Math.floor(u * RINGS), 0, RINGS - 1)], x = (c - CRW.c0) * CRW.w, y = (r - CRW.r0) * CRW.h;
+    q.moveTo(x + z * .3, y - z * .55); q.arc(x, y - z * .55, z * .3, 0, Math.PI * 2);
+    q.moveTo(x - z * .5, y + z * .42); q.quadraticCurveTo(x - z * .5, y - z * .14, x, y - z * .14); q.quadraticCurveTo(x + z * .5, y - z * .14, x + z * .5, y + z * .42); q.closePath();
+  }
+  return RING;
+}
 const ROWS = 28, FR = 14, FC = 26;                 // waterfall rows; the token field (rows × columns)
 // the first "a" said is "into a box", so the prompt's two are the 2nd and 3rd
 const W9 = [['a', 2], ['nineties', 1], ['grunge', 1], ['lullaby', 1], ['about', 1], ['a', 3], ['robot', 1], ['falling', 1], ['asleep', 1]];
@@ -103,8 +124,9 @@ theDemo.dark = true;
 
 // ── S02 · the-promise ────────────────────────────────────────────────────────────────────────────────────────────
 // A · the blind test. The camera pulls back out of the playing waterfall: it is song A, in a box on paper beside song
-// B, over 100 listeners (9,000 in the test). "97": everything parts and the number owns the frame; then it settles
-// beside the crowd, 97 of whom turn to "?"; the boxes are named AI and HUMAN.
+// B, over the test's 9,000 listeners, who gather from the middle outwards while their number counts up. On "people" the
+// view closes in on a hundred of them. "97": everything parts and the number owns the frame; then it settles beside the
+// hundred, 97 of whom turn to "?"; the boxes are named AI and HUMAN.
 // B · "So how does a machine conjure a three-minute track from nine words?": the camera goes back into song A until
 // the board is the frame again, wide enough that the prompt card comes back in on the left. "It comes down to": in to
 // the waterfall, which is cut into empty slots and guessed back one chip at a time ("9,000 tiny guesses"); then the
@@ -113,7 +135,7 @@ theDemo.dark = true;
 const paperOf = s => { const tSo = s.T('So'); return [E.io(win(s.lt, .05, 1.5)), E.io(win(s.t, tSo - .2, 1.5))]; };
 function thePromise(s) {
   const { t, lt, T } = s;
-  const tNine = T('nine'), t97 = T('97'), tOut = T('out'), tCouldnt = T("couldn't"), tAImade = T('AI-made'), tHuman = T('human');
+  const tPeople = T('people'), t97 = T('97'), tOut = T('out'), tCouldnt = T("couldn't"), tAImade = T('AI-made'), tHuman = T('human');
   const tSo = T('So'), tThree = T('three-minute'), tNine2 = T('nine', 2), tComes = T('comes'), tNine3 = T('nine', 3);
   const tHidden = T('hidden'), tFinger = T('fingerprint'), tEar = T('ear'), tLets = T("Let's");
 
@@ -129,6 +151,8 @@ function thePromise(s) {
   const part = E.io(win(t, t97 - .42, .45)) * (1 - E.out(win(t, tCouldnt + .1, .7)));
   const ai = win(t, tAImade, .3), hu = win(t, tHuman, .3), aiK = ai * (1 - win(t, tSo - .1, .6));
   const song = songAt(t);
+  // the crowd: it gathers, then the view closes in on its middle hundred
+  const gather = E.out(win(lt, 1.2, 1.2)) * .55 + win(lt, 1.2, 1.2) * .45, zoomP = win(t, tPeople - .25, .68), ck = Math.pow(CRK, E.io(zoomP)), [ox, oy] = crowdAt(ck), k1 = ck / CRK;
   const spread = E.io(win(t, tComes - .35, .9));
   const chop = E.io(win(t, tComes - .15, tNine3 + .05 - tComes)), cutX = lerp(RX - 30, RX + RW + 30, chop);
   const rev = E.io(win(t, tHidden - .2, 1.1)), wipeX = lerp(GX - 60, GX + GW + 60, rev);
@@ -138,6 +162,19 @@ function thePromise(s) {
     // ── the paper's own things, around song A's box ──
     if (paper > .004) {
       g.save(); g.translate(960, 540); g.scale(1 / M, 1 / M); g.translate(-BAC[0], -BAC[1]);
+      // the 9,000: everyone but the hundred, who are drawn below; they are gone once the view has closed in
+      const crowdA = 1 - win(zoomP, .4, .4), crowdC = hexMix('#7F9BD6', '#A9BCE0', E.io(zoomP));
+      if (gather > 0 && crowdA > 0) alpha(crowdA, () => {
+        g.save(); g.translate(ox, oy); g.scale(ck, ck); g.fillStyle = crowdC;
+        crowdRings().forEach((q, i) => { const a_ = clamp(gather * (RINGS + 2) - i); if (a_ > 0) alpha(a_, () => g.fill(q)); });
+        g.restore();
+      });
+      { const n9 = win(lt, 1.25, .25) * (1 - win(zoomP, .12, .26));
+        if (n9 > 0) alpha(n9, () => {
+          const w9 = measure('9,000', 104, 800, 'sans', -2), w2 = measure('people', 46, 700), x9 = 960 - (w9 + 22 + w2) / 2;
+          text(fmt(Math.max(1, Math.round(9000 * gather / 10) * 10)), x9 + w9, 446, { size: 104, weight: 800, track: -2, align: 'right' });
+          text('people', x9 + w9 + 22, 446, { size: 46, weight: 700, color: C.INK2 });
+        }); }
       // song B: the same kind of box, another song
       g.save(); g.translate(0, -470 * part);
       rr(BB.x, BB.y, BB.w, BB.h, 14); g.fillStyle = SCR.BG; g.fill();
@@ -154,12 +191,12 @@ function thePromise(s) {
       alpha(vis(lt, 1.0, .4, tAImade - s.start - .2, .3), () => at(960, 205, 1 + .08 * Math.sin(lt * 4), () => text('?', 0, 28, { size: 80, weight: 800, color: C.BLUE, align: 'center' })));
       g.restore();
       // the 100 listeners (the left half and the right half part for the 97)
-      const X0 = 262, DX = 62, Y0 = 520, DY = 104, flip0 = tCouldnt + .42, flipD = .42;
+      const DX = 62, DY = 104, flip0 = tCouldnt + .42, flipD = .42;
       for (let i = 0; i < 100; i++) {
-        const r = Math.floor(i / 20), col = i % 20, arr = E.out(win(lt, 1.45 + r * .1 + col * .012, .4)); if (arr <= 0) continue;
+        const r = Math.floor(i / 20), col = i % 20, arr = clamp(gather * 12); if (arr <= 0) continue;
         const f = win(t, flip0 + RANK.get(i) / 100 * flipD, .15), can = CAN_TELL.has(i);
-        const x = X0 + col * DX + (col < 10 ? -1 : 1) * 1250 * part, y = Y0 + r * DY + 26 * (1 - arr);
-        alpha(arr, () => person(x, y, 56 * (can ? 1 : 1 + .05 * f * Math.sin(lt * 3 + i)), { color: can ? (f > .5 ? '#C4C9D2' : '#A9BCE0') : f > .5 ? '#3F6FD6' : '#A9BCE0', q: can ? 0 : f }));
+        const x = ox + col * DX * k1 + (col < 10 ? -1 : 1) * 1250 * part, y = oy + r * DY * k1;
+        alpha(arr, () => person(x, y, 56 * k1 * (can ? 1 : 1 + .05 * f * Math.sin(lt * 3 + i)), { color: can ? (f > .5 ? '#C4C9D2' : crowdC) : f > .5 ? '#3F6FD6' : crowdC, q: can ? 0 : f }));
       }
       // 97: lands whole and owns the frame, then travels to its place beside the crowd
       if (t > t97 - .1) {

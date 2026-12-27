@@ -1,0 +1,36 @@
+{
+ "$name": "sc09@sheet",
+ "scene": "three-seconds",
+ "length": 25.086,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[-2661.8,0,154.5,40,34,706,27,0]},"about":"Rig 01, the hero 3/4 (50 mm): one report alone; then the two shelves; then the two stores.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"rain":false},"about":"The studio: its lights, lens and weather.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"714 · FREE|17:59:27","r":150,"px":30,"col":"teal"},"about":"One report: car 714 is free, at 17:59:27.","id":"r1","type":"ring","at":{"x":-2700,"y":0,"z":100,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"714 · FREE|17:59:30","r":150,"px":30,"col":"teal"},"about":"The next report, written over it.","id":"r2","type":"ring","at":{"x":-2700,"y":0,"z":100,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-shelf-mx7chnd7.glb"},"about":"A shelf of stone, bolted down: what has to last.","id":"shelf","type":"prop","at":{"x":-3430,"y":0,"z":100,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.25}},
+  {"params":{"src":"models/uth-brick-mx7chni1.glb","w":160,"d":60,"y":120.3,"text":"RIDE","px":21,"font":"strong","col":"inkSoft"},"about":"It is kept: safe from a crash.","id":"b1","type":"slate","at":{"x":-3572,"y":277.5,"z":100,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.25}},
+  {"params":{"src":"models/uth-brick-mx7chni1.glb","w":160,"d":60,"y":120.3,"text":"PAYMENT","px":21,"font":"strong","col":"inkSoft"},"about":"It is kept: safe from a crash.","id":"b2","type":"slate","at":{"x":-3288,"y":277.5,"z":100,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.25}},
+  {"params":{"src":"models/uth-rslab-mx7chn3c.glb","text":"","lamp":"tealGlow","lampK":0.25},"about":"One slot of glass.","id":"slot","type":"slate","at":{"x":-2700,"y":0,"z":100,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.2}},
+  {"params":{"src":"models/uth-chip-mx7chn84.glb","w":240,"d":84,"y":22.3,"text":"714 · FREE|17:59:30","alt":"714 · FREE|17:59:33","altcol":"ink","px":17,"pxs":"19|13","cols":"ink|inkSoft","lead":1.6},"about":"What is in the slot: wiped, and written again.","id":"chip","type":"slate","at":{"x":-2700,"y":120,"z":120,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.45}},
+  {"params":{"src":"models/uth-pgblock-mx7chmtm.glb","on":"front","w":600,"d":56,"y":62,"off":230.6,"text":"riders · cars · rides · payments","px":21,"col":"inkSoft"},"about":"Postgres: the heavy block.","id":"pg","type":"slate","at":{"x":-430,"y":0,"z":-150,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.3}},
+  {"params":{"text":"POSTGRES // RELATIONAL_DB","px":37,"col":"ink","face":"strong","align":"left","stand":true},"about":"name","id":"name","type":"ink","at":{"x":-814,"y":236,"z":150.2,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"n":520,"w":640,"d":440,"h":470,"top":351,"top2":624,"w2":250,"dx":990,"dz":0,"size":7.5,"col":"ink","heap":520,"hr":310,"hh":120,"heapAt":"start","seed":3},"about":"The reports of fifty thousand cars.","id":"rain","type":"rain","at":{"x":-430,"y":0,"z":-150,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"CPU #%","w":330,"px":40},"about":"How busy Postgres is.","id":"cpu","type":"gauge","at":{"x":-660,"y":0,"z":320,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-taxi-mx6uwhml.glb","text":"846"},"about":"A car on the street.","id":"car0","type":"taxi","at":{"x":76.60444431189781,"y":0,"z":635.721239031346,"a":1,"rot":2.2689280275926285,"rx":0,"rz":0,"sc":1.15}},
+  {"params":{"text":"PAUSED","px":27,"col":"crimson","face":"code","align":"center","stand":true},"about":"p0","id":"p0","type":"ink","at":{"x":76.60444431189781,"y":212,"z":635.721239031346,"a":1,"rot":0.6981317007977318,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-taxi-mx6uwhml.glb","text":"714"},"about":"A car on the street.","id":"car1","type":"taxi","at":{"x":459.6266658713868,"y":0,"z":314.32743418807644,"a":1,"rot":2.2689280275926285,"rx":0,"rz":0,"sc":1.15}},
+  {"params":{"text":"PAUSED","px":27,"col":"crimson","face":"code","align":"center","stand":true},"about":"p1","id":"p1","type":"ink","at":{"x":459.6266658713868,"y":212,"z":314.32743418807644,"a":1,"rot":0.6981317007977318,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-taxi-mx6uwhml.glb","text":"883"},"about":"A car on the street.","id":"car2","type":"taxi","at":{"x":842.6488874308758,"y":0,"z":-7.066370655193168,"a":1,"rot":2.2689280275926285,"rx":0,"rz":0,"sc":1.15}},
+  {"params":{"text":"PAUSED","px":27,"col":"crimson","face":"code","align":"center","stand":true},"about":"p2","id":"p2","type":"ink","at":{"x":842.6488874308758,"y":212,"z":-7.066370655193168,"a":1,"rot":0.6981317007977318,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-rack-mx7chmyk.glb","on":"front","w":190,"d":30,"y":344,"off":105.6,"text":"REDIS / VALKEY","px":15.5,"font":"strong","col":"inkSoft","lamp":"tealGlow","lampK":0.55,"glassK":0.05},"about":"Memory: a rack of frosted glass, one slot a car.","id":"rack","type":"slate","at":{"x":560,"y":0,"z":-150,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.6}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["three-seconds"],
+ "made": {
+  "by": "hand",
+  "at": 1796304384382,
+  "notes": "Scene 9 as the creator's reference (sheet 4 panel 1): one report and its three seconds, the two shelves, the rain swinging over to the rack, 98% → 14%."
+ }
+}

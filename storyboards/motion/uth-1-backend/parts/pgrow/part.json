@@ -1,0 +1,23 @@
+{
+ "$name": "pgrow",
+ "about": "A row of Postgres: a heavy slab with its two lines printed large on top; its far edge is the lock bar's. row (0 → 1) types \"714 · free\"; taken types \"→ 714 · taken\"; ride types the ride under it; read rules under \"free\", read2 under \"taken\". glow (0 → 1): what is written is lit teal (it is on disk, it shows in the dark).",
+ "size": [640,420],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/….glb"},
+  "a": {"kind":"text","default":"714 · free","about":"the row"},
+  "b": {"kind":"text","default":" → 714 · taken","about":"what it becomes"},
+  "r": {"kind":"text","default":"9042 · car 714 · active","about":"the ride"}
+ },
+ "channels": {
+  "table": {"kind":"number","default":0,"about":"the whole table shown, 1 → 0"},
+  "row": {"kind":"number","default":1,"about":"typed, 0 → 1"},
+  "taken": {"kind":"number","default":0,"about":"typed, 0 → 1"},
+  "ride": {"kind":"number","default":0,"about":"typed, 0 → 1"},
+  "read": {"kind":"number","default":0,"about":"\"free\" ruled under"},
+  "read2": {"kind":"number","default":0,"about":"\"taken\" ruled under"},
+  "pick": {"kind":"number","default":0,"about":"row 714 boxed in the table, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"lit teal, 0 → 1"}
+ },
+ "code": {"file":"parts/pgrow/pgrow.js"},
+ "made": {"by":"hand","at":1796259796534}
+}

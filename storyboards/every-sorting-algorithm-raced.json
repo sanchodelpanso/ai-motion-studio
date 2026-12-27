@@ -1,0 +1,2825 @@
+{
+  "version": 1,
+  "id": "every-sorting-algorithm-raced",
+  "title": "Every Sorting Algorithm, Raced on the Same Data",
+  "kicker": "Every X, simulated · video 1 of the quarter",
+  "lede": "Click \"sort by price\" on a million flights, and the list snaps into order in two hundredths of a second—use the wrong sort, and you'd wait eight minutes. Eight sorting algorithms race on the same row of numbers, one comparison a tick; the winner is a sort most textbooks skip, and on a price list that's almost in order, the finishing order flips.",
+  "source": "Scene 1 written 2026-12-11 as phase 2's pilot (docs/sorting/plan.md, docs/channel-design-system-plan.md). Source: scripts/sorting/board.mjs; simulation scripts/sorting/sim/sorts.js.",
+  "duration": 611.996,
+  "legend": [],
+  "categories": {
+    "open": {
+      "label": "The race",
+      "color": "#E06A3E"
+    },
+    "stage": {
+      "label": "The stage",
+      "color": "#8A8378"
+    },
+    "algorithm": {
+      "label": "One algorithm",
+      "color": "#B9A98C"
+    },
+    "payoff": {
+      "label": "Payoffs",
+      "color": "#3E3A36"
+    }
+  },
+  "chapters": [
+    {
+      "id": "open",
+      "name": "The race",
+      "title": "The race"
+    },
+    {
+      "id": "stage",
+      "name": "First move",
+      "title": "First move"
+    },
+    {
+      "id": "bubble",
+      "name": "Bubble sort",
+      "title": "Bubble sort"
+    },
+    {
+      "id": "selection",
+      "name": "Selection sort",
+      "title": "Selection sort"
+    },
+    {
+      "id": "insertion",
+      "name": "Insertion sort",
+      "title": "Insertion sort"
+    },
+    {
+      "id": "rematch",
+      "name": "The rematch",
+      "title": "The rematch"
+    },
+    {
+      "id": "shell",
+      "name": "Shell sort",
+      "title": "Shell sort"
+    },
+    {
+      "id": "merge",
+      "name": "Merge sort",
+      "title": "Merge sort"
+    },
+    {
+      "id": "quick",
+      "name": "Quick sort",
+      "title": "Quick sort"
+    },
+    {
+      "id": "heap",
+      "name": "Heap sort",
+      "title": "Heap sort"
+    },
+    {
+      "id": "mystery",
+      "name": "The mystery lane",
+      "title": "The mystery lane"
+    },
+    {
+      "id": "curves",
+      "name": "The price list and the floor",
+      "title": "The price list and the floor"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "the-race",
+      "title": "The race",
+      "short": "The race",
+      "start": 0,
+      "end": 43.745,
+      "category": "open",
+      "chapter": "open",
+      "camera": {
+        "shot": "A flat flight-price list card, then the eight lanes in isometric",
+        "angle": "Front-on for the card, isometric for the lanes; orthographic",
+        "move": "The card folds into the lanes",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0109",
+          "say": "Click \"sort by price\" on a million flights, and the list snaps into order in two hundredths of a second."
+        },
+        {
+          "id": "p0110",
+          "say": "Use the wrong sorting method, and you'd sit staring at a loading spinner for eight minutes."
+        },
+        {
+          "id": "p0111",
+          "say": "Every textbook teaches the same seven sorting algorithms. Yet the one running inside Chrome, Python and Android isn't in most of them. To see why, put eight sorting algorithms on the same thirty-two shuffled numbers."
+        },
+        {
+          "id": "p0116",
+          "pause": "A breath before the start",
+          "seconds": 0.9
+        },
+        {
+          "id": "p0117",
+          "say": "Go."
+        },
+        {
+          "id": "p0112",
+          "pause": "All eight lanes sort at once; crisp pitched ticks accelerate as counters climb",
+          "seconds": 2.8
+        },
+        {
+          "id": "p0113",
+          "say": "That mystery lane finishes first—less than a quarter of bubble sort's work."
+        },
+        {
+          "id": "p0114",
+          "say": "Now deal them a price list that's almost in order, just updated a minute ago. The whole leaderboard flips. Bubble sort jumps to second."
+        },
+        {
+          "id": "p0115",
+          "pause": "race 2 places land: insertion 1st, bubble 2nd, ? 5th (was 1st)",
+          "seconds": 1.5
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Click\": Clean paper-textured flight-list card; cursor clicks `Price ↑`; rows snap into order instantly with a soft click; a small stopwatch halts at `0.02 s`.",
+        "7.4s On \"Use\": Same card, now frozen under a spinning ring; a second stopwatch sweeps rapidly toward `8:00` with a faint ticking hum.",
+        "12.2s On \"Yet\": The card folds back into eight lanes of 32 columns, the same shuffled skyline in each; name chips on the left (`?` in front), counter cards on the right.",
+        "18.7s On \"Go\": Every lane starts sorting: orange comparison pairs dart along the rows, counters climb, accompanied by soft pitched woodblock ticks.",
+        "29.3s On \"That\": The front lane, `?`, snaps into a staircase first with an ascending chime: `1st · 114`. Chrome, Python and Android logos rise above `?`; Bubble's counter climbs to `496`, looped in orange.",
+        "33.5s On \"Now\": Every lane resets to an almost-sorted row and races again: `insertion 1st`, `bubble 2nd` (`?` visibly drops back to `5th`, unnamed)."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Click\": Clean paper-textured flight-list card; cursor clicks `Price ↑`; rows snap into order instantly with a soft click; a small stopwatch halts at `0.02 s`.",
+          {
+            "part": "p0109"
+          }
+        ],
+        [
+          7.378,
+          "On \"Use\": Same card, now frozen under a spinning ring; a second stopwatch sweeps rapidly toward `8:00` with a faint ticking hum.",
+          {
+            "part": "p0110"
+          }
+        ],
+        [
+          12.205,
+          "On \"Yet\": The card folds back into eight lanes of 32 columns, the same shuffled skyline in each; name chips on the left (`?` in front), counter cards on the right.",
+          {
+            "part": "p0111"
+          }
+        ],
+        [
+          18.671,
+          "On \"Go\": Every lane starts sorting: orange comparison pairs dart along the rows, counters climb, accompanied by soft pitched woodblock ticks.",
+          {
+            "part": "p0111"
+          }
+        ],
+        [
+          29.294,
+          "On \"That\": The front lane, `?`, snaps into a staircase first with an ascending chime: `1st · 114`. Chrome, Python and Android logos rise above `?`; Bubble's counter climbs to `496`, looped in orange.",
+          {
+            "part": "p0113"
+          }
+        ],
+        [
+          33.514,
+          "On \"Now\": Every lane resets to an almost-sorted row and races again: `insertion 1st`, `bubble 2nd` (`?` visibly drops back to `5th`, unnamed).",
+          {
+            "part": "p0114"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "One subject, central and large; nothing at an edge.",
+      "purpose": "Anchor the video in an everyday tap (`0.02 s` vs `8 min` on a million flights) before pivoting straight into the eight-lane race. Open both curiosity loops—the mystery `?` sort and the almost-sorted flip—within 30 seconds.",
+      "establishes": [
+        "real-world stakes: `0.02 s` vs `8 min` on a million items (paid off in Scene 12)",
+        "the stage: eight lanes, one row of 32 values each, one comparison a tick",
+        "the mystery lane `?` is the sort running inside Chrome, Python and Android"
+      ],
+      "thumb": 0.5,
+      "visualClocks": [],
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0109\",\"say\":\"Click \\\"sort by price\\\" on a million flights, and the list snaps into order in two hundredths of a second.\"},{\"id\":\"p0110\",\"say\":\"Use the wrong sorting method, and you'd sit staring at a loading spinner for eight minutes.\"},{\"id\":\"p0111\",\"say\":\"Every textbook teaches the same seven sorting algorithms. Yet the one running inside Chrome, Python and Android isn't in most of them. To see why, put eight sorting algorithms on the same thirty-two shuffled numbers.\"},{\"id\":\"p0116\",\"pause\":\"A breath before the start\",\"seconds\":0.9},{\"id\":\"p0117\",\"say\":\"Go.\"},{\"id\":\"p0112\",\"pause\":\"All eight lanes sort at once; crisp pitched ticks accelerate as counters climb\",\"seconds\":2.8},{\"id\":\"p0113\",\"say\":\"That mystery lane finishes first—less than a quarter of bubble sort's work.\"},{\"id\":\"p0114\",\"say\":\"Now deal them a price list that's almost in order, just updated a minute ago. The whole leaderboard flips. Bubble sort jumps to second.\"},{\"id\":\"p0115\",\"pause\":\"race 2 places land: insertion 1st, bubble 2nd, ? 5th (was 1st)\",\"seconds\":1.5}]",
+        "duration": 43.745,
+        "parts": [
+          {
+            "id": "p0109",
+            "start": 0,
+            "end": 7.198
+          },
+          {
+            "id": "p0110",
+            "start": 7.378,
+            "end": 12.025
+          },
+          {
+            "id": "p0111",
+            "start": 12.205,
+            "end": 25.137
+          },
+          {
+            "id": "p0116",
+            "start": 25.137,
+            "end": 26.037
+          },
+          {
+            "id": "p0117",
+            "start": 26.037,
+            "end": 26.494
+          },
+          {
+            "id": "p0112",
+            "start": 26.494,
+            "end": 29.294
+          },
+          {
+            "id": "p0113",
+            "start": 29.294,
+            "end": 33.334
+          },
+          {
+            "id": "p0114",
+            "start": 33.514,
+            "end": 42.245
+          },
+          {
+            "id": "p0115",
+            "start": 42.245,
+            "end": 43.745
+          }
+        ]
+      }
+    },
+    {
+      "id": "the-stage",
+      "title": "First move",
+      "short": "First move",
+      "start": 43.745,
+      "end": 81.215,
+      "category": "stage",
+      "chapter": "stage",
+      "camera": {
+        "shot": "The iso lanes dissolve to one row, flat front-on",
+        "angle": "Front-on, orthographic",
+        "move": "Zoom in on the first pair, out to the row",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0206",
+          "say": "Two puzzles: the question mark, and bubble sort's sudden comeback. Drop straight into bubble sort's lane."
+        },
+        {
+          "id": "p0207",
+          "say": "Thirty-two columns, each as tall as its number. Bubble sort only ever looks at neighbours—starting with twenty-one and seventeen."
+        },
+        {
+          "id": "p0208",
+          "say": "That's the only way any algorithm here learns: pick two, and ask which is bigger."
+        },
+        {
+          "id": "p0209",
+          "say": "Left is bigger, so they swap. The counter ticks for the question, not the move—moving numbers is free."
+        },
+        {
+          "id": "p0210",
+          "say": "Then it steps one place right and asks again."
+        },
+        {
+          "id": "p0211",
+          "say": "And that faint mark on the card is the floor: the fewest questions any algorithm here can need. We'll find it at the end."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Two\": Seven lanes slide away; the camera swoops straight down onto `bubble`'s row—no stop or reset.",
+        "6.9s On \"Thirty-two\": Values print on the columns' faces, places on the paper in front; camera pushes close onto places 1–2 (`21, 17`).",
+        "15.0s On \"That's\": Pointers snap onto `21` and `17`; an orange bracket draws over them and closes with one crisp tick; the counter turns to `1`.",
+        "20.5s On \"Left\": `21` and `17` lift and swap smoothly; the counter pulses softly, staying locked at `1`.",
+        "27.2s On \"Then\": The bracket steps one place right, ticking slowly (`swap`, `keep`…) as the camera pulls back to the whole row; the pencilled floor mark with `?` fades in faintly on the counter card, kept there all video."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Two\": Seven lanes slide away; the camera swoops straight down onto `bubble`'s row—no stop or reset.",
+          {
+            "part": "p0206"
+          }
+        ],
+        [
+          6.869,
+          "On \"Thirty-two\": Values print on the columns' faces, places on the paper in front; camera pushes close onto places 1–2 (`21, 17`).",
+          {
+            "part": "p0207"
+          }
+        ],
+        [
+          15.008,
+          "On \"That's\": Pointers snap onto `21` and `17`; an orange bracket draws over them and closes with one crisp tick; the counter turns to `1`.",
+          {
+            "part": "p0208"
+          }
+        ],
+        [
+          20.535,
+          "On \"Left\": `21` and `17` lift and swap smoothly; the counter pulses softly, staying locked at `1`.",
+          {
+            "part": "p0209"
+          }
+        ],
+        [
+          27.168,
+          "On \"Then\": The bracket steps one place right, ticking slowly (`swap`, `keep`…) as the camera pulls back to the whole row; the pencilled floor mark with `?` fades in faintly on the counter card, kept there all video.",
+          {
+            "part": "p0210"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Minimal rule tag beside the row: `compare neighbours · swap if left is bigger`",
+        "(Optional visual style across Ch 3–10: keep the Python code card faint and low-contrast in the far corner as a pause-worthy Easter egg for programmers, rather than the visual focal point.)"
+      ],
+      "composition": "One row, close on the first pair, then wide; the floor mark stays faint on the counter card.",
+      "purpose": "Eliminate the 30-second rules cliff by dropping directly into Bubble Sort's lane. Teach the comparison rule, free moves, and the mathematical floor while the first comparisons execute live.",
+      "assumes": [],
+      "establishes": [
+        "the row: 32 columns, height equals value",
+        "the rule: one comparison a tick, moves are free",
+        "bubble sort's mechanic: neighbours only, swap if left is bigger",
+        "the pencilled `?` floor mark on the counter card"
+      ],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0206\",\"say\":\"Two puzzles: the question mark, and bubble sort's sudden comeback. Drop straight into bubble sort's lane.\"},{\"id\":\"p0207\",\"say\":\"Thirty-two columns, each as tall as its number. Bubble sort only ever looks at neighbours—starting with twenty-one and seventeen.\"},{\"id\":\"p0208\",\"say\":\"That's the only way any algorithm here learns: pick two, and ask which is bigger.\"},{\"id\":\"p0209\",\"say\":\"Left is bigger, so they swap. The counter ticks for the question, not the move—moving numbers is free.\"},{\"id\":\"p0210\",\"say\":\"Then it steps one place right and asks again.\"},{\"id\":\"p0211\",\"say\":\"And that faint mark on the card is the floor: the fewest questions any algorithm here can need. We'll find it at the end.\"}]",
+        "duration": 37.47,
+        "parts": [
+          {
+            "id": "p0206",
+            "start": 0,
+            "end": 6.689
+          },
+          {
+            "id": "p0207",
+            "start": 6.869,
+            "end": 14.828
+          },
+          {
+            "id": "p0208",
+            "start": 15.008,
+            "end": 20.355
+          },
+          {
+            "id": "p0209",
+            "start": 20.535,
+            "end": 26.988
+          },
+          {
+            "id": "p0210",
+            "start": 27.168,
+            "end": 29.922
+          },
+          {
+            "id": "p0211",
+            "start": 30.102,
+            "end": 37.12
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "bubble-sort",
+      "title": "Bubble sort",
+      "short": "Bubble sort",
+      "start": 81.215,
+      "end": 116.802,
+      "category": "algorithm",
+      "chapter": "bubble",
+      "camera": {
+        "shot": "One row, flat front-on; zoom in on the pair the voice is on, out for the fast part",
+        "angle": "Front-on, orthographic",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0309",
+          "say": "Carry the bigger neighbour right each step, and the biggest number it meets gets carried along, like a bubble rising, all the way to the end."
+        },
+        {
+          "id": "p0304",
+          "say": "One pass, one number in its final place. Then it starts again, one place shorter."
+        },
+        {
+          "id": "p0305",
+          "say": "If a pass ever swaps nothing, the row is sorted and it stops. On this shuffle, that never happens."
+        },
+        {
+          "id": "p0306",
+          "say": "Thirty-one passes. Four hundred and ninety-six comparisons: one for every pair of numbers in the row."
+        },
+        {
+          "id": "p0307",
+          "say": "Double the row to sixty-four, and the pairs go up about four times. The work grows like n squared."
+        },
+        {
+          "id": "p0310",
+          "pause": "the 64-row finishes at 2,016 beside 496",
+          "seconds": 1.2
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Carry\": Pass 1 accelerates; the carried column washes orange (`21`, then `26`, `29`, `32`), rising in pitch until `32` lands at place 31.",
+        "8.1s On \"One\": The frame's right edge steps in by one; Pass 2 runs.",
+        "14.0s On \"If\": A `swapped` flag appears at the row's right end, flipping up on every pass; fast-forward as the frame shrinks pass by pass.",
+        "20.7s On \"Thirty-one\": Counter hits `496`; ascending completion wave, orange loop around `496`.",
+        "28.0s On \"Double\": A 64-column row (half-width columns) rises behind; its counter races to `2,016` in 3 s beside `496`."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Carry\": Pass 1 accelerates; the carried column washes orange (`21`, then `26`, `29`, `32`), rising in pitch until `32` lands at place 31.",
+          {
+            "part": "p0309"
+          }
+        ],
+        [
+          8.065,
+          "On \"One\": The frame's right edge steps in by one; Pass 2 runs.",
+          {
+            "part": "p0304"
+          }
+        ],
+        [
+          13.982,
+          "On \"If\": A `swapped` flag appears at the row's right end, flipping up on every pass; fast-forward as the frame shrinks pass by pass.",
+          {
+            "part": "p0305"
+          }
+        ],
+        [
+          20.734,
+          "On \"Thirty-one\": Counter hits `496`; ascending completion wave, orange loop around `496`.",
+          {
+            "part": "p0306"
+          }
+        ],
+        [
+          27.998,
+          "On \"Double\": A 64-column row (half-width columns) rises behind; its counter races to `2,016` in 3 s beside `496`.",
+          {
+            "part": "p0307"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Rule tag: `compare neighbours · stop when a pass swaps nothing`"
+      ],
+      "composition": "One subject, central and large; nothing at an edge.",
+      "purpose": "Complete Bubble Sort without repeating Scene 02's opening ticks: the biggest element bubbles to the end each pass, the `swapped` flag stops early on sorted rows, and every pair gets compared once (`496`), growing like $n^2$.",
+      "assumes": [],
+      "establishes": [
+        "the `swapped` flag: a pass with no swaps stops bubble sort",
+        "$n^2$: double the row, four times the pairs"
+      ],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0309\",\"say\":\"Carry the bigger neighbour right each step, and the biggest number it meets gets carried along, like a bubble rising, all the way to the end.\"},{\"id\":\"p0304\",\"say\":\"One pass, one number in its final place. Then it starts again, one place shorter.\"},{\"id\":\"p0305\",\"say\":\"If a pass ever swaps nothing, the row is sorted and it stops. On this shuffle, that never happens.\"},{\"id\":\"p0306\",\"say\":\"Thirty-one passes. Four hundred and ninety-six comparisons: one for every pair of numbers in the row.\"},{\"id\":\"p0307\",\"say\":\"Double the row to sixty-four, and the pairs go up about four times. The work grows like n squared.\"},{\"id\":\"p0310\",\"pause\":\"the 64-row finishes at 2,016 beside 496\",\"seconds\":1.2}]",
+        "duration": 35.587,
+        "parts": [
+          {
+            "id": "p0309",
+            "start": 0,
+            "end": 7.885
+          },
+          {
+            "id": "p0304",
+            "start": 8.065,
+            "end": 13.802
+          },
+          {
+            "id": "p0305",
+            "start": 13.982,
+            "end": 20.554
+          },
+          {
+            "id": "p0306",
+            "start": 20.734,
+            "end": 27.818
+          },
+          {
+            "id": "p0307",
+            "start": 27.998,
+            "end": 34.387
+          },
+          {
+            "id": "p0310",
+            "start": 34.387,
+            "end": 35.587
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "selection-sort",
+      "title": "Selection sort",
+      "short": "Selection sort",
+      "start": 116.802,
+      "end": 150.286,
+      "category": "algorithm",
+      "chapter": "selection",
+      "camera": {
+        "shot": "One row, flat front-on; zoom in on the pair the voice is on, out for the fast part",
+        "angle": "Front-on, orthographic",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "Selection sort tied bubble sort for last, and no row you can give it changes that."
+        },
+        {
+          "id": "p0402",
+          "say": "It walks the whole row, remembering the smallest number so far, then swaps it to the front."
+        },
+        {
+          "id": "p0403",
+          "say": "Then the same hunt through the rest, again and again."
+        },
+        {
+          "id": "p0404",
+          "say": "Each hunt reads every number that's left, whatever order they're in."
+        },
+        {
+          "id": "p0405",
+          "say": "So it always takes four hundred and ninety-six comparisons, even on a row that's already sorted."
+        },
+        {
+          "id": "p0406",
+          "say": "What it saves is moves: at most one swap per place. Thirty here. Bubble sort made two hundred and fifty."
+        },
+        {
+          "id": "p0407",
+          "say": "The question mark, for comparison, needed a hundred and fourteen."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Selection\": Name chip `selection`; Race 1's `496 · 8th` pencilled faintly on the counter card.",
+        "4.9s On \"It\": A `min` chip hops to each new smallest (`new min`, `keep`…); at the pass's end `1` swaps cleanly to place 0.",
+        "9.9s On \"Then\": The frame's left edge steps in; fast.",
+        "13.4s On \"Each\": The hunts at speed, the `min` chip sweeping the entire remaining row each time.",
+        "17.7s On \"So\": Counter `496`; a second, already-sorted row behind runs selection fast to `496` as well.",
+        "23.1s On \"What\": Swap tally `30` under the counter; Bubble's `250` on a small chip marked `bubble`.",
+        "29.4s On \"The\": The faint `? 114` on the counter card darkens beside `496`."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Selection\": Name chip `selection`; Race 1's `496 · 8th` pencilled faintly on the counter card.",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          4.874,
+          "On \"It\": A `min` chip hops to each new smallest (`new min`, `keep`…); at the pass's end `1` swaps cleanly to place 0.",
+          {
+            "part": "p0402"
+          }
+        ],
+        [
+          9.878,
+          "On \"Then\": The frame's left edge steps in; fast.",
+          {
+            "part": "p0403"
+          }
+        ],
+        [
+          13.433,
+          "On \"Each\": The hunts at speed, the `min` chip sweeping the entire remaining row each time.",
+          {
+            "part": "p0404"
+          }
+        ],
+        [
+          17.685,
+          "On \"So\": Counter `496`; a second, already-sorted row behind runs selection fast to `496` as well.",
+          {
+            "part": "p0405"
+          }
+        ],
+        [
+          23.119,
+          "On \"What\": Swap tally `30` under the counter; Bubble's `250` on a small chip marked `bubble`.",
+          {
+            "part": "p0406"
+          }
+        ],
+        [
+          29.411,
+          "On \"The\": The faint `? 114` on the counter card darkens beside `496`.",
+          {
+            "part": "p0407"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Rule tag: `find smallest left · swap to front`"
+      ],
+      "composition": "One subject, central and large; nothing at an edge.",
+      "purpose": "Selection sort hunts for the smallest remaining item every pass, costing `496` on any row—it saves moves, not questions.",
+      "assumes": [],
+      "establishes": [
+        "selection sort costs `496` even on an already-sorted row"
+      ],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0401\",\"say\":\"Selection sort tied bubble sort for last, and no row you can give it changes that.\"},{\"id\":\"p0402\",\"say\":\"It walks the whole row, remembering the smallest number so far, then swaps it to the front.\"},{\"id\":\"p0403\",\"say\":\"Then the same hunt through the rest, again and again.\"},{\"id\":\"p0404\",\"say\":\"Each hunt reads every number that's left, whatever order they're in.\"},{\"id\":\"p0405\",\"say\":\"So it always takes four hundred and ninety-six comparisons, even on a row that's already sorted.\"},{\"id\":\"p0406\",\"say\":\"What it saves is moves: at most one swap per place. Thirty here. Bubble sort made two hundred and fifty.\"},{\"id\":\"p0407\",\"say\":\"The question mark, for comparison, needed a hundred and fourteen.\"}]",
+        "duration": 33.484,
+        "parts": [
+          {
+            "id": "p0401",
+            "start": 0,
+            "end": 4.694
+          },
+          {
+            "id": "p0402",
+            "start": 4.874,
+            "end": 9.698
+          },
+          {
+            "id": "p0403",
+            "start": 9.878,
+            "end": 13.253
+          },
+          {
+            "id": "p0404",
+            "start": 13.433,
+            "end": 17.505
+          },
+          {
+            "id": "p0405",
+            "start": 17.685,
+            "end": 22.939
+          },
+          {
+            "id": "p0406",
+            "start": 23.119,
+            "end": 29.231
+          },
+          {
+            "id": "p0407",
+            "start": 29.411,
+            "end": 33.134
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "insertion-sort",
+      "title": "Insertion sort",
+      "short": "Insertion sort",
+      "start": 150.286,
+      "end": 183.897,
+      "category": "algorithm",
+      "chapter": "insertion",
+      "camera": {
+        "shot": "One row, flat front-on; zoom in on the pair the voice is on, out for the fast part",
+        "angle": "Front-on, orthographic",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "Insertion sort came sixth in race one, and won the rematch. The reason is in how it moves."
+        },
+        {
+          "id": "p0502",
+          "say": "It sorts the way you'd sort a hand of cards: take the next number, and slide it left until the one before it is smaller."
+        },
+        {
+          "id": "p0503",
+          "say": "The left part of the row is always sorted. It just grows, one number at a time."
+        },
+        {
+          "id": "p0504",
+          "say": "Every comparison either slides a number one place, or ends its slide."
+        },
+        {
+          "id": "p0505",
+          "say": "Two hundred and fifty slides, twenty-eight stops."
+        },
+        {
+          "id": "p0506",
+          "say": "So its cost is how far the numbers have to travel. Hold on to that."
+        },
+        {
+          "id": "p0507",
+          "say": "And remember insertion sort: the question mark is built on it."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Insertion\": Name chip `insertion`; Race 1's `278 · 6th` faint on the counter card.",
+        "6.2s On \"It\": The `key` pointer lifts the next column; slow ticks: `shift`, `shift`, `keep`.",
+        "12.7s On \"The\": The sorted frame `[0, i]` expands one slot per number.",
+        "17.3s On \"Every\": Fast-forward; two live tallies `slides` and `stops` climb together.",
+        "22.0s On \"Two\": Counter `278`; tallies `250 · 28`.",
+        "25.2s On \"So\": Each number's slide draws as a pencil arc under the row, staggered over 3 s, printing `250`.",
+        "30.3s On \"And\": The arcs fade; Race 1's `?` chip appears beside `insertion`, then fades."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Insertion\": Name chip `insertion`; Race 1's `278 · 6th` faint on the counter card.",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          6.15,
+          "On \"It\": The `key` pointer lifts the next column; slow ticks: `shift`, `shift`, `keep`.",
+          {
+            "part": "p0502"
+          }
+        ],
+        [
+          12.745,
+          "On \"The\": The sorted frame `[0, i]` expands one slot per number.",
+          {
+            "part": "p0503"
+          }
+        ],
+        [
+          17.278,
+          "On \"Every\": Fast-forward; two live tallies `slides` and `stops` climb together.",
+          {
+            "part": "p0504"
+          }
+        ],
+        [
+          21.995,
+          "On \"Two\": Counter `278`; tallies `250 · 28`.",
+          {
+            "part": "p0505"
+          }
+        ],
+        [
+          25.219,
+          "On \"So\": Each number's slide draws as a pencil arc under the row, staggered over 3 s, printing `250`.",
+          {
+            "part": "p0506"
+          }
+        ],
+        [
+          30.342,
+          "On \"And\": The arcs fade; Race 1's `?` chip appears beside `insertion`, then fades.",
+          {
+            "part": "p0507"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Rule tag: `take next item · slide left until it fits`"
+      ],
+      "composition": "One subject, central and large; nothing at an edge.",
+      "purpose": "Insertion sort slides each card left into place; its cost equals how far numbers travel. Sets up both the immediate Rematch payoff and the `?` reveal later.",
+      "assumes": [],
+      "establishes": [
+        "insertion sort costs how far the numbers travel",
+        "the question mark is built on insertion sort"
+      ],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0501\",\"say\":\"Insertion sort came sixth in race one, and won the rematch. The reason is in how it moves.\"},{\"id\":\"p0502\",\"say\":\"It sorts the way you'd sort a hand of cards: take the next number, and slide it left until the one before it is smaller.\"},{\"id\":\"p0503\",\"say\":\"The left part of the row is always sorted. It just grows, one number at a time.\"},{\"id\":\"p0504\",\"say\":\"Every comparison either slides a number one place, or ends its slide.\"},{\"id\":\"p0505\",\"say\":\"Two hundred and fifty slides, twenty-eight stops.\"},{\"id\":\"p0506\",\"say\":\"So its cost is how far the numbers have to travel. Hold on to that.\"},{\"id\":\"p0507\",\"say\":\"And remember insertion sort: the question mark is built on it.\"}]",
+        "duration": 33.611,
+        "parts": [
+          {
+            "id": "p0501",
+            "start": 0,
+            "end": 5.97
+          },
+          {
+            "id": "p0502",
+            "start": 6.15,
+            "end": 12.565
+          },
+          {
+            "id": "p0503",
+            "start": 12.745,
+            "end": 17.098
+          },
+          {
+            "id": "p0504",
+            "start": 17.278,
+            "end": 21.815
+          },
+          {
+            "id": "p0505",
+            "start": 21.995,
+            "end": 25.039
+          },
+          {
+            "id": "p0506",
+            "start": 25.219,
+            "end": 30.162
+          },
+          {
+            "id": "p0507",
+            "start": 30.342,
+            "end": 33.261
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-rematch",
+      "title": "The rematch",
+      "short": "The rematch",
+      "start": 183.897,
+      "end": 230.313,
+      "category": "payoff",
+      "chapter": "rematch",
+      "camera": {
+        "shot": "One row, flat front-on; zoom in on the pair the voice is on, out for the fast part",
+        "angle": "Front-on, orthographic",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0608",
+          "say": "That solves our first puzzle: the rematch. The same thirty-two numbers, sorted except for two—like a flight list updated a minute ago."
+        },
+        {
+          "id": "p0602",
+          "say": "Insertion sort slides each number until it fits, and here no number has more than two places to go."
+        },
+        {
+          "id": "p0603",
+          "say": "Sixty-nine comparisons. Its cost was always how far the numbers travel, and here they barely move."
+        },
+        {
+          "id": "p0604",
+          "say": "Bubble sort carries the two strays home in two passes. The third pass swaps nothing, and it stops: ninety."
+        },
+        {
+          "id": "p0605",
+          "say": "Selection sort still hunts through everything that's left: four hundred and ninety-six, as always."
+        },
+        {
+          "id": "p0609",
+          "say": "So insertion sort owns almost-sorted lists—and the question mark is built on it."
+        },
+        {
+          "id": "p0610",
+          "say": "Then how did the question mark drop to fifth here, yet beat every textbook sort on a full shuffle?"
+        }
+      ],
+      "visuals": [
+        "0.0s On \"That\": The almost-sorted row drops in; its two out-of-place strays (`31` and `23`) wash orange.",
+        "7.9s On \"Insertion\": Insertion runs at speed: each number after a stray slides just one or two places past it (`shift`, `keep`), ticking briskly.",
+        "14.2s On \"Sixty-nine\": Counter `69`; the pencil slide arcs from Chapter 5 appear, now short and tidy (`38` slides, `31` stops).",
+        "20.7s On \"Bubble\": Bubble runs: pass 1 carries `31` home, pass 2 carries `23` home; pass 3 completes with the `swapped` flag staying down; counter `90`.",
+        "28.0s On \"Selection\": Selection sweeps blindly to `496`.",
+        "34.5s On \"So\": The Race 2 leaderboard flashes (`insertion 69`, `bubble 90`, `…`, `? 5th` still unnamed), then flips back to Race 1's board with `? 114` glowing at the top."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"That\": The almost-sorted row drops in; its two out-of-place strays (`31` and `23`) wash orange.",
+          {
+            "part": "p0608"
+          }
+        ],
+        [
+          7.858,
+          "On \"Insertion\": Insertion runs at speed: each number after a stray slides just one or two places past it (`shift`, `keep`), ticking briskly.",
+          {
+            "part": "p0602"
+          }
+        ],
+        [
+          14.154,
+          "On \"Sixty-nine\": Counter `69`; the pencil slide arcs from Chapter 5 appear, now short and tidy (`38` slides, `31` stops).",
+          {
+            "part": "p0603"
+          }
+        ],
+        [
+          20.739,
+          "On \"Bubble\": Bubble runs: pass 1 carries `31` home, pass 2 carries `23` home; pass 3 completes with the `swapped` flag staying down; counter `90`.",
+          {
+            "part": "p0604"
+          }
+        ],
+        [
+          28.019,
+          "On \"Selection\": Selection sweeps blindly to `496`.",
+          {
+            "part": "p0605"
+          }
+        ],
+        [
+          34.458,
+          "On \"So\": The Race 2 leaderboard flashes (`insertion 69`, `bubble 90`, `…`, `? 5th` still unnamed), then flips back to Race 1's board with `? 114` glowing at the top.",
+          {
+            "part": "p0609"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "One subject, central and large; nothing at an edge.",
+      "purpose": "Pay off the first opening mystery right when mid-video fatigue normally sets in—while `swapped` and the slide arcs are still fresh. Pivot Act II into the hunt to catch `? 114`.",
+      "assumes": [],
+      "establishes": [
+        "why Insertion (`69`) and Bubble (`90`) crush an almost-sorted list while Selection stays at `496`",
+        "a secondary hook: `?` dropped to 5th here—how did an algorithm built on Insertion Sort lose the rematch yet win the full shuffle?"
+      ],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0608\",\"say\":\"That solves our first puzzle: the rematch. The same thirty-two numbers, sorted except for two—like a flight list updated a minute ago.\"},{\"id\":\"p0602\",\"say\":\"Insertion sort slides each number until it fits, and here no number has more than two places to go.\"},{\"id\":\"p0603\",\"say\":\"Sixty-nine comparisons. Its cost was always how far the numbers travel, and here they barely move.\"},{\"id\":\"p0604\",\"say\":\"Bubble sort carries the two strays home in two passes. The third pass swaps nothing, and it stops: ninety.\"},{\"id\":\"p0605\",\"say\":\"Selection sort still hunts through everything that's left: four hundred and ninety-six, as always.\"},{\"id\":\"p0609\",\"say\":\"So insertion sort owns almost-sorted lists—and the question mark is built on it.\"},{\"id\":\"p0610\",\"say\":\"Then how did the question mark drop to fifth here, yet beat every textbook sort on a full shuffle?\"}]",
+        "duration": 46.416,
+        "parts": [
+          {
+            "id": "p0608",
+            "start": 0,
+            "end": 7.678
+          },
+          {
+            "id": "p0602",
+            "start": 7.858,
+            "end": 13.974
+          },
+          {
+            "id": "p0603",
+            "start": 14.154,
+            "end": 20.559
+          },
+          {
+            "id": "p0604",
+            "start": 20.739,
+            "end": 27.839
+          },
+          {
+            "id": "p0605",
+            "start": 28.019,
+            "end": 34.278
+          },
+          {
+            "id": "p0609",
+            "start": 34.458,
+            "end": 40.001
+          },
+          {
+            "id": "p0610",
+            "start": 40.181,
+            "end": 46.066
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "shell-sort",
+      "title": "Shell sort",
+      "short": "Shell sort",
+      "start": 230.313,
+      "end": 272.909,
+      "category": "algorithm",
+      "chapter": "shell",
+      "camera": {
+        "shot": "One row, flat front-on; zoom in on the pair the voice is on, out for the fast part",
+        "angle": "Front-on, orthographic",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0707",
+          "say": "To catch a hundred and fourteen, start by fixing insertion sort's weak spot."
+        },
+        {
+          "id": "p0708",
+          "say": "On a shuffle, a number that has to travel far goes one place at a time."
+        },
+        {
+          "id": "p0709",
+          "say": "Shell sort, from nineteen fifty-nine, insertion-sorts numbers twenty-three apart first, then ten apart, then four, and finally one."
+        },
+        {
+          "id": "p0703",
+          "say": "Small numbers jump left in long strides."
+        },
+        {
+          "id": "p0710",
+          "say": "By the last pass, with a gap of one, the row is nearly sorted, and we just saw how fast insertion sort is on that."
+        },
+        {
+          "id": "p0705",
+          "say": "Which gaps are best is still an open question. These were found by experiment, in two thousand and one."
+        },
+        {
+          "id": "p0711",
+          "say": "One hundred and forty-nine comparisons—nearly half of insertion sort, but still thirty-five short of the question mark."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"To\": Name chip `shell`; the `1` column at place 31 washes orange.",
+        "4.6s On \"On\": Insertion's worst move replays: `1` inches 31 places left, one comparison each, an arc spanning the row.",
+        "9.2s On \"Shell\": Gap chips `23 · 10 · 4 · 1` drop in; one gap group links by arcs while others fade.",
+        "18.0s On \"Small\": Slow ticks at gap `10`: two columns ten apart bracketed, a clean arc over the jump.",
+        "20.9s On \"By\": Gap `1` zips through at speed with short clicks.",
+        "28.7s On \"Which\": The gap chips highlight again with `2001` pencilled beside them.",
+        "35.9s On \"One\": Counter `149` beside Insertion's `278` and the faint `? 114` above."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"To\": Name chip `shell`; the `1` column at place 31 washes orange.",
+          {
+            "part": "p0707"
+          }
+        ],
+        [
+          4.626,
+          "On \"On\": Insertion's worst move replays: `1` inches 31 places left, one comparison each, an arc spanning the row.",
+          {
+            "part": "p0708"
+          }
+        ],
+        [
+          9.168,
+          "On \"Shell\": Gap chips `23 · 10 · 4 · 1` drop in; one gap group links by arcs while others fade.",
+          {
+            "part": "p0709"
+          }
+        ],
+        [
+          17.981,
+          "On \"Small\": Slow ticks at gap `10`: two columns ten apart bracketed, a clean arc over the jump.",
+          {
+            "part": "p0703"
+          }
+        ],
+        [
+          20.857,
+          "On \"By\": Gap `1` zips through at speed with short clicks.",
+          {
+            "part": "p0710"
+          }
+        ],
+        [
+          28.656,
+          "On \"Which\": The gap chips highlight again with `2001` pencilled beside them.",
+          {
+            "part": "p0705"
+          }
+        ],
+        [
+          35.865,
+          "On \"One\": Counter `149` beside Insertion's `278` and the faint `? 114` above.",
+          {
+            "part": "p0711"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Rule tag: `insertion sort across shrinking gaps: 23 → 10 → 4 → 1`"
+      ],
+      "composition": "One subject, central and large; nothing at an edge.",
+      "purpose": "First attempt to fix Insertion Sort on a full shuffle: Shell sort takes long strides first (`23, 10, 4, 1`), cutting `278` nearly in half to `149`.",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0707\",\"say\":\"To catch a hundred and fourteen, start by fixing insertion sort's weak spot.\"},{\"id\":\"p0708\",\"say\":\"On a shuffle, a number that has to travel far goes one place at a time.\"},{\"id\":\"p0709\",\"say\":\"Shell sort, from nineteen fifty-nine, insertion-sorts numbers twenty-three apart first, then ten apart, then four, and finally one.\"},{\"id\":\"p0703\",\"say\":\"Small numbers jump left in long strides.\"},{\"id\":\"p0710\",\"say\":\"By the last pass, with a gap of one, the row is nearly sorted, and we just saw how fast insertion sort is on that.\"},{\"id\":\"p0705\",\"say\":\"Which gaps are best is still an open question. These were found by experiment, in two thousand and one.\"},{\"id\":\"p0711\",\"say\":\"One hundred and forty-nine comparisons—nearly half of insertion sort, but still thirty-five short of the question mark.\"}]",
+        "duration": 42.596,
+        "parts": [
+          {
+            "id": "p0707",
+            "start": 0,
+            "end": 4.446
+          },
+          {
+            "id": "p0708",
+            "start": 4.626,
+            "end": 8.988
+          },
+          {
+            "id": "p0709",
+            "start": 9.168,
+            "end": 17.801
+          },
+          {
+            "id": "p0703",
+            "start": 17.981,
+            "end": 20.677
+          },
+          {
+            "id": "p0710",
+            "start": 20.857,
+            "end": 28.476
+          },
+          {
+            "id": "p0705",
+            "start": 28.656,
+            "end": 35.685
+          },
+          {
+            "id": "p0711",
+            "start": 35.865,
+            "end": 42.246
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "merge-sort",
+      "title": "Merge sort",
+      "short": "Merge sort",
+      "start": 272.909,
+      "end": 330.87,
+      "category": "algorithm",
+      "chapter": "merge",
+      "camera": {
+        "shot": "The row splitting into tiers down the page, then the merges climbing back",
+        "angle": "Front-on, orthographic",
+        "move": "Pans down a tier at a time and back up",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0809",
+          "say": "Merge sort skips sliding altogether. It starts without asking a single question—splitting the row in half, and the halves in half, down to single numbers."
+        },
+        {
+          "id": "p0802",
+          "say": "A number on its own is already sorted."
+        },
+        {
+          "id": "p0803",
+          "say": "Now merge them back. Two sorted piles: compare their fronts, take the smaller, repeat."
+        },
+        {
+          "id": "p0804",
+          "say": "Each round of merging costs at most one comparison per number."
+        },
+        {
+          "id": "p0810",
+          "say": "And thirty-two halves down to ones in five rounds. So can halving the work finally beat a hundred and fourteen?"
+        },
+        {
+          "id": "p0811",
+          "say": "Never more than thirty-two times five: a hundred and sixty. On this row, a hundred and twenty-two—the closest yet, and still eight behind the question mark."
+        },
+        {
+          "id": "p0806",
+          "say": "That five is how many times thirty-two halves down to one: its log, base two. The size times that, n times log n, is the shape of every fast sort that works by asking."
+        },
+        {
+          "id": "p0812",
+          "say": "Its price: the usual merge sort needs a second row to copy into. Quick sort doesn't."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Merge\": The row splits, pieces stepping down in tiers `32 → 16 → 8 → 4 → 2 → 1`, each tier lower and nearer.",
+        "10.4s On \"A\": The singles sit quietly on the bottom tier.",
+        "12.9s On \"Now\": Two piles of four merge slowly, fronts bracketed, `take`; counter ticks with each comparison.",
+        "19.3s On \"Each\": One merge round lights up, its round tally staying under `32`.",
+        "23.1s On \"And\": The five rounds number `1–5` at the side; the merges begin climbing rapidly as `? 114` pulses faintly on the counter card.",
+        "29.9s On \"Never\": Counter lands on `122`; `? 114` darkens just ahead of it.",
+        "39.7s On \"That\": `32 × log₂ 32 = 160` prints on a card beside the five numbered rounds.",
+        "52.1s On \"Its\": A translucent ghost row slides out beneath the stage to receive the copied columns."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Merge\": The row splits, pieces stepping down in tiers `32 → 16 → 8 → 4 → 2 → 1`, each tier lower and nearer.",
+          {
+            "part": "p0809"
+          }
+        ],
+        [
+          10.385,
+          "On \"A\": The singles sit quietly on the bottom tier.",
+          {
+            "part": "p0802"
+          }
+        ],
+        [
+          12.905,
+          "On \"Now\": Two piles of four merge slowly, fronts bracketed, `take`; counter ticks with each comparison.",
+          {
+            "part": "p0803"
+          }
+        ],
+        [
+          19.264,
+          "On \"Each\": One merge round lights up, its round tally staying under `32`.",
+          {
+            "part": "p0804"
+          }
+        ],
+        [
+          23.124,
+          "On \"And\": The five rounds number `1–5` at the side; the merges begin climbing rapidly as `? 114` pulses faintly on the counter card.",
+          {
+            "part": "p0810"
+          }
+        ],
+        [
+          29.934,
+          "On \"Never\": Counter lands on `122`; `? 114` darkens just ahead of it.",
+          {
+            "part": "p0811"
+          }
+        ],
+        [
+          39.673,
+          "On \"That\": `32 × log₂ 32 = 160` prints on a card beside the five numbered rounds.",
+          {
+            "part": "p0806"
+          }
+        ],
+        [
+          52.135,
+          "On \"Its\": A translucent ghost row slides out beneath the stage to receive the copied columns.",
+          {
+            "part": "p0812"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Rule tag: `split to singles · merge sorted fronts`"
+      ],
+      "composition": "One subject, central and large; nothing at an edge.",
+      "purpose": "Introduce divide-and-conquer and $n \\log n$: split to singles, merge back in five rounds. Deliver a micro-prediction before landing at `122`—only eight away from `?`.",
+      "assumes": [],
+      "establishes": [
+        "$n \\log n$: halving 32 down to 1 takes 5 rounds ($\\log_2 32$)",
+        "merge sort's memory cost: needs a second copy of the row"
+      ],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0809\",\"say\":\"Merge sort skips sliding altogether. It starts without asking a single question—splitting the row in half, and the halves in half, down to single numbers.\"},{\"id\":\"p0802\",\"say\":\"A number on its own is already sorted.\"},{\"id\":\"p0803\",\"say\":\"Now merge them back. Two sorted piles: compare their fronts, take the smaller, repeat.\"},{\"id\":\"p0804\",\"say\":\"Each round of merging costs at most one comparison per number.\"},{\"id\":\"p0810\",\"say\":\"And thirty-two halves down to ones in five rounds. So can halving the work finally beat a hundred and fourteen?\"},{\"id\":\"p0811\",\"say\":\"Never more than thirty-two times five: a hundred and sixty. On this row, a hundred and twenty-two—the closest yet, and still eight behind the question mark.\"},{\"id\":\"p0806\",\"say\":\"That five is how many times thirty-two halves down to one: its log, base two. The size times that, n times log n, is the shape of every fast sort that works by asking.\"},{\"id\":\"p0812\",\"say\":\"Its price: the usual merge sort needs a second row to copy into. Quick sort doesn't.\"}]",
+        "duration": 57.961,
+        "parts": [
+          {
+            "id": "p0809",
+            "start": 0,
+            "end": 10.205
+          },
+          {
+            "id": "p0802",
+            "start": 10.385,
+            "end": 12.725
+          },
+          {
+            "id": "p0803",
+            "start": 12.905,
+            "end": 19.084
+          },
+          {
+            "id": "p0804",
+            "start": 19.264,
+            "end": 22.944
+          },
+          {
+            "id": "p0810",
+            "start": 23.124,
+            "end": 29.754
+          },
+          {
+            "id": "p0811",
+            "start": 29.934,
+            "end": 39.493
+          },
+          {
+            "id": "p0806",
+            "start": 39.673,
+            "end": 51.955
+          },
+          {
+            "id": "p0812",
+            "start": 52.135,
+            "end": 57.611
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "quick-sort",
+      "title": "Quick sort",
+      "short": "Quick sort",
+      "start": 330.87,
+      "end": 381.712,
+      "category": "algorithm",
+      "chapter": "quick",
+      "camera": {
+        "shot": "One row, flat front-on; zoom in on the pair the voice is on, out for the fast part",
+        "angle": "Front-on, orthographic",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0901",
+          "say": "Quick sort is where C++ and Go start their sorts, and one kind of row makes it as slow as bubble sort."
+        },
+        {
+          "id": "p0902",
+          "say": "It picks one number, the pivot, and splits the row around it: smaller to the left, bigger to the right."
+        },
+        {
+          "id": "p0903",
+          "say": "Then the pivot drops in between, exactly where it belongs."
+        },
+        {
+          "id": "p0904",
+          "say": "Each side is a smaller row, and gets the same trick."
+        },
+        {
+          "id": "p0909",
+          "say": "One hundred and thirty-eight comparisons, done inside the row, with no second copy."
+        },
+        {
+          "id": "p0910",
+          "say": "On a real CPU, moving memory isn't free—which is why C++ bets on quick sort even though merge sort needed fewer questions here."
+        },
+        {
+          "id": "p0906",
+          "say": "Its danger is a bad pivot."
+        },
+        {
+          "id": "p0911",
+          "say": "Take the first number as the pivot on a row that's already sorted, and every split peels off just one number: four hundred and ninety-six comparisons, as slow as bubble sort."
+        },
+        {
+          "id": "p0912",
+          "say": "So this version picks the middle number, and real libraries add more safeguards."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Quick\": Name chip `quick`; C++ and Go logo cards.",
+        "6.7s On \"It\": Fast to a seven-column partition (tick 88), then slow: `pivot` pointer, `< pivot` / `> pivot` zones.",
+        "13.3s On \"Then\": The pivot drops into its final slot and washes clean.",
+        "16.9s On \"Each\": Both sides frame and recurse at speed.",
+        "20.1s On \"One\": Counter `138`; a brief ghost outline of Merge's second row crosses out cleanly to emphasize in-place speed.",
+        "34.1s On \"Its\": A second row drops in behind, already sorted.",
+        "35.9s On \"Take\": First-number pivots: lopsided frames peel off one column at a time; its counter climbs rapidly to `496`.",
+        "46.3s On \"So\": The middle column lights up as the safer pivot choice."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Quick\": Name chip `quick`; C++ and Go logo cards.",
+          {
+            "part": "p0901"
+          }
+        ],
+        [
+          6.667,
+          "On \"It\": Fast to a seven-column partition (tick 88), then slow: `pivot` pointer, `< pivot` / `> pivot` zones.",
+          {
+            "part": "p0902"
+          }
+        ],
+        [
+          13.316,
+          "On \"Then\": The pivot drops into its final slot and washes clean.",
+          {
+            "part": "p0903"
+          }
+        ],
+        [
+          16.933,
+          "On \"Each\": Both sides frame and recurse at speed.",
+          {
+            "part": "p0904"
+          }
+        ],
+        [
+          20.09,
+          "On \"One\": Counter `138`; a brief ghost outline of Merge's second row crosses out cleanly to emphasize in-place speed.",
+          {
+            "part": "p0909"
+          }
+        ],
+        [
+          34.057,
+          "On \"Its\": A second row drops in behind, already sorted.",
+          {
+            "part": "p0906"
+          }
+        ],
+        [
+          35.896,
+          "On \"Take\": First-number pivots: lopsided frames peel off one column at a time; its counter climbs rapidly to `496`.",
+          {
+            "part": "p0911"
+          }
+        ],
+        [
+          46.342,
+          "On \"So\": The middle column lights up as the safer pivot choice.",
+          {
+            "part": "p0912"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Rule tag: `pick a pivot · smaller left, bigger right · repeat`"
+      ],
+      "composition": "One subject, central and large; nothing at an edge.",
+      "purpose": "Quick sort partitions in place around a pivot (`138`). Add a sharp nod to real-CPU memory speed (why C++ and Go still bet on it) and show the sorted-row worst-case trap (`496`).",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0901\",\"say\":\"Quick sort is where C++ and Go start their sorts, and one kind of row makes it as slow as bubble sort.\"},{\"id\":\"p0902\",\"say\":\"It picks one number, the pivot, and splits the row around it: smaller to the left, bigger to the right.\"},{\"id\":\"p0903\",\"say\":\"Then the pivot drops in between, exactly where it belongs.\"},{\"id\":\"p0904\",\"say\":\"Each side is a smaller row, and gets the same trick.\"},{\"id\":\"p0909\",\"say\":\"One hundred and thirty-eight comparisons, done inside the row, with no second copy.\"},{\"id\":\"p0910\",\"say\":\"On a real CPU, moving memory isn't free—which is why C++ bets on quick sort even though merge sort needed fewer questions here.\"},{\"id\":\"p0906\",\"say\":\"Its danger is a bad pivot.\"},{\"id\":\"p0911\",\"say\":\"Take the first number as the pivot on a row that's already sorted, and every split peels off just one number: four hundred and ninety-six comparisons, as slow as bubble sort.\"},{\"id\":\"p0912\",\"say\":\"So this version picks the middle number, and real libraries add more safeguards.\"}]",
+        "duration": 50.842,
+        "parts": [
+          {
+            "id": "p0901",
+            "start": 0,
+            "end": 6.487
+          },
+          {
+            "id": "p0902",
+            "start": 6.667,
+            "end": 13.136
+          },
+          {
+            "id": "p0903",
+            "start": 13.316,
+            "end": 16.753
+          },
+          {
+            "id": "p0904",
+            "start": 16.933,
+            "end": 19.91
+          },
+          {
+            "id": "p0909",
+            "start": 20.09,
+            "end": 25.387
+          },
+          {
+            "id": "p0910",
+            "start": 25.567,
+            "end": 33.877
+          },
+          {
+            "id": "p0906",
+            "start": 34.057,
+            "end": 35.716
+          },
+          {
+            "id": "p0911",
+            "start": 35.896,
+            "end": 46.162
+          },
+          {
+            "id": "p0912",
+            "start": 46.342,
+            "end": 50.492
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "heap-sort",
+      "title": "Heap sort",
+      "short": "Heap sort",
+      "start": 381.712,
+      "end": 428.488,
+      "category": "algorithm",
+      "chapter": "heap",
+      "camera": {
+        "shot": "The tree drawn flat above the row",
+        "angle": "Front-on, orthographic",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p1001",
+          "say": "Heap sort turns the row into a tree, and sorts by pulling the biggest number off the top."
+        },
+        {
+          "id": "p1002",
+          "say": "Each number has up to two below it. First it rearranges them so every parent is bigger than its children. That's a heap, and it puts the biggest number on top."
+        },
+        {
+          "id": "p1003",
+          "say": "Swap the top to the end of the row, where it belongs. Repair the tree. Repeat."
+        },
+        {
+          "id": "p1004",
+          "say": "Each repair asks two questions a level, all the way down the tree: two hundred and twenty-four in all, more than quick sort or merge sort."
+        },
+        {
+          "id": "p1005",
+          "say": "But its worst row costs about the same as its usual one, and it needs no second row. The Linux kernel's own sort function is a heap sort."
+        },
+        {
+          "id": "p1007",
+          "say": "Every classic textbook sort just had its turn—and not one of them caught the question mark's hundred and fourteen. So what beat them all?"
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Heap\": Camera rises; columns lift into a binary tree above their own slots, place 0 at the peak, pencil lines linking parents to children.",
+        "5.1s On \"Each\": The heap builds, parents sinking with soft low-pitched thuds; `32` arrives at the peak.",
+        "14.7s On \"Swap\": `32` swaps to the last slot and leaves the tree; the new top sinks with the `parent` pointer, two brackets per level.",
+        "20.5s On \"Each\": Counter `224`; small chips `quick 138` and `merge 122` beside it.",
+        "29.2s On \"But\": The Linux penguin card appears beside `heap`.",
+        "38.8s On \"Every\": All seven counters stack in a ranked column; the `? 114` card floats solo at the top, pulsing gently."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Heap\": Camera rises; columns lift into a binary tree above their own slots, place 0 at the peak, pencil lines linking parents to children.",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          5.103,
+          "On \"Each\": The heap builds, parents sinking with soft low-pitched thuds; `32` arrives at the peak.",
+          {
+            "part": "p1002"
+          }
+        ],
+        [
+          14.658,
+          "On \"Swap\": `32` swaps to the last slot and leaves the tree; the new top sinks with the `parent` pointer, two brackets per level.",
+          {
+            "part": "p1003"
+          }
+        ],
+        [
+          20.469,
+          "On \"Each\": Counter `224`; small chips `quick 138` and `merge 122` beside it.",
+          {
+            "part": "p1004"
+          }
+        ],
+        [
+          29.19,
+          "On \"But\": The Linux penguin card appears beside `heap`.",
+          {
+            "part": "p1005"
+          }
+        ],
+        [
+          38.787,
+          "On \"Every\": All seven counters stack in a ranked column; the `? 114` card floats solo at the top, pulsing gently.",
+          {
+            "part": "p1007"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Rule tag: `build max-tree · pull top to end · repair`"
+      ],
+      "composition": "One subject, central and large; nothing at an edge.",
+      "purpose": "Heap sort turns the row into an in-place tree (`224`) with no bad-pivot cliff—used inside the Linux kernel. Close Act II: all seven textbook sorts failed to catch `? 114`.",
+      "assumes": [],
+      "establishes": [
+        "none of the seven textbook algorithms reached `? 114`"
+      ],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1001\",\"say\":\"Heap sort turns the row into a tree, and sorts by pulling the biggest number off the top.\"},{\"id\":\"p1002\",\"say\":\"Each number has up to two below it. First it rearranges them so every parent is bigger than its children. That's a heap, and it puts the biggest number on top.\"},{\"id\":\"p1003\",\"say\":\"Swap the top to the end of the row, where it belongs. Repair the tree. Repeat.\"},{\"id\":\"p1004\",\"say\":\"Each repair asks two questions a level, all the way down the tree: two hundred and twenty-four in all, more than quick sort or merge sort.\"},{\"id\":\"p1005\",\"say\":\"But its worst row costs about the same as its usual one, and it needs no second row. The Linux kernel's own sort function is a heap sort.\"},{\"id\":\"p1007\",\"say\":\"Every classic textbook sort just had its turn—and not one of them caught the question mark's hundred and fourteen. So what beat them all?\"}]",
+        "duration": 46.776,
+        "parts": [
+          {
+            "id": "p1001",
+            "start": 0,
+            "end": 4.923
+          },
+          {
+            "id": "p1002",
+            "start": 5.103,
+            "end": 14.478
+          },
+          {
+            "id": "p1003",
+            "start": 14.658,
+            "end": 20.289
+          },
+          {
+            "id": "p1004",
+            "start": 20.469,
+            "end": 29.01
+          },
+          {
+            "id": "p1005",
+            "start": 29.19,
+            "end": 38.607
+          },
+          {
+            "id": "p1007",
+            "start": 38.787,
+            "end": 46.426
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-mystery-lane",
+      "title": "The mystery lane",
+      "short": "The mystery lane",
+      "start": 428.488,
+      "end": 495.052,
+      "category": "payoff",
+      "chapter": "mystery",
+      "camera": {
+        "shot": "One row, flat front-on; zoom in on the pair the voice is on, out for the fast part",
+        "angle": "Front-on, orthographic",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p1116",
+          "pause": "A breath before the name",
+          "seconds": 0.5
+        },
+        {
+          "id": "p1111",
+          "say": "Timsort—written by Tim Peters for Python in two thousand and two."
+        },
+        {
+          "id": "p1102",
+          "say": "Python's sort is Timsort. So is Java's sort for objects, and Android's, and since twenty eighteen, Chrome's."
+        },
+        {
+          "id": "p1103",
+          "say": "On thirty-two numbers it barely uses its real trick."
+        },
+        {
+          "id": "p1112",
+          "say": "Below sixty-four numbers, it grabs the first run—a stretch already in order, up or down—and inserts the rest one at a time, like insertion sort."
+        },
+        {
+          "id": "p1105",
+          "say": "But it doesn't slide them. It finds each spot by halving: left half, or right? Mostly four or five questions a number."
+        },
+        {
+          "id": "p1106",
+          "say": "That's how it edged out merge sort in race one: insertion sort's idea, with far fewer questions."
+        },
+        {
+          "id": "p1113",
+          "say": "And it's why it dropped to fifth in the rematch: about four questions a number, even for one that's already in place."
+        },
+        {
+          "id": "p1114",
+          "say": "Its real trick needs a bigger row. It hunts for runs already in order, and merges them—like merge sort, but starting from what's already sorted."
+        },
+        {
+          "id": "p1109",
+          "say": "On a thousand shuffled numbers, it ties merge sort."
+        },
+        {
+          "id": "p1115",
+          "say": "Reverse the thousand, and Timsort needs nine hundred and ninety-nine comparisons. Merge sort still burns through five thousand."
+        }
+      ],
+      "visuals": [
+        "0.5s On \"Timsort\": The `?` chip flips smoothly to `tim`; a crisp card reads `a.sort()`.",
+        "4.8s On \"Python's\": Logo cards align: Python, Java, Android, Chrome.",
+        "12.4s On \"On\": Race 1's 32-column row returns under the `tim` chip.",
+        "15.8s On \"Below\": The first descending run (`21, 17, 2`) brackets as `run` and flips upright; subsequent numbers lift out one by one.",
+        "24.6s On \"But\": A binary-search bracket halves repeatedly across the sorted left section—4–5 crisp ticks per number; slow for three numbers, then fast.",
+        "32.8s On \"That's\": Counter `114` locks beside Merge's `122`.",
+        "39.5s On \"And\": The rematch row flashes in; `118` sits beside Insertion's `69`.",
+        "46.1s On \"Its\": A 1,000-column skyline with natural sorted stretches; runs bracket and merge smoothly like waves.",
+        "55.0s On \"On\": Two 1,000-column shuffled lanes, `tim` and `merge`, finish neck and neck: `8,632` vs `8,661`.",
+        "58.4s On \"Reverse\": Both 1,000-column rows invert into a clean falling ramp; `tim` chimes done almost immediately at `999`, while `merge`'s counter races on to `5,044`."
+      ],
+      "beats": [
+        [
+          0.5,
+          "On \"Timsort\": The `?` chip flips smoothly to `tim`; a crisp card reads `a.sort()`.",
+          {
+            "part": "p1111"
+          }
+        ],
+        [
+          4.769,
+          "On \"Python's\": Logo cards align: Python, Java, Android, Chrome.",
+          {
+            "part": "p1102"
+          }
+        ],
+        [
+          12.441,
+          "On \"On\": Race 1's 32-column row returns under the `tim` chip.",
+          {
+            "part": "p1103"
+          }
+        ],
+        [
+          15.81,
+          "On \"Below\": The first descending run (`21, 17, 2`) brackets as `run` and flips upright; subsequent numbers lift out one by one.",
+          {
+            "part": "p1112"
+          }
+        ],
+        [
+          24.634,
+          "On \"But\": A binary-search bracket halves repeatedly across the sorted left section—4–5 crisp ticks per number; slow for three numbers, then fast.",
+          {
+            "part": "p1105"
+          }
+        ],
+        [
+          32.765,
+          "On \"That's\": Counter `114` locks beside Merge's `122`.",
+          {
+            "part": "p1106"
+          }
+        ],
+        [
+          39.453,
+          "On \"And\": The rematch row flashes in; `118` sits beside Insertion's `69`.",
+          {
+            "part": "p1113"
+          }
+        ],
+        [
+          46.122,
+          "On \"Its\": A 1,000-column skyline with natural sorted stretches; runs bracket and merge smoothly like waves.",
+          {
+            "part": "p1114"
+          }
+        ],
+        [
+          55.033,
+          "On \"On\": Two 1,000-column shuffled lanes, `tim` and `merge`, finish neck and neck: `8,632` vs `8,661`.",
+          {
+            "part": "p1109"
+          }
+        ],
+        [
+          58.416,
+          "On \"Reverse\": Both 1,000-column rows invert into a clean falling ramp; `tim` chimes done almost immediately at `999`, while `merge`'s counter races on to `5,044`.",
+          {
+            "part": "p1115"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "One subject, central and large; nothing at an edge.",
+      "purpose": "Unmask `?` as Timsort. Solve both mysteries at once: how binary-search insertion beat Merge Sort (`114`), why that same trick made it 5th in the rematch (`118`), and how its real \"runs\" superpower dominates 1,000-item real-world data.",
+      "establishes": [
+        "binary search (halving to find a spot)",
+        "runs: exploiting order that already exists in real data"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1116\",\"pause\":\"A breath before the name\",\"seconds\":0.5},{\"id\":\"p1111\",\"say\":\"Timsort—written by Tim Peters for Python in two thousand and two.\"},{\"id\":\"p1102\",\"say\":\"Python's sort is Timsort. So is Java's sort for objects, and Android's, and since twenty eighteen, Chrome's.\"},{\"id\":\"p1103\",\"say\":\"On thirty-two numbers it barely uses its real trick.\"},{\"id\":\"p1112\",\"say\":\"Below sixty-four numbers, it grabs the first run—a stretch already in order, up or down—and inserts the rest one at a time, like insertion sort.\"},{\"id\":\"p1105\",\"say\":\"But it doesn't slide them. It finds each spot by halving: left half, or right? Mostly four or five questions a number.\"},{\"id\":\"p1106\",\"say\":\"That's how it edged out merge sort in race one: insertion sort's idea, with far fewer questions.\"},{\"id\":\"p1113\",\"say\":\"And it's why it dropped to fifth in the rematch: about four questions a number, even for one that's already in place.\"},{\"id\":\"p1114\",\"say\":\"Its real trick needs a bigger row. It hunts for runs already in order, and merges them—like merge sort, but starting from what's already sorted.\"},{\"id\":\"p1109\",\"say\":\"On a thousand shuffled numbers, it ties merge sort.\"},{\"id\":\"p1115\",\"say\":\"Reverse the thousand, and Timsort needs nine hundred and ninety-nine comparisons. Merge sort still burns through five thousand.\"}]",
+        "duration": 66.564,
+        "parts": [
+          {
+            "id": "p1116",
+            "start": 0,
+            "end": 0.5
+          },
+          {
+            "id": "p1111",
+            "start": 0.5,
+            "end": 4.589
+          },
+          {
+            "id": "p1102",
+            "start": 4.769,
+            "end": 12.261
+          },
+          {
+            "id": "p1103",
+            "start": 12.441,
+            "end": 15.63
+          },
+          {
+            "id": "p1112",
+            "start": 15.81,
+            "end": 24.454
+          },
+          {
+            "id": "p1105",
+            "start": 24.634,
+            "end": 32.585
+          },
+          {
+            "id": "p1106",
+            "start": 32.765,
+            "end": 39.273
+          },
+          {
+            "id": "p1113",
+            "start": 39.453,
+            "end": 45.942
+          },
+          {
+            "id": "p1114",
+            "start": 46.122,
+            "end": 54.853
+          },
+          {
+            "id": "p1109",
+            "start": 55.033,
+            "end": 58.236
+          },
+          {
+            "id": "p1115",
+            "start": 58.416,
+            "end": 66.214
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-curves",
+      "title": "The curves",
+      "short": "The curves",
+      "start": 495.052,
+      "end": 528.477,
+      "category": "payoff",
+      "chapter": "curves",
+      "camera": {
+        "shot": "The chart, then the question card over two stopwatches",
+        "angle": "Front-on, orthographic",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p1206",
+          "say": "Now zoom out from thirty-two numbers to that million-flight price list."
+        },
+        {
+          "id": "p1207",
+          "say": "Bubble, selection and insertion grow like n squared: double the list, four times the work."
+        },
+        {
+          "id": "p1203",
+          "say": "Merge, heap and Timsort grow like n log n, and so does quick sort, on most rows. Shell sort lands in between."
+        },
+        {
+          "id": "p1204",
+          "say": "At a thousand numbers, that's half a million comparisons against ten thousand. Fifty times more."
+        },
+        {
+          "id": "p1208",
+          "say": "At a million flights, on a computer asking a billion questions a second, bubble sort is your eight-minute loading spinner. Merge sort finishes in two hundredths of a second."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Now\": The chart rises; all eight Race 1 results plot as dots at `x = 32`.",
+        "4.4s On \"Bubble\": The orange $n^2$ curve sweeps sharply upward.",
+        "10.7s On \"Merge\": The graphite $n \\log n$ curve glides low; Shell's dot sits between them.",
+        "18.1s On \"At a thousand\": The x-axis zooms out to `1,000`; markers read `499,500` and `9,966` with a `50×` gap brace.",
+        "23.6s On \"At a million\": The opening flight-list UI and its two stopwatches return: one spins relentlessly under `8 min`, the other snaps shut instantly at `0.02 s`."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Now\": The chart rises; all eight Race 1 results plot as dots at `x = 32`.",
+          {
+            "part": "p1206"
+          }
+        ],
+        [
+          4.426,
+          "On \"Bubble\": The orange $n^2$ curve sweeps sharply upward.",
+          {
+            "part": "p1207"
+          }
+        ],
+        [
+          10.708,
+          "On \"Merge\": The graphite $n \\log n$ curve glides low; Shell's dot sits between them.",
+          {
+            "part": "p1203"
+          }
+        ],
+        [
+          18.137,
+          "On \"At a thousand\": The x-axis zooms out to `1,000`; markers read `499,500` and `9,966` with a `50×` gap brace.",
+          {
+            "part": "p1204"
+          }
+        ],
+        [
+          23.58,
+          "On \"At a million\": The opening flight-list UI and its two stopwatches return: one spins relentlessly under `8 min`, the other snaps shut instantly at `0.02 s`.",
+          {
+            "part": "p1208"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "One subject, central and large; nothing at an edge.",
+      "purpose": "Zoom out from 32 items to 1,000 and 1,000,000, bringing the opening flight-price stopwatches (`0.02 s` vs `8 min`) back as a full-circle visual payoff.",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1206\",\"say\":\"Now zoom out from thirty-two numbers to that million-flight price list.\"},{\"id\":\"p1207\",\"say\":\"Bubble, selection and insertion grow like n squared: double the list, four times the work.\"},{\"id\":\"p1203\",\"say\":\"Merge, heap and Timsort grow like n log n, and so does quick sort, on most rows. Shell sort lands in between.\"},{\"id\":\"p1204\",\"say\":\"At a thousand numbers, that's half a million comparisons against ten thousand. Fifty times more.\"},{\"id\":\"p1208\",\"say\":\"At a million flights, on a computer asking a billion questions a second, bubble sort is your eight-minute loading spinner. Merge sort finishes in two hundredths of a second.\"}]",
+        "duration": 33.425,
+        "parts": [
+          {
+            "id": "p1206",
+            "start": 0,
+            "end": 4.246
+          },
+          {
+            "id": "p1207",
+            "start": 4.426,
+            "end": 10.528
+          },
+          {
+            "id": "p1203",
+            "start": 10.708,
+            "end": 17.957
+          },
+          {
+            "id": "p1204",
+            "start": 18.137,
+            "end": 23.4
+          },
+          {
+            "id": "p1208",
+            "start": 23.58,
+            "end": 33.075
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-floor",
+      "title": "The floor",
+      "short": "The floor",
+      "start": 528.477,
+      "end": 611.996,
+      "category": "payoff",
+      "chapter": "curves",
+      "camera": {
+        "shot": "The row and its floor mark, cards beside it, then the buckets",
+        "angle": "Front-on, orthographic",
+        "move": "Pans and zooms only",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p1324",
+          "pause": "A breath before the question",
+          "seconds": 0.5
+        },
+        {
+          "id": "p1312",
+          "say": "So can anyone invent a sort that beats n log n by asking questions? What's the absolute floor for thirty-two numbers?"
+        },
+        {
+          "id": "p1313",
+          "say": "Thirty-two numbers can be arranged in this many different orders—a number thirty-six digits long."
+        },
+        {
+          "id": "p1314",
+          "say": "Every yes-or-no question can, at best, rule out half of them. To cut all of those orders down to one takes a hundred and eighteen halvings."
+        },
+        {
+          "id": "p1315",
+          "say": "That's the floor: no sort that asks questions can beat a hundred and eighteen on average. Merge sort and Timsort sit right on top of it."
+        },
+        {
+          "id": "p1316",
+          "say": "Wait—Timsort got a hundred and fourteen in race one. That's allowed: one shuffle can get lucky. Over four hundred shuffles, Timsort averages a hundred and twenty."
+        },
+        {
+          "id": "p1317",
+          "say": "You can get lucky; you can't be lucky every time."
+        },
+        {
+          "id": "p1318",
+          "say": "Only two loopholes leave this chart."
+        },
+        {
+          "id": "p1319",
+          "say": "Break the rules with radix sort—drop numbers into digit buckets twice, zero comparisons, as long as your data splits into digits."
+        },
+        {
+          "id": "p1320",
+          "say": "Or abandon logic with bogosort—shuffle at random until it's sorted, which takes six hundred million times the age of the universe."
+        },
+        {
+          "id": "p1321",
+          "say": "We just used halving to prove the speed limit of sorting."
+        },
+        {
+          "id": "p1322",
+          "say": "Run that exact same halving in reverse on a sorted million flights, and binary search finds any price in just twenty questions."
+        },
+        {
+          "id": "p1323",
+          "say": "The catch: that only works if your computer stores those million numbers the right way. That's a data structure—and next, we're racing every one of them."
+        }
+      ],
+      "visuals": [
+        "0.5s On \"So\": Back to the 32-column row and its counter; the faint `?` floor mark from Scene 02 sharpens into focus.",
+        "8.2s On \"Thirty-two\": A wide card drops in: `263 130 836 933 693 530 167 218 012 160 000 000`.",
+        "13.6s On \"Every\": A full bar representing every order slices cleanly in half over and over as the counter ticks rapidly to `118`.",
+        "22.6s On \"That's\": The `?` on the floor mark transforms into `118`; Merge's `122` marks just above it.",
+        "32.7s On \"Wait\": Tim's `114` drops just beneath the `118` line; `400 shuffles` rain down as dots, their average line settling squarely at `120`.",
+        "45.5s On \"Only two loopholes\": Split-screen rapid coda—left side: `radix`, ten buckets `0–9` sort the row in two swift passes while its comparison counter stays `0`; right side: `bogo` frantically shuffles as a timeline bar shoots past `age of the universe` by `600,000,000×`.",
+        "63.7s On \"We just used halving\": Clean snap to a sorted million-item flight strip; the halving bracket closes in smoothly (`10` visual cuts, counter stamps `20`).",
+        "73.8s On \"The catch\": No pause or outro fade—the sorted strip fractures into boxes, links, and trees as the next-video end card locks in over the final beat."
+      ],
+      "beats": [
+        [
+          0.5,
+          "On \"So\": Back to the 32-column row and its counter; the faint `?` floor mark from Scene 02 sharpens into focus.",
+          {
+            "part": "p1312"
+          }
+        ],
+        [
+          8.198,
+          "On \"Thirty-two\": A wide card drops in: `263 130 836 933 693 530 167 218 012 160 000 000`.",
+          {
+            "part": "p1313"
+          }
+        ],
+        [
+          13.588,
+          "On \"Every\": A full bar representing every order slices cleanly in half over and over as the counter ticks rapidly to `118`.",
+          {
+            "part": "p1314"
+          }
+        ],
+        [
+          22.592,
+          "On \"That's\": The `?` on the floor mark transforms into `118`; Merge's `122` marks just above it.",
+          {
+            "part": "p1315"
+          }
+        ],
+        [
+          32.672,
+          "On \"Wait\": Tim's `114` drops just beneath the `118` line; `400 shuffles` rain down as dots, their average line settling squarely at `120`.",
+          {
+            "part": "p1316"
+          }
+        ],
+        [
+          45.511,
+          "On \"Only two loopholes\": Split-screen rapid coda—left side: `radix`, ten buckets `0–9` sort the row in two swift passes while its comparison counter stays `0`; right side: `bogo` frantically shuffles as a timeline bar shoots past `age of the universe` by `600,000,000×`.",
+          {
+            "part": "p1318"
+          }
+        ],
+        [
+          63.666,
+          "On \"We just used halving\": Clean snap to a sorted million-item flight strip; the halving bracket closes in smoothly (`10` visual cuts, counter stamps `20`).",
+          {
+            "part": "p1321"
+          }
+        ],
+        [
+          73.769,
+          "On \"The catch\": No pause or outro fade—the sorted strip fractures into boxes, links, and trees as the next-video end card locks in over the final beat.",
+          {
+            "part": "p1323"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "One subject, central and large; nothing at an edge.",
+      "purpose": "Resolve the faint `?` floor mark from Scene 02 as the true emotional climax (`118` comparisons, explaining Timsort's lucky `114`), compress Radix and Bogosort into a punchy 20-second \"two loopholes\" coda, and launch directly off the halving logic into the next video with zero epilogue slowdown.",
+      "establishes": [
+        "the information-theoretic floor: `118` comparisons for 32 numbers",
+        "why Timsort's `114` doesn't break the law (average `120`)",
+        "bridge to Binary Search & Data Structures"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1324\",\"pause\":\"A breath before the question\",\"seconds\":0.5},{\"id\":\"p1312\",\"say\":\"So can anyone invent a sort that beats n log n by asking questions? What's the absolute floor for thirty-two numbers?\"},{\"id\":\"p1313\",\"say\":\"Thirty-two numbers can be arranged in this many different orders—a number thirty-six digits long.\"},{\"id\":\"p1314\",\"say\":\"Every yes-or-no question can, at best, rule out half of them. To cut all of those orders down to one takes a hundred and eighteen halvings.\"},{\"id\":\"p1315\",\"say\":\"That's the floor: no sort that asks questions can beat a hundred and eighteen on average. Merge sort and Timsort sit right on top of it.\"},{\"id\":\"p1316\",\"say\":\"Wait—Timsort got a hundred and fourteen in race one. That's allowed: one shuffle can get lucky. Over four hundred shuffles, Timsort averages a hundred and twenty.\"},{\"id\":\"p1317\",\"say\":\"You can get lucky; you can't be lucky every time.\"},{\"id\":\"p1318\",\"say\":\"Only two loopholes leave this chart.\"},{\"id\":\"p1319\",\"say\":\"Break the rules with radix sort—drop numbers into digit buckets twice, zero comparisons, as long as your data splits into digits.\"},{\"id\":\"p1320\",\"say\":\"Or abandon logic with bogosort—shuffle at random until it's sorted, which takes six hundred million times the age of the universe.\"},{\"id\":\"p1321\",\"say\":\"We just used halving to prove the speed limit of sorting.\"},{\"id\":\"p1322\",\"say\":\"Run that exact same halving in reverse on a sorted million flights, and binary search finds any price in just twenty questions.\"},{\"id\":\"p1323\",\"say\":\"The catch: that only works if your computer stores those million numbers the right way. That's a data structure—and next, we're racing every one of them.\"}]",
+        "duration": 83.519,
+        "parts": [
+          {
+            "id": "p1324",
+            "start": 0,
+            "end": 0.5
+          },
+          {
+            "id": "p1312",
+            "start": 0.5,
+            "end": 8.018
+          },
+          {
+            "id": "p1313",
+            "start": 8.198,
+            "end": 13.408
+          },
+          {
+            "id": "p1314",
+            "start": 13.588,
+            "end": 22.412
+          },
+          {
+            "id": "p1315",
+            "start": 22.592,
+            "end": 32.492
+          },
+          {
+            "id": "p1316",
+            "start": 32.672,
+            "end": 42.261
+          },
+          {
+            "id": "p1317",
+            "start": 42.441,
+            "end": 45.331
+          },
+          {
+            "id": "p1318",
+            "start": 45.511,
+            "end": 47.56
+          },
+          {
+            "id": "p1319",
+            "start": 47.74,
+            "end": 55.916
+          },
+          {
+            "id": "p1320",
+            "start": 56.096,
+            "end": 63.486
+          },
+          {
+            "id": "p1321",
+            "start": 63.666,
+            "end": 66.451
+          },
+          {
+            "id": "p1322",
+            "start": 66.631,
+            "end": 73.589
+          },
+          {
+            "id": "p1323",
+            "start": 73.769,
+            "end": 83.169
+          }
+        ]
+      },
+      "visualClocks": []
+    }
+  ],
+  "entities": [],
+  "production": {
+    "heroShots": [],
+    "continuity": [
+      "One stage all video: eight lanes, the same row of values in each, one comparison a tick (scripts/sorting/sim/sorts.js).",
+      "Pencil design system, lane C: orange only on what the voice is on (the pair being compared, the winner, a loop).",
+      "Numbers on screen are the simulation's own counts; no caption repeats the narrator.",
+      "Flat front-on or isometric, orthographic, as for the whole series: pans and zooms, a match cut or a dissolve between views; no perspective camera moves."
+    ]
+  },
+  "brief": {
+    "topic": "Every sorting algorithm raced on the same data, one comparison a tick, and why the winner changes with the data.",
+    "hook": {
+      "mode": "supplied",
+      "text": "Eight sorting algorithms get the same thirty-two shuffled numbers. Go. The first one home isn't in most textbooks. It's the sort running inside Chrome, Python and Android. Bubble sort needs more than four times as many comparisons. But deal them numbers that are almost in order, and the finishing order flips. Bubble sort comes second."
+    },
+    "minutes": 10,
+    "notes": [
+      "Pilot: scene 1 only (phase 2 of docs/channel-design-system-plan.md); the rest of the script is phase 4."
+    ]
+  },
+  "voice": {
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "voice": "26df0f64",
+    "speed": 1,
+    "numbers": true,
+    "source": "narration",
+    "script": ""
+  },
+  "assets": [
+    {
+      "id": "python-logo",
+      "name": "Python logo",
+      "kind": "logo",
+      "description": "Python's logo without its wordmark: the two interlocked snakes, one blue, one yellow.",
+      "scenes": [],
+      "format": "svg",
+      "query": "Python logo",
+      "subject": "Python (programming language)",
+      "website": "python.org",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793832277204,
+      "file": {
+        "src": "scenes/assets/every-sorting-algorithm-raced/python-logo-mw2pf7iw.svg",
+        "mime": "image/svg+xml",
+        "width": 110,
+        "height": 110,
+        "bytes": 2107,
+        "how": "upload",
+        "at": 1793832277208
+      }
+    },
+    {
+      "id": "google-chrome-logo",
+      "name": "Google Chrome logo",
+      "kind": "logo",
+      "description": "Google Chrome's icon (2022): a red, yellow and green ring round a blue centre",
+      "scenes": [],
+      "format": "svg",
+      "query": "Google Chrome icon 2022",
+      "subject": "Google Chrome",
+      "website": "google.com/chrome",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793832277358,
+      "file": {
+        "src": "scenes/assets/every-sorting-algorithm-raced/google-chrome-logo-mw2pf7n5.svg",
+        "mime": "image/svg+xml",
+        "width": 48,
+        "height": 48,
+        "bytes": 1429,
+        "how": "upload",
+        "at": 1793832277361
+      }
+    },
+    {
+      "id": "android-logo",
+      "name": "Android logo",
+      "kind": "logo",
+      "description": "Android's green 3D robot head, the bugdroid (Android's own brand file); the earlier file is the 2023 lockup with the Android wordmark",
+      "scenes": [],
+      "format": "svg",
+      "query": "Android logo",
+      "subject": "Android (operating system)",
+      "website": "android.com",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793832277462,
+      "file": {
+        "src": "scenes/assets/every-sorting-algorithm-raced/android-logo-mw2pf7q1.svg",
+        "mime": "image/svg+xml",
+        "width": 430,
+        "height": 252,
+        "bytes": 22401,
+        "how": "upload",
+        "at": 1793832277465
+      }
+    },
+    {
+      "id": "logo-cpp",
+      "name": "C++ logo",
+      "kind": "logo",
+      "description": "The Standard C++ Foundation's logo (isocpp.org): a faceted blue hexagon with a white C and ++.",
+      "scenes": [],
+      "format": "svg",
+      "query": "Standard C++ Foundation C++ logo",
+      "subject": "C++",
+      "website": "isocpp.org",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793793892663,
+      "file": {
+        "src": "scenes/assets/every-sorting-algorithm-raced/logo-cpp-mw22kpj0.svg",
+        "mime": "image/svg+xml",
+        "width": 306,
+        "height": 344.35,
+        "bytes": 1677,
+        "how": "upload",
+        "at": 1793793902655
+      }
+    },
+    {
+      "id": "go-logo",
+      "name": "Go logo",
+      "kind": "logo",
+      "description": "Go's logo from go.dev: the italic GO wordmark with speed lines, in Gopher Blue (cyan).",
+      "scenes": [],
+      "format": "svg",
+      "query": "Go programming language logo",
+      "subject": "Go (programming language)",
+      "website": "go.dev",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793832277186,
+      "file": {
+        "src": "scenes/assets/every-sorting-algorithm-raced/go-logo-mw2pf7id.svg",
+        "mime": "image/svg+xml",
+        "width": 207,
+        "height": 78,
+        "bytes": 1472,
+        "how": "upload",
+        "at": 1793832277190
+      }
+    },
+    {
+      "id": "java-logo",
+      "name": "Java logo",
+      "kind": "logo",
+      "description": "Oracle's Java logo: the blue coffee cup with red-orange steam rising from it, the blue Java wordmark below.",
+      "scenes": [],
+      "format": "svg",
+      "query": "Java programming language logo",
+      "subject": "Java (programming language)",
+      "website": "dev.java",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793832277262,
+      "file": {
+        "src": "scenes/assets/every-sorting-algorithm-raced/java-logo-mw2pf7ki.svg",
+        "mime": "image/svg+xml",
+        "width": 233.55,
+        "height": 428.17,
+        "bytes": 3882,
+        "how": "upload",
+        "at": 1793832277266
+      }
+    },
+    {
+      "id": "linux-logo",
+      "name": "Linux logo",
+      "kind": "logo",
+      "description": "Tux, the Linux penguin, the mascot used as Linux's logo; also for the Linux server device",
+      "scenes": [],
+      "format": "svg",
+      "query": "Tux Linux logo",
+      "subject": "Linux",
+      "website": "kernel.org",
+      "status": "accepted",
+      "by": "creator",
+      "at": 1793832277311,
+      "file": {
+        "src": "scenes/assets/every-sorting-algorithm-raced/linux-logo-mw2pf7lu.svg",
+        "mime": "image/svg+xml",
+        "width": 432,
+        "height": 512,
+        "bytes": 49968,
+        "how": "upload",
+        "at": 1793832277314
+      }
+    }
+  ],
+  "review": {
+    "findings": [],
+    "revision": 5
+  },
+  "edit": {
+    "version": 1,
+    "duck": {
+      "on": true,
+      "amount": -4.5,
+      "attack": 0.15,
+      "lookahead": 0.05,
+      "release": 0.35
+    },
+    "buses": {
+      "music": 0
+    },
+    "music": [
+      {
+        "id": "sfx-the-race",
+        "asset": "music/sfx-the-race.wav",
+        "start": 0,
+        "end": 43.745,
+        "anchor": {
+          "from": {
+            "scene": "the-race"
+          }
+        },
+        "gain": 3,
+        "duck": false
+      },
+      {
+        "id": "mu-01a",
+        "asset": "music/mxjdlmw15n3.wav",
+        "start": 15.839,
+        "end": 26.069,
+        "gain": 3,
+        "duck": true,
+        "fadeIn": 0.4,
+        "fadeOut": 0.04
+      },
+      {
+        "id": "mu-01b",
+        "asset": "music/mxjdlmw15n3.wav",
+        "start": 26.399,
+        "end": 43.745,
+        "gain": 3,
+        "duck": true,
+        "srcIn": 10.56,
+        "fadeIn": 0.02,
+        "fadeOut": 0.12
+      },
+      {
+        "id": "sfx-the-stage",
+        "asset": "music/sfx-the-stage.wav",
+        "start": 43.745,
+        "end": 81.215,
+        "anchor": {
+          "from": {
+            "scene": "the-stage"
+          }
+        },
+        "gain": 3,
+        "duck": false
+      },
+      {
+        "id": "mu-02",
+        "asset": "music/mxjdlttmry6.wav",
+        "start": 44.645,
+        "end": 81.215,
+        "gain": -2.2,
+        "duck": true,
+        "fadeIn": 1.6
+      },
+      {
+        "id": "mu-bubble-sort",
+        "asset": "music/mxjdlwvb79s.wav",
+        "start": 81.215,
+        "end": 116.802,
+        "gain": -4.1,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "bubble-sort"
+          }
+        },
+        "crossfade": 1.5
+      },
+      {
+        "id": "sfx-bubble-sort",
+        "asset": "music/sfx-bubble-sort.wav",
+        "start": 81.215,
+        "end": 116.802,
+        "anchor": {
+          "from": {
+            "scene": "bubble-sort"
+          }
+        },
+        "gain": 3,
+        "duck": false
+      },
+      {
+        "id": "mu-selection-sort",
+        "asset": "music/mxjdlzp3zkb.wav",
+        "start": 116.802,
+        "end": 150.286,
+        "gain": 0.4,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "selection-sort"
+          }
+        },
+        "crossfade": 1.5
+      },
+      {
+        "id": "sfx-selection-sort",
+        "asset": "music/sfx-selection-sort.wav",
+        "start": 116.802,
+        "end": 150.286,
+        "anchor": {
+          "from": {
+            "scene": "selection-sort"
+          }
+        },
+        "gain": 3,
+        "duck": false
+      },
+      {
+        "id": "mu-insertion-sort",
+        "asset": "music/mxjdm2otl7g.wav",
+        "start": 150.286,
+        "end": 183.897,
+        "gain": -2.1,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "insertion-sort"
+          }
+        },
+        "crossfade": 1.5
+      },
+      {
+        "id": "sfx-insertion-sort",
+        "asset": "music/sfx-insertion-sort.wav",
+        "start": 150.286,
+        "end": 183.897,
+        "anchor": {
+          "from": {
+            "scene": "insertion-sort"
+          }
+        },
+        "gain": 3,
+        "duck": false
+      },
+      {
+        "id": "mu-the-rematch",
+        "asset": "music/mxjdm5n2a51.wav",
+        "start": 183.897,
+        "end": 230.313,
+        "gain": 0.2,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "the-rematch"
+          }
+        },
+        "crossfade": 1
+      },
+      {
+        "id": "sfx-the-rematch",
+        "asset": "music/sfx-the-rematch.wav",
+        "start": 183.897,
+        "end": 230.313,
+        "anchor": {
+          "from": {
+            "scene": "the-rematch"
+          }
+        },
+        "gain": 3,
+        "duck": false
+      },
+      {
+        "id": "mu-shell-sort",
+        "asset": "music/mxjdm984ayx.wav",
+        "start": 230.313,
+        "end": 272.909,
+        "gain": -2.1,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "shell-sort"
+          }
+        },
+        "crossfade": 1.2
+      },
+      {
+        "id": "sfx-shell-sort",
+        "asset": "music/sfx-shell-sort.wav",
+        "start": 230.313,
+        "end": 272.909,
+        "anchor": {
+          "from": {
+            "scene": "shell-sort"
+          }
+        },
+        "gain": 3,
+        "duck": false
+      },
+      {
+        "id": "mu-08a",
+        "asset": "music/mxjdmcgmen2.wav",
+        "start": 272.909,
+        "end": 285.644,
+        "gain": -1.5,
+        "duck": true,
+        "crossfade": 1.2
+      },
+      {
+        "id": "sfx-merge-sort",
+        "asset": "music/sfx-merge-sort.wav",
+        "start": 272.909,
+        "end": 330.87,
+        "anchor": {
+          "from": {
+            "scene": "merge-sort"
+          }
+        },
+        "gain": 3,
+        "duck": false
+      },
+      {
+        "id": "mu-08b",
+        "asset": "music/mxjdmerzaf0.wav",
+        "start": 285.644,
+        "end": 330.87,
+        "gain": -3.4,
+        "duck": true,
+        "crossfade": 0.8
+      },
+      {
+        "id": "mu-09a",
+        "asset": "music/mxjdmibmpt0.wav",
+        "start": 330.87,
+        "end": 364.678,
+        "gain": -4,
+        "duck": true,
+        "crossfade": 1.2
+      },
+      {
+        "id": "sfx-quick-sort",
+        "asset": "music/sfx-quick-sort.wav",
+        "start": 330.87,
+        "end": 381.712,
+        "anchor": {
+          "from": {
+            "scene": "quick-sort"
+          }
+        },
+        "gain": 3,
+        "duck": false
+      },
+      {
+        "id": "mu-09b",
+        "asset": "music/mxjdmlpnw4p.wav",
+        "start": 364.678,
+        "end": 378.355,
+        "gain": -1.6,
+        "duck": true,
+        "crossfade": 0.6
+      },
+      {
+        "id": "mu-09c",
+        "asset": "music/mxjdmibmpt0.wav",
+        "start": 378.355,
+        "end": 381.712,
+        "gain": -4,
+        "duck": true,
+        "srcIn": 10,
+        "crossfade": 1
+      },
+      {
+        "id": "mu-10a",
+        "asset": "music/mxjdmoshxl6.wav",
+        "start": 381.712,
+        "end": 420.359,
+        "gain": -4.1,
+        "duck": true,
+        "crossfade": 1.2
+      },
+      {
+        "id": "sfx-heap-sort",
+        "asset": "music/sfx-heap-sort.wav",
+        "start": 381.712,
+        "end": 428.488,
+        "anchor": {
+          "from": {
+            "scene": "heap-sort"
+          }
+        },
+        "gain": 3,
+        "duck": false
+      },
+      {
+        "id": "mu-10b",
+        "asset": "music/mxjdmsw6m9j.wav",
+        "start": 420.359,
+        "end": 428.708,
+        "gain": 5.6,
+        "duck": true,
+        "crossfade": 1,
+        "fadeOut": 0.06
+      },
+      {
+        "id": "sfx-the-mystery-lane",
+        "asset": "music/sfx-the-mystery-lane.wav",
+        "start": 428.488,
+        "end": 495.052,
+        "anchor": {
+          "from": {
+            "scene": "the-mystery-lane"
+          }
+        },
+        "gain": 3,
+        "duck": false
+      },
+      {
+        "id": "mu-11",
+        "asset": "music/mxjdmvfyqdl.wav",
+        "start": 429.188,
+        "end": 495.052,
+        "gain": -2.1,
+        "duck": true,
+        "fadeIn": 0.02
+      },
+      {
+        "id": "mu-12",
+        "asset": "music/mxjdn214hhs.wav",
+        "start": 495.052,
+        "end": 528.597,
+        "gain": -6.4,
+        "duck": true,
+        "crossfade": 1.5,
+        "fadeOut": 0.08
+      },
+      {
+        "id": "sfx-the-curves",
+        "asset": "music/sfx-the-curves.wav",
+        "start": 495.052,
+        "end": 528.477,
+        "anchor": {
+          "from": {
+            "scene": "the-curves"
+          }
+        },
+        "gain": 3,
+        "duck": false
+      },
+      {
+        "id": "sfx-the-floor",
+        "asset": "music/sfx-the-floor.wav",
+        "start": 528.477,
+        "end": 611.996,
+        "anchor": {
+          "from": {
+            "scene": "the-floor"
+          }
+        },
+        "gain": 3,
+        "duck": false
+      },
+      {
+        "id": "mu-13a",
+        "asset": "music/mxjdn73972j.wav",
+        "start": 529.047,
+        "end": 573.929,
+        "gain": -3.4,
+        "duck": true,
+        "fadeIn": 1.2
+      },
+      {
+        "id": "mu-13b",
+        "asset": "music/mxjdnci65kv.wav",
+        "start": 573.929,
+        "end": 592.103,
+        "gain": -1.7,
+        "duck": true,
+        "crossfade": 0.4
+      },
+      {
+        "id": "mu-13c",
+        "asset": "music/mxjdnew9meb.wav",
+        "start": 592.103,
+        "end": 611.996,
+        "gain": -0.9,
+        "duck": true,
+        "crossfade": 0.3,
+        "fadeOut": 0.35
+      }
+    ]
+  }
+}

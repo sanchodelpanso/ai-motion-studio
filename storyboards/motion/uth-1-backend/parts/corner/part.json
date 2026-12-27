@@ -1,0 +1,9 @@
+{
+ "$name": "corner",
+ "about": "Scenes 1 and 20, the street corner: a block of the city in ceramic and the pavement round it (a Blender model). The pavement's outer corner is the node's place; the block lies behind it (−x, −z), the streets in front. seam (0 → 1): a hair-thin seam of teal light along the foot of the curb.",
+ "size": [1400,1400],
+ "params": {"src":{"kind":"text","default":"","about":"models/….glb"}},
+ "channels": {"seam":{"kind":"number","default":0,"about":"the seam of light, 0 → 1"}},
+ "code": {"file":"parts/corner/corner.js"},
+ "made": {"by":"hand","at":1796259796533}
+}

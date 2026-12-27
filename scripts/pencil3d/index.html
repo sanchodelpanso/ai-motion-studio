@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Pencil in 3D: phase 0</title>
+    <style>
+      html, body { margin: 0; background: #111; }
+      #stage { position: relative; width: 1600px; height: 900px; overflow: hidden; }
+      #stage canvas { position: absolute; inset: 0; width: 1600px; height: 900px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="stage"><canvas id="paper"></canvas><canvas id="gl"></canvas><canvas id="over"></canvas></div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

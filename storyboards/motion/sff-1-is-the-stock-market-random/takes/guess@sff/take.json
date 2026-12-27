@@ -1,34 +1,32 @@
 {
  "$name": "guess@sff",
  "scene": "guess",
- "length": 28.834,
+ "length": 32.062,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the alabaster ground, creeping in slowly.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
   {"id":"chalk","type":"chalkground","about":"The chalk ground, retired: the opening plays on the sunlit page.","params":{},"at":{"z":0,"x":800,"y":450}},
-  {"params":{"blind":true,"base":640,"amp":170,"lag":0.08,"subLate":true,"subR":"The Dow · 100 ordinary days"},"id":"charts","type":"twocharts","about":"On the sunlit page: two unlabelled 100-day price lines in the same ink, a pale ? behind each under WHICH ONE IS THE MARKET?; on the answer the market's chart is set on a jet panel in ivory with THE ANSWER, and both are named: Coin, 20 flips a day · heads up, tails down (left); Market, The Dow · 100 ordinary days (right). The coin's line laid dashed over the market's while the voice wonders. The block stands in the middle of the frame until \"we can test\", then glides up 100 px so the two slips land under it.","means":"which one is the market?","at":{"x":0,"y":100,"a":1,"rot":0,"sc":1}},
-  {"params":{"rise":55},"id":"coin","type":"coin","about":"The nickel coin above the charts, turning over as it is tossed: heads on \"heads\", tails on \"tails\".","means":"heads up, tails down","at":{"x":800,"y":166,"a":1,"rot":0,"sc":1.3}},
-  {"params":{"text":"Heads · up","align":"left","tone":"ink","size":26},"id":"heads","type":"note","about":"HEADS · UP beside the coin.","at":{"x":938,"y":144,"a":1,"rot":0,"sc":1}},
-  {"params":{"text":"Tails · down","align":"left","tone":"ink","size":26},"id":"tails","type":"note","about":"TAILS · DOWN beside the coin.","at":{"x":938,"y":188,"a":1,"rot":0,"sc":1}},
-  {"params":{"w":640},"id":"odds","type":"coinodds","about":"What a coin day predicts, exactly, on a slip under the coin's chart, odds in ink: down 1% or more 1 day in 8, 2% 1 in 48, 3% 1 in 5,000.","means":"a coin makes clear predictions","at":{"x":420,"y":765,"a":1,"rot":0,"sc":1}},
+  {"params":{"blind":true,"base":640,"amp":170,"lag":0.08,"subLate":true,"subR":"The Dow · 100 ordinary days"},"id":"charts","type":"twocharts","about":"On the sunlit page: two unlabelled 100-day price lines in the same ink; WHICH ONE IS THE MARKET? over them and a question mark under each chart; on the answer the market's chart is lifted onto a card and both are named: Coin, 20 flips a day · heads up, tails down (left); Market, The Dow · 100 ordinary days (right). The coin's line laid dashed over the market's while the voice wonders. The block stands in the middle of the frame until \"testable claim\", then glides up so the two slips land under it.","means":"which one is the market?","at":{"x":0,"y":100,"a":1,"rot":0,"sc":1}},
+  {"params":{"rise":55},"id":"coin","type":"coin","about":"The nickel coin above the charts, turning over as it is tossed: heads on \"heads\" with a green arrow up beside it, tails on \"tails\" with a red arrow down. No words.","means":"heads up, tails down","at":{"x":700,"y":166,"a":1,"rot":0,"sc":1.3}},
+  {"params":{"w":640},"id":"odds","type":"coinodds","about":"What a coin day predicts, exactly, on a slip under the coin's chart: A COIN DAY PREDICTS in small caps, then three falls side by side, each a small label (DOWN 1% OR MORE) over one large figure (1 in 8 days, 1 in 48, 1 in 5,000).","means":"a coin makes clear predictions","at":{"x":420,"y":765,"a":1,"rot":0,"sc":1}},
   {"params":{"text":"","serif":"A coin?","vsize":34,"align":"center","tone":"ink"},"id":"acoin","type":"note","about":"A coin? in ink serif on the market's card while the voice wonders, the coin's line dashed over it in cobalt.","at":{"x":1250,"y":642,"a":1,"rot":0,"sc":1}},
-  {"params":{"w":640},"id":"monday","type":"daycard","about":"MONDAY · 19 OCT 1987, −22.6% IN ONE DAY, on a crimson-edged slip under the market's chart.","means":"the day we will test it against","at":{"x":1170,"y":765,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":700},"id":"monday","type":"daycard","about":"MONDAY · 19 OCT 1987, −22.6% IN ONE DAY, on a crimson-edged slip under the market's chart.","means":"the day we will test it against","at":{"x":1170,"y":765,"a":1,"rot":0,"sc":1}},
   {"params":{"r":100,"tone":"cobalt"},"id":"sphere","type":"sphere","about":"The cobalt signature sphere rolling in along the floor and settling at the right.","means":"the series' mark","at":{"x":-140,"y":705,"a":1,"rot":0,"sc":1}},
   {"params":{"lines":["Is the Stock","Market Random?"]},"id":"title","type":"titlecard","about":"Is the Stock Market Random? resolving word group by word group, a hairline, STATISTICS FOR FINANCE.","means":"the episode's question","at":{"x":150,"y":300,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
-  {"at":[0.16,9.203],"ids":["charts","coin"],"why":"one is the market, one is a coin: heads up, tails down"},
-  {"at":[9.203,10.952],"ids":["charts"],"why":"which one is the market?"},
-  {"at":[10.952,12.214],"ids":["charts"],"why":"it's the one on the right"},
-  {"at":[12.214,20.987],"ids":["odds"],"why":"a coin predicts how often each size of day comes"},
-  {"at":[20.987,26.554],"ids":["monday"],"why":"a Monday when the market lost nearly a quarter of its value"},
-  {"at":[26.554,28.834],"ids":["title","sphere"],"why":"Is the stock market random?"}
+  {"at":[0.16,8.161],"ids":["charts","coin"],"why":"one is the market, one is a coin: heads up, tails down"},
+  {"at":[8.161,9.258],"ids":["charts"],"why":"which one is the market?"},
+  {"at":[9.258,10.52],"ids":["charts"],"why":"it's the one on the right"},
+  {"at":[10.52,22.57],"ids":["odds"],"why":"a coin predicts how often each size of day comes"},
+  {"at":[22.57,29.802],"ids":["monday"],"why":"a Monday when the market lost nearly a quarter of its value"},
+  {"at":[29.802,32.062],"ids":["title","sphere"],"why":"Is the stock market random?"}
  ],
  "made": {
   "by": "hand",
-  "at": 1795952397384,
-  "notes": "v3 SC 01 staged by hand from v3/plans/01-guess.md with its plan review folded (scripts/sff1/takes/v3-01-guess.mjs)."
+  "at": 1796079793378,
+  "notes": "v3 SC 01 staged by hand from v3/plans/01-guess.md with its plan review folded (scripts/sff1/takes/v3-01-guess.mjs). Re-timed onto the v3.2 narration (scripts/sff1/retime-guess.mjs). The creator's five notes of 2026-11-30 carried out (scripts/sff1/guess-notes.mjs)."
  },
  "components": {
   "twocharts": {
@@ -62,7 +60,7 @@
     "crash": {"kind":"progress","default":0,"about":"the market's 19 Oct 1987"},
     "pulse": {"kind":"progress","default":0,"about":"the crash's ring pulses once"},
     "out": {"kind":"progress","default":0,"about":"everything leaves"},
-    "ask": {"kind":"progress","default":0,"about":"a large pale question mark over each chart, until the names come"},
+    "ask": {"kind":"progress","default":0,"about":"a large question mark under each chart, until the names come"},
     "tint": {"kind":"progress","default":0,"about":"the coin's line and name turn cobalt (the model's colour)"},
     "dimL": {"kind":"progress","default":0,"about":"the coin's panel steps back"},
     "dimR": {"kind":"progress","default":0,"about":"the market's panel steps back"},
@@ -85,7 +83,7 @@
    "made": {"by":"hand","at":1795959647286}
   },
   "coin": {
-   "about": "A matte warm-stone coin, about 150 px across, standing slightly tilted on the ground with a soft floor shadow: a thick rim, a raised face with a serif H (heads) or T (tails); it flips by squashing edge-on and showing its other face. Under it a small wafer slip with its rule: HEADS +½ · TAILS −½. Centred on its place (the coin's centre).",
+   "about": "A matte warm-stone coin, about 150 px across, standing slightly tilted on the ground with a soft floor shadow: a thick rim, a raised face with a serif H (heads) or T (tails); it flips by squashing edge-on and showing its other face. Under it a small wafer slip with its rule: HEADS +½ · TAILS −½. Centred on its place (the coin's centre). Beside it, on its channels, a green arrow up (heads) and a red arrow down (tails).",
    "size": [260,300],
    "params": {
     "seq": {
@@ -99,18 +97,28 @@
     "flips": {"kind":"number","default":0,"about":"flips made: each whole number turns it once; even shows H, odd T"},
     "rule": {"kind":"progress","default":0,"about":"the rule slip under it"},
     "ask": {"kind":"progress","default":0,"about":"with seq: a blank dashed chip with ? after the trail"},
-    "mem": {"kind":"progress","default":0,"about":"with seq: NO MEMORY under the chips"}
+    "mem": {"kind":"progress","default":0,"about":"with seq: NO MEMORY under the chips"},
+    "up": {
+     "kind": "progress",
+     "default": 0,
+     "about": "a green card arrow pointing up beside the coin: heads, the price ticks up"
+    },
+    "down": {
+     "kind": "progress",
+     "default": 0,
+     "about": "a red card arrow pointing down beside it: tails, the price ticks down"
+    }
    },
    "code": {"file":"takes/guess@sff/coin.js"},
    "made": {"by":"hand","at":1795959648398}
   },
   "coinodds": {
-   "about": "A hairline slip 600 × 190 drawn about its centre: A COIN DAY PREDICTS, then three rows computed exactly for twenty flips of ±0.2%: DOWN 1% OR MORE · 1 day in 8; DOWN 2% OR MORE · 1 day in 48; DOWN 3% OR MORE · 1 day in 5,000, about once in 20 years (odds in cobalt).",
+   "about": "A card 640 × 190 drawn about its centre: A COIN DAY PREDICTS in small caps, then three columns computed exactly for twenty flips of ±0.2%, each a small caps label over one large figure: DOWN 1% OR MORE · 1 in 8 days; DOWN 2% OR MORE · 1 in 48 days; DOWN 3% OR MORE · 1 in 5,000 days.",
    "size": [600,190],
    "params": {},
    "channels": {
     "in": {"kind":"progress","default":0,"about":"the slip rises in"},
-    "rows": {"kind":"number","default":0,"about":"how many of the three rows are shown"}
+    "rows": {"kind":"number","default":0,"about":"how many of the three columns are shown"}
    },
    "code": {"file":"takes/guess@sff/coinodds.js"},
    "made": {"by":"hand","at":1795959649492}

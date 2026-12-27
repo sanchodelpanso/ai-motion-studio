@@ -1,0 +1,4 @@
+{"id":"title-in-k1","target":"title","verb":"keys","channel":"in","keys":[[0,0],[0.03333,0],[0.21667,1,"linear"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}
+{"id":"title-bar-k2","target":"title","verb":"keys","channel":"bar","keys":[[0,0],[0.18333,0],[0.31667,1,"linear"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}
+{"id":"line-in-k3","target":"line","verb":"keys","channel":"in","keys":[[0,0],[0.26667,0],[0.36667,1,"linear"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}
+{"id":"line-draw-k4","target":"line","verb":"keys","channel":"draw","keys":[[0,0],[0.33333,0],[0.86667,1,"eio"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}

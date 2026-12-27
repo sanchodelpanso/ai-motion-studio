@@ -1,0 +1,16 @@
+{"id":"ground-dark-m1","target":"ground","verb":"keys","channel":"dark","keys":[[0,1]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}
+{"id":"ground-mat-m2","target":"ground","verb":"keys","channel":"mat","keys":[[0,1]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}
+{"id":"camera-orbit-m3","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[0,0,0,0,90,2117.1,24]],[1,[0,0,0,0,90,2070,24],"linear"]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}
+{"id":"it-tabs-m4","target":"it","verb":"keys","channel":"tabs","keys":[[0,0],[0.008447,0],[0.050682,1,"linear"]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}
+{"id":"it-p1-m5","target":"it","verb":"keys","channel":"p1","keys":[[0,0],[0.101364,0],[0.126705,1,"eout"]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}
+{"id":"it-p2-m6","target":"it","verb":"keys","channel":"p2","keys":[[0,0],[0.15627,0],[0.181611,1,"eout"]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}
+{"id":"it-tabsOut-m7","target":"it","verb":"keys","channel":"tabsOut","keys":[[0,0],[0.291422,0],[0.320987,1,"linear"]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}
+{"id":"it-wiki-m8","target":"it","verb":"keys","channel":"wiki","keys":[[0,0],[0.304093,0],[0.337881,1,"linear"]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}
+{"id":"it-press-m9","target":"it","verb":"keys","channel":"press","keys":[[0,0],[0.40968,0],[0.477256,1,"linear"]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}
+{"id":"it-prize-m10","target":"it","verb":"keys","channel":"prize","keys":[[0,0],[0.515268,0],[0.540609,1,"linear"]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}
+{"id":"it-wikiOut-m11","target":"it","verb":"keys","channel":"wikiOut","keys":[[0,0],[0.56595,0],[0.595515,1,"linear"]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}
+{"id":"it-zeros-m12","target":"it","verb":"keys","channel":"zeros","keys":[[0,0],[0.595515,0],[0.65042,1,"linear"]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}
+{"id":"it-fold-m13","target":"it","verb":"keys","channel":"fold","keys":[[0,0],[0.701102,0],[0.760231,1,"linear"]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}
+{"id":"it-seal-m14","target":"it","verb":"keys","channel":"seal","keys":[[0,0],[0.760231,0],[0.79402,1,"linear"]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}
+{"id":"it-ghost-m15","target":"it","verb":"keys","channel":"ghost","keys":[[0,0],[0.79402,0],[0.853149,1,"linear"]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}
+{"id":"it-size-m16","target":"it","verb":"keys","channel":"size","keys":[[0,0],[0.861596,0],[0.886937,1,"eout"]],"start":{"at":0},"length":23.677,"by":"hand","moment":"at-0"}

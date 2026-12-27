@@ -1,0 +1,5 @@
+{
+  "name": "Every X",
+  "about": "Lane C, Every X Explained: the look's own orange.",
+  "tokens": { "role": { "hero": { "color": "orange.500" }, "heroLit": { "color": "orange.300" }, "heroShade": { "color": "orange.700" } } }
+}

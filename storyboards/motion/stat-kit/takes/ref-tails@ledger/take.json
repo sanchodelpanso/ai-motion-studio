@@ -1,0 +1,20 @@
+{
+ "$name": "ref-tails@ledger",
+ "scene": "ref-tails",
+ "length": 6,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"id":"camera","type":"camera","about":"Straight on the page, holding.","params":{"view":[800,450,1]},"at":{"x":0,"y":0}},
+  {"id":"paper","type":"paper","about":"Cream graph paper.","params":{},"space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"id":"bell","type":"bell","about":"The model.","params":{"w":900,"h":640,"span":3.3,"sigmas":0,"ticks":"none"},"space":"screen","at":{"x":330,"y":480,"a":1,"rot":0,"sc":1}},
+  {"id":"far","type":"histogram","about":"The far days, enlarged.","params":{"shape":"tail","bins":26,"tone":"crimson","tails":26,"w":760,"h":508,"ticks":"none","seed":8},"space":"screen","at":{"x":960,"y":546,"a":1,"rot":0,"sc":1}},
+  {"id":"glass","type":"magnifier","about":"The magnifier over the tail.","params":{"r":270,"handle":210,"angle":44},"space":"screen","at":{"x":880,"y":470,"a":1,"rot":0,"sc":1}},
+  {"id":"tag","type":"callout","about":"How rare the model says they are.","params":{"value":"0.01%","label":"OUTLIERS","tone":"crimson","size":92,"from":"right","chip":"no"},"space":"screen","at":{"x":1370,"y":250,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1796739437227,
+  "notes": "Reference rebuild from components: bell, histogram (tail), magnifier, callout."
+ }
+}

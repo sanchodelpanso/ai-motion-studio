@@ -1,0 +1,12 @@
+{
+ "$name": "lockbar",
+ "about": "The lock: a machined bar that closes down across the slab, its ends clamped over the slab's sides, the real statement printed along it (text). Its foot is the node's height: key at.y to drop it shut.",
+ "size": [680,90],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/….glb"},
+  "text": {"kind":"text","default":"SELECT ... FOR UPDATE","about":"the statement"}
+ },
+ "channels": {},
+ "code": {"file":"parts/lockbar/lockbar.js"},
+ "made": {"by":"hand","at":1796259796534}
+}

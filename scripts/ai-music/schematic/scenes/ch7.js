@@ -36,6 +36,8 @@ const BK = { x: -652, y: 30, s: .78, w: 1092, h: 412, N: 560 }, PICK = 218;     
 const TB = { x: 860, w: 200, h: 112.5, y: q => -478 + q * 126, cy: q => -421.75 + q * 126 };  // the four tables, a column over the mouth
 const HIT = [[30, 22], [8, 1], [47, 20], [12, 24]];                                          // the slice's four shapes, where chapter 3 found them
 const CHX = 752, SH = { x: 1110, w: 250, h: 100 }, SUM = { x: 1275, y: -233, w: 330, h: 240 };
+/** Where the sum of the shapes lies while it grows: the first shape's own place, then the room each next one has left. */
+const SUM_AT = [{ x: SH.x + SH.w * .08, y: TB.cy(0), w: SH.w * .84, h: SH.h * .92 }, { x: 1116, y: -354, w: 272, h: 176 }, { x: 1112, y: -288, w: 308, h: 228 }, { x: SUM.x - SUM.w / 2, y: SUM.y, w: SUM.w, h: SUM.h }];
 const D = { x: 560, y: 120, w: 800, h: 840 }, MOUTH = [960, 66];                             // the decoder (chapter 8 starts on it) and its mouth
 const LANE = { x0: 1334, x1: 1664, y: 841 }, TW = { x: 1660, y: 60, w: 340, h: 900 };         // the wave's way out, the loudspeaker
 const STRIP = { x: -652, y: 600, w: 1092, h: 170 }, BLK = { x: -652, y: 600, w: 1092, h: 480, nc: 64, nr: 16 }, COL = 34;
@@ -294,23 +296,26 @@ function carryColumn(t, K, R) {
   // where the four shapes will land: quiet frames first
   const slots = win(t, K.tFirst - .05, .5) * (1 - win(t, K.tAdded - .1, .4));
   if (slots > 0) inWorld(() => alpha(slots * .8, () => { for (let q = 0; q < 4; q++) { rr(SH.x, TB.cy(q) - SH.h / 2, SH.w, SH.h, 12); g.setLineDash([10, 9]); g.lineWidth = 2; g.strokeStyle = SCR.DIM; g.stroke(); g.setLineDash([]); line(SH.x + 20, TB.cy(q), SH.x + SH.w - 20, TB.cy(q), { color: SCR.GRID, lw: 2 }); } }));
-  // the shapes: out of their tiles, then onto one another
-  const arr = [0, 1, 2, 3].map(q => win(t, K.tAdded + .02 + q * .27, .42)), tY = K.tSummary - .22, yel = win(t, tY, .28);
+  // the shapes: out of their tiles; then the first one's line becomes the sum's, and the others rise onto it one after
+  // another, each through the place the one before has left (none crosses another). The sum takes the room they free.
+  const gone0 = win(t, K.tAdded - .1, .3), upAt = q => K.tAdded - .02 + (q - 1) * .4, tY = K.tSummary - .22, yel = win(t, tY, .28);
+  const G = [1, 2, 3].reduce((s, q) => s + E.io(win(t, upAt(q) + .08, .38)), 0), S0 = SUM_AT[Math.min(2, Math.floor(G))], S1 = SUM_AT[Math.min(2, Math.floor(G)) + 1], gu = G - Math.min(2, Math.floor(G));
+  const B = { x: lerp(S0.x, S1.x, gu), y: lerp(S0.y, S1.y, gu), w: lerp(S0.w, S1.w, gu), h: lerp(S0.h, S1.h, gu) };
   if (t > K.tPulls - .05 && t < end - .55) inWorld(() => {
     for (let q = 0; q < 4; q++) {
       const p = E.io(win(t, K.tPulls + .02 + q * .16, .75)); if (p <= 0) continue;
-      const [c, r] = HIT[q], cw = TB.w / 64, ch = TB.h / 32, a = E.io(arr[q]);
-      if (a >= 1) continue;
+      const [c, r] = HIT[q], cw = TB.w / 64, ch = TB.h / 32, a = q ? E.io(win(t, upAt(q), .36)) : 0, left = q ? win(t, upAt(q) - .06, .2) : gone0;
       const x = lerp(TB.x + c * cw, SH.x, p), y = lerp(TB.y(q) + r * ch, TB.cy(q) - SH.h / 2, p), w = lerp(cw, SH.w, p), h = lerp(ch, SH.h, p);
-      alpha(1 - win(a, 0, .5), () => { if (a <= 0) line(TB.x + (c + 1) * cw, TB.y(q) + (r + .5) * ch, x, y + h / 2, { color: SCR.HOT, lw: 2 }); rr(x, y, w, h, 12 * p); g.fillStyle = PANEL; g.fill(); g.lineWidth = 3; g.strokeStyle = SCR.HOT; g.stroke(); });
-      const pad = w * .08, cx0 = lerp(x + pad, SUM.x - SUM.w / 2, a), cw0 = lerp(w - 2 * pad, SUM.w, a), cy = lerp(y + h / 2, SUM.y, a), ch0 = lerp(h * .92, SUM.h, a);
-      glow(SCR.LINE, 10, () => plot(sliceShapes[q], cx0, cy, cw0, ch0, { lw: lerp(1, 3.6, p) }));
+      if (left < 1) alpha(1 - left, () => { line(TB.x + (c + 1) * cw, TB.y(q) + (r + .5) * ch, x, y + h / 2, { color: SCR.HOT, lw: 2 }); rr(x, y, w, h, 12 * p); g.fillStyle = PANEL; g.fill(); g.lineWidth = 3; g.strokeStyle = SCR.HOT; g.stroke(); });
+      if (q === 0 && gone0 > 0) continue;                                                    // it is the sum now
+      const pad = w * .08, sh = 1 - win(t, upAt(q) + .36, .12); if (q && sh <= 0) continue;    // it has gone into the sum
+      alpha(q ? sh : 1, () => glow(SCR.LINE, 10, () => plot(sliceShapes[q], lerp(x + pad, B.x, a), lerp(y + h / 2, B.y, a), lerp(w - 2 * pad, B.w, a), lerp(h * .92, B.h, a), { lw: lerp(1, 3.6, p) })));
     }
-    // their sum, growing by one shape at a time; whole, it lights
-    const L = arr[0] < 1 ? 0 : [1, 2, 3].reduce((s, q) => s + E.out(win(t, K.tAdded + .44 + q * .27, .22)), 1);
-    if (L > 0) {
-      line(SUM.x - SUM.w / 2, SUM.y, SUM.x + SUM.w / 2, SUM.y, { color: SCR.GRID, lw: 2 });
-      if (yel < .7) { const col = lightUp(yel); glow(col, 12, () => plot(sliceApprox(L), SUM.x - SUM.w / 2, SUM.y, SUM.w, SUM.h, { color: col, lw: 4 })); }
+    // their sum: whole, it lights
+    if (gone0 > 0) {
+      const L = [1, 2, 3].reduce((s, q) => s + E.out(win(t, upAt(q) + .34, .16)), 1);
+      alpha(gone0, () => line(B.x, B.y, B.x + B.w, B.y, { color: '#3A4C73', lw: 2 }));
+      if (yel < .7) { const col = yel > .3 ? '#FFFFFF' : mix(SCR.LINE, '#FFFFFF', .72 * gone0); glow(col, 12, () => plot(sliceApprox(L), B.x, B.y, B.w, B.h, { color: col, lw: lerp(3.6, 4.4, gone0) })); }
       else summary(SUM.x, SUM.y, SUM.w, SUM.h, { lw: 4 });
     }
   });
@@ -442,7 +447,7 @@ function drawBlock(t, o) {
   }));
 }
 /** A company card (parts' modelCard) at world (x, y). */
-function tagCard(x, y, name, p, hot = 0) { if (p > 0) at(X(x), Y(y), V.z * .48 * Math.min(1.05, p), () => modelCard(0, 0, 'google', name, '', { hot })); }
+function tagCard(x, y, name, p, hot = 0, k = 1) { if (p > 0) at(X(x), Y(y), V.z * .48 * Math.min(1.05, p) * k, () => modelCard(0, 0, 'google', name, '', { hot })); }
 
 const wayK = s => {
   const { T, TE } = s, demo = cueOf(DEMO_NOISE, TE('generator') + .1);
@@ -476,18 +481,20 @@ function theOtherWay(s) {
     if (arr > 0 && early) alpha((1 - .6 * gone) * bookA, () => arrow(X(BK.x + 10), Y(-6), X(BK.x + BK.w - 8), Y(-6), { color: gone > .5 ? '#8D9AB5' : '#FFFFFF', lw: 7, head: 30, p: arr }));
   }
   // ── the lullaby: the real song's strip, and who made it; the claim that the book did breaks ──
+  // … and in the silence after "doesn't" the card that did make it steps forward, tied to the song
+  const own = vis(t, K.tDoesnt + .5, .35, K.tRival - .4, .4);
   const open = E.io(win(t, K.tRival - .05, 1.3)), lnk = E.out(win(t, K.tConf - .5, .6)), sIn = E.out(win(t, K.t0 + .9, 1.1));
   if (sIn > 0 && open < 1) inWorld(() => {
     const h = lerp(STRIP.h, BLK.h, open);
     g.save(); g.beginPath(); g.rect(STRIP.x - 20, STRIP.y - 20, (STRIP.w + 40) * sIn, h + 40); g.clip();
     rr(STRIP.x - 7, STRIP.y - 7, STRIP.w + 14, h + 14, 10); g.fillStyle = '#0B111E'; g.fill();
     alpha(1 - win(open, .1, .5), () => spectro(STRIP.x, STRIP.y, STRIP.w, h, 0, SONG));
-    rr(STRIP.x - 7, STRIP.y - 7, STRIP.w + 14, h + 14, 10); g.lineWidth = 3; g.strokeStyle = '#6F87B4'; g.stroke(); g.restore();
+    rr(STRIP.x - 7, STRIP.y - 7, STRIP.w + 14, h + 14, 10); g.lineWidth = 3 + 2 * own; g.strokeStyle = mix('#6F87B4', '#FFFFFF', own); own > .1 ? glow('#FFFFFF', 12 * own, () => g.stroke()) : g.stroke(); g.restore();
     // a light passing over it: the song is there, whole
     if (sIn >= 1 && open <= 0) { const u = (t * .16) % 1; glow('#FFFFFF', 12, () => line(STRIP.x + u * STRIP.w, STRIP.y + 2, STRIP.x + u * STRIP.w, STRIP.y + h - 2, { color: 'rgba(255,255,255,.75)', lw: 3 })); }
     // the card that made it, tied to the strip
     const tie = E.out(win(t, K.tOne2 + .2, .35)) * (1 - win(t, K.tRival - .3, .4));
-    if (tie > 0) { line(-551, 568, -551, 568 + 25 * tie, { color: '#FFFFFF', lw: 5 }); if (tie >= 1) dot(-551, 593, 6, '#FFFFFF'); }
+    if (tie > 0) { line(-551, 568, -551, 568 + 25 * tie, { color: '#FFFFFF', lw: 5 + 3 * own }); if (tie >= 1) dot(-551, 593, 6 + 4 * own, '#FFFFFF'); }
     const cut = win(t, K.tDoesnt - .05, .45), la = Math.min(1, lnk) * (1 - win(t, K.tRival - .3, .5)), xL = -106, y0 = 452, y1 = 586;
     if (la > 0) alpha(la, () => {
       if (cut <= 0) { arrow(xL, y0, xL, y1, { color: '#FFFFFF', lw: 5, head: 24, p: lnk }); const u = (t * .9) % 1; if (lnk >= 1) glow('#FFFFFF', 10, () => dot(xL, lerp(y0, y1 - 20, u), 6, '#FFFFFF')); }
@@ -509,7 +516,7 @@ function theOtherWay(s) {
   // the names: whose lullaby, which model
   const off = win(t, K.tComes - .55, .4), cardY = 520;
   if (off < 1 && t > K.tOne2 - .2) alpha(1 - off, () => {
-    tagCard(-551, cardY, 'Gemini', pop(t, K.tOne2 - .1, .45), vis(t, K.tInside - .1, .4, K.tFull + 1.2, .4));
+    tagCard(-551 + 22 * own, cardY - 2 * own, 'Gemini', Math.min(1.05, pop(t, K.tOne2 - .1, .45)) , Math.max(own, vis(t, K.tInside - .1, .4, K.tFull + 1.2, .4)), 1 + .2 * own);
     tagCard(-335, cardY, 'Lyria', pop(t, K.tLyria - .1, .45), vis(t, K.tLyria - .05, .4, K.tInside - .1, .3));
     const p = pop(t, K.tDiff - .05, .45); if (p > 0) at(X(BLK.x + BLK.w + 7), Y(cardY), Math.min(1.05, p), () => tag('diffusion', 0, 0, { size: 46, align: 'right', fill: SCR.HOT, color: DARK, weight: 700 }));
   });

@@ -34,25 +34,38 @@ const rulesFile = (board: string) => path.join(projectDir(board), 'look', 'rules
 
 /** The video's rules, or null when it has none yet. */
 export async function readRules(board: string): Promise<DesignRules | null> {
-  try { return JSON.parse(await readFile(rulesFile(board), 'utf8')) as DesignRules; } catch { return null; }
+  try {
+    const r = JSON.parse(await readFile(rulesFile(board), 'utf8')) as DesignRules & Record<string, unknown>;
+    // a rulebook written as prose sections (colour, material, type, staging: lists of sentences) has none of the
+    // structured lists: they read as empty, and its sections are told as they are (rulesText)
+    return { ...r, colours: Array.isArray(r.colours) ? r.colours : [], shapes: Array.isArray(r.shapes) ? r.shapes : [], rules: Array.isArray(r.rules) ? r.rules : [] };
+  } catch { return null; }
 }
 
 /** The video's palette: its look's turn (look/patch.json), name → hex. */
 export const paletteOf = (motion: MotionDoc | null): Record<string, string> => ({ ...(motion?.lookPatch?.palette ?? {}) });
+
+/** Sections written as lists of sentences (a prose rulebook): each under its name, as written. */
+const STRUCTURED = new Set(['about', 'colours', 'shapes', 'layout', 'rules', 'limits', 'symbols']);
+function prose(r: DesignRules): string[] {
+  return Object.entries(r).flatMap(([k, v]) => !STRUCTURED.has(k) && Array.isArray(v) && !(k === 'type' && typeof v[0] !== 'string') && v.every(x => typeof x === 'string') && v.length
+    ? [`${k.toUpperCase()}:`, ...(v as string[]).map(x => `- ${x}`)] : []);
+}
 
 /** The rules as an agent reads them: each colour with its hex and meaning, each shape with its helper, the rules. */
 export function rulesText(r: DesignRules, palette: Record<string, string>): string {
   const hex = (n: string) => palette[n] ? ` ${palette[n]}` : '';
   return [
     r.about ?? '',
-    'COLOURS, one meaning each, drawn by their palette name (P.<name>), never typed as hex; a colour not here is not used:',
-    ...r.colours.map(c => `- P.${c.palette}${hex(c.palette)}: ${c.means}${c.glows ? ' (glows)' : ''}${c.also?.length ? `; with ${c.also.map(a => `P.${a}${hex(a)}`).join(', ')}` : ''}`),
-    'SHAPES, each kind drawn one way, by the look\'s helper:',
-    ...r.shapes.map(s => `- ${s.kind}: ${s.means}${s.helper ? `; ${s.helper}` : ''}${s.radius !== undefined ? `; corner radius ${s.radius}` : ''}`),
-    ...(r.type?.length ? ['TYPE by role, one size per role:', ...r.type.map(t => `- ${t.role}: ${t.means}${t.px ? `; ${t.px} px in the frame` : ''}${t.min ? `, never under ${t.min} px` : ''}`)] : []),
+    ...prose(r),
+    ...(r.colours?.length ? ['COLOURS, one meaning each, drawn by their palette name (P.<name>), never typed as hex; a colour not here is not used:'] : []),
+    ...(r.colours ?? []).map(c => `- P.${c.palette}${hex(c.palette)}: ${c.means}${c.glows ? ' (glows)' : ''}${c.also?.length ? `; with ${c.also.map(a => `P.${a}${hex(a)}`).join(', ')}` : ''}`),
+    ...(r.shapes?.length ? ['SHAPES, each kind drawn one way, by the look\'s helper:'] : []),
+    ...(r.shapes ?? []).map(s => `- ${s.kind}: ${s.means}${s.helper ? `; ${s.helper}` : ''}${s.radius !== undefined ? `; corner radius ${s.radius}` : ''}`),
+    ...(r.type?.length && typeof r.type[0] !== 'string' ? ['TYPE by role, one size per role:', ...r.type.map(t => `- ${t.role}: ${t.means}${t.px ? `; ${t.px} px in the frame` : ''}${t.min ? `, never under ${t.min} px` : ''}`)] : []),
     ...(r.layout ? ['LAYOUT:', ...(r.layout.onBoard ? ['- Whatever a scene explains lies on its board; when it does not all fit, the board grows to fill the frame. Never one piece hanging outside a board that has room or could grow.'] : []), ...(r.layout.rules ?? []).map(x => `- ${x}`)] : []),
     ...(r.symbols?.length ? ['SYMBOLS, one meaning each (the node carries it as its means):', ...r.symbols.map(x => `- a ${x.type}${x.param ? ` with ${x.param} ${JSON.stringify(x.value)}` : ''}: ${x.means}, and nothing else`)] : []),
-    'RULES:', ...r.rules.map(x => `- ${x}`),
+    ...(r.rules?.length ? ['RULES:', ...r.rules.map(x => `- ${x}`)] : []),
   ].filter(Boolean).join('\n');
 }
 

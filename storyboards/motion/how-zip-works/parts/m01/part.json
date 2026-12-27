@@ -1,0 +1,17 @@
+{
+ "$name": "m01",
+ "about": "SC 01 the-file on the mat: the envelope 42.zip, large, a slip under it 42 KB; it opens and file cards pour out across the mat while the slip counts to 4.5 PB and turns orange; the cards drop away; one large phone (1 phone, 256 GB) steps left as a wall of small phones fills in beside it; a brace under the wall and a card: 17,000 phones.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "open": {"kind":"progress","default":0,"about":"the envelope's flap opens"},
+  "pour": {"kind":"progress","default":0,"about":"file cards pour out of it over the mat"},
+  "grow": {"kind":"progress","default":0,"about":"the slip counts from 42 KB to 4.5 PB, growing and turning orange"},
+  "clear": {"kind":"progress","default":0,"about":"envelope, slip and cards drop off the mat"},
+  "phone": {"kind":"progress","default":0,"about":"one large phone lands at the centre"},
+  "wall": {"kind":"progress","default":0,"about":"the phone steps left and the wall of small phones fills in"},
+  "tag": {"kind":"progress","default":0,"about":"the card: 17,000 phones"}
+ },
+ "code": {"file":"parts/m01/m01.js"},
+ "made": {"by":"hand","at":1796774496018}
+}

@@ -1,7 +1,7 @@
 {
  "$name": "the-rule-of-16@collage",
  "scene": "the-rule-of-16",
- "length": 116.714,
+ "length": 67.68,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the desk; a small push in on the squares and on the news.","at":{"x":0,"y":0,"z":0}},
@@ -12,17 +12,14 @@
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
-  {"at":[0.241,15.69],"ids":["rule16"],"why":"a fact sheet gives a year's number, 15.8%, not a day's: divide by what?"},
-  {"at":[15.69,38.827],"ids":["rule16"],"why":"a day is 1% up or down; four the same way would be 4%, but they cancel: 2% at four days, 4% at sixteen"},
-  {"at":[38.827,59.201],"ids":["rule16"],"why":"the typical swing is the side of the square the days make: 4 → 2, 16 → 4, 252 → about 16"},
-  {"at":[59.201,75.55],"ids":["rule16"],"why":"the Rule of 16: annual volatility ÷ 16 ≈ a typical daily swing, up or down: 15.8% → ±1%"},
-  {"at":[75.55,91.86],"ids":["rule16"],"why":"8% ÷ 16 = ±0.5%, 16% ÷ 16 = ±1%, 64% ÷ 16 = ±4% a day: the last is eight times the first"},
-  {"at":[91.86,107.169],"ids":["rule16"],"why":"a 1.2% day in a market whose normal day is 1%: background noise"},
-  {"at":[107.169,116.714],"ids":["rule16"],"why":"the rule only works if every day is independent, like a coin flip"}
+  {"at":[0.241,20.614],"ids":["rule16"],"why":"a fact sheet gives a year's number, 15.8%, not a day's: divide by what?"},
+  {"at":[20.614,43.087],"ids":["rule16"],"why":"the typical swing is the side of the square the days make: 4 → 2, 16 → 4, 252 → about 16"},
+  {"at":[43.087,58.135],"ids":["rule16"],"why":"the Rule of 16: annual volatility ÷ 16 ≈ a typical daily swing, up or down: 15.8% → ±1%"},
+  {"at":[58.135,67.68],"ids":["rule16"],"why":"the rule only works if every day is independent, like a coin flip"}
  ],
  "made": {
   "by": "hand",
-  "at": 1796155148307,
+  "at": 1796669828339,
   "notes": "SC 05, the Rule of 16, staged by hand (scripts/sff3d/takes/04b-the-rule-of-16.mjs)."
  },
  "dim": "3d"

@@ -1,0 +1,267 @@
+[
+ [
+  "zero-euros",
+  "p0101",
+  "Six o'clock, in the rain, and every fare in the city has just turned to zero."
+ ],
+ [
+  "zero-euros",
+  "p0102",
+  "A hundred eighty thousand people are using the app, and right now all of them can ride for free."
+ ],
+ [
+  "seventy-eight-minutes",
+  "p0201",
+  "Why not just send everyone a fix? Because of the nineteenth of July, twenty twenty-four."
+ ],
+ [
+  "seventy-eight-minutes",
+  "p0202",
+  "At nine minutes past four in the morning, Universal Time, the security company CrowdStrike sent out an update. One file in it was bad. The program that checks such files had a bug of its own, and let it pass."
+ ],
+ [
+  "seventy-eight-minutes",
+  "p0203",
+  "No small group got it first. Seventy-eight minutes later it was pulled back, and about eight and a half million computers had been hit."
+ ],
+ [
+  "how-many",
+  "p0301",
+  "Everyone who writes software is wrong sometimes. So the question that counts is a different one. How many people see it when you are?"
+ ],
+ [
+  "how-many",
+  "p0302",
+  "That morning it was everyone behind eight and a half million computers. Everything in this video is a way of making that number smaller."
+ ],
+ [
+  "one-line",
+  "p0401",
+  "The bug is one line. At six, for the first time, the new evening prices came on, and with them a ride is paid by the second. A second costs about a cent and a half. Somebody rounded that to whole euros first, and then multiplied. Zero, twelve hundred fifty times."
+ ],
+ [
+  "one-line",
+  "p0402",
+  "An engineer finds it within a minute. Round last, and ask the rider's card how many decimals its money has: two for euros, none for yen. The fix is one line as well."
+ ],
+ [
+  "one-line",
+  "p0403",
+  "The hard part is that the old line is running in ninety-six places, and people are using every one of them."
+ ],
+ [
+  "the-eighth-server",
+  "p0501",
+  "You could copy it over by hand. In twenty twelve the trading firm Knight Capital did, over several days. There were eight servers. One was missed, and nobody checked."
+ ],
+ [
+  "the-eighth-server",
+  "p0502",
+  "On the first of August the market opened. Seven servers did the new thing. The eighth woke up a piece of code that had not been used since two thousand three."
+ ],
+ [
+  "the-eighth-server",
+  "p0503",
+  "Two hundred twelve small orders became millions. Forty-five minutes later the firm had lost more than four hundred sixty million dollars."
+ ],
+ [
+  "the-belt",
+  "p0601",
+  "So nobody copies anything. A change goes onto a belt: GitHub Actions, or GitLab CI. It is built the same way every time, four hundred twelve tests are run against it, and if one of them fails, it is thrown off."
+ ],
+ [
+  "the-belt",
+  "p0602",
+  "What comes out at the end is sealed, stamped with a version, and put on a shelf. Two point four point one. From here on nobody can change it. They can only choose where it runs."
+ ],
+ [
+  "one-at-a-time",
+  "p0701",
+  "Back when a release cost a whole night, changes were saved up. Eighty at once, and if something broke, it could be any one of the eighty."
+ ],
+ [
+  "one-at-a-time",
+  "p0702",
+  "With a belt there is nothing to save up for. One change goes out at a time. If something breaks, there is one thing it can be."
+ ],
+ [
+  "one-at-a-time",
+  "p0703",
+  "DORA, the longest-running research into how software is shipped, keeps finding the same thing: speed and stability are not trade-offs. For most teams they come together."
+ ],
+ [
+  "one-laptop",
+  "p0801",
+  "And what is a version sealed into? On the engineer's laptop the code runs. On the server it falls over, because one library there is a year older."
+ ],
+ [
+  "one-laptop",
+  "p0802",
+  "So the code travels with everything it needs, down to that library, in a container: Docker or Podman. Open it on a laptop, on a test machine, on all ninety-six, and it is the same box."
+ ],
+ [
+  "written-down",
+  "p0901",
+  "The place it lands in has to be the same, too. Three months ago someone clicked one checkbox on the real servers and forgot about it. The test servers never had it."
+ ],
+ [
+  "written-down",
+  "p0902",
+  "So the servers are written down. Terraform, OpenTofu, Pulumi: a page of text that says which machines, which doors, which settings. Build from it twice, and you get the same thing twice. Click something by hand, and the page says so."
+ ],
+ [
+  "eight-wanted",
+  "p1001",
+  "Ninety-six copies. At two minutes to six there were eight, and nobody started the others."
+ ],
+ [
+  "eight-wanted",
+  "p1002",
+  "You do not tell Kubernetes what to do. You write down how many copies there should be, and it does one thing, over and over. It counts. Eight wanted, eight running. Eight wanted, seven running. So it starts one."
+ ],
+ [
+  "eight-wanted",
+  "p1003",
+  "A thermostat works like that. Nobody tells it when to heat. They tell it how warm it should be."
+ ],
+ [
+  "doubling",
+  "p1101",
+  "Then the rain begins, and all eight are drowning. A second loop watches how busy they are, and changes the number that is written down. At most it may double it, every fifteen seconds."
+ ],
+ [
+  "doubling",
+  "p1102",
+  "Sixteen. Thirty-two. Sixty-four. Ninety-six. One minute, and nobody was called."
+ ],
+ [
+  "every-lamp-green",
+  "p1201",
+  "Now, before anyone changes anything, look at this. The whole city is moving, except for one neighborhood. Nobody there can book. And every lamp on every machine is green."
+ ],
+ [
+  "every-lamp-green",
+  "p1202",
+  "That is what being blind looks like. Nothing turns red. Nothing turns anything."
+ ],
+ [
+  "three-views",
+  "p1301",
+  "So a system is watched in three ways. Metrics, numbers over time, in Prometheus and Grafana, say that something is wrong: one line, a little too high."
+ ],
+ [
+  "three-views",
+  "p1302",
+  "A trace follows one single ride through every box it touches, and says where. OpenTelemetry writes it."
+ ],
+ [
+  "three-views",
+  "p1303",
+  "And the log, line by line, says why: one old address, in one settings file. The neighborhood lights up."
+ ],
+ [
+  "ninety-seven",
+  "p1401",
+  "Seeing is half of it. On that August morning, in the hour and a half before the market opened, Knight's own systems sent ninety-seven emails naming the error. They were not built as alarms, and nobody acted on them."
+ ],
+ [
+  "ninety-seven",
+  "p1402",
+  "So a line is drawn beforehand. This many errors, in this many seconds, and something happens by itself."
+ ],
+ [
+  "four-hundred-twelve",
+  "p1501",
+  "Two minutes past six. Two point four point one comes off the belt. Four hundred twelve tests, four hundred twelve green."
+ ],
+ [
+  "four-hundred-twelve",
+  "p1502",
+  "It goes to five copies out of ninety-six. That is about one rider in twenty. They call it a canary, after the birds that miners carried."
+ ],
+ [
+  "twenty-seconds",
+  "p1601",
+  "In those five the fares are right again. And then a few riders start to see an error."
+ ],
+ [
+  "twenty-seconds",
+  "p1602",
+  "They are riders whose company pays by invoice. They have no card. The new line asks a card that is not there, and none of the four hundred twelve tests had ever had such a rider in it."
+ ],
+ [
+  "twenty-seconds",
+  "p1603",
+  "Twenty seconds later the five are put back, by themselves, because the errors crossed the line."
+ ],
+ [
+  "twenty-seconds",
+  "p1604",
+  "A hundred eighty-eight people saw it. On all ninety-six it would have been three thousand six hundred, until somebody noticed."
+ ],
+ [
+  "the-last-test",
+  "p1701",
+  "Every test passed, and it still broke. Nobody was careless. A test can only look for the mistakes you have already thought of."
+ ],
+ [
+  "the-last-test",
+  "p1702",
+  "So the last test is always the same one, real people, and it cannot be skipped. All you can choose is how many of them."
+ ],
+ [
+  "two-at-once",
+  "p1801",
+  "For those twenty seconds two versions were running side by side, on the same table. Going back was possible because the old one could still read everything that the new one had written."
+ ],
+ [
+  "two-at-once",
+  "p1802",
+  "So when the shape of the data has to change, it changes in steps, days apart. Add the new column. Fill both. Move the readers over. And only when nobody reads the old one any more, take it away."
+ ],
+ [
+  "second-try",
+  "p1901",
+  "Five minutes later there are four hundred thirteen tests, and two point four point two."
+ ],
+ [
+  "second-try",
+  "p1902",
+  "Five copies. The lines stay flat. Forty-eight. Flat. All ninety-six, at eight minutes past six."
+ ],
+ [
+  "second-try",
+  "p1903",
+  "And no ride is cut off on the way. A copy that is about to go takes no new riders, finishes the ones it has, and only then lets go."
+ ],
+ [
+  "fares-come-back",
+  "p2001",
+  "On the street the fares come back, corner by corner. And the rain stops."
+ ],
+ [
+  "beside-the-belt",
+  "p2101",
+  "There is more beside the belt, and each piece makes the number smaller. A switch inside the app, so that something new can be turned off without shipping anything."
+ ],
+ [
+  "beside-the-belt",
+  "p2102",
+  "Secrets that are handed out at the door, and never written in the code."
+ ],
+ [
+  "beside-the-belt",
+  "p2103",
+  "A phone that rings somebody, and a page that tells them what to try first."
+ ],
+ [
+  "almost-nobody",
+  "p2201",
+  "After that July morning CrowdStrike promised to send its updates out in stages, starting with a canary deployment."
+ ],
+ [
+  "almost-nobody",
+  "p2202",
+  "That is most of DevOps. You are going to be wrong. Arrange to be wrong in front of almost nobody."
+ ]
+]

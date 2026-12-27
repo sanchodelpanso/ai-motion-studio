@@ -1,0 +1,15 @@
+{
+ "$name": "the-busy-million@still",
+ "scene": "the-busy-million",
+ "length": 62,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"id":"camera","type":"camera","params":{"orbit":[0,240,0,0,0,3000,20,900]},"ch":{},"about":"the flat front view of the whole stage","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"hud","type":"hud","params":{"spec":"{\"box\":{\"label\":\"people you may know\",\"name\":\"mia\",\"list\":[[\"kai\"],[\"zoe\"],[\"ben\"]]},\"dial\":{\"i\":3,\"n\":\"100,000,000\",\"place\":\"a country\"},\"meter\":{\"v\":1e-7,\"t\":\"0.1 µs\"},\"board\":{\"marks\":2,\"chips\":[[\"array\",\"j\"],[\"queue\",\"j\"],[\"stack\",\"j\"],[\"linked list\",\"a\"],[\"sorted array\",\"j\"],[\"hash map\",\"j\"],[\"balanced tree\",\"a\"],[\"heap\",\"j\"],[\"trie\",\"a\"],[\"graph\",\"xj\"],[\"LRU cache\",\"ja\"]]}}"},"ch":{},"about":"the box, the dial, the meter, the board","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"pic","type":"picture","params":{"spec":"{\"kind\":\"lru\",\"names\":[\"zoe\",\"kai\",\"ana\",\"mia\",\"eli\",\"ben\"],\"on\":3,\"slots\":[\"a\",\"\",\"b\",\"c\",\"\",\"d\",\"e\",\"\",\"f\"],\"slot\":3}"},"ch":{},"about":"the textbook picture: lru","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"strip","type":"strip","params":{"spec":"{\"label\":\"memory\",\"cells\":[{\"t\":\"ana\",\"f\":\"rest\",\"q\":\"6\",\"p\":\"4\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"zoe\",\"f\":\"rest\",\"q\":\"-\",\"p\":\"6\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"mia\",\"f\":\"chip\",\"q\":\"0\",\"p\":\"9\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"kai\",\"f\":\"rest\",\"q\":\"2\",\"p\":\"0\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"eli\",\"f\":\"rest\",\"q\":\"4\",\"p\":\"11\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"ben\",\"f\":\"rest\",\"q\":\"9\",\"p\":\"-\"}],\"arcs\":[{\"a\":-1.1,\"b\":4,\"lift\":44,\"t\":\"one jump\"}]}"},"ch":{},"about":"the strip: memory","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1797034600422,"notes":"still of the-busy-million"}
+}

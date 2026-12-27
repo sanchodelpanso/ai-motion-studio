@@ -113,6 +113,7 @@ const FIN = { on: new URLSearchParams(location.search).get('finish') !== '0', bl
 let B1 = null, B2 = null, B3 = null, GRAIN = null, VIG = null;
 function finish(t, dark, glowW) {
   if (!FIN.on) return;
+  if (globalThis.__theme) return globalThis.__theme.finish(ctx, t);     // a light version has its own (theme.js)
   const cvs = (w, h) => Object.assign(document.createElement('canvas'), { width: w, height: h });
   ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
   const gw = Math.max(0, Math.min(1, (glowW - .8) / .2));

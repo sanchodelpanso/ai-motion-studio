@@ -1,0 +1,23 @@
+{
+ "$name": "the-file@zip",
+ "scene": "the-file",
+ "length": 9.684,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"s01","about":"The envelope 42.zip · 42 KB, the counter large under it, the flood, the phones.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,2.471],"ids":["it"],"why":"the file: 42 KB"},
+  {"at":[2.471,6.569],"ids":["it"],"why":"unzip: the flood, 4.5 PB"},
+  {"at":[6.569,9.684],"ids":["it"],"why":"enough to fill 17,000 phones"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796666728145,
+  "notes": "SC 01 staged by hand (scripts/zip/takes/01-the-file.mjs): opening rebuilt 2026-12-07."
+ },
+ "dim": "3d"
+}

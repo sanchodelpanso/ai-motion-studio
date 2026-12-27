@@ -1,0 +1,21 @@
+{
+ "$name": "rope",
+ "about": "A tug of war raised on a stand: a rope between a blue house (renter, left) and an amber house (buyer, right) over a 0–100 rail; a red knot marks who is ahead.",
+ "size": [900,300],
+ "params": {
+  "hero": {"kind":"text","default":"","about":"a hero: the knot follows that pair's net worth (channel m)"},
+  "scale": {"kind":"number","default":60000},
+  "len": {"kind":"number","default":760},
+  "lift": {"kind":"number","default":230},
+  "pw": {"kind":"number","default":300}
+ },
+ "channels": {
+  "m": {"kind":"number","default":0},
+  "v": {"kind":"number","default":0.5,"about":"without a hero: 0 every renter ahead → 1 every buyer"},
+  "show": {"kind":"number","default":0,"about":"print N IN 10"},
+  "swing": {"kind":"number","default":0,"about":"a teaser: shifts the knot and prints WHO WINS?"},
+  "on": {"kind":"number","default":1}
+ },
+ "code": {"file":"parts/rope/rope.js"},
+ "made": {"by":"hand","at":1797206937690}
+}

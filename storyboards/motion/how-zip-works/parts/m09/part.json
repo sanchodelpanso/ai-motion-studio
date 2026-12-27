@@ -1,0 +1,25 @@
+{
+ "$name": "m09",
+ "about": "SC 09 where-it-ends on the mat: a strip of bits with no gaps, cut two ways (01 = x above, 010 = y below), a red ?; it drops away; the key card comes in at the left with only t o _ b e and their codes; e's 010 marked, then held against each other code: agreeing squares warm, a red cross on the first that differs; a strip 011100001010010 read a square at a time, a dashed cut where a code matches, each chunk snapping up into a large letter; the letters join: to_be, a tick.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "strip0": {"kind":"progress","default":0,"about":"the first strip lays down, large, no gaps"},
+  "forkA": {"kind":"progress","default":0,"about":"a brace over 01, a line up to x = 01"},
+  "forkB": {"kind":"progress","default":0,"about":"a brace under 010, a line down to y = 010"},
+  "ask": {"kind":"progress","default":0,"about":"a red ? stamp"},
+  "broke": {"kind":"progress","default":0,"about":"the strip and both forks drop away"},
+  "key": {"kind":"progress","default":0,"about":"the key card slides in at the left: t o _ b e and their codes"},
+  "ringE": {"kind":"progress","default":0,"about":"e's row marked"},
+  "fpos": {
+   "kind": "number",
+   "default": 0,
+   "about": "010 held against rows t, o, _, b in turn (0…4): a red cross on the first square that differs"
+  },
+  "strip": {"kind":"progress","default":0,"about":"the strip 011100001010010 lays down"},
+  "read": {"kind":"number","default":0,"about":"squares read so far (0…15); a cut and a letter at 3, 6, 8, 12, 15"},
+  "gather": {"kind":"progress","default":0,"about":"the five letters slide together: to_be; a tick"}
+ },
+ "code": {"file":"parts/m09/m09.js"},
+ "made": {"by":"hand","at":1796777176861}
+}

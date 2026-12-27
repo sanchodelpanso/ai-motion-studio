@@ -1,0 +1,487 @@
+{
+  "version": 1,
+  "id": "active-recall-60",
+  "title": "Active Recall in 60 Seconds",
+  "kicker": "Agency sample · tutorial video",
+  "lede": "A 60-second cut of \"Active Recall: Study Less, Remember More\": the stat, the illusion of recognition and the way back, then the end card.",
+  "source": "Cut from the board active-recall (scenes 3, 4, 5; scene 1 said anew with the study's context), 2026-12-19",
+  "duration": 60,
+  "legend": [],
+  "categories": {
+    "hook": {
+      "label": "Hook",
+      "color": "#141413"
+    },
+    "why": {
+      "label": "Why it works",
+      "color": "#2C6BED"
+    },
+    "end": {
+      "label": "End card",
+      "color": "#E0781C"
+    }
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "name": "Hook",
+      "title": "Hook"
+    },
+    {
+      "id": "why",
+      "name": "Why it works",
+      "title": "Why it works"
+    },
+    {
+      "id": "end",
+      "name": "End card",
+      "title": "End card"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cold-open",
+      "title": "The empty line",
+      "short": "Cold open",
+      "chapter": "hook",
+      "category": "hook",
+      "camera": {
+        "shot": "Close on the test card",
+        "angle": "Front-on",
+        "move": "Slow push",
+        "transition": "Opens the video"
+      },
+      "narration": [
+        {
+          "id": "p0001",
+          "pause": "the test card: a question, an empty line, a blinking cursor",
+          "seconds": 3
+        }
+      ],
+      "visuals": [],
+      "beats": [],
+      "motion": [],
+      "onScreen": [
+        "How do sea otters keep warm?"
+      ],
+      "composition": "",
+      "purpose": "A question and an empty line before a word is said: the thing the video is about.",
+      "assumes": [],
+      "establishes": [],
+      "link": "The card pulls away to the stat.",
+      "keep": [],
+      "thumb": 0.5,
+      "start": 0,
+      "end": 3,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0001\",\"pause\":\"the test card: a question, an empty line, a blinking cursor\",\"seconds\":3}]",
+        "duration": 3,
+        "parts": [
+          {
+            "id": "p0001",
+            "start": 0,
+            "end": 3
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "fourteen-vs-three",
+      "title": "Fourteen readings against three",
+      "short": "The paradox",
+      "start": 3,
+      "end": 15.043,
+      "category": "hook",
+      "chapter": "hook",
+      "hero": true,
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "In one study, students read a text about sea otters. One group read it 14 times. The other read it 3 times, then tested themselves. A week later, they remembered more."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"14\": Two lanes, each a printed page \"Sea otters\"; tally counters run to 14 and 3, each tagged avg.",
+        "3.9s On \"week\": A desk calendar flips seven days; the top pile of idea slips blows thin, the bottom one mostly stays.",
+        "7.8s On \"sure\": Two dials labelled Confidence; the top needle sits higher (held 3 s)."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"14\": Two lanes, each a printed page \"Sea otters\"; tally counters run to 14 and 3, each tagged avg.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          3.898,
+          "On \"week\": A desk calendar flips seven days; the top pile of idea slips blows thin, the bottom one mostly stays.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          7.795,
+          "On \"sure\": Two dials labelled Confidence; the top needle sits higher (held 3 s).",
+          {
+            "part": "p0101"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Sea otters",
+        "14",
+        "3",
+        "avg",
+        "Confidence"
+      ],
+      "composition": "",
+      "purpose": "The paradox: more reading, less remembered, more confidence.",
+      "assumes": [],
+      "establishes": [
+        "The two lanes",
+        "The idea slips",
+        "The Confidence dials"
+      ],
+      "link": "The three-times group did something else.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0101\",\"say\":\"In one study, students read a text about sea otters. One group read it 14 times. The other read it 3 times, then tested themselves. A week later, they remembered more.\"}]",
+        "duration": 12.043,
+        "parts": [
+          {
+            "id": "p0101",
+            "start": 0,
+            "end": 11.693
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "re-reading-feels",
+      "title": "Why re-reading feels so good",
+      "short": "Recognition",
+      "start": 15.043,
+      "end": 30.143,
+      "category": "why",
+      "chapter": "why",
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "Re-reading feels like learning because every pass goes smoother than the last, the words look familiar, and soon most of the page is yellow."
+        },
+        {
+          "id": "p0302",
+          "say": "But that feeling is only recognition, and of course an answer looks right when it's sitting in front of you."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"smoother\": The Confidence dial from the opening creeps up with each pass.",
+        "4.3s On \"yellow\": A highlighter sweeps a page of notes line after line until most of it is yellow.",
+        "8.8s On \"recognition\": The yellow page glows; the dial sits high."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"smoother\": The Confidence dial from the opening creeps up with each pass.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          4.328,
+          "On \"yellow\": A highlighter sweeps a page of notes line after line until most of it is yellow.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          8.835,
+          "On \"recognition\": The yellow page glows; the dial sits high.",
+          {
+            "part": "p0302"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Confidence"
+      ],
+      "composition": "",
+      "purpose": "Why re-reading fools you: recognition feels like knowing.",
+      "assumes": [
+        "The Confidence dials"
+      ],
+      "establishes": [],
+      "link": "A test does not show the answer.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0301\",\"say\":\"Re-reading feels like learning because every pass goes smoother than the last, the words look familiar, and soon most of the page is yellow.\"},{\"id\":\"p0302\",\"say\":\"But that feeling is only recognition, and of course an answer looks right when it's sitting in front of you.\"}]",
+        "duration": 15.1,
+        "parts": [
+          {
+            "id": "p0301",
+            "start": 0,
+            "end": 8.655
+          },
+          {
+            "id": "p0302",
+            "start": 8.835,
+            "end": 14.75
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "what-a-test-asks",
+      "title": "What a test asks for",
+      "short": "The way back",
+      "start": 30.143,
+      "end": 40.918,
+      "category": "why",
+      "chapter": "why",
+      "camera": {
+        "shot": "The wall of drawers in the dark",
+        "angle": "Front-on",
+        "move": "Slow push",
+        "transition": "Dissolve from the desk"
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "A test doesn't put the answer in front of you, though. It gives you a question and an empty line, so what you need is a way back to the answer from memory, and re-reading never practises that."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"question\": The highlighted page slides away; a test sheet lands: \"How do sea otters keep warm?\" and an empty line.",
+        "3.5s On \"memory\": Dissolve into the wall of drawers in the dark; the same question card on the left.",
+        "7.0s On \"never\": No thread: a small light searches the drawers and stops on wrong ones."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"question\": The highlighted page slides away; a test sheet lands: \"How do sea otters keep warm?\" and an empty line.",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          3.475,
+          "On \"memory\": Dissolve into the wall of drawers in the dark; the same question card on the left.",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          6.95,
+          "On \"never\": No thread: a small light searches the drawers and stops on wrong ones.",
+          {
+            "part": "p0401"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "How do sea otters keep warm?"
+      ],
+      "composition": "",
+      "purpose": "What a test asks for: a way back to the answer.",
+      "assumes": [],
+      "establishes": [
+        "The drawers",
+        "The question card"
+      ],
+      "link": "Recall builds the way back.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0401\",\"say\":\"A test doesn't put the answer in front of you, though. It gives you a question and an empty line, so what you need is a way back to the answer from memory, and re-reading never practises that.\"}]",
+        "duration": 10.775,
+        "parts": [
+          {
+            "id": "p0401",
+            "start": 0,
+            "end": 10.425
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "pulling-builds",
+      "title": "Pulling builds the way back",
+      "short": "The thread",
+      "start": 40.918,
+      "end": 54.84,
+      "category": "why",
+      "chapter": "why",
+      "camera": {
+        "shot": "The wall of drawers in the dark",
+        "angle": "Front-on",
+        "move": "Slow push",
+        "transition": "Dissolve from the desk"
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "Recall does, because every time you pull something out of memory, the way back to it gets a little stronger and easier to find next time."
+        },
+        {
+          "id": "p0502",
+          "say": "So the struggle to remember isn't a sign that it's failing, it's the very part that's doing the work."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"pull\": A thread runs from the card into the wall, strains and trembles; the drawer slides out: \"the densest fur of any animal\".",
+        "3.8s On \"stronger\": The drawer closes; on the second pull the thread is a cord and the drawer comes faster, on the third a rope and it comes at once.",
+        "7.9s On \"work\": The lesson map ticks its first box."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"pull\": A thread runs from the card into the wall, strains and trembles; the drawer slides out: \"the densest fur of any animal\".",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          3.84,
+          "On \"stronger\": The drawer closes; on the second pull the thread is a cord and the drawer comes faster, on the third a rope and it comes at once.",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          7.86,
+          "On \"work\": The lesson map ticks its first box.",
+          {
+            "part": "p0502"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "the densest fur of any animal"
+      ],
+      "composition": "",
+      "purpose": "The mechanism: each pull strengthens the way back.",
+      "assumes": [],
+      "establishes": [
+        "The thread: thread, cord, rope"
+      ],
+      "link": "The study from the start.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0501\",\"say\":\"Recall does, because every time you pull something out of memory, the way back to it gets a little stronger and easier to find next time.\"},{\"id\":\"p0502\",\"say\":\"So the struggle to remember isn't a sign that it's failing, it's the very part that's doing the work.\"}]",
+        "duration": 13.922,
+        "parts": [
+          {
+            "id": "p0501",
+            "start": 0,
+            "end": 7.68
+          },
+          {
+            "id": "p0502",
+            "start": 7.86,
+            "end": 13.572
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "end-card",
+      "title": "The agency",
+      "short": "End card",
+      "chapter": "end",
+      "category": "end",
+      "camera": {
+        "shot": "Centred card",
+        "angle": "Front-on",
+        "move": "Slow drift",
+        "transition": "Dissolve from the way back"
+      },
+      "narration": [
+        {
+          "id": "p0601",
+          "pause": "the agency end card holds",
+          "seconds": 5.16
+        }
+      ],
+      "visuals": [],
+      "beats": [],
+      "motion": [],
+      "onScreen": [
+        "logo",
+        "Instructional video designed for retention",
+        "URL"
+      ],
+      "composition": "",
+      "purpose": "Who made it and what they make: the agency's line and address.",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "start": 54.84,
+      "end": 60,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0601\",\"pause\":\"the agency end card holds\",\"seconds\":5.16}]",
+        "duration": 5.16,
+        "parts": [
+          {
+            "id": "p0601",
+            "start": 0,
+            "end": 5.16
+          }
+        ]
+      },
+      "visualClocks": []
+    }
+  ],
+  "voice": {
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "voice": "26df0f64",
+    "speed": 1,
+    "numbers": true,
+    "source": "narration",
+    "script": ""
+  },
+  "stage": {
+    "scenes": [
+      "cold-open",
+      "fourteen-vs-three",
+      "re-reading-feels",
+      "what-a-test-asks",
+      "pulling-builds",
+      "end-card"
+    ],
+    "takes": [
+      {
+        "id": "flat60",
+        "label": "Flat 60 s",
+        "src": "/showcases/videos/active-recall/stage-60/index.html"
+      }
+    ]
+  }
+}

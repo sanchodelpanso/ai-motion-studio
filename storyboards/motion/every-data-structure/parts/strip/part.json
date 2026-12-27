@@ -1,0 +1,9 @@
+{
+ "$name": "strip",
+ "about": "The strip of memory (or of disk): one line of numbered cells as blocks on the ground line, what each holds, and the marks on it (leaps, stored arrows, a bracket of cells fetched together, flags). Everything comes from its spec.",
+ "size": [1600,900],
+ "params": {"spec":"{}"},
+ "channels": {"in":{"about":"shown","min":0,"max":1,"default":1}},
+ "code": {"file":"parts/strip/strip.js"},
+ "made": {"by":"hand","at":1797034599713}
+}

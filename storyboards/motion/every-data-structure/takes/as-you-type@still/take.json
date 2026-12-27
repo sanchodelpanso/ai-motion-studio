@@ -1,0 +1,15 @@
+{
+ "$name": "as-you-type@still",
+ "scene": "as-you-type",
+ "length": 48.242,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"id":"camera","type":"camera","params":{"orbit":[0,240,0,0,0,3000,20,900]},"ch":{},"about":"the flat front view of the whole stage","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"hud","type":"hud","params":{"spec":"{\"box\":{\"label\":\"search\",\"name\":\"mia\",\"list\":[[\"mia\",\"2.1M\"],[\"mia.k\",\"890K\"],[\"miami\",\"610K\"],[\"mia_r\",\"402K\"],[\"miaow\",\"377K\"]]},\"dial\":{\"i\":3,\"n\":\"100,000,000\",\"place\":\"a country\"},\"meter\":{\"v\":3e-7,\"t\":\"0.3 µs\"},\"board\":{\"marks\":2,\"chips\":[[\"array\",\"j\"],[\"queue\",\"j\"],[\"stack\",\"j\"],[\"linked list\",\"a\"],[\"sorted array\",\"j\"],[\"hash map\",\"j\"],[\"balanced tree\",\"a\"],[\"heap\",\"j\"],[\"trie\",\"a\"]],\"y\":330}}"},"ch":{},"about":"the box, the dial, the meter, the board","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"pic","type":"picture","params":{"spec":"{\"kind\":\"trie\",\"best\":[[\"mia\",\"2.1M\"],[\"mia.k\",\"890K\"],[\"miami\",\"610K\"],[\"mia_r\",\"402K\"],[\"miaow\",\"377K\"]]}"},"ch":{},"about":"the textbook picture: trie","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"strip","type":"strip","params":{"spec":"{\"label\":\"memory\",\"cells\":[{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"top\",\"f\":\"rest\",\"p\":\"7\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"i\",\"f\":\"rest\",\"p\":\"9\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"m\",\"f\":\"rest\",\"p\":\"3\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"a\",\"f\":\"chip\",\"p\":\"-\"},{\"t\":\"\",\"f\":\"cream\"},{\"t\":\"\",\"f\":\"cream\"}],\"arcs\":[{\"a\":1,\"b\":7,\"lift\":44},{\"a\":7,\"b\":3,\"lift\":28},{\"a\":3,\"b\":9,\"lift\":58,\"t\":\"3 hops\"}]}"},"ch":{},"about":"the strip: memory","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1797034600410,"notes":"still of as-you-type"}
+}

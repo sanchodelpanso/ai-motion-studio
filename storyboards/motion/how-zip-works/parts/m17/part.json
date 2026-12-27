@@ -1,0 +1,27 @@
+{
+ "$name": "m17",
+ "about": "SC 17 prediction on the mat: the hook's two tabs come back large, TRICK 1 REPEATS and TRICK 2 FREQUENCIES, each marked at its words; they lift away; a thick stack of sheets, WIKIPEDIA, 1 GB, is pressed into a thin booklet as the slip counts down to 110 MB and turns orange; a red stamp HUTTER PRIZE; it slides off; a strip of zeros across the top slides down into the open envelope 42.zip; the flap shuts and tape seals it; behind it, huge and faint orange, 4.5 PB; under it an orange slip: 42 KB.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "tabs": {"kind":"progress","default":0,"about":"the two trick tabs come in, large"},
+  "p1": {"kind":"progress","default":0,"about":"TRICK 1 marked"},
+  "p2": {"kind":"progress","default":0,"about":"TRICK 2 marked"},
+  "tabsOut": {"kind":"progress","default":0,"about":"the tabs lift away"},
+  "wiki": {"kind":"progress","default":0,"about":"the stack WIKIPEDIA and its slip, 1 GB"},
+  "press": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a press comes down; the stack becomes a thin booklet; the slip counts to 110 MB"
+  },
+  "prize": {"kind":"progress","default":0,"about":"the red stamp HUTTER PRIZE"},
+  "wikiOut": {"kind":"progress","default":0,"about":"the booklet, slip and stamp slide off left"},
+  "zeros": {"kind":"progress","default":0,"about":"a strip of zeros across the top; the open envelope 42.zip under it"},
+  "fold": {"kind":"progress","default":0,"about":"the zeros slide down into the envelope"},
+  "seal": {"kind":"progress","default":0,"about":"the flap shuts; tape seals it"},
+  "ghost": {"kind":"progress","default":0,"about":"4.5 PB, huge and faint, flashes behind the envelope and stays dim"},
+  "size": {"kind":"progress","default":0,"about":"the orange slip 42 KB"}
+ },
+ "code": {"file":"parts/m17/m17.js"},
+ "made": {"by":"hand","at":1796777495397}
+}

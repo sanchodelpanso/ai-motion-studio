@@ -1,0 +1,19 @@
+{
+ "$name": "crowd",
+ "about": "A crowd of traders as a grid of slate dots. sell spreads from one corner: each dot it reaches turns into a crimson down-arrow and sinks a little, until the whole crowd points down. One dot may be ringed in ink: you, watching it come.",
+ "size": [1040,540],
+ "params": {
+  "cols": {"kind":"number","default":16},
+  "rows": {"kind":"number","default":8},
+  "pitch": {"kind":"number","default":64},
+  "seedCol": {"kind":"number","default":0},
+  "seedRow": {"kind":"number","default":0},
+  "you": {"kind":"number","default":-1,"about":"the index (row × cols + col) of the ringed dot; −1 for none"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0: not drawn; 1: whole"},
+  "sell": {"kind":"progress","default":0,"about":"how far the selling has spread"}
+ },
+ "code": {"file":"parts/crowd/crowd.js"},
+ "made": {"by":"hand","at":1796753325019}
+}

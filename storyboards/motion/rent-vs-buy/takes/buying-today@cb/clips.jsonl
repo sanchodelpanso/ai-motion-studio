@@ -1,0 +1,6 @@
+{"id":"pair-dallas-today-m-k1","target":"pair-dallas-today","verb":"keys","channel":"m","keys":[[0,0],[0.043268,0],[0.193103,120,"eio"],[0.26324,120],[0.43207,360,"eio"]],"start":{"at":0},"length":23.112,"by":"hand","moment":"at-0"}
+{"id":"clock-m-k2","target":"clock","verb":"keys","channel":"m","keys":[[0,0],[0.043268,0],[0.193103,120,"eio"],[0.26324,120],[0.43207,360,"eio"]],"start":{"at":0},"length":23.112,"by":"hand","moment":"at-0"}
+{"id":"odds0-up-k3","target":"odds0","verb":"keys","channel":"up","keys":[[0,0],[0.182286,0],[0.21041,1,"eout"],[0.224299,1],[0.245933,0,"ein"]],"start":{"at":0},"length":23.112,"by":"hand","moment":"at-0"}
+{"id":"odds1-up-k4","target":"odds1","verb":"keys","channel":"up","keys":[[0,0],[0.252423,0],[0.280547,1,"eout"],[0.386206,1],[0.40784,0,"ein"]],"start":{"at":0},"length":23.112,"by":"hand","moment":"at-0"}
+{"id":"odds2-up-k5","target":"odds2","verb":"keys","channel":"up","keys":[[0,0],[0.41433,0],[0.442454,1,"eout"],[0.600078,1],[0.621712,0,"ein"]],"start":{"at":0},"length":23.112,"by":"hand","moment":"at-0"}
+{"id":"camera-orbit-k6","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[-1782,105,720,0,10,1000,28]],[0.660739,[-1782,105,720,0,10,860,28],"eio"],[1,[-1782,105,720,0,10,800,28],"eio"]],"start":{"at":0},"length":23.112,"by":"hand","moment":"at-0"}

@@ -1,7 +1,7 @@
 {
  "$name": "the-blind-spot@desk",
  "scene": "the-blind-spot",
- "length": 73.476,
+ "length": 62.646,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight down on the desk.","at":{"x":0,"y":0,"z":0}},
@@ -19,14 +19,14 @@
   {"at":[0.2,13.208],"ids":["fund"],"why":"volatility 15.8% a year is about 1% a day, and assumes the bell"},
   {"at":[13.208,24.704],"ids":["limits"],"why":"a ruler for ordinary days; no word on the worst ones"},
   {"at":[24.704,28.69],"ids":["split"],"why":"a coin, and October 1987"},
-  {"at":[28.69,43.394],"ids":["fund"],"why":"read it with the worst drop it has lived through, and remember calm does not last"},
-  {"at":[43.394,64.97],"ids":["teaser"],"why":"next: why +50% then −50% leaves you at −25%"},
-  {"at":[64.97,67.755],"ids":["signoff"],"why":"thanks for watching"},
-  {"at":[67.755,73.476],"ids":["signoff"],"why":"subscribe"}
+  {"at":[28.69,43.254],"ids":["fund"],"why":"read it with the worst drop it has lived through, and remember calm does not last"},
+  {"at":[43.254,54.14],"ids":["teaser"],"why":"next: why +50% then −50% leaves you at −25%"},
+  {"at":[54.14,56.925],"ids":["signoff"],"why":"thanks for watching"},
+  {"at":[56.925,62.646],"ids":["signoff"],"why":"subscribe"}
  ],
  "made": {
   "by": "hand",
-  "at": 1796162102014,
+  "at": 1796669360359,
   "notes": "v4 SC 07 staged by hand after the creator's reference sheet 7 (scripts/sff3d/takes/07-the-blind-spot.mjs)."
  },
  "dim": "3d"

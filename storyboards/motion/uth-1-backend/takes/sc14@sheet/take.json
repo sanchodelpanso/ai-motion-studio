@@ -1,0 +1,28 @@
+{
+ "$name": "sc14@sheet",
+ "scene": "double-tap",
+ "length": 20.852,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[-199.1,158.6,-42.4,30,35,4295,16.1,0]},"about":"Rig 02, the macro (85 mm) at the reference panel's angle: the phone and its requests; the two cards; then the two riders and one car.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"rain":false},"about":"The studio: its lights, lens and weather.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-bar-mx7chogx.glb","skin":"{\"ceramic\":\"clear_glass\"}","shadow":"no"},"about":"The way in: a rail of frosted glass.","id":"rail","type":"prop","at":{"x":0,"y":0,"z":80,"a":1,"rot":0,"rx":0,"rz":0,"sc":6.5}},
+  {"params":{"src":"models/uth-phone-mx6uhubo.glb","kind":"plain","id":"2096"},"about":"Another rider's phone, turning its ring.","id":"phone","type":"phone","at":{"x":-1000,"y":0,"z":20,"a":1,"rot":0.5235987755982988,"rx":0,"rz":0,"sc":3.2}},
+  {"params":{"src":"models/uth-ticket-mx7csdvs.glb","w":160,"d":100,"y":10.3,"text":"REQUEST|POST /rides|Idempotency-Key: b20d","px":8.4,"pxs":"7|9.4|8.4","cols":"inkSoft|ink|teal","align":"left","pad":11,"lead":2.1,"ml":2},"about":"The ride, as it was first sent.","id":"c1","type":"slate","at":{"x":-670,"y":91,"z":80,"a":1,"rot":0,"rx":0,"rz":0,"sc":3.4}},
+  {"params":{"src":"models/uth-ticket-mx7csdvs.glb","w":160,"d":100,"y":10.3,"text":"REQUEST|POST /rides|Idempotency-Key: b20d","px":8.4,"pxs":"7|9.4|8.4","cols":"inkSoft|ink|teal","align":"left","pad":11,"lead":2.1,"ml":2},"about":"The second tap: the same ride again.","id":"c2","type":"slate","at":{"x":-670,"y":91,"z":80,"a":1,"rot":0,"rx":0,"rz":0,"sc":3.4}},
+  {"params":{"src":"models/uth-plaque-mx7choc4.glb","skin":"{\"ceramic\":\"stone\"}","w":184,"d":104,"y":30.3,"text":"b20d → 9042","px":17.5,"col":"ink","ml":0},"about":"What the server keeps: the key, and the job it made.","id":"seen","type":"slate","at":{"x":0,"y":0,"z":-470,"a":1,"rot":0,"rx":0,"rz":0,"sc":4.2}},
+  {"params":{"src":"models/uth-taxi-mx6uwhml.glb","text":"714","tone":0.86},"about":"Car 714.","id":"car","type":"taxi","at":{"x":2076.4,"y":0,"z":-1884.64,"a":1,"rot":2.478367537831948,"rx":0,"rz":0,"sc":2.4}},
+  {"params":{"src":"models/uth-token-round-mx6ui2yk.glb"},"about":"Rider 4821 (round, teal): one ride, however often they tap.","id":"round","type":"prop","at":{"x":1325.04,"y":0,"z":-1266.08,"a":1,"rot":0,"rx":0,"rz":0,"sc":3.6}},
+  {"params":{"src":"models/uth-token-square-mx6ui2by.glb"},"about":"Rider 7103 (square, dark): another rider, another key.","id":"square","type":"prop","at":{"x":1295.92,"y":0,"z":-1676.5,"a":1,"rot":0,"rx":0,"rz":0,"sc":3.4}},
+  {"params":{"pts":"[[1475.04,-1246.08],[1741.852,-1268.232],[1981.6752000000001,-1469.7792],[2162.4,-1648.64]]","col":"teal","lw":8,"dash":34,"gap":24},"about":"Rider 4821's ride, to car 714.","id":"l1","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"pts":"[[1435.92,-1676.5],[1792.5120000000002,-1635.356],[1839.1040000000003,-1634.212],[2136.4,-1654.64]]","col":"ink","lw":8,"dash":34,"gap":24},"about":"Rider 7103's ride, reaching for the same car.","id":"l2","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["double-tap"],
+ "made": {
+  "by": "hand",
+  "at": 1796304384394,
+  "notes": "Scene 14 as the creator's reference (sheet 5 panel 2): the second tap, the same key on both cards, the two become one; then two riders and one car."
+ }
+}

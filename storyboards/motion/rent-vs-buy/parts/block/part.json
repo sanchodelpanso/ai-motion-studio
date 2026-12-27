@@ -1,0 +1,16 @@
+{
+ "$name": "block",
+ "about": "A block of small houses, one per pair of a group (RVB.blocks): amber where the buyer is ahead, blue where the renter is; a plate in front.",
+ "size": [860,640],
+ "params": {
+  "list": {"kind":"text","default":"det2006y10"},
+  "cols": {"kind":"number","default":12},
+  "scale": {"kind":"number","default":0.55},
+  "lines": {"kind":"list","default":null},
+  "pw": {"kind":"number","default":420},
+  "ph": {"kind":"number","default":120}
+ },
+ "channels": {"on":{"kind":"number","default":1,"about":"the houses rise one after another, 0 → 1"}},
+ "code": {"file":"parts/block/block.js"},
+ "made": {"by":"hand","at":1797202154173}
+}

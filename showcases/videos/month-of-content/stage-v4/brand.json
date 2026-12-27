@@ -1,0 +1,494 @@
+{
+  "about": "Everything the v4 stage shows that is specific to one client: swap this file to re-skin the module. Okafor & Lind Accounting is made up (no firm of that name was found on 2026-12-17); every number is illustrative and consistent with ../script-v4.md (February 2027 starts on a Monday; 12 Tue/Wed/Thu days, 2 channels, 24 posts; 8 + 3 + 12 + 5 = 28 of 30 minutes).",
+  "title": "Schedule a month of content in 30 minutes",
+  "promise": {
+    "posts": 24,
+    "minutes": 30,
+    "used": 28
+  },
+  "brand": {
+    "name": "Okafor & Lind Accounting",
+    "short": "Okafor & Lind",
+    "logo": "O&L",
+    "colour": "#1B3A5C",
+    "tagline": "Bookkeeping and taxes for small businesses",
+    "meta": "Accounting · Chicago, Illinois · 1,284 followers",
+    "month": "FEB 2027"
+  },
+  "look": {
+    "ink": "#15171C",
+    "forest": "#1F6F54",
+    "cream": "#F4EFE6",
+    "sun": "#FFC53D",
+    "tomato": "#FF5A36",
+    "text": "#141413",
+    "slate": "#68665F",
+    "muted": "#A3A199"
+  },
+  "kinds": {
+    "tip": {
+      "label": "Tip",
+      "colour": "#2C6BED",
+      "soft": "#E4ECFD",
+      "dark": "#1D4FBF"
+    },
+    "story": {
+      "label": "Story",
+      "colour": "#1E8E3E",
+      "soft": "#E1F3E5",
+      "dark": "#166C2F"
+    },
+    "reminder": {
+      "label": "Reminder",
+      "colour": "#E0A100",
+      "soft": "#FFF1CC",
+      "dark": "#8A6300"
+    }
+  },
+  "steps": [
+    {
+      "name": "Ideas",
+      "tool": "gmail",
+      "minutes": 8,
+      "colour": "#2C6BED"
+    },
+    {
+      "name": "Calendar",
+      "tool": "sheets",
+      "minutes": 3,
+      "colour": "#1E8E3E"
+    },
+    {
+      "name": "Writing",
+      "tool": "chatgpt",
+      "minutes": 12,
+      "colour": "#C93B3B"
+    },
+    {
+      "name": "Scheduling",
+      "tool": "buffer",
+      "minutes": 5,
+      "colour": "#2C4BFF"
+    }
+  ],
+  "day": {
+    "title": "Wednesday, January 6",
+    "blocks": [
+      [
+        9,
+        10.5,
+        "Client calls",
+        "#3D7BFF"
+      ],
+      [
+        10.5,
+        12,
+        "Quotes",
+        "#8B5CF6"
+      ],
+      [
+        12,
+        13.5,
+        "Orders",
+        "#14B8A6"
+      ],
+      [
+        13.5,
+        15,
+        "Invoices",
+        "#F97316"
+      ],
+      [
+        15,
+        16.5,
+        "Team",
+        "#64748B"
+      ],
+      [
+        16.5,
+        17.5,
+        "Emails",
+        "#D94F5C"
+      ]
+    ],
+    "gap": 17.5,
+    "end": 18,
+    "spentTo": 18.5833
+  },
+  "before": {
+    "calendar": {
+      "month": "January 2027",
+      "firstWeekday": "Friday",
+      "days": 31,
+      "posted": [
+        6
+      ]
+    }
+  },
+  "buffer": {
+    "month": "February 2027",
+    "days": 28,
+    "firstCol": 0,
+    "time": "9:00 AM",
+    "kindOf": {
+      "1": "tip",
+      "2": "story",
+      "3": "reminder"
+    }
+  },
+  "ideas": {
+    "tip": [
+      "Can I deduct my home office?",
+      "Do my contractors need a 1099?",
+      "When is my first quarterly payment due?",
+      "Should I become an S-corp?"
+    ],
+    "story": [
+      "Café owner: $9,000 in missed deductions",
+      "46 clients' year-end books closed by Jan 15",
+      "A landscaper's shoebox of receipts, now an app",
+      "Why we answer every email within a day"
+    ],
+    "reminder": [
+      "Apr 15 is 10 weeks away",
+      "1099s were due Feb 1: missed one?",
+      "Mar 15: S-corp and partnership returns due",
+      "12 tax appointments left in March"
+    ]
+  },
+  "blankDoc": {
+    "title": "Post ideas",
+    "line": "1."
+  },
+  "gmail": {
+    "inboxCount": 4,
+    "range": "1–8 of 312",
+    "inbox": [
+      {
+        "who": "Hughes Plumbing",
+        "subject": "January statements",
+        "snippet": "Hi, attached are the bank statements you asked for",
+        "date": "10:42 AM"
+      },
+      {
+        "who": "Lakeshore Bank",
+        "subject": "Your January statement is ready",
+        "snippet": "Sign in to view your business account statement",
+        "date": "9:15 AM"
+      },
+      {
+        "who": "Bright Day Café",
+        "subject": "Receipts for December",
+        "snippet": "Here they are, sorry it took a while",
+        "date": "Jan 28"
+      },
+      {
+        "who": "Calendly",
+        "subject": "New event: Tax review",
+        "snippet": "Marco Ruiz booked a 30 minute call",
+        "date": "Jan 28"
+      }
+    ],
+    "sent": [
+      {
+        "who": "To: Dana Whitfield",
+        "subject": "Re: Can I deduct my home office?",
+        "snippet": "Yes, if the room is used only for work. Measure it",
+        "date": "Jan 28",
+        "q": "tip0"
+      },
+      {
+        "who": "To: Hughes Plumbing",
+        "subject": "Re: January statements",
+        "snippet": "Got them, thank you. I'll have the books done",
+        "date": "Jan 27"
+      },
+      {
+        "who": "To: Marco Ruiz",
+        "subject": "Re: Do my contractors need a 1099?",
+        "snippet": "If you paid them for work last year, most likely",
+        "date": "Jan 26",
+        "q": "tip1"
+      },
+      {
+        "who": "To: Priya Nair",
+        "subject": "Re: Meeting next week",
+        "snippet": "Tuesday at 10 works for me, see you then",
+        "date": "Jan 23"
+      },
+      {
+        "who": "To: Sam Okoro",
+        "subject": "Re: When is my first quarterly payment due?",
+        "snippet": "For 2027 the first one is due on",
+        "date": "Jan 21",
+        "q": "tip2"
+      },
+      {
+        "who": "To: Bright Day Café",
+        "subject": "Re: Receipts for December",
+        "snippet": "All here, thanks. One thing stood out",
+        "date": "Jan 20"
+      },
+      {
+        "who": "To: Lena Fischer",
+        "subject": "Re: Should I become an S-corp?",
+        "snippet": "It can save you money once your profit",
+        "date": "Jan 16",
+        "q": "tip3"
+      },
+      {
+        "who": "To: Tom Becker",
+        "subject": "Re: Payroll setup",
+        "snippet": "All set, the first run goes out on the 1st",
+        "date": "Jan 14"
+      }
+    ]
+  },
+  "story": {
+    "who": "Café owner",
+    "receipt": "Bright Day Café · 2026",
+    "lines": [
+      [
+        "Espresso machine",
+        6800
+      ],
+      [
+        "Grinder",
+        1150
+      ],
+      [
+        "Fridge",
+        1050
+      ]
+    ],
+    "total": 9000,
+    "totalLabel": "Deductible"
+  },
+  "reminder": {
+    "month": "MAR",
+    "day": "15",
+    "what": "S-corp and partnership returns",
+    "away": "6 weeks away"
+  },
+  "fonts": {
+    "sans": {
+      "family": "Inter",
+      "file": "fonts/inter-var.woff2",
+      "weights": "100 900"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "files": {
+        "400": "fonts/jbmono-400.woff2",
+        "500": "fonts/jbmono-500.woff2",
+        "600": "fonts/jbmono-600.woff2",
+        "700": "fonts/jbmono-700.woff2"
+      }
+    },
+    "missingGlyphs": "Both files are Latin subsets: → (U+2192) and ✓ (U+2713) are NOT in them. Draw arrows and ticks as inline SVG. − (U+2212), × , · and … are in."
+  },
+  "sheet": {
+    "title": "Content calendar",
+    "tabs": [
+      "February",
+      "March"
+    ],
+    "weeks": [
+      [
+        "Week 1",
+        "Feb 1–7"
+      ],
+      [
+        "Week 2",
+        "Feb 8–14"
+      ],
+      [
+        "Week 3",
+        "Feb 15–21"
+      ],
+      [
+        "Week 4",
+        "Feb 22–28"
+      ]
+    ],
+    "days": [
+      "Tuesday",
+      "Wednesday",
+      "Thursday"
+    ],
+    "short": [
+      "Tue",
+      "Wed",
+      "Thu"
+    ],
+    "dates": [
+      [
+        2,
+        9,
+        16,
+        23
+      ],
+      [
+        3,
+        10,
+        17,
+        24
+      ],
+      [
+        4,
+        11,
+        18,
+        25
+      ]
+    ],
+    "menu": [
+      "File",
+      "Edit",
+      "View",
+      "Insert",
+      "Format",
+      "Data",
+      "Tools",
+      "Extensions",
+      "Help"
+    ]
+  },
+  "gpt": {
+    "chats": [
+      "February posts",
+      "Client email replies",
+      "Tax season FAQ",
+      "Newsletter ideas",
+      "Price list wording"
+    ],
+    "prompt": "Write each idea twice: a LinkedIn post of about 150 words, and a shorter Facebook post of about 60. Plain words, no hashtags.",
+    "note": "Saved prompt",
+    "attach": [
+      "12 ideas",
+      "From Content calendar"
+    ],
+    "reply": [
+      {
+        "h": "1. Can I deduct my home office?",
+        "li": "Working from home this year? Part of your rent, utilities and internet can count as a business expense, as long as the room is used only for work, and regularly. Keep a floor plan and your bills, and we will do the math at your review.",
+        "fb": "Working from home? Part of your rent and bills may be deductible if the room is used only for work. Ask us at your next review."
+      },
+      {
+        "h": "2. Café owner: $9,000 in missed deductions",
+        "li": "🚀 Tax season is here! Our expert team helped a local business save big by uncovering hidden opportunities. Book your review today."
+      }
+    ]
+  },
+  "draft": {
+    "hype": "🚀 Tax season is here!",
+    "vague": "Our expert team helped a local business save big by uncovering hidden opportunities.",
+    "number": [
+      [
+        "Last month we found ",
+        ""
+      ],
+      [
+        "$9,000",
+        "hl-g"
+      ],
+      [
+        " in missed deductions for a café owner.",
+        ""
+      ]
+    ],
+    "detail": [
+      [
+        " Most of it was one ",
+        ""
+      ],
+      [
+        "espresso machine",
+        "hl-a"
+      ],
+      [
+        ", bought last spring.",
+        ""
+      ]
+    ],
+    "cta": "Book your review today.",
+    "sub": "1,284 followers · Draft for Feb 3",
+    "fixes": [
+      "Hype out",
+      "Real number",
+      "Your detail"
+    ],
+    "ready": "Ready"
+  },
+  "schedule": {
+    "title": "Posting schedule",
+    "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+    ],
+    "on": [
+      1,
+      2,
+      3
+    ],
+    "time": "9:00 AM",
+    "repeat": "Every week",
+    "label": "Time",
+    "save": "Save",
+    "composer": "Create Post",
+    "channels": "2 channels",
+    "custom": "Customize for each network",
+    "queue": "Add to Queue",
+    "done": "Scheduled"
+  },
+  "template": {
+    "label": "TEMPLATE",
+    "title": "Schedule a month of content in 30 minutes",
+    "sub": "Your monthly checklist",
+    "rows": [
+      [
+        "Ideas",
+        "gmail",
+        8,
+        "4 client questions · 4 stories · 4 reminders",
+        "New each month"
+      ],
+      [
+        "Calendar",
+        "sheets",
+        3,
+        "Tue tip · Wed story · Thu reminder",
+        "Set"
+      ],
+      [
+        "Writing",
+        "chatgpt",
+        12,
+        "Saved prompt, then 3 fixes a draft",
+        "Set"
+      ],
+      [
+        "Scheduling",
+        "buffer",
+        5,
+        "Add to Queue · Tue, Wed, Thu at 9:00 AM",
+        "Set"
+      ]
+    ],
+    "total": "28 of 30 min",
+    "file": "Download the template",
+    "feb": [
+      "February 2027",
+      "24 posts",
+      "Scheduled"
+    ],
+    "mar": [
+      "March 2027",
+      "0 posts"
+    ]
+  }
+}

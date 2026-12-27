@@ -1,0 +1,15 @@
+{
+ "about": "Bogosort, facing the viewer: the race's 32 values as thin bars shuffled again and again at random; under them a log timeline (a second, a year, the age of the universe) and an orange bar for how long bogosort needs at a billion shuffles a second, shooting past the age of the universe, then 600,000,000 × over the stretch past it.",
+ "size": [700, 520],
+ "params": {
+  "n": { "kind": "number", "default": 32, "about": "how many values" },
+  "w": { "kind": "number", "default": 640, "about": "the row's width" },
+  "name": { "kind": "text", "default": "bogo", "about": "the name chip" }
+ },
+ "channels": {
+  "in": { "about": "everything shows", "min": 0, "max": 1, "default": 1 },
+  "shuf": { "about": "the shuffle clock: each whole number a new order", "min": 0, "max": 10000, "default": 0 },
+  "bar": { "about": "the time bar grows", "min": 0, "max": 1, "default": 0 },
+  "label": { "about": "the times-the-universe label", "min": 0, "max": 1, "default": 0 }
+ }
+}

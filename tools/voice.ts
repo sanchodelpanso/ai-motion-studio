@@ -5,6 +5,9 @@ import { cloneReference } from './voice-clone.ts';
 import { convertTakes } from './voice-convert.ts';
 import { elevenCacheKey, elevenProblems, nextTake, pruneTakes, speakEleven } from './voice-eleven.ts';
 import { decodeWav, encodeWav, mixClips } from './wav.ts';
+import { cleanNoise, measureNoise, NOISE_VERSION } from './voice-noise.ts';
+import { RAW_FOLDER } from '../src/voice/noise.ts';
+import { readStoryboard } from './storyboard-store.ts';
 import { placeTake, readRecordings } from './voice-record.ts';
 import { pythonJob } from './voice-python.ts';
 import { speakStudio, studioProblems, studioVoiceIds } from './voice-voicestudio.ts';
@@ -178,6 +181,8 @@ export interface VoiceRun {
   fit?: number;
   /** Write out numbers of four digits or more before speaking (see speakable). */
   numbers?: boolean;
+  /** Take the noise heard in a clip's pauses out of it as soon as it is spoken, keeping it as it came in raw/. */
+  clean?: boolean;
   /** XTTS: the language spoken, as a code like "de" (a dub's); left out, Russian for Cyrillic text and English otherwise. */
   language?: string;
   /** Measure first, then lay out the storyboard and return its final clip starts. */
@@ -307,6 +312,19 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
       known.set(c.id, done);
       run.onClip?.(done);
     });
+    // The noise in their pauses taken out: as long as before, so nothing that follows hears of it.
+    if (run.clean) for (const c of clips) {
+      const done = known.get(c.id), file = path.join(staging, clipFile(c.id));
+      if (!done || !existsSync(file)) continue;
+      const pcm = decodeWav(await readFile(file)), before = measureNoise(pcm);
+      if (before.verdict === 'clean') continue;
+      const out = cleanNoise(pcm);
+      await rename(file, path.join(staging, `raw-${clipFile(c.id)}`));
+      await writeFile(file, encodeWav(out));
+      known.set(c.id, { ...done, cleaned: { version: NOISE_VERSION, before: before.level, after: measureNoise(out).level } });
+      if (run.signal?.aborted) throw new Error('Stopped.');
+      await new Promise(resolve => setImmediate(resolve));
+    }
     const timed = await run.timing?.([...known.values()]);
     const script = timed?.script ?? run.script;
     const parts = script.clips.filter(c => known.has(c.id));
@@ -325,6 +343,8 @@ export async function runVoice(run: VoiceRun): Promise<VoiceManifest> {
       await rename(path.join(staging, clipFile(c.id)), path.join(run.out, clipFile(c.id)));
       if (existsSync(path.join(staging, alignFile(c.id)))) await rename(path.join(staging, alignFile(c.id)), path.join(run.out, alignFile(c.id)));
       else await rm(path.join(run.out, alignFile(c.id)), { force: true });
+      const raw = path.join(staging, `raw-${clipFile(c.id)}`), kept = path.join(run.out, RAW_FOLDER, clipFile(c.id));
+      if (existsSync(raw)) { await mkdir(path.dirname(kept), { recursive: true }); await rename(raw, kept); } else await rm(kept, { force: true });
     }
     await rename(path.join(staging, track), path.join(run.out, track));
     const manifest: VoiceManifest = {
@@ -376,7 +396,9 @@ export function startVoiceJob(board: string, run: Omit<VoiceRun, 'out' | 'name' 
   const kind = target?.dub ? 'dub' as const : target ? 'preview' as const : 'narration' as const;
   const current = { kind, ...(target?.dub && { dub: target.dub }), id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, board, started: Date.now(), total: (run.clips ?? run.script.clips).length, done: [] as SpokenClip[], controller: new AbortController() };
   job = current;
-  hold(runVoice({ ...run, out: target?.out ?? boardVoiceDir(board), name: target?.name ?? board, signal: current.controller.signal, onClip: c => current.done.push(c) })
+  // A board set to has every run's noise taken out (VoiceSettings.clean), whoever started the run; a preview is heard as it came.
+  const clean = async () => kind !== 'preview' && (await readStoryboard(board).catch(() => null))?.voice?.clean === true;
+  hold(clean().then(clean => runVoice({ clean, ...run, out: target?.out ?? boardVoiceDir(board), name: target?.name ?? board, signal: current.controller.signal, onClip: c => current.done.push(c) }))
     .then(async () => {
       // A local voice (Kokoro, XTTS, VoiceStudio) says no word times of its own: each clip is aligned to its words now,
       // so the scenes anchored to words land on them (ElevenLabs aligns its own). A clip that cannot be keeps estimates.
@@ -392,6 +414,21 @@ export function startVoiceJob(board: string, run: Omit<VoiceRun, 'out' | 'name' 
     },
       e => { last = { id: current.id, board, finished: Date.now(), error: current.controller.signal.aborted ? 'Stopped.' : (e as Error).message }; })
     .finally(() => { if (job === current) job = null; onDone?.(); }));
+  return publicJob(current);
+}
+
+/**
+ * Other work on a board's clips, in a voice run's place: one of them at a time, followed and stopped the same way. What
+ * is done when it is stopped stays done.
+ */
+export function startVoiceWork(board: string, kind: 'noise', total: number, work: (ctx: { signal: AbortSignal; done(clip: SpokenClip): void; phase(text: string): void }) => Promise<void>, dub?: string): VoiceJob {
+  if (job) throw Object.assign(new Error(`The voice-over for "${job.board}" is being spoken. Wait for it or stop it.`), { status: 409 });
+  const current = { kind, ...(dub && { dub }), id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, board, started: Date.now(), total, done: [] as SpokenClip[], controller: new AbortController() };
+  job = current;
+  hold(work({ signal: current.controller.signal, done: c => { current.done.push(c); }, phase: text => { (current as VoiceJob).phase = text; } })
+    .then(() => { last = { kind, id: current.id, board, finished: Date.now(), ...(current.controller.signal.aborted && { error: 'Stopped.' }) }; },
+      e => { last = { kind, id: current.id, board, finished: Date.now(), error: (e as Error).message }; })
+    .finally(() => { if (job === current) job = null; }));
   return publicJob(current);
 }
 

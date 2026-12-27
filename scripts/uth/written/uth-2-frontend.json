@@ -1,0 +1,302 @@
+[
+ [
+  "ghost-car",
+  "p0101",
+  "On the phone, the car has turned the corner."
+ ],
+ [
+  "ghost-car",
+  "p0102",
+  "On the street, it hasn't moved. It is sitting at a red light, forty meters back."
+ ],
+ [
+  "ghost-car",
+  "p0103",
+  "Nothing is broken. The car on your screen was never really there."
+ ],
+ [
+  "phantom-cabs",
+  "p0201",
+  "In twenty fifteen an Uber driver opened the passenger app. The map showed four cars right beside her. The nearest, it said, was seventeen minutes away."
+ ],
+ [
+  "phantom-cabs",
+  "p0202",
+  "She asked. A support agent told her to think of the map as a screen saver."
+ ],
+ [
+  "phantom-cabs",
+  "p0203",
+  "A spokesperson said the cars and their positions were generally accurate."
+ ],
+ [
+  "phantom-cabs",
+  "p0204",
+  "Whatever they were, she had booked none of them. The one you book is real, and a frontend still makes up most of what you see."
+ ],
+ [
+  "the-trick",
+  "p0301",
+  "A phone cannot see the street. Everything on it happened somewhere else, a moment ago, and came through the air in pieces."
+ ],
+ [
+  "the-trick",
+  "p0302",
+  "So every good screen plays the same trick. It shows you something before it knows, and puts it right before you notice."
+ ],
+ [
+  "the-trick",
+  "p0303",
+  "Follow one ride from the first white screen to the curb, and you meet the whole frontend doing that, one piece at a time."
+ ],
+ [
+  "white-screen",
+  "p0401",
+  "One minute to six, in the rain. The rider opens the app, as it was first built, and for more than five seconds there is nothing there."
+ ],
+ [
+  "white-screen",
+  "p0402",
+  "A free car drives past behind the phone."
+ ],
+ [
+  "white-screen",
+  "p0403",
+  "Nothing has crashed. The phone is still unpacking."
+ ],
+ [
+  "the-parcel",
+  "p0501",
+  "What is coming down is one file of JavaScript, three point eight megabytes. Open it up. A map engine. Charts for a page of past trips. The whole settings screen. And a crowd of small helpers, each one brought along by another."
+ ],
+ [
+  "the-parcel",
+  "p0502",
+  "Nobody decided to send all that. Every part of an app asks for what it needs, and it all gets packed into one box."
+ ],
+ [
+  "the-parcel",
+  "p0503",
+  "And until the box has arrived and been read to the end, the phone cannot draw a single button."
+ ],
+ [
+  "cut-by-screen",
+  "p0601",
+  "The tool that packs the box can also cut it. It is called a bundler: Vite, Rspack or webpack. It works out which screen needs which piece, throws out what nothing uses, and packs a box for each."
+ ],
+ [
+  "cut-by-screen",
+  "p0602",
+  "The first one is ninety-two kilobytes. In six tenths of a second there is a button."
+ ],
+ [
+  "cut-by-screen",
+  "p0603",
+  "The map is still on its way, so the screen draws an empty gray street with a place for it. Nobody minds. They were looking for the button."
+ ],
+ [
+  "cut-by-screen",
+  "p0604",
+  "Frameworks like Next and Nuxt go one step further. A server draws that first screen, and sends it already drawn."
+ ],
+ [
+  "one-bar",
+  "p0701",
+  "Now the tap. Here the answer is back in twenty-eight milliseconds. One street on, with one bar of signal, it takes a second or two. And no phone knows beforehand which it will be."
+ ],
+ [
+  "one-bar",
+  "p0702",
+  "If the button waited for it, it would just sit there looking dead, and the rider would press it again."
+ ],
+ [
+  "one-bar",
+  "p0703",
+  "So it does not wait. The moment it sinks, the screen says matching, and nothing has left the phone yet."
+ ],
+ [
+  "one-bar",
+  "p0704",
+  "That is an optimistic update. Show the answer you expect, send the question, and be ready to take it back."
+ ],
+ [
+  "the-phones-copy",
+  "p0801",
+  "On its way, the first try is lost. The app sends it again. It carries the same key, so sending it twice is safe, and this one gets through."
+ ],
+ [
+  "the-phones-copy",
+  "p0802",
+  "Now and then the answer is no: a sign-in has run out. Then the screen takes its word back, gives the rider the button again, and says why."
+ ],
+ [
+  "the-phones-copy",
+  "p0803",
+  "So the phone keeps a copy of what the server knows, and has to know how old that copy is. Libraries like TanStack Query and SWR look after it: what was asked, what came back, and what is only hoped for."
+ ],
+ [
+  "nan-minutes",
+  "p0901",
+  "Back on the first corner, the answer comes: seven-fourteen, three minutes. One evening last spring it said: NaN minutes."
+ ],
+ [
+  "nan-minutes",
+  "p0902",
+  "That afternoon someone on the server had renamed a field, from eta minutes to eta seconds. The screen still asked for the old name, got nothing, and rounded it."
+ ],
+ [
+  "nan-minutes",
+  "p0903",
+  "The app is written in TypeScript, which checks that every piece fits every other piece. But it checked the app against the app. Nobody had told it that the server had changed."
+ ],
+ [
+  "nan-minutes",
+  "p0904",
+  "So teams write the agreement down once, in OpenAPI or Protocol Buffers, and build both sides from it. Now the same rename turns a line red on a developer's screen, before it can reach anyone's phone."
+ ],
+ [
+  "three-answers",
+  "p1001",
+  "Look again, though. Built piece by piece, a screen ends up like this. The banner says searching. The card says three minutes. The map shows no car at all. One screen, three answers."
+ ],
+ [
+  "three-answers",
+  "p1002",
+  "Each of them is right about something it heard. They just did not all hear it."
+ ],
+ [
+  "the-wires",
+  "p1101",
+  "Facebook had this in its chat. One place showed a count of unread messages, another showed the list of conversations, and each kept its own record. Read one message, and two records had to change."
+ ],
+ [
+  "the-wires",
+  "p1102",
+  "When only one did, people were told about a message that was not there."
+ ],
+ [
+  "the-wires",
+  "p1103",
+  "You can wire the pieces to each other. But eighteen pieces can need a hundred fifty-three wires, and someone always forgets one."
+ ],
+ [
+  "one-state",
+  "p1201",
+  "The way out was to stop wiring the pieces together. Keep one copy of what is true, in one place, and draw the whole screen from it."
+ ],
+ [
+  "one-state",
+  "p1202",
+  "When something happens, change it there. The screen is worked out again, and only the pieces that came out different are touched."
+ ],
+ [
+  "one-state",
+  "p1203",
+  "That is the idea inside React, Vue, Svelte and Angular. The screen is a function of the state. With one state, there is nothing left to disagree."
+ ],
+ [
+  "ask-or-be-told",
+  "p1301",
+  "Now the car has to move, and here is the trouble. It speaks once every three seconds."
+ ],
+ [
+  "ask-or-be-told",
+  "p1302",
+  "The obvious thing is to keep asking. Every second the phone asks, where is it? And two times out of three the answer is, nothing new."
+ ],
+ [
+  "ask-or-be-told",
+  "p1303",
+  "Fifty thousand people are watching a car tonight. That is fifty thousand questions a second, and thirty-three thousand of them are for nothing."
+ ],
+ [
+  "ask-or-be-told",
+  "p1304",
+  "Uber once counted. Four out of five requests that reached its servers were its own apps, asking again."
+ ],
+ [
+  "the-open-line",
+  "p1401",
+  "So the phone asks once, and leaves the line open. A WebSocket, or server-sent events. When there is a new position, it comes down the line. When there is not, nobody says a word."
+ ],
+ [
+  "the-open-line",
+  "p1402",
+  "That fixes the waste. It does not fix the car."
+ ],
+ [
+  "skin-off",
+  "p1501",
+  "Peel the map away, and this is everything the phone was given. A dot. Three seconds of nothing. A dot."
+ ],
+ [
+  "skin-off",
+  "p1502",
+  "Play only the dots, and the car jumps down the street, twenty times a minute. It is perfectly honest, and nobody would trust it."
+ ],
+ [
+  "skin-off",
+  "p1503",
+  "A screen draws sixty pictures a second. So from one dot to the next there are a hundred eighty, and the phone has been told about one."
+ ],
+ [
+  "the-guess",
+  "p1601",
+  "So it makes up the rest. It takes the last position, the last speed, and the route to your pin, and works out where the car would be by now. Then it draws that, a hundred seventy-nine times, until the next dot comes in."
+ ],
+ [
+  "the-guess",
+  "p1602",
+  "Sailors found their way across oceans like this, with a known speed, a known heading and a clock. They called it dead reckoning."
+ ],
+ [
+  "red-light",
+  "p1701",
+  "Then the light turns red. The real car stops, and the phone has no idea. For up to three seconds the drawn one rolls on, round the corner, forty meters down a street the real one has not reached."
+ ],
+ [
+  "red-light",
+  "p1702",
+  "The next dot lands, and the phone finds out that it was wrong."
+ ],
+ [
+  "red-light",
+  "p1703",
+  "And it does not jump back, because a jump would show you that it had been guessing. It lets the drawn car slow down and wait, as if there were a light there too, until the real one catches up."
+ ],
+ [
+  "red-light",
+  "p1704",
+  "Twenty times a minute your phone finds out how wrong it was. The whole craft is that you never see it."
+ ],
+ [
+  "around-it",
+  "p1801",
+  "Around all this stands the rest of a frontend, and each piece is there because something went wrong without it."
+ ],
+ [
+  "around-it",
+  "p1802",
+  "Styles that stay with their own piece, so that moving one button does not move forty others."
+ ],
+ [
+  "around-it",
+  "p1803",
+  "A robot that taps through every screen before each release, because buttons do end up hidden behind banners, on phones nobody in the office owns."
+ ],
+ [
+  "around-it",
+  "p1804",
+  "And a small reporter inside the app that sends a note home when a screen breaks in someone else's hand."
+ ],
+ [
+  "where-they-meet",
+  "p1901",
+  "Two and a half minutes past six. On the screen the car reaches the pin. On the street it reaches the curb. For the first time tonight, they are the same car."
+ ],
+ [
+  "where-they-meet",
+  "p1902",
+  "And that is a frontend. It shows you what is probably true, and gets it right before you look twice."
+ ]
+]

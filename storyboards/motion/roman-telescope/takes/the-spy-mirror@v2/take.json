@@ -1,0 +1,59 @@
+{
+ "$name": "the-spy-mirror@v2",
+ "scene": "the-spy-mirror",
+ "length": 24.393,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[2621.2,1617.3,-47.1,0,10,8494,26,0]},"about":"Opens on 01's last frame, pulls back to a three-quarter view of the two telescopes on the floor, pushes in on one, tilts down onto the polishing machine, then pulls back to Roman and orbits it slowly.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{},"about":"The studio: the floor, its grid, the vignette.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/roman-mirror-202612090157.glb","hud":"roman-m","own":"1"},"about":"Roman's main mirror, as 01 left it: the one mirror of 01–02.","id":"roman-m","type":"prop","at":{"x":1700,"y":1350,"z":0,"a":1,"rot":0.4363323129985824,"rx":-0.1658062789394613,"rz":0,"sc":1}},
+  {"params":{"src":"models/roman-ota-202612082355.glb","hud":"ota-a","hide":"ota.primary"},"about":"The cell, struts and secondary round Roman's mirror: one of the NRO's two spare telescopes.","id":"ota-a","type":"prop","at":{"x":1700,"y":1350,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/roman-ota-202612082355.glb","hud":"ota-b"},"about":"The NRO's other spare telescope, identical.","id":"ota-b","type":"prop","at":{"x":-1600,"y":1350,"z":-900,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/roman-polish-202612082355.glb","hud":"pol-base","hide":"polish.arm,polish.spindle,polish.head"},"about":"The polishing machine's turntable and pillar.","id":"pol-base","type":"prop","at":{"x":5500,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/roman-polish-202612082355.glb","hud":"pol-arm","hide":"polish.table,polish.pillar"},"about":"The polishing machine's arm, spindle and brass head, raised.","id":"pol-arm","type":"prop","at":{"x":5500,"y":250,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/roman-roman-202612090009.glb","hud":"roman"},"about":"NASA's model of the Roman Space Telescope, its aperture toward the camera.","id":"roman","type":"prop","at":{"x":6300,"y":2270,"z":100,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"id":"footprint","type":"sky-footprint","about":"Roman's projected 18-cell wide-field sky footprint with Hubble's amber 1x square","params":{},"at":{"rot":0.34,"x":7500,"y":2650,"z":4600}},
+  {"id":"chips","type":"chip-array","about":"Exploded 3x6 focal-plane array of 18 iridescent blue detector chips pulled from Roman's instrument end","params":{},"at":{"rot":0.44,"x":2050,"y":2650,"z":3750}},
+  {"id":"datalink","type":"data-link","about":"High-gain cyan data stream from Roman's dish to Earth","params":{},"at":{"x":9100,"y":3400,"z":1650}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["the-spy-mirror"],
+ "made": {"by":"hand","at":1796812883616,"notes":"a copy of the-spy-mirror@hud"},
+ "overlay": {"file":"takes/the-spy-mirror@v2/overlay.js"},
+ "components": {
+  "sky-footprint": {
+   "about": "Roman's 3D 18-cell (6x3) wide-field sky footprint projected ahead of the aperture, with projection rays and Hubble's tiny amber 1x square inside one unfilled cell.",
+   "size": [20,20],
+   "params": {},
+   "channels": {
+    "hubble": {"about":"0 hidden, 1 Hubble amber 1x square","default":0,"kind":"progress"},
+    "reveal": {"about":"0 hidden, 1 full 18-cell footprint and rays","default":0,"kind":"progress"}
+   },
+   "code": {"file":"takes/the-spy-mirror@v2/sky-footprint.js"},
+   "made": {"by":"hand","at":1796813595161}
+  },
+  "chip-array": {
+   "about": "3D 3x6 focal-plane array of 18 iridescent blue detector chips with gold leads and chassis frame, pulling out from Roman's instrument end.",
+   "size": [20,20],
+   "params": {},
+   "channels": {
+    "pull": {"about":"0 stowed inside Roman, 1 pulled out in view","default":0,"kind":"progress"},
+    "scan": {"about":"0 idle, 1 sequential chip scan highlight","default":0,"kind":"progress"}
+   },
+   "code": {"file":"takes/the-spy-mirror@v2/chip-array.js"},
+   "made": {"by":"hand","at":1796813595285}
+  },
+  "data-link": {
+   "about": "High-gain data stream firing from Roman's dish toward a stylized glowing Earth target with animated cyan data packets.",
+   "size": [20,20],
+   "params": {},
+   "channels": {
+    "beam": {"about":"0 hidden, 1 full beam and Earth target","default":0,"kind":"progress"},
+    "pulse": {"about":"0..1 continuous packet flow along the beam","default":0,"kind":"progress"}
+   },
+   "code": {"file":"takes/the-spy-mirror@v2/data-link.js"},
+   "made": {"by":"hand","at":1796813595599}
+  }
+ }
+}

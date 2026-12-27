@@ -1,0 +1,29 @@
+{
+ "$name": "histogram",
+ "about": "A histogram of counted days: solid slate bars on an ink baseline, rising from it one after another from the middle outwards; the outermost bars at each end may be crimson (the tails). Shares its geometry with the bell (the same w, h and px per sigma), so one laid on the other fits.",
+ "size": [640,360],
+ "params": {
+  "bins": {"kind":"number","default":11},
+  "seed": {"kind":"number","default":5},
+  "tone": {"kind":"choice","default":"slate","about":"slate, cobalt or crimson"},
+  "w": {"kind":"number","default":640},
+  "h": {"kind":"number","default":360},
+  "span": {"kind":"number","default":3.3,"about":"sigmas from the middle to the frame’s edge"},
+  "tails": {"kind":"number","default":0,"about":"bars at each end drawn crimson"},
+  "fat": {"kind":"number","default":0,"about":"how tall the tail bars stand above the bell’s own (0: as the bell)"},
+  "shape": {
+   "kind": "choice",
+   "default": "bell",
+   "about": "bell: counted days round the middle; tail: the far days alone, thinning to the right"
+  },
+  "ticks": {"kind":"choice","default":"z","about":"z: −3 … 3 under the baseline; none"},
+  "rough": {"kind":"number","default":0.12,"about":"how far the bars stray from a perfect bell"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0: not drawn; 1: whole"},
+  "grow": {"kind":"progress","default":1,"about":"the bars risen"},
+  "back": {"kind":"progress","default":0,"about":"1: the bars stepped back to pale, under a curve"}
+ },
+ "code": {"file":"parts/histogram/histogram.js"},
+ "made": {"by":"hand","at":1796739397040}
+}

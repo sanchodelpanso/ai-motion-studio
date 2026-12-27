@@ -1,0 +1,18 @@
+{
+ "$name": "equation",
+ "about": "One line of arithmetic in heavy mono capitals, typed on from the left; its first part (mark) is underlined by a thick crimson rule drawn on after it.",
+ "size": [1000,130],
+ "params": {
+  "text": {"kind":"text","default":"15.8% ÷ 16 ≈ 1.0% / DAY"},
+  "mark": {"kind":"text","default":"15.8% ÷ 16","about":"the opening part to underline; empty for none"},
+  "size": {"kind":"number","default":72},
+  "tone": {"kind":"choice","default":"crimson","about":"the underline’s role"},
+  "align": {"kind":"choice","default":"center"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0: not drawn; 1: whole"},
+  "mark": {"kind":"progress","default":1,"about":"the underline drawn on"}
+ },
+ "code": {"file":"parts/equation/equation.js"},
+ "made": {"by":"hand","at":1796739335969}
+}

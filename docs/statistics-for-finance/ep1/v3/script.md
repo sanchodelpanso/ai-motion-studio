@@ -1,6 +1,6 @@
-# Episode 1 · Is the stock market random? · script v3 (3Blue1Brown approach)
+# Episode 1 · Is the stock market random? · script v3.2 (3Blue1Brown approach, tightened)
 
-2026-11-29. Replaces the narration of the second draft (board `sff-1-is-the-stock-market-random`, voiced 10:35, which the creator found boring, with too long an intro). The facts and the locked Dow numbers are unchanged ([ep1-plan.md](../../ep1-plan.md)). The story, its order and its voice change.
+2026-11-29; narration tightened 2026-11-30 (v3.2, below). Replaces the narration of the second draft (board `sff-1-is-the-stock-market-random`, voiced 10:35, which the creator found boring, with too long an intro). The facts and the locked Dow numbers are unchanged ([ep1-plan.md](../../ep1-plan.md)). The story, its order and its voice change.
 
 ## Why v2 was boring
 
@@ -35,22 +35,59 @@ Story editor, accuracy and teaching, first-time viewer. Changes made:
 - **Ending.** It closes on the thesis, then a short fact-sheet coda (volatility revealed as sigma), then one line: a coin has no October 1987 in it. "Impossible" is said once.
 - **The average.** Its line is now "that's how the Dow nearly tripled in these ten years" (820 → 2,247), not "about 10% a year".
 
+## v3.2 (2026-11-30): tightened for a viewer who knows the basics
+
+The creator's tightened script, written for a viewer who knows what a percentage, a histogram and a bell curve are and wants the logic. What changed against v3.1:
+
+- **SC 02.** The `1,000 → 1,010 = +1%` lesson is gone (line and slip). What stays is why raw points distort a ten-year chart: 20 points is 2.5% at 800 and 1% at 2,000.
+- **SC 03.** No single days narrated into their bins, and the word histogram is used, not revealed. The days fall on "Stack every day"; the scene's point is the drift that compounds.
+- **SC 04.** "This shape is the bell curve" is gone: the bell is named in passing and defined by its two numbers. Independence is planted as "one hidden condition".
+- **SC 05.** The five-day walk-through (+2, 0, +4, −2, +1) is no longer narrated. The narration gives the design logic (gaps cancel; squaring makes them positive and weighs outliers; the root returns to percent) and lands on the formula's terms; the five days stay on screen as a silent example.
+- **SC 06–10.** Tighter wording; lines merged where a question and its answer were split (3σ: "The Dow had twenty").
+
+My changes to the pasted text, each one small:
+
+- Malkiel: "disguised it as a real company's stock" and "Wall Street technical analyst" are dropped. In the retellings the chart was his students' coin-flip chart of a made-up stock and the reader was "a chartist friend" (the board's rule: reported, not quoted).
+- SC 04: the market's pile "should look the same", not "identical" (SC 09 shows where it differs).
+- SC 09: "Worse, the wild days cluster", not "volatility clusters": the word volatility is held back for the fact sheet in SC 10, where the viewer learns it is sigma's other name.
+- SC 10: a coin can impersonate a stock chart "over a few months" (the opening's charts are 100 trading days), not "a few weeks".
+- For the voice: no dashes (a dash-joined pair is aligned as one word), "a billion and a half years" spelled out, years as words.
+- The title stays on screen during the 2.5 s sting; the question is not spoken a second time.
+- The Malkiel sentence is its own part (p0207): spoken in one part with the two sentences before it, the voice rushed it (5.0 syllables a second); alone it came out at 4.8.
+
+Voiced 2026-11-30: 471.9 s (7:52).
+
+Scene 1 then took the creator's five timeline notes (2026-11-30): the question marks stand under their charts; the coin's HEADS · UP / TAILS · DOWN words became a green arrow up and a red arrow down; the caption under the heading and the THE ANSWER tag are gone; the odds slip is re-set with a type hierarchy (`scripts/sff1/guess-notes.mjs`).
+
+### The sweep for repeated words (2026-12-01)
+
+After the creator's notes on scene 1 ("remove text, we are narrating the same thing"), every scene was swept: on-screen words that say what the voice says at that moment are gone, and an object or a mark stands in where one was needed. The rule is in the video's rulebook (`look/rules.json`).
+
+- **SC 02:** the pencil word `BREAKOUT!` (the circle stays); `IT WAS A COIN` → the nickel coin beside its chart, tossed again on "that coin".
+- **SC 04:** the sentence "Many small pushes, added, make this shape" (`CENTRAL LIMIT THEOREM` stays, small); the caption under the three odd shapes; "The bell curve" (`NORMAL DISTRIBUTION` stays, small); `MIDDLE` / `HOW WIDE?` → μ and a width arrow with `?`.
+- **SC 05:** "they cancel: = 0" on the slip; "JUST UNDER 1% A DAY" under σ = 0.92%.
+- **SC 06:** "ABOUT 2 DAYS IN 3"; "BEYOND 3 SIGMA, EITHER SIDE".
+- **SC 07:** "MOST DECADES: NONE", "LONGER THAN WRITING EXISTS", "LAST DAY OF OUR DATA" (the date comes on "final").
+- **SC 09:** "← MORE QUIET DAYS", "FEWER IN BETWEEN", the line under "Fat tails", "NO MEMORY", "SELLING BECAUSE OTHERS SELL".
+
+Kept on purpose: numbers with their units, axis and legend labels, dates, a slip's own title, term names the voice does not spell out, the planted word Independent, the chain of reasoning in SC 09, `THE MODEL: impossible` in SC 08 (the thumbnail's word), and the serif question and answer headlines (the creator left the scene 1 heading in place).
+
 ## Structure
 
-| # | Scene id | The question it answers | About |
-|---|---|---|---|
-| 1 | `guess` | Which chart is the market? Could the market be a coin? | 30 s |
-| 2 | `daily-returns` | How do we compare a market and a coin fairly? | 40 s |
-| 3 | `histogram` | What do 2,528 days look like all at once? | 50 s |
-| 4 | `coin-pile` | Does a coin make the same picture? Why that shape? | 55 s |
-| 5 | `standard-deviation` | How wide is a pile? | 65 s |
-| 6 | `bell-curve` | What does the coin model predict? | 45 s |
-| 7 | `the-edges` | Do the predictions hold? | 40 s |
-| 8 | `off-the-ruler` | And the Monday? | 40 s |
-| 9 | `fat-tails` | What went wrong? | 65 s |
-| 10 | `the-answer` | So, is the stock market random? | 40 s |
+| # | Scene id | The question it answers |
+|---|---|---|
+| 1 | `guess` | Which chart is the market? Could the market be a coin? |
+| 2 | `daily-returns` | How do we compare a market and a coin fairly? |
+| 3 | `histogram` | What do 2,528 days look like all at once? |
+| 4 | `coin-pile` | Does a coin make the same picture? Why that shape? |
+| 5 | `standard-deviation` | How do you put one number on the spread? |
+| 6 | `bell-curve` | What does the coin model predict? |
+| 7 | `the-edges` | Do the predictions hold? |
+| 8 | `off-the-ruler` | And the Monday? |
+| 9 | `fat-tails` | What went wrong? |
+| 10 | `the-answer` | So, is the stock market random? |
 
-About 1,270 words: about 8 minutes at the narrator's pace (168 words a minute overall), plus about 13 s of silent holds.
+About 1,130 words, plus about 11.5 s of silent holds.
 
 ## Narration and pictures
 
@@ -60,118 +97,112 @@ Years are written as words (the voice reads "1987" as a quantity). Pauses are si
 
 | Line | Words | Picture |
 |---|---|---|
-| p0101 | One of these charts is a hundred days of the real stock market. The other is a coin: heads, the price ticks up, tails, it ticks down. | Two unlabelled 100-day price lines drawing side by side. |
-| p0102 | Which one is the market? It's the one on the right. | A `?` over each chart; on "right" the labels flip in: `COIN · 20 FLIPS A DAY` / `MARKET · THE DOW`. |
-| p0105 | So maybe the market really is just a coin. That's an idea we can test, because a coin makes clear predictions: how often each size of day should happen. | The coin chart's days drop into a row of size bins, each with its odds. |
-| p0106 | And there's one day we'll check it against: a Monday when the market lost nearly a quarter of its value. | A crimson card: `MONDAY 19 OCT 1987 · −22.6% IN ONE DAY`. |
+| p0101 | One of these charts is a hundred days of the real stock market. The other is a coin toss: heads ticks up, tails ticks down. | Two unlabelled 100-day price lines drawing side by side; the coin flips heads (a green arrow up), then tails (a red arrow down). No words. |
+| p0102 | Which one is real? The one on the right. | A `?` under each chart; on "right" the market's chart is lifted onto its card and both are named. |
+| p0105 | If pure chance mimics a stock chart this closely, maybe the market really behaves like a coin. That's a testable claim, because a coin sets strict odds for how often big swings should happen. | The coin's line laid dashed over the market's; the `A COIN DAY PREDICTS` slip: three falls side by side, a small label over one large figure each (1 in 8, 1 in 48, 1 in 5,000 days). |
+| p0106 | And there's one infamous Monday we're going to test it against: a single session when the market lost nearly a quarter of its value. | The crimson-edged card `MONDAY · 19 OCT 1987`, −22.6% in one day. |
 | p0107 | *pause 2.5 s* | The sphere sting, short: `IS THE STOCK MARKET RANDOM?` |
 
 ### 2 · daily-returns
 
 | Line | Words | Picture |
 |---|---|---|
-| p0201 | Hard to tell them apart? You're in good company. The economist Burton Malkiel tells of showing a coin-flip chart to a professional chart reader, who wanted to buy the stock at once. | The coin chart, a pencilled trend line and a `BUY` stamp; then `IT WAS A COIN`. |
-| p0202 | To test the coin idea, we need to compare like with like, and prices can't do that. | The Dow's ten-year price path draws (820 → 2,247). |
-| p0203 | Twenty points: is that a big day? When the index stands at 800, yes. At 2,000, barely. So ask something else: by what percent did it move? | Two loupes: 20 points at 800 (2.5%) and at 2,000 (1.0%). |
-| p0204 | From 1,000 to 1,010 is plus 1%. That's the day's return. One day, one number. | A working slip: 1,000 → 1,010 = +1.0%. |
-| p0205 | Do that for ten years of the Dow, from October nineteen seventy-seven to the Friday before that Monday, and the chart becomes 2,528 numbers. | The path turns into the strip of daily returns. |
-| p0206 | Read in order, they look like noise. So let's stop reading them in order. | Four dated days step out of the strip as tiles. |
+| p0201 | Hard to tell them apart? You're in good company. | The title and sphere dissolve; a coin's stock chart starts to draw. |
+| p0207 | The economist Burton Malkiel once took a chart generated purely by coin flips and showed it to a professional chartist, who spotted a breakout and wanted to buy immediately. | The coin chart, a pencilled trend line, the circled breakout and a `BUY` stamp; then the nickel coin drops beside the chart it drew (no words). |
+| p0202 | To test whether the real market behaves like that coin, we have to compare swings across time, and raw price points can't do that. | The coin tosses once more on "that coin"; then the Dow's ten-year price path draws (820 → 2,247). |
+| p0203 | On the Dow Jones index, a twenty-point jump at 800 is a 2.5% move; at 2,000, it's just 1%. | Two loupes: 20 points at 800 (2.5%) and at 2,000 (1.0%). |
+| p0204 | So we strip out price levels and measure each day purely as a percentage return. | The path's days lift off as percent ticks: the strip of daily returns begins. |
+| p0205 | Do that for ten years of the Dow, from October nineteen seventy-seven to the Friday before that Monday crash, and the chart becomes 2,528 daily returns. | The path turns into the strip of daily returns, dated at both ends. |
+| p0206 | Read chronologically, they look like static. To see their structure, take them out of order. | The strip at full height: static; then four dated days step out as tiles. |
 
 ### 3 · histogram
 
 | Line | Words | Picture |
 |---|---|---|
-| p0301 | Instead, give each day a place on a ruler of returns: losses to the left, gains to the right, in bins half a percent wide. | The return axis draws; the bins tick in. |
-| p0302 | Take one day: plus 0.3%. It drops into its bin. Then minus 0.8%. Then the next, and the next. | The four tiles fall one by one. |
-| p0303 | So what shape do all 2,528 of them make? | The strip waits above the empty bins. |
-| p0305 | Here they come. | |
+| p0301 | Sort those 2,528 returns by size onto a ruler: losses left, gains right, in half-percent bins. | The return axis draws; the bins tick in as glass tubes. |
+| p0302 | Stack every day into its bin, and the static resolves into a histogram. | The days start to fall from the strip, the four tiles first. |
 | p0306 | *pause 3 s* | The days rain in; the axis rescales to 650. |
-| p0307 | A tall crowd in the middle: most days, the market barely moves. Fewer and fewer on either side. And out at the edges, almost nothing. | Brackets: middle, sides, edges. |
-| p0308 | This is a histogram, and its middle sits just right of zero. The average day gained 0.04%. Tiny, but that's how the Dow nearly tripled in these ten years. | The μ line; `+0.04% A DAY · 820 → 2,247`. |
-| p0309 | Now let's build the same picture for the coin. | The Dow's pile slides right and shrinks. |
+| p0307 | Most days crowd tightly around zero; extreme moves thin out rapidly toward the edges. | Brackets: the middle, then the empty edges. |
+| p0308 | Notice the center sits just right of zero: the average day gained 0.04%. Tiny on paper, yet compounded over a decade, that slight drift nearly tripled the Dow. | The μ line magnified; `+0.04% A DAY`; `820 → 2,247`. |
+| p0309 | Now, does a coin produce this same distribution? Let's build its histogram and check. | The Dow's pile slides right and shrinks; the coin's axis draws beside it. |
 
 ### 4 · coin-pile
 
 | Line | Words | Picture |
 |---|---|---|
-| p0401 | One flip can only land in two places. So let's make each coin day more like a market day: twenty flips, each nudging the price up or down by a fifth of a percent, added up. | One coin day: 20 small arrows, ±0.2% each, summing into one day's tile. |
-| p0402 | Ten years of coin days. Let them fall. | |
-| p0403 | *pause 4.5 s* | Coin days rain into bins on the same axis, beside the Dow's pile. |
-| p0404 | The same shape. Why? | The two piles side by side. |
-| p0405 | Because each day is a total of many small pushes. Add up enough of them, and the total comes out close to this shape, almost whatever the pushes are. | Pushes adding; a cobalt outline over the coin pile; `CENTRAL LIMIT THEOREM` small. |
-| p0406 | If a market day is that kind of total, thousands of buyers and sellers each nudging the price, we'd expect the market's pile to look the same. And it does. | Buyer and seller arrows over the Dow's pile. |
-| p0407 | Hold on to one thing about those pushes: they're independent. None of them knows what the others did. | `INDEPENDENT` large, each arrow on its own; then gone. |
-| p0408 | This shape is the bell curve. And to draw one, you need only two numbers: where its middle is, and how wide it is. | The cobalt bell lifts off the coin pile (`NORMAL DISTRIBUTION`); two handles, μ and `HOW WIDE?` |
+| p0401 | One flip a day only lands in two bins, so let's give our coin twenty micro-flips per day, each nudging the price up or down a fifth of a percent, and sum them up. | The Galton board: one peg, two ways down; then twenty rows, one ball followed with its running total. |
+| p0402 | Drop ten years of those coin days onto the same ruler. | Three more balls, then the rain, counted. |
+| p0403 | *pause 4.5 s* | Coin days rain into tubes on the same axis, beside the Dow's pile. |
+| p0404 | The exact same shape. Why? | The two piles side by side; the Dow's outline slides onto the coin's. |
+| p0405 | Because each day is the sum of many small, random pushes. Add enough of them together, and the totals inevitably converge on this shape, almost regardless of how the individual pushes behave. | One path lit, thirty paths braiding into the middle; three odd shapes funnel into one bell; `CENTRAL LIMIT THEOREM` small. |
+| p0406 | If a market day is just thousands of buyers and sellers nudging a price, its distribution should look the same. And it does. | A crowd taps a price ball along one day's rail; it drops into the Dow's pile; the coin's outline slides onto the Dow's. |
+| p0407 | Hold on to one hidden condition behind those coin flips, though: independence. No flip knows what the last one did. That condition is going to matter. | `INDEPENDENT` large, each figure pushing on its own beat; then gone. |
+| p0408 | For now, this bell curve is completely defined by two numbers: its center, and its spread. | The cobalt bell large at the centre (`NORMAL DISTRIBUTION` small); two handles that move it: μ, and a width arrow with `?`. |
 
 ### 5 · standard-deviation
 
 | Line | Words | Picture |
 |---|---|---|
-| p0501 | So how wide is each pile? Let's put a number on it. | `HOW WIDE?` over the Dow's pile. |
-| p0503 | Take five days: plus 2, zero, plus 4, minus 2, plus 1. Their average is plus 1%. | Five days on a short ruler; the average line. |
-| p0504 | Measure how far each day sits from the average, and add those distances up. What do you get? | Distances as arrows from the average: +1, −1, +3, −3, 0. |
-| p0506 | Zero. Always zero: the days above cancel the days below. We need to stop the cancelling. | They cancel to 0. |
-| p0507 | You could just drop the signs. The standard way is to square each distance: every square is positive, and one big miss counts far more than a few small ones, which for risk is what you want. | Each arrow becomes a square: 1, 1, 9, 9, 0. |
-| p0508 | Average the squares, then take the square root to get back to percent: 2%. | 20 ÷ 5 = 4, √4 = 2. |
-| p0509 | That's the standard deviation, sigma: the typical distance from the average, with the big days counting extra. | σ = 2%; the formula card assembles from the steps. |
-| p0510 | Run all 2,528 days of the Dow through the same steps: 0.92%. On a typical day, this market moved a little under 1%, up or down. | The formula card fed by the Dow's pile: σ = 0.92%; the ±1σ band. |
-| p0511 | And our coin, twenty flips of a fifth of a percent? 0.89%. We built it to match. | The coin pile's σ = 0.89% beside it. |
+| p0501 | We already have the center: the mean. Putting a single number on the spread takes one clever trick. | Both piles side by side, each with its μ; a width arrow with `?` on the coin's bell. |
+| p0504 | If you simply measure how far each day lands above or below the average and add those gaps up, positives cancel negatives and you get zero every time. | Five example days on a slip, their gaps from the average as arrows; they cancel to 0. The formula card above lights `(x − μ)`, then `Σ`. |
+| p0507 | You could take absolute values, but finance squares each gap instead. Squaring turns every gap positive, and more importantly, it penalizes outliers, making one violent day weigh far heavier than several quiet ones. | Each gap becomes a square: 1, 1, 9, 9, 0; the card lights `²`. |
+| p0508 | Average those squared gaps, take the square root to get back into percent, and you have standard deviation, or sigma. | 20 ÷ 5 = 4, √4 = 2; the card lights `÷ N`, `√`, then `σ`. |
+| p0510 | Run all 2,528 days of the Dow through that formula, and sigma is 0.92%: a typical swing of just under 1% a day. | The slip folds; the card is fed by the Dow's pile: σ = 0.92%; the ±1σ band. |
+| p0511 | Our twenty-flip coin? 0.89%. Calibrated to match. | The coin pile's σ = 0.89% beside it. |
 
 ### 6 · bell-curve
 
 | Line | Words | Picture |
 |---|---|---|
-| p0601 | Now we can draw the Dow's bell: its middle at the average, its width set by sigma. | The bell draws from μ and σ. |
-| p0602 | Lay it over the real pile, and it fits. At least, at first glance. | The bell over the pile; the middle columns peek over its crest. |
-| p0603 | Here's why finance loves it. Once you know sigma, the bell tells you how often to expect a day of any size. | The sigma ruler under the axis. |
-| p0604 | Within one sigma, up or down: about two days in three. Beyond three sigma, in either direction: about one day in 370. With about 250 trading days a year, that's once in a year and a half. | Fill ±1σ `2 DAYS IN 3`; the tails beyond ±3σ; `1 IN 370 DAYS ≈ ONCE IN 1.5 YEARS`. |
-| p0605 | And past that, the bell's tails fall away fast. Each extra sigma makes a day far rarer than the last. | The foot loupe: the curve flat on the axis. |
-| p0606 | That's the coin model of the market, and it's still the standard way finance measures risk. So let's test it. | `THE STANDARD MODEL`. |
+| p0601 | Feed those two numbers, mean and sigma, into the bell curve, lay it over the real Dow histogram, and it fits. At least, at first glance. | The bell draws from μ and σ over the pile; the middle columns peek over its crest. |
+| p0603 | Here's why finance built an entire risk industry on this curve: once you know sigma, the bell assigns exact odds to a move of any size. | The sigma ruler under the axis. |
+| p0604 | Within one sigma, up or down: roughly two days in three. Beyond three sigma, in either direction: one day in 370, about once every year and a half of trading. | Fill ±1σ `±1σ: 68%`; the tails beyond ±3σ; `1 DAY IN 370`, `≈ ONCE IN 1.5 YEARS`. |
+| p0605 | Past three sigma, the tails collapse exponentially; each extra sigma makes a move orders of magnitude rarer. | The foot loupe: the curve flat on the axis; the ladder of waits. |
+| p0606 | That's the coin model of the market, and it remains the default way finance quantifies risk. If it holds, the Dow's extreme days should obey those odds. Let's check. | `THE STANDARD MODEL`. |
 
 ### 7 · the-edges
 
 | Line | Words | Picture |
 |---|---|---|
-| p0701 | If the model is right, the edges of the real pile should match the bell. | The camera eases onto the edges; the tail days slide down as dots. |
-| p0702 | Beyond three sigma, the bell expects about 7 days in these ten years. So how many did the Dow have? | ±3σ ticks; 7 dashed outlines; `THE BELL ~7 · THE MARKET ?` |
-| p0704 | Twenty. | The 20 dots turn crimson from the centre outward; `20`. |
-| p0705 | Beyond four sigma, the bell expects one day in 63 years, so most decades should have none. These ten years had eight. | Only the 8 stay crimson, ringed. |
-| p0706 | Beyond five sigma, once in 7,000 years, longer than writing has existed. These ten years had three. And the last of the three is the very last day of our data: Friday, the 16th of October, nineteen eighty-seven. | The 3; the Friday tag. |
+| p0701 | Look at the outer tails, where the bell predicts extreme days should almost vanish. | The camera eases onto the edges; the tail days slide down as dots. |
+| p0702 | Beyond three sigma, the model expects about seven days in a decade. The Dow had twenty. | ±3σ ticks; 7 dashed outlines; then the 20 dots turn crimson from the centre outward; `20`. |
+| p0705 | Beyond four sigma, the bell expects one day every sixty-three years; most decades should see zero. These ten years had eight. | Only the 8 stay crimson, ringed. |
+| p0706 | Beyond five sigma, once in seven thousand years, longer than recorded human writing. These ten years had three. And the third landed on the final day of our window: Friday, the sixteenth of October, nineteen eighty-seven. | The 3; the Friday tag. |
 | p0707 | The next trading day was Monday. | The Friday pulses; the ground starts to darken. |
 
 ### 8 · off-the-ruler
 
 | Line | Words | Picture |
 |---|---|---|
-| p0801 | Monday, the 19th of October, nineteen eighty-seven. Prices fall from the opening bell, steady for a while late in the morning, and then collapse. | Obsidian; the day's path draws 9:30 → 4:00 (shape; placeholder levels). |
-| p0802 | By the close, the Dow has lost 22.6%. In a single day. | `−22.6%`. |
-| p0803 | On our ruler, that's not a five-sigma day. It's more than twenty-four sigma. | The pile shrinks right; the axis runs far left; the crimson pin at −22.6%, `24.6σ`. |
-| p0804 | How rare does the bell say that is? At seven sigma, it's already once in a billion and a half years. | The ladder's 7σ rung. |
-| p0805 | At twenty sigma, the wait is a number of days with 89 digits. The universe is about five trillion days old. That's 13 digits. | The digit rows (10σ on screen only). |
-| p0806 | The model doesn't call this day unlikely. It calls it impossible. | `THE MODEL: IMPOSSIBLE`, the dimension line. |
+| p0801 | Monday, the nineteenth of October, nineteen eighty-seven. Prices slide from the opening bell, pause briefly late in the morning, and then collapse. | Obsidian; the day's path draws 9:30 → 4:00 (shape; placeholder levels). |
+| p0802 | By the close, the Dow has lost 22.6% in a single session. | `−22.6%`. |
+| p0803 | On our sigma ruler, that isn't a five-sigma event. It's more than twenty-four sigma. | The pile shrinks right; the axis runs far left; the crimson pin at −22.6%, `24.6σ`. |
+| p0804 | Under the bell curve, seven sigma is already once in a billion and a half years. | The ladder's 7σ rung. |
+| p0805 | Even at twenty sigma, the expected wait in days is an 89-digit number. The universe is roughly five trillion days old: 13 digits. | The digit rows (10σ on screen only). |
+| p0806 | The coin model doesn't call October nineteenth unlikely. It calls it impossible. | `THE MODEL: IMPOSSIBLE`, the dimension line. |
 | p0807 | *pause 1.5 s* | |
-| p0808 | Nearly forty years later, no day has come close. | The closes ledger: 2,246.74 → 1,738.74. |
+| p0808 | Nearly forty years later, no single day has come close. | The closes ledger: 2,246.74 → 1,738.74. |
 
 ### 9 · fat-tails
 
 | Line | Words | Picture |
 |---|---|---|
-| p0901 | So the model is broken. And not by one freak day: the pile was warning us all along. | Back to alabaster; the pile and the bell full size. |
-| p0902 | Look again, closely. The real middle stands taller than the bell: more very quiet days than the model expects. The shoulders are thinner. And the edges are fatter: more violent days. | Hatching: middle above the bell (crimson), shoulders below (cobalt), the tails (crimson). |
-| p0903 | Statisticians call this shape fat tails. | `FAT TAILS`. |
-| p0904 | So where did our reasoning go wrong? Not in the arithmetic. In that one assumption: the pushes are independent. | `INDEPENDENT` returns, as in scene 4. |
-| p0905 | A coin never knows what the last flip did. People do. On some days, people sell because other people are selling. | Pushes on one day's strip, cancelling. |
-| p0906 | The pushes stop being independent. They line up, and a day that should have been a ripple becomes a crash. | The arrows flip left one after another; the tile slides to −22.6%. |
-| p0907 | And wild days come in bunches. In these ten years, the market's own sigma swung between about half a percent and 1.7%. One fixed sigma can't describe both the calm and the storms. | The ten-year strip with its 60-day sigma (0.51% … 1.67%) against the fixed 0.92%. |
-| p0908 | It didn't stop in nineteen eighty-seven. By the bell we measured, a fall of 7% in one day should come less than once in a billion and a half years. Since that Monday, the Dow has had nine. | The nine-falls slip, bars to scale; `7% = 7.65σ`. |
+| p0901 | So the model broke, and not because of one freak outlier. The histogram was warning us the whole time. | Back to alabaster; the pile and the bell full size. |
+| p0902 | Look closely at where the real data misses the curve: a taller peak in the center, more dead-quiet days than expected; thinner shoulders; and fatter outer edges, far more violent swings. | Hatching: middle above the bell (crimson), shoulders below (cobalt), the tails (crimson). |
+| p0903 | Statisticians call this fat tails. | `FAT TAILS`. |
+| p0904 | The breakdown wasn't in the math; it was in that one assumption of independence. | `INDEPENDENT` returns, as in scene 4. |
+| p0905 | Coins have no memory. Traders do. On quiet days, everyone waits; on panic days, people sell because everyone else is selling. | The coin flipping on its own; the board's nails each on their own beat. |
+| p0906 | The pushes stop canceling out and align in one direction, turning a routine ripple into a crash. | Every nail tips one way, row after row; the ball runs left off the board to −22.6%. |
+| p0907 | Worse, the wild days cluster. Across those ten years, the market's own sigma swung from half a percent in calm regimes to 1.7% in storms, so no single fixed sigma can describe both. | The ten-year strip with its 60-day sigma (0.51% … 1.67%) against the fixed 0.92%. |
+| p0908 | And it didn't stop in nineteen eighty-seven. By our bell curve, a 7% single-day drop should occur less than once in a billion and a half years. Since that Monday, the Dow has done it nine times. | The nine-falls slip, bars to scale; `7% = 7.65σ`. |
 
 ### 10 · the-answer
 
 | Line | Words | Picture |
 |---|---|---|
-| p1001 | So, is the stock market random? From one day to the next, you can hardly predict which way it will go. A coin can pass for it. | The opening's two charts again. |
-| p1002 | But pull back to ten years of days. The coin's worst day is about minus 3%. The market's is minus 22.6%. | Each pulls back to ten years of daily returns. |
-| p1003 | So the market is random. Just not the coin's kind of random. | |
-| p1004 | You'll meet sigma on every fund's fact sheet, under the name volatility. This one says 15.8% a year, about 1% a day. | The fact sheet slides in; 15.8% stamps. |
-| p1005 | It tells you how rough an ordinary day will be. It tells you nothing about how bad the worst day can get. | `BLIND SPOT: ASSUMES THE BELL`; the dashed `WORST DROP —`. |
-| p1006 | A coin has no October nineteen eighty-seven in it. A market does. | Obsidian; `−22.6%` large. |
+| p1001 | So, is the stock market random? Day to day, you still can't predict direction, which is why a coin can impersonate a stock chart over a few months. | The opening's two charts again. |
+| p1002 | Zoom out across a decade, and the illusion collapses. The coin's worst day is minus 3%. The market's is minus 22.6%. | Each pulls back to ten years of daily returns; the worst days marked. |
+| p1003 | The market is random, just not the coin's kind of random. | |
+| p1004 | You'll still see sigma on every fund's fact sheet, labeled volatility. This one reads 15.8% a year, about 1% a day. | The fact sheet slides in; 15.8% stamps. |
+| p1005 | It tells you how rough an ordinary day feels. It tells you nothing about how bad the worst day gets. | `BLIND SPOT: ASSUMES THE BELL`; the dashed `WORST DROP —`. |
+| p1006 | A coin has no October nineteen eighty-seven in it. A market always does. | Obsidian; `−22.6%` large. |

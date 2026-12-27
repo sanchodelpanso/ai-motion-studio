@@ -1,0 +1,19 @@
+{
+ "$name": "swarm",
+ "about": "The riders: a crowd of small ink dots flush on the floor, a cloud narrowing to a point (the node's place; the cloud lies toward −x, len long, wide across, n dots). in (0 → 1) how many show; flow (mm) they drift to the point at a constant speed and pass into it.",
+ "size": [640,380],
+ "params": {
+  "n": {"kind":"number","default":1500,"about":"dots"},
+  "len": {"kind":"number","default":620,"about":"length, mm"},
+  "wide": {"kind":"number","default":380,"about":"width, mm"},
+  "size": {"kind":"number","default":1,"about":"dot size"},
+  "seed": {"kind":"number","default":3,"about":"shape"},
+  "col": {"kind":"text","default":"ink","about":"palette name"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"shown, 0 → 1"},
+  "flow": {"kind":"number","default":0,"about":"drift, mm"}
+ },
+ "code": {"file":"parts/swarm/swarm.js"},
+ "made": {"by":"hand","at":1796259796534}
+}

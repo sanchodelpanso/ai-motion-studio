@@ -125,7 +125,10 @@ async function writeFolderCode(dir: string, text: string) {
   for (const n of have) if (!parts.has(n)) await rm(path.join(dir, n), { force: true });
 }
 export async function readCode(board: string, file: string): Promise<string> {
-  const abs = codePath(board, file);
+  return codeOfFile(codePath(board, file));
+}
+/** A part's code wherever it is set out: a file, or a folder of files read as one. */
+export async function codeOfFile(abs: string): Promise<string> {
   return isFolderFile(abs) ? readFolderCode(abs) : readFile(abs, 'utf8');
 }
 export async function writeCode(board: string, file: string, text: string) {

@@ -1,0 +1,18 @@
+{
+ "$name": "server",
+ "about": "The code: a cube of ceramic (a Blender model), its name on its front (name, sub) and four lamps down its +x face, each with its sign: an eye (reads), a rulebook (checks), an arrow out (asks other systems), an arrow back (answers). lamp0 … lamp3 light them.",
+ "size": [300,300],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/….glb"},
+  "name": {"kind":"text","default":"API_SERVER","about":"printed on its front"},
+  "sub": {"kind":"text","default":"/ APP_HOST","about":"small, under it"}
+ },
+ "channels": {
+  "lamp0": {"kind":"number","default":0,"about":"reads"},
+  "lamp1": {"kind":"number","default":0,"about":"checks"},
+  "lamp2": {"kind":"number","default":0,"about":"asks"},
+  "lamp3": {"kind":"number","default":0,"about":"answers"}
+ },
+ "code": {"file":"parts/server/server.js"},
+ "made": {"by":"hand","at":1796290372507}
+}

@@ -1,0 +1,21 @@
+{
+ "$name": "the-note@zip",
+ "scene": "the-note",
+ "length": 13.582,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,2,0,90,2045.5,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"s04","about":"The row; the tweezers pull out the second to_be and bring a note: ← 13 |—5—|; the ruler 18 → 15 bytes.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,1.179],"ids":["it"],"why":"don't store it twice"},
+  {"at":[1.179,2.951],"ids":["it"],"why":"pull out the second to_be"},
+  {"at":[2.951,9.089],"ids":["it"],"why":"leave a note: go back 13, copy 5"},
+  {"at":[9.089,11.336],"ids":["it"],"why":"the note costs about two letters"},
+  {"at":[11.336,13.582],"ids":["it"],"why":"18 bytes are now 15"}
+ ],
+ "made": {"by":"hand","at":1796594781832,"notes":"SC 04 staged by hand (scripts/zip/takes/04-the-note.mjs)."},
+ "dim": "3d"
+}

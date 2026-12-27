@@ -1,0 +1,17 @@
+{
+ "$name": "taxi",
+ "about": "The taxi (generated through Higgsfield from a product picture, cleaned and repainted in Blender): matte ceramic, grey glass, its number printed on the rear doors and the boot (text), a roof sign that lights (lamp 0 → 1). Its nose points to +z. lock (0 → 1): its rear door is ringed in teal (a ride holds it).",
+ "size": [320,140],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/….glb"},
+  "text": {"kind":"text","default":"714","about":"its number"},
+  "tone": {"kind":"number","default":1,"about":"under 1: less white, for a close view"}
+ },
+ "channels": {
+  "lamp": {"kind":"number","default":1,"about":"the roof sign lit"},
+  "lock": {"kind":"number","default":0,"about":"the rear door held, 0 → 1"},
+  "lock2": {"kind":"number","default":0,"about":"held a second time, 0 → 1"}
+ },
+ "code": {"file":"parts/taxi/taxi.js"},
+ "made": {"by":"hand","at":1796260128646}
+}

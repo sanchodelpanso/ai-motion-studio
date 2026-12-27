@@ -1,0 +1,13 @@
+{
+ "$name": "barrier",
+ "about": "The 429 wall: a block of crimson glass lit from inside, its status printed glowing on top (line1, its [bracket] boxed; line2), a pool of red light under it. hit (0 → 1): requests break on it: it flares, sparks fly off its −x side.",
+ "size": [380,150],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/….glb"},
+  "line1": {"kind":"text","default":"STATUS: [429_BLOCKED]","about":"first line"},
+  "line2": {"kind":"text","default":"ERR_RATE_LIMIT_EXCEEDED","about":"second line"}
+ },
+ "channels": {"hit":{"kind":"number","default":0,"about":"struck, 0 → 1"}},
+ "code": {"file":"parts/barrier/barrier.js"},
+ "made": {"by":"hand","at":1796259796534}
+}

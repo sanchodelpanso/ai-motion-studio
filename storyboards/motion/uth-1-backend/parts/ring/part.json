@@ -1,0 +1,18 @@
+{
+ "$name": "ring",
+ "about": "A countdown ring in flush floor ink (r), words in its middle (text, lines split by \"|\"). run (0 → 1) it is drawn round; glow lights it (it shows in the dark).",
+ "size": [160,160],
+ "params": {
+  "stand": {"kind":"toggle","default":false,"about":"it stands (a label in the air, a print on a face) instead of lying"},
+  "text": {"kind":"text","default":"","about":"lines split by |"},
+  "r": {"kind":"number","default":70,"about":"mm"},
+  "px": {"kind":"number","default":16,"about":"type size, mm"},
+  "col": {"kind":"text","default":"teal","about":"palette name"}
+ },
+ "channels": {
+  "run": {"kind":"number","default":0,"about":"drawn round, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"}
+ },
+ "code": {"file":"parts/ring/ring.js"},
+ "made": {"by":"hand","at":1796289992942}
+}

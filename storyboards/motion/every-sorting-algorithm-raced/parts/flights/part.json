@@ -1,0 +1,31 @@
+{
+ "$name": "flights",
+ "about": "A flight-search result card (generic, no airline or booking brand): FLIGHTS, 1,000,000 results, a Price sort button, eight rows of route, time and price in no order, '... 999,992 more'. A graphite arrow pointer on the button; a press flashes it orange with one ripple and leaves it graphite and the rows snap into price order; frozen, the rows fall back, the card greys and a spinner turns; it folds down onto the paper.",
+ "size": [1180,908],
+ "params": {},
+ "channels": {
+  "in": {"about":"the card shows","min":0,"max":1,"default":1},
+  "ptr": {"about":"the pointer shows","min":0,"max":1,"default":1},
+  "glide": {
+   "about": "the pointer glides in from the lower left onto the button (0 = away, 1 = on it)",
+   "min": 0,
+   "max": 1,
+   "default": 1
+  },
+  "hover": {"about":"the button's graphite hatch (the pointer over it)","min":0,"max":1,"default":0},
+  "press": {
+   "about": "a press: the button flashes orange and settles graphite, one ripple ring from 0.15 to 1",
+   "min": 0,
+   "max": 1,
+   "default": 0
+  },
+  "on": {"about":"the button stays pressed (graphite, cream text)","min":0,"max":1,"default":0},
+  "sorted": {"about":"the rows in price order (0 = the list's own order)","min":0,"max":1,"default":0},
+  "count": {"about":"the underline under 1,000,000 draws","min":0,"max":1,"default":0},
+  "frozen": {"about":"the card greys and the spinner shows","min":0,"max":1,"default":0},
+  "spin": {"about":"the spinner's turns","min":0,"max":100,"default":0},
+  "fold": {"about":"the card folds down onto the paper and fades","min":0,"max":1,"default":0}
+ },
+ "code": {"file":"parts/flights/flights.js"},
+ "made": {"by":"hand","at":1796999329637}
+}

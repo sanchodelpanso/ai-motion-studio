@@ -1,35 +1,34 @@
 {
  "$name": "bell-curve@sff",
  "scene": "bell-curve",
- "length": 46.326,
+ "length": 49.616,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the pile; a slow push on the crest while finance's reason is said.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
   {"params":{"handY":360,"countAt":[1430,92],"outlineCobalt":true,"tubes":true},"id":"hist","type":"histogram","about":"The Dow's pile, growing back to full size at the centre.","means":"the Dow's ten years","at":{"x":727,"y":193,"a":1,"rot":0,"sc":0.58}},
   {"params":{"ts":2,"demoY":530,"tubes":true},"id":"coin","type":"coindays","about":"The coin's pile from SC 05, leaving; later a small ghost of it with σ = 0.89% at the lower left on \"coin model\".","at":{"x":-79,"y":193,"a":1,"rot":0,"sc":0.58}},
   {"params":{"text":"The Dow · 2,528 days","align":"center","tone":"ink","size":22},"id":"dowlabel","type":"note","about":"THE DOW · 2,528 DAYS from SC 05, leaving.","at":{"x":1191,"y":296,"a":1,"rot":0,"sc":1}},
-  {"params":{"value":"σ = 0.92%","text":"A little under 1% a day","align":"center","tone":"cobalt","size":16,"vsize":30},"id":"dowsig","type":"note","about":"σ = 0.92% from SC 05, leaving.","at":{"x":1191,"y":676,"a":1,"rot":0,"sc":1}},
+  {"params":{"value":"σ = 0.92%","align":"center","tone":"cobalt","size":16,"vsize":30},"id":"dowsig","type":"note","about":"σ = 0.92% from SC 05, leaving.","at":{"x":1191,"y":676,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"bell","type":"bell","about":"The cobalt bell drawn from μ and σ over the pile; its handles; the sigma ruler −3σ … +3σ; the ±1σ fill and share; the σ = 0.92% chip.","means":"the model","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
   {"params":{"to":[-115.31750000000011,296]},"id":"tail","type":"tailinset","about":"The bell's right tail beyond +3σ magnified on a card, the sliver beyond 3σ filled crimson, a leader to the tail on the pile.","means":"how rare the edges are","at":{"x":1210,"y":470,"a":1,"rot":0,"sc":1}},
-  {"params":{"text":"Beyond 3 sigma, either side","value":"1 day in 370","align":"center","tone":"crimson","size":19,"vsize":54},"id":"r370","type":"note","about":"1 DAY IN 370 large over the tail card.","at":{"x":390,"y":370,"a":1,"rot":0,"sc":1}},
-  {"params":{"text":"≈ 250 trading days a year","align":"center","tone":"muted","size":22},"id":"r250","type":"note","about":"≈ 250 TRADING DAYS A YEAR, small, under it.","at":{"x":390,"y":486,"a":1,"rot":0,"sc":1}},
-  {"params":{"value":"≈ once in 1.5 years","align":"center","tone":"ink","size":1,"vsize":40},"id":"r15","type":"note","about":"→ ONCE IN 1.5 YEARS, replacing it.","at":{"x":390,"y":478,"a":1,"rot":0,"sc":1}},
+  {"params":{"value":"1 day in 370","align":"center","tone":"crimson","size":19,"vsize":54},"id":"r370","type":"note","about":"1 DAY IN 370 large over the tail card.","at":{"x":390,"y":370,"a":1,"rot":0,"sc":1}},
+  {"params":{"value":"≈ once in 1.5 years","align":"center","tone":"ink","size":1,"vsize":40},"id":"r15","type":"note","about":"≈ ONCE IN 1.5 YEARS under it.","at":{"x":390,"y":478,"a":1,"rot":0,"sc":1}},
   {"params":{"to":[-102.1055,580]},"id":"foot","type":"footloupe","about":"The bell's left foot magnified: the curve almost flat on the axis at −4σ, BEYOND 4σ.","means":"the tails fall away fast","at":{"x":520,"y":190,"a":1,"rot":0,"sc":1}},
   {"params":{"rows":5,"w":360},"id":"ladder","type":"ladder","about":"The waiting-time ladder, large at the right: beyond 2σ once a month … beyond 6σ once in 2,000,000 years, log bars.","means":"each extra sigma, far rarer","at":{"x":1000,"y":150,"a":1,"rot":0,"sc":1.4}},
   {"params":{"serif":"The standard model","align":"center","tone":"cobalt","size":1,"vsize":46},"id":"model","type":"note","about":"THE STANDARD MODEL over the bell's apex.","means":"the standard way finance measures risk","at":{"x":800,"y":180,"a":1,"rot":0,"sc":1}}
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
-  {"at":[0.1,5.178],"ids":["bell","hist"],"why":"the Dow's bell: its middle at the average, its width set by sigma"},
-  {"at":[5.178,10.184],"ids":["bell","hist"],"why":"laid over the real pile, it fits, at first glance"},
-  {"at":[10.184,17.732],"ids":["bell"],"why":"once you know sigma, the bell tells you how often a day of any size comes"},
-  {"at":[17.732,32.896],"ids":["bell","tail"],"why":"±1σ: two days in three; beyond ±3σ: 1 day in 370, about once in 1.5 years"},
-  {"at":[32.896,39.612],"ids":["foot","ladder"],"why":"the tails fall away fast: each extra sigma far rarer"},
-  {"at":[39.612,46.326],"ids":["model","bell"],"why":"the coin model is the standard model; so let's test it"}
+  {"at":[0.1,4.25],"ids":["bell","hist"],"why":"the bell from two numbers, mean and sigma"},
+  {"at":[4.25,9.842],"ids":["bell","hist"],"why":"laid over the real histogram, it fits, at first glance"},
+  {"at":[9.842,20.916],"ids":["bell"],"why":"once you know sigma, the bell tells you how often a day of any size comes"},
+  {"at":[20.916,32.311],"ids":["bell","tail"],"why":"±1σ: two days in three; beyond ±3σ: 1 day in 370, about once in 1.5 years"},
+  {"at":[32.311,39.355],"ids":["foot","ladder"],"why":"past three sigma the tails collapse: each extra sigma far rarer"},
+  {"at":[39.355,49.616],"ids":["model","bell"],"why":"the coin model is finance's default; if it holds, the extreme days obey its odds"}
  ],
  "made": {
   "by": "hand",
-  "at": 1795953126045,
+  "at": 1796080340057,
   "notes": "v3 SC 06 staged by hand from v3/plans/06-bell-curve.md with its plan review folded (scripts/sff1/takes/v3-06-bell-curve.mjs)."
  }
 }

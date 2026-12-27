@@ -7,7 +7,7 @@ export function build() {
   const X = take('off-the-ruler'), { T, E, P: S, L } = X, k = (id, ch, t, v, e) => X.key(id, ch, t, v, e), go = X.go;
   X.node({ id: 'camera', type: 'camera', about: 'Straight on the obsidian ground, creeping in slowly.', at: { x: 0, y: 0 }, params: { view: [800, 450, 1] } });
   X.node({ id: 'ground', type: 'ground', about: 'The ground completing its dissolve to matte obsidian.', space: 'screen', at: { x: 800, y: 450 } });
-  X.node({ id: 'tails', type: 'tails', about: 'SC 07\'s edges, the Friday tag and Monday\'s empty ring, leaving.', params: { top: 160, rx: 1360 }, at: { x: 0, y: 0 } });
+  X.node({ id: 'tails', type: 'tails', about: 'SC 07\'s edges, the Friday tag and Monday\'s empty ring, leaving.', params: { top: 160, rx: 1335 }, at: { x: 0, y: 0 } });
   X.node({ id: 'day', type: 'intraday', about: 'Monday 19 Oct 1987, 9:30 AM to 4:00 PM: a pale band A NORMAL DAY ±1%, the crimson line of the day falling from the open, steadying late in the morning, then collapsing, a live readout, the ring at 4 PM and −22.6% large (levels a placeholder of the confirmed shape).', means: 'the day itself', at: { x: 0, y: 0 } });
   X.node({ id: 'hist', type: 'histogram', about: 'The Dow\'s pile, small at the right on the long ruler\'s scale.', means: 'the ordinary decade', params: { handY: 360, countAt: [1430, 92], tubes: true }, at: { x: 0, y: 0 } });
   X.node({ id: 'bell', type: 'bell', about: 'The bell over the small pile.', means: 'the model', at: { x: 0, y: 0 } });
@@ -19,7 +19,7 @@ export function build() {
   X.node({ id: 'worst', type: 'barslip', about: 'The Dow\'s worst days, 1987 to today, at the top where the verdict was, as crimson bars to scale: 19 Oct 1987 −22.6%, then the closest since, 16 Mar 2020 −12.9% and 12 Mar 2020 −10.0%.', means: 'no day has come close', params: { title: "The Dow's worst days, 1987 to today", w: 760, max: 24, rows: [['19 Oct 1987', -22.61, '−22.6%'], ['16 Mar 2020', -12.93, '−12.9%'], ['12 Mar 2020', -9.99, '−10.0%']] }, at: { x: 800, y: 290 } });
 
   // SC 07's end
-  for (const [ch, v] of [['dots', 1], ['crim', 1], ['n4', 1], ['n5', 1], ['t3', 1], ['t4', 1], ['t5', 1], ['fri', 1], ['last', 1], ['date', 1], ['mon', 1]]) k('tails', ch, 0, v);
+  for (const [ch, v] of [['dots', 1], ['crim', 1], ['n4', 1], ['n5', 1], ['t3', 1], ['t4', 1], ['t5', 1], ['fri', 1], ['date', 1], ['mon', 1]]) k('tails', ch, 0, v);
   for (const [ch, v] of [['axis', 1], ['titles', 0], ['sides', 0], ['yaxis', 0], ['mu', 1], ['drop', 2678], ['flight', 150], ['ymax', 650], ['tailOut', 1]]) k('hist', ch, 0, v);
   k('bell', 'draw', 0, 1);
   go('ground', 'dark', 0, 1.2, .3, 1); go('hist', 'k', 0, 1.2, .3, 1); go('bell', 'k', 0, 1.2, .3, 1);
@@ -27,19 +27,20 @@ export function build() {
   // 1: the day itself
   go('day', 'axes', .3, 1.1, 0, 1, 'eout'); go('day', 'band', .5, 1.2, 0, 1);
   k('day', 'readout', 0, 0); k('day', 'readout', T('prices') - .2, 0); k('day', 'readout', T('prices') + .2, 1);
-  k('day', 'draw', T('prices'), 0); k('day', 'draw', T('steady'), .3); k('day', 'draw', E('morning') + .2, .5); k('day', 'draw', T('collapse'), .7); k('day', 'draw', E('collapse') + .9, 1, 'ein');
-  go('day', 'hatch', T('fall') - .1, E('collapse') + .9, 0, 1, 'linear');
+  k('day', 'draw', T('prices'), 0); k('day', 'draw', T('pause', 0, 'p0801'), .3); k('day', 'draw', E('morning') + .2, .5); k('day', 'draw', T('collapse'), .7); k('day', 'draw', E('collapse') + .9, 1, 'ein');
+  go('day', 'hatch', T('slide') - .1, E('collapse') + .9, 0, 1, 'linear');
   X.beat(S('p0801').t, ['day'], 'Monday 19 Oct 1987: falling from the open, steady late in the morning, then a collapse');
   // 2: by the close, −22.6%
   go('day', 'ring', T('close') - .1, T('close') + .4, 0, 1);
   const pc = T('226');
   go('day', 'big', pc - .2, pc + .3, 0, 1); go('day', 'readout', pc - .2, pc + .1, 1, 0);
-  go('day', 'span', T('single') - .1, T('day', 0, 'p0802') + .4, 0, 1);
+  go('day', 'span', T('single') - .1, T('session', 0, 'p0802') + .4, 0, 1);
   X.beat(S('p0802').t, ['day'], 'by the close the Dow had lost 22.6%, in a single day');
   // 3: on our ruler: more than 24 sigma
   const ru = T('ruler'), tf = T('twenty-four', 0, 'p0803');
   go('day', 'out', ru - .2, ru + .6, 0, 1); go('day', 'lineout', ru - .2, ru + .6, 0, 1);
-  for (const id of ['hist', 'bell']) { [['at.x', RULER[0]], ['at.y', RULER[1]], ['at.sc', RULER[2]]].forEach(([ch, v]) => { k(id, ch, 0, 0); k(id, ch, ru - .25, 0); k(id, ch, ru - .2, v); }); k(id, 'at.a', ru - .2, 0); k(id, 'at.a', ru + .4, 1); }
+  // the pile and bell keep their full size while they fade out after the cut (a scale of 0 from the start hid them on the cut)
+  for (const id of ['hist', 'bell']) { [['at.x', RULER[0]], ['at.y', RULER[1]], ['at.sc', RULER[2]]].forEach(([ch, v]) => { const full = ch === 'at.sc' ? 1 : 0; k(id, ch, 0, full); k(id, ch, ru - .25, full); k(id, ch, ru - .2, v); }); k(id, 'at.a', ru - .2, 0); k(id, 'at.a', ru + .4, 1); }
   go('hist', 'axis', ru - .2, ru, 1, 0);
   go('dowl', 'in', ru, ru + .5, 0, 1);
   go('axis', 'axis', ru, ru + 1.1, 0, 1, 'eio'); go('axis', 'sticks', ru + .3, ru + 1.4, 0, 1, 'linear');
@@ -50,17 +51,17 @@ export function build() {
   go('axis', 'pin', tf - .05, tf + .35, 0, 1); go('axis', 'fig', tf + .1, tf + .5, 0, 1); go('axis', 'sig', tf + .2, tf + .7, 0, 1);
   X.beat(S('p0803').t, ['axis'], 'on our ruler: not five sigma, more than twenty-four');
   // 4: how rare? seven sigma: once in a billion and a half years
-  const hr = T('how', 0, 'p0804'), sv = T('seven', 0, 'p0804');
+  const hr = T('under', 0, 'p0804'), sv = T('seven', 0, 'p0804');
   for (const id of ['hist', 'bell']) go(id, 'at.a', hr - .1, hr + .4, 1, .15);
   go('axis', 'dim', hr - .1, hr + .4, 0, 1); go('dowl', 'in', hr - .1, hr + .4, 1, 0);
   go('ladder', 'in', hr, hr + .5, 0, 1); k('ladder', 'k', 0, 1); k('ladder', 'model', 0, 1);
   k('ladder', 'rows', hr, 5); k('ladder', 'rows', sv - .1, 5); k('ladder', 'rows', sv + .5, 6);
   X.beat(S('p0804').t, ['ladder'], 'at 7σ: once in a billion and a half years');
   // 5: twenty sigma: 89 digits; the universe: 13
-  const at20 = T('at', 0, 'p0805'), t20 = T('twenty', 0, 'p0805'), d89 = T('89'), un = T('universe');
+  const at20 = T('even', 0, 'p0805'), t20 = T('twenty', 0, 'p0805'), d89 = T('89-digit'), un = T('universe');
   go('ladder', 'in', at20 - .2, at20 + .3, 1, 0);
   k('digits', 'k', 0, 1);
-  k('digits', 'r20', t20 - .1, 0); k('digits', 'r20', E('digits', 0, 'p0805'), 1, 'linear');
+  k('digits', 'r20', t20 - .1, 0); k('digits', 'r20', E('number', 0, 'p0805'), 1, 'linear');
   go('digits', 'n20', d89 - .1, d89 + .4, 0, 1);
   k('digits', 'ru', un - .1, 0); k('digits', 'ru', T('old') + .1, 1, 'linear');
   go('digits', 'nu', T('13') - .1, T('13') + .4, 0, 1);

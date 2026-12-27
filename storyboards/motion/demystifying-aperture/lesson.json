@@ -54,7 +54,8 @@
    ],
    "drives": [
     "lens.aperture",
-    "fx.aperture"
+    "fx.aperture",
+    "town.aperture"
    ],
    "start": "f/4",
    "ends": [
@@ -128,7 +129,8 @@
     "M"
    ],
    "drives": [
-    "fx.light"
+    "fx.light",
+    "town.mode"
    ],
    "ms": 320,
    "sound": "toggle"
@@ -198,8 +200,8 @@
    "text": "Sensor plane",
    "tip": "The camera's light-sensitive surface, just behind the lens. A wider opening lets more light land on it.",
    "offset": [
-    110,
-    -130
+    96,
+    84
    ],
    "hit": [
     "sensor"
@@ -255,6 +257,22 @@
      0
     ]
    ]
+  },
+  "spin": {
+   "drives": [
+    "town.spin"
+   ],
+   "keys": [
+    [
+     0,
+     0
+    ],
+    [
+     2.8,
+     1
+    ]
+   ],
+   "loop": true
   },
   "beam": {
    "drives": [
@@ -506,120 +524,8 @@
    "passed": "Eight stops from end to end: 256 times the light."
   },
   {
-   "id": "isolate",
-   "title": "Mission 1: isolation",
-   "move": 1.2,
-   "layout": "split",
-   "set": {
-    "aperture": "f/8"
-   },
-   "card": {
-    "title": "Make the train the star",
-    "body": "The cabins and lights behind the train compete for attention. Choose an aperture that melts them away while the train stays crisp, then press **Capture**."
-   },
-   "prompt": "Blur the background, keep the train sharp, then capture.",
-   "controls": [
-    "aperture"
-   ],
-   "viewfinder": {
-    "knob": "aperture",
-    "reticles": [
-     {
-      "on": "town",
-      "anchor": "train",
-      "label": "Train",
-      "want": "sharp"
-     },
-     {
-      "on": "town",
-      "anchor": "houseTeal",
-      "label": "Background",
-      "want": "blurred",
-      "up": true
-     }
-    ]
-   },
-   "af": {
-    "on": "town",
-    "anchor": "train"
-   },
-   "tapFocus": true,
-   "film": true,
-   "goal": {
-    "kind": "range",
-    "knob": "aperture",
-    "from": "f/1.4",
-    "to": "f/2",
-    "capture": true
-   },
-   "passed": "A keeper: opening up melted the clutter and made the train the star.",
-   "retry": {
-    "above": "The cabins are still too clear. A smaller f-number opens the lens and blurs them more."
-   },
-   "print": {
-    "ok": "Train isolated, background melted",
-    "no": "Background still competing"
-   }
-  },
-  {
-   "id": "landscape",
-   "title": "Mission 2: landscape",
-   "move": 0.5,
-   "layout": "split",
-   "set": {
-    "aperture": "f/4"
-   },
-   "card": {
-    "title": "Now keep it all",
-    "body": "Same scene, new brief: a landscape photographer wants the train **and** the far peaks sharp. Choose the aperture that stretches the focus from front to back, then press **Capture**."
-   },
-   "prompt": "Keep the focus on the train. Use the aperture alone to make the peaks sharp too, then capture.",
-   "controls": [
-    "aperture"
-   ],
-   "viewfinder": {
-    "knob": "aperture",
-    "grid": true,
-    "reticles": [
-     {
-      "on": "town",
-      "anchor": "train",
-      "label": "Train",
-      "want": "sharp"
-     },
-     {
-      "on": "town",
-      "anchor": "peak1",
-      "label": "Peaks",
-      "want": "sharp"
-     }
-    ]
-   },
-   "af": {
-    "on": "town",
-    "anchor": "train"
-   },
-   "tapFocus": true,
-   "film": true,
-   "goal": {
-    "kind": "range",
-    "knob": "aperture",
-    "from": "f/16",
-    "to": "f/22",
-    "capture": true
-   },
-   "passed": "A keeper: the small opening pulled the far peaks into focus. It needed 1/15 s, though: too slow for a moving train. That is the next lesson.",
-   "retry": {
-    "below": "Look at the peaks: they're still soft. Raise the f-number to shrink the opening."
-   },
-   "print": {
-    "ok": "Sharp from train to peaks",
-    "no": "Peaks still soft"
-   }
-  },
-  {
    "id": "match",
-   "title": "Mastery: match the blur",
+   "title": "Task 1: match the blur",
    "move": 1.8,
    "layout": "split",
    "set": {
@@ -673,10 +579,9 @@
   },
   {
    "id": "tradeoff",
-   "title": "Mastery: the trade-off",
+   "title": "Task 2: match the exposure",
    "move": 1.8,
    "layout": "split",
-   "sub": true,
    "set": {
     "aperture": "f/2.8"
    },
@@ -763,6 +668,78 @@
    }
   },
   {
+   "id": "freeze",
+   "title": "Task 3: freeze the wind",
+   "move": 1.6,
+   "layout": "split",
+   "set": {
+    "aperture": "f/11"
+   },
+   "enter": [
+    "spin"
+   ],
+   "card": {
+    "title": "Wide open is fast, too",
+    "body": "The pinwheel spins four times a second. In **A** mode the camera sets the shutter: the more light, the faster. The dial shows how far the sails turn while the shutter is open."
+   },
+   "prompt": "Click the pinwheel to focus on it, open up until its sails freeze, then capture.",
+   "controls": [
+    "aperture"
+   ],
+   "sweep": {
+    "turns": 4,
+    "max": 2,
+    "blades": 4,
+    "name": "The pinwheel"
+   },
+   "viewfinder": {
+    "knob": "aperture",
+    "reticles": [
+     {
+      "on": "town",
+      "anchor": "pinwheel",
+      "label": "Pinwheel",
+      "want": "sharp"
+     }
+    ]
+   },
+   "af": {
+    "on": "town",
+    "anchor": "cabinFar"
+   },
+   "tapFocus": true,
+   "checks": [
+    {
+     "label": "Focus",
+     "reticles": [
+      "Pinwheel"
+     ],
+     "ok": "on the pinwheel",
+     "no": "not on the pinwheel",
+     "miss": "The focus is not on the pinwheel: click it."
+    },
+    {
+     "label": "Motion",
+     "sweep": true,
+     "ok": "sails frozen at {shutter}",
+     "no": "sails smear at {shutter}",
+     "miss": "The sails turned {deg} while the shutter was open: open up for a faster one."
+    }
+   ],
+   "goal": {
+    "kind": "range",
+    "knob": "aperture",
+    "from": "f/1.4",
+    "to": "f/2.8",
+    "capture": true
+   },
+   "passed": "A keeper: the wide opening bought a fast shutter, as it does for sports photographers.",
+   "print": {
+    "ok": "Sails frozen mid-turn",
+    "no": "Not frozen yet"
+   }
+  },
+  {
    "id": "portfolio",
    "title": "Your portfolio",
    "move": 0.4,
@@ -777,30 +754,20 @@
     "**Size:** a low f-number is a wide opening, a high one a narrow one.",
     "**Focus:** wide open blurs the background; closed down keeps it all sharp.",
     "**Light:** each stop wider doubles the light; each narrower halves it.",
-    "**Balance:** the middle stops, f/5.6 to f/8, give depth and enough light."
+    "**Time:** more light lets the shutter be faster, and motion freezes."
    ],
    "portfolio": {
     "views": {
-     "isolate": "train",
-     "landscape": "train",
      "match": "car",
-     "tradeoff": "dusk"
+     "tradeoff": "dusk",
+     "freeze": "wind"
     },
     "labels": {
-     "isolate": "Isolation",
-     "landscape": "Landscape",
      "match": "Matched blur",
-     "tradeoff": "Balanced at dusk"
+     "tradeoff": "Balanced at dusk",
+     "freeze": "Frozen wind"
     },
     "fill": [
-     {
-      "step": "isolate",
-      "stop": "f/1.4"
-     },
-     {
-      "step": "landscape",
-      "stop": "f/22"
-     },
      {
       "step": "match",
       "stop": "f/4"
@@ -808,6 +775,11 @@
      {
       "step": "tradeoff",
       "stop": "f/5.6"
+     },
+     {
+      "step": "freeze",
+      "stop": "f/2",
+      "focus": 230
      }
     ]
    },
@@ -827,6 +799,9 @@
    "layout": "split",
    "hidden": true,
    "modes": true,
+   "enter": [
+    "spin"
+   ],
    "card": {
     "title": "Play freely",
     "body": "Every control is yours: turn the aperture, **click** to focus, switch **A** and **M**, change the view. Nothing to pass here."
@@ -860,11 +835,15 @@
     },
     {
      "label": "Train",
-     "step": "isolate"
+     "step": "deep"
     },
     {
      "label": "Dusk",
      "step": "tradeoff"
+    },
+    {
+     "label": "Pinwheel",
+     "step": "freeze"
     }
    ]
   }

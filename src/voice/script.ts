@@ -169,6 +169,18 @@ const RESPELL: [RegExp, string][] = [
   [/\bPokémon\b/g, 'Pokemon'],
   // read "Z dot uh I", "kyoo-wen", "ee-uhp-TAH-link" and "in-NAH-lit" as written
   [/\bZ(?:\.ai\b| dot A I\b)(?:\.(?=\s|$))?/g, 'Zee dot A.I.'], [/\bQwen\b/g, 'Kwen'], [/\bEoptolink\b/g, 'E-opto-link'], [/\bInnolight\b/g, 'In-o-light'],
+  // Names that are said as letters or otherwise than they are spelled. FastAPI and RabbitMQ are left out on purpose: both
+  // are spoken as written on boards already voiced, and a rule would set those recordings aside.
+  [/\bNGINX\b/g, 'engine-X'], [/\bJWT\b/g, 'J-W-T'], [/\bASP\.NET\b/g, 'A-S-P dot net'], [/\bEC2\b/g, 'E-C-two'],
+  [/\bSWR\b/g, 'S-W-R'], [/\bGitLab CI\b/g, 'GitLab C-I'], [/\bNaN\b/g, 'nan'], [/\bVite\b/g, 'Veet'], [/\bRspack\b/g, 'R-S-pack'],
+  // VoxCPM2 reads "Graham's" as "grams" (six takes of six, 2026-12-03); "Graham" alone it reads right
+  [/\bGraham's\b/g, "Gray-um's"],
+  // every-data-structure (2026-12-12): a trie is said "try"; the cache and tree names as letters
+  [/\btrie\b/g, 'try'], [/\bLRU\b/g, 'L-R-U'], [/\bLSM\b/g, 'L-S-M'],
+  // ai-music-explained (2026-12-19): model and label names said as their makers say them; none voiced on a board before
+  // transformers-apart (2026-12-22): bah-dah-NOW
+  [/\bDzmitry Bahdanau\b/g, 'Dmitry Bah-dah-now'],
+  [/\bMusicLM\b/g, 'Music L-M'], [/\bMusicGen\b/g, 'Music-Gen'], [/\bBMG\b/g, 'B-M-G'], [/\bUdio\b/g, 'Yoo-dee-oh'],
 ];
 /** Leading tags (`[emotion:gentle, warm]`, `[seed:482913]`) are not spoken: see emotion.ts. */
 const EMOTION_TAG = /^\s*(?:\[(?:emotion|seed):[^\]]*\]\s*)+/i;

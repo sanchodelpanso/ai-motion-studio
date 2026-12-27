@@ -1,0 +1,4 @@
+{"id":"y30-sf-on-k1","target":"y30-sf","verb":"keys","channel":"on","keys":[[0,0],[0.163123,0],[0.378601,1,"eio"]],"start":{"at":0},"length":8.748,"by":"hand","moment":"at-0"}
+{"id":"y30-dallas-on-k2","target":"y30-dallas","verb":"keys","channel":"on","keys":[[0,0],[0.583105,0],[0.661065,1,"eio"]],"start":{"at":0},"length":8.748,"by":"hand","moment":"at-0"}
+{"id":"y30-detroit-on-k3","target":"y30-detroit","verb":"keys","channel":"on","keys":[[0,0],[0.649634,0],[0.865912,1,"eio"]],"start":{"at":0},"length":8.748,"by":"hand","moment":"at-0"}
+{"id":"camera-orbit-k4","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[-1782,0,1500,0,32,9100,30]],[1,[-1782,0,1500,0,31,8750,30],"eio"]],"start":{"at":0},"length":8.748,"by":"hand","moment":"at-0"}

@@ -1,0 +1,6 @@
+{"id":"camera-orbit-k1","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[2750,130,560,0,11,1800,30]],[0.526012,[2720,150,600,0,12,1700,30],"eio"],[0.600333,[1218,105,720,0,10,900,28],"eio"],[1,[1218,90,790,0,11,860,28],"eio"]],"start":{"at":0},"length":28.794,"by":"hand","moment":"at-0"}
+{"id":"within-up-k2","target":"within","verb":"keys","channel":"up","keys":[[0,0],[0.275648,0],[0.301695,1,"eout"]],"start":{"at":0},"length":28.794,"by":"hand","moment":"at-0"}
+{"id":"ramps-real-k3","target":"ramps","verb":"keys","channel":"real","keys":[[0,0],[0.421685,0],[0.543342,1,"eio"]],"start":{"at":0},"length":28.794,"by":"hand","moment":"at-0"}
+{"id":"pair-detroit-2006-dim-k4","target":"pair-detroit-2006","verb":"keys","channel":"dim","keys":[[0,0],[0.674134,0],[0.694971,1,"eout"],[0.762451,1],[0.790234,0,"eio"]],"start":{"at":0},"length":28.794,"by":"hand","moment":"at-0"}
+{"id":"down-up-k5","target":"down","verb":"keys","channel":"up","keys":[[0,0],[0.794089,0],[0.820136,1,"eout"]],"start":{"at":0},"length":28.794,"by":"hand","moment":"at-0"}
+{"id":"shares-up-k6","target":"shares","verb":"keys","channel":"up","keys":[[0,0],[0.862992,0],[0.889039,1,"eout"]],"start":{"at":0},"length":28.794,"by":"hand","moment":"at-0"}

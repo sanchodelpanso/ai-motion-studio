@@ -1,0 +1,26 @@
+{
+ "$name": "sc20@sheet",
+ "scene": "final-answer",
+ "length": 10.962,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[55.6,220.6,-163.4,40,34,2020,27,0]},"about":"Rig 01, the hero 3/4, on the corner; then rig 04, the low angle, at the closing edge.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"rain":true},"about":"The studio: its lights, lens and weather.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"size":1200},"about":"Under the street: the machine.","id":"under","type":"under","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-corner-mx6uhrdh.glb","lw":7},"about":"The corner, still lifted like a hood.","id":"corner","type":"corner","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":0.5}},
+  {"params":{"src":"models/uth-marker-square-mx6uhsdf.glb","kind":"square","text":"7103"},"about":"Rider 7103: square and dark.","id":"m7103","type":"marker","at":{"x":-394,"y":0,"z":-62,"a":1,"rot":0.6981317007977318,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-marker-round-mx6uhtb2.glb","kind":"round","text":"4821"},"about":"Rider 4821: round and teal.","id":"m4821","type":"marker","at":{"x":-198,"y":0,"z":-62,"a":1,"rot":0.6981317007977318,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-phone-mx6uhubo.glb","kind":"square","id":"7103","car":"809","eta":"4 MIN"},"about":"Rider 7103's phone: 809.","id":"p7103","type":"phone","at":{"x":-64,"y":0,"z":-150,"a":1,"rot":0.6981317007977318,"rx":0,"rz":0,"sc":1.35}},
+  {"params":{"src":"models/uth-phone-mx6uhubo.glb","kind":"round","id":"4821","car":"714","eta":"3 MIN"},"about":"Rider 4821's phone: 714.","id":"p4821","type":"phone","at":{"x":-64,"y":0,"z":-335,"a":1,"rot":0.6981317007977318,"rx":0,"rz":0,"sc":1.35}},
+  {"params":{"src":"models/uth-taxi-mx6uwhml.glb","text":"714","tone":0.9},"about":"Car 714, one line on its door.","id":"t714","type":"taxi","at":{"x":285,"y":0,"z":-480,"a":1,"rot":3.141592653589793,"rx":0,"rz":0,"sc":1.3}},
+  {"params":{"src":"models/uth-taxi-mx6uwhml.glb","text":"809","tone":0.9},"about":"Car 809, for the other one.","id":"t809","type":"taxi","at":{"x":285,"y":0,"z":-1300,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.3}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["final-answer"],
+ "made": {
+  "by": "hand",
+  "at": 1796303790709,
+  "notes": "Scene 20 as the creator's reference (sheet 6 panel 4): 714 leaves with the round rider, 809 pulls up for the square one, the block closes like a hood over quick lights; the seam at the curb stays lit."
+ }
+}

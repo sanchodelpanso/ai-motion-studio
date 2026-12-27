@@ -242,18 +242,25 @@ export const stageModule = (name: string, source: string) => `// ${name}: the st
  * A comment's last line on a lesson, as the Lesson workspace writes it and reads it back: the step, the knobs' stops,
  * where on the 960 × 600 card (percent) and what is there.
  */
-export function lessonNoteLine(w: { step: string; index: number; title: string; knobs: Record<string, string> }, at: { x: number; y: number; on: string }): string {
+export function lessonNoteLine(w: { step: string; index: number; title: string; knobs: Record<string, string> }, at: { x: number; y: number; on: string; area?: LessonArea }): string {
+  const pct = (v: number) => Math.round(v * 100), a = at.area;
+  const area = a ? `; area x ${pct(a.x)}–${pct(a.x + a.w)}%, y ${pct(a.y)}–${pct(a.y + a.h)}%` : '';
   const knobs = Object.entries(w.knobs).map(([n, v]) => `, ${n} ${v}`).join('');
-  return `[Lesson: step ${w.index + 1} “${w.title}” (${w.step})${knobs}; at x ${Math.round(at.x * 100)}%, y ${Math.round(at.y * 100)}% of the lesson; on ${at.on}]`;
+  return `[Lesson: step ${w.index + 1} “${w.title}” (${w.step})${knobs}; at x ${Math.round(at.x * 100)}%, y ${Math.round(at.y * 100)}% of the lesson${area}; on ${at.on}]`;
 }
 
+/** A part of the lesson's card dragged over for a comment, as fractions of it. */
+export interface LessonArea { x: number; y: number; w: number; h: number }
+
 /** A lesson comment's state read back from its text, or null when it is not on a lesson. */
-export function lessonNoteState(text: string, knobNames: string[]): { step: string; knobs: Record<string, string>; x: number; y: number } | null {
+export function lessonNoteState(text: string, knobNames: string[]): { step: string; knobs: Record<string, string>; x: number; y: number; area?: LessonArea } | null {
   const m = /\[Lesson: step \d+ “[^”]*” \(([^)]+)\)([^;]*); at x (\d+)%, y (\d+)% of the lesson/.exec(text);
   if (!m) return null;
   const knobs: Record<string, string> = {};
   for (const name of knobNames) { const k = new RegExp(`, ${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')} ([^,;]+)`).exec(m[2]); if (k) knobs[name] = k[1].trim(); }
-  return { step: m[1], knobs, x: +m[3] / 100, y: +m[4] / 100 };
+  const a = /% of the lesson; area x (\d+)–(\d+)%, y (\d+)–(\d+)%/.exec(text);
+  const area = a ? { x: +a[1] / 100, y: +a[3] / 100, w: (+a[2] - +a[1]) / 100, h: (+a[4] - +a[3]) / 100 } : undefined;
+  return { step: m[1], knobs, x: +m[3] / 100, y: +m[4] / 100, ...(area && { area }) };
 }
 /** A comment's words without its lesson line. */
 export const lessonNoteWords = (text: string) => text.replace(/\n?\[Lesson:[^\]]*\]\s*$/, '').trim();

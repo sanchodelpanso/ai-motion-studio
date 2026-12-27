@@ -1,0 +1,20 @@
+{
+ "$name": "letter-counts@mat",
+ "scene": "letter-counts",
+ "length": 14.804,
+ "transition": {"kind":"dissolve","length":0.4},
+ "instances": [
+  {"params":{"orbit":[0,0,2,0,90,2075.6,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"m07","about":"e and z both cost eight bits; e turns up about 180 times as often.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,2.1],"ids":["it"],"why":"trick 2: single letters"},
+  {"at":[2.1,7.1],"ids":["it"],"why":"eight bits each"},
+  {"at":[7.1,11.6],"ids":["it"],"why":"e ≈ 180 × z"},
+  {"at":[11.6,14.804],"ids":["it"],"why":"same price?"}
+ ],
+ "dim": "3d",
+ "made": {"by":"hand","at":1796771833480}
+}

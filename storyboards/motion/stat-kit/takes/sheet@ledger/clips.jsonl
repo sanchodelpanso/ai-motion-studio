@@ -1,0 +1,16 @@
+{"id":"panel0-in-k1","target":"panel0","verb":"keys","channel":"in","keys":[[0,0],[0.025,0],[0.125,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}
+{"id":"headline1-in-k2","target":"headline1","verb":"keys","channel":"in","keys":[[0,0],[0.035,0],[0.135,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}
+{"id":"bignum2-in-k3","target":"bignum2","verb":"keys","channel":"in","keys":[[0,0],[0.045,0],[0.145,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}
+{"id":"callout3-in-k4","target":"callout3","verb":"keys","channel":"in","keys":[[0,0],[0.055,0],[0.155,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}
+{"id":"linechart4-in-k5","target":"linechart4","verb":"keys","channel":"in","keys":[[0,0],[0.065,0],[0.165,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}
+{"id":"histogram5-in-k6","target":"histogram5","verb":"keys","channel":"in","keys":[[0,0],[0.075,0],[0.175,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}
+{"id":"bell6-in-k7","target":"bell6","verb":"keys","channel":"in","keys":[[0,0],[0.085,0],[0.185,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}
+{"id":"spikes7-in-k8","target":"spikes7","verb":"keys","channel":"in","keys":[[0,0],[0.095,0],[0.195,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}
+{"id":"coin8-in-k9","target":"coin8","verb":"keys","channel":"in","keys":[[0,0],[0.105,0],[0.205,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}
+{"id":"coinstack9-in-k10","target":"coinstack9","verb":"keys","channel":"in","keys":[[0,0],[0.115,0],[0.215,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}
+{"id":"magnifier10-in-k11","target":"magnifier10","verb":"keys","channel":"in","keys":[[0,0],[0.125,0],[0.225,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}
+{"id":"dotgrid11-in-k12","target":"dotgrid11","verb":"keys","channel":"in","keys":[[0,0],[0.135,0],[0.235,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}
+{"id":"table12-in-k13","target":"table12","verb":"keys","channel":"in","keys":[[0,0],[0.145,0],[0.245,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}
+{"id":"equation13-in-k14","target":"equation13","verb":"keys","channel":"in","keys":[[0,0],[0.155,0],[0.255,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}
+{"id":"wedge14-in-k15","target":"wedge14","verb":"keys","channel":"in","keys":[[0,0],[0.165,0],[0.265,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}
+{"id":"linechart15-in-k16","target":"linechart15","verb":"keys","channel":"in","keys":[[0,0],[0.175,0],[0.275,1,"linear"]],"start":{"at":0},"length":8,"by":"hand","moment":"at-0"}

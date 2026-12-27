@@ -1,0 +1,23 @@
+{
+ "$name": "three-cities@cb",
+ "scene": "three-cities",
+ "length": 8.748,
+ "dim": "3d",
+ "transition": {"kind":"dissolve","length":0.7},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The table.","params":{"cx":-1782},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{"ym":2026.5},"id":"city-sf","type":"city","about":"sf's start districts.","at":{"x":-6000,"y":0,"z":0},"params":{"metro":"sf","built":true,"skip":""}},
+  {"ch":{"ym":2026.5},"id":"city-dallas","type":"city","about":"dallas's start districts.","at":{"x":-3000,"y":0,"z":0},"params":{"metro":"dallas","built":true,"skip":""}},
+  {"ch":{"ym":2026.5},"id":"city-detroit","type":"city","about":"detroit's start districts.","at":{"x":0,"y":0,"z":0},"params":{"metro":"detroit","built":true,"skip":"2006-03"}},
+  {"ch":{"on":0},"id":"y30-sf","type":"block","about":"sf at year 30.","at":{"x":-4782,"y":0,"z":1500},"params":{"list":"sfy30","cols":10,"scale":1.25,"lines":["SAN FRANCISCO","YEAR 30"],"pw":900,"ph":220}},
+  {"ch":{"on":0},"id":"y30-dallas","type":"block","about":"dallas at year 30.","at":{"x":-1782,"y":0,"z":1500},"params":{"list":"dallasy30","cols":10,"scale":1.25,"lines":["DALLAS","YEAR 30"],"pw":900,"ph":220}},
+  {"ch":{"on":0},"id":"y30-detroit","type":"block","about":"detroit at year 30.","at":{"x":1218,"y":0,"z":1500},"params":{"list":"detroity30","cols":10,"scale":1.25,"lines":["DETROIT","YEAR 30"],"pw":900,"ph":220}},
+  {"ch":{},"id":"camera","type":"camera","about":"The camera.","params":{"orbit":[-1782,0,1500,0,32,9100,30]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797204946067,
+  "notes": "Each city's exact history at year 30: 100 pairs (the median of each percentile), amber = buyer ahead."
+ }
+}

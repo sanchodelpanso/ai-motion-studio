@@ -1,0 +1,39 @@
+{
+ "$name": "s11",
+ "about": "SC 11 zip-the-zip: the belt carries packed bits; a 70 KB card is parked at the right (in), a copy goes through the Deflate machine and comes out wider, 70.1 KB (out); large counter ↑; the two tricks note, ticked; its bits open as a square of noise (after both tricks); 00 01 10 11 bars equal; Hamlet striped (Hamlet, before), bars uneven, captioned; push-in on the noise.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "clear": {
+   "kind": "progress",
+   "default": 0,
+   "about": "S10's goal note, tag and size tags (190 KB, 100 KB, 70 KB) go; the counter 70 KB comes up top right; the belt turns from text to packed bits"
+  },
+  "path": {
+   "kind": "number",
+   "default": 0,
+   "about": "the 70 KB card: 0 in station 2, 1 out left, 2 swung over to its parking place at the right (in), 3 a copy through both stations, out left"
+  },
+  "grow": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the out card widens and becomes 70.1 KB; in / out named; the counter 70.1 KB, larger, with a large up arrow"
+  },
+  "flow": {"kind":"number","default":0,"about":"the tape's text runs left"},
+  "machOut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the machine goes: roll off right with the tape, stations up; the parked in card goes"
+  },
+  "lift": {"kind":"progress","default":0,"about":"the card lifts off the tape to the left, larger"},
+  "open": {"kind":"progress","default":0,"about":"a square opens to the right onto the card's bits: noise"},
+  "bars": {"kind":"progress","default":0,"about":"four bars 00 01 10 11 grow under it, all the same"},
+  "shrink": {"kind":"progress","default":0,"about":"the card shrinks left; the lines to the noise go"},
+  "ham": {"kind":"progress","default":0,"about":"Hamlet's own bits beside it, its tape above"},
+  "hBars": {"kind":"progress","default":0,"about":"Hamlet's bars, uneven"},
+  "hOut": {"kind":"progress","default":0,"about":"Hamlet square, bars, captions and the two-tricks note go"},
+  "tricks": {"kind":"progress","default":0,"about":"the goal note comes back small with its two ticks: both tricks used"}
+ },
+ "code": {"file":"parts/s11/s11.js"},
+ "made": {"by":"hand","at":1796770889036}
+}

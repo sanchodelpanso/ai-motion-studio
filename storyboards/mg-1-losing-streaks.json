@@ -1,0 +1,899 @@
+{
+  "version": 1,
+  "id": "mg-1-losing-streaks",
+  "title": "Why a Winning Strategy Loses 7 Times in a Row",
+  "kicker": "The mental game, in numbers · episode 1 (pilot) · losing streaks on a coin with an edge",
+  "lede": "Monte Carlo, 1913: black twenty-six times in a row, and the crowd bet on red because it was due. Traders read losing streaks the same way. A coin that pays 1.2R and costs 1R is a winning strategy and still hands a trader eight losses in a row; the count of streaks halves at every loss, so seven is a normal year. Same edge, lower win rate, longer streak. A thousand traders on the same coin: 73 lose money, one loses sixteen in a row. Tendler's injustice tilt, why profit can't settle it, what the eighth trade costs, and the streak card.",
+  "source": "Script v1 of 2026-12-11, docs/mental-game/c2-losing-streaks.md (the creator chose this episode as the pilot and kept hook A). Numbers from scripts/mental-game/streaks.py, seed 197. Board written by hand on 2026-12-11 to voice the script; scene times are estimates until the voice lays them out.",
+  "duration": 421.021,
+  "legend": [
+    {
+      "color": "#2C5ABA",
+      "label": "Cobalt: a win"
+    },
+    {
+      "color": "#BA2430",
+      "label": "Crimson: a loss, a losing streak, a trader who hit seven in a row"
+    },
+    {
+      "color": "#747A86",
+      "label": "Slate: a marker or a thought"
+    },
+    {
+      "color": "#1C2020",
+      "label": "Ink: roulette black, type, the bean"
+    }
+  ],
+  "categories": {
+    "hook": {
+      "label": "Hook",
+      "color": "#1C2020"
+    },
+    "mechanism": {
+      "label": "Mechanism",
+      "color": "#2C5ABA"
+    },
+    "beat": {
+      "label": "Story beat",
+      "color": "#747A86"
+    },
+    "twist": {
+      "label": "Twist",
+      "color": "#BA2430"
+    },
+    "close": {
+      "label": "Close",
+      "color": "#1C2020"
+    }
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "name": "Hook",
+      "title": "Twenty-six blacks"
+    },
+    {
+      "id": "setup",
+      "name": "Setup",
+      "title": "A coin with an edge"
+    },
+    {
+      "id": "mechanism",
+      "name": "Mechanism",
+      "title": "Why seven"
+    },
+    {
+      "id": "twist",
+      "name": "Twist",
+      "title": "You pick your streak"
+    },
+    {
+      "id": "crowd",
+      "name": "Crowd",
+      "title": "A thousand traders"
+    },
+    {
+      "id": "mind",
+      "name": "Mind",
+      "title": "Why it feels cursed"
+    },
+    {
+      "id": "close",
+      "name": "Close",
+      "title": "The streak card"
+    }
+  ],
+  "voice": {
+    "script": "",
+    "voice": "26df0f64",
+    "speed": 1,
+    "numbers": true,
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "source": "narration"
+  },
+  "scenes": [
+    {
+      "id": "twenty-six-blacks",
+      "title": "Twenty-six blacks",
+      "short": "Twenty-six blacks",
+      "category": "hook",
+      "chapter": "hook",
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "On the eighteenth of August, nineteen thirteen, a roulette wheel in Monte Carlo landed on black twenty-six times in a row."
+        },
+        {
+          "id": "p0102",
+          "say": "As the streak went on, the crowd piled money onto red, because red was due. It wasn't. The wheel has no memory."
+        },
+        {
+          "id": "p0103",
+          "say": "Traders read their losing streaks the same way. Seven losses in a row, and the strategy must be broken."
+        },
+        {
+          "id": "p0104",
+          "say": "So give a thousand traders the same winning strategy for a year. Six hundred and thirty-seven of them will lose seven in a row."
+        },
+        {
+          "id": "p0105",
+          "pause": "The title holds over the crowd: `Why a Winning Strategy` / `Loses 7 Times in a Row`, not spoken.",
+          "seconds": 2.2
+        }
+      ],
+      "purpose": "",
+      "start": 0,
+      "end": 30.849,
+      "camera": {
+        "shot": "Flat, straight on: the Ledger page (cream graph paper), 1600 × 900.",
+        "angle": "Front on, orthographic",
+        "move": "Pans and zooms only.",
+        "transition": "Travel or dissolve, no hard cut."
+      },
+      "visuals": [
+        "An ink-halftone photo of the Monte Carlo casino (public domain) with tape, `MONTE CARLO CASINO`, the date stamp `18 AUG 1913`. On *roulette wheel* a flat wheel slides in; ink squares leave it one per spin into a row, slowly then fast, the counter landing on `26` as *twenty-six* ends; `BLACK × 26`. Staging: [plans/01-twenty-six-blacks.md](plans/01-twenty-six-blacks.md).",
+        "On *piled money onto red* crimson chips drop onto a `RED` cell. A dashed empty `?` square at the row's end. On *It wasn't* the wheel's 18 red pockets pulse one by one to `18 OF 37 POCKETS ARE RED`; nothing turns red. On *no memory* one slate marker runs along the row: `SAME CHANCE · EVERY SPIN`.",
+        "The roulette leaves. The bean stands at the right; `ONE TRADER · ONE TRADE PER TILE`, a key `■ WIN ■ LOSS`, ten tiles drop in with `8 OF 10 TRADES WON`. On *Seven* seven crimson tiles drop in, counted `1 … 7`. On *broken* a slate thought tag over the bean, `BROKEN?`, a question; nothing cracks.",
+        "Zoom out: the bean becomes one of a 40 × 25 crowd. On *year* a month ruler, a counter and a key (`7 LOSSES IN A ROW`). Beans turn crimson on the trade where each first hits seven in a row, the counter landing on `637 / 1,000` on *thirty-seven*. On *in a row* the title rises: `Why a Winning Strategy Loses 7 Times in a Row`, held 2 s."
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 0.5,
+      "link": "Staging plan: docs/mental-game/plans/01-twenty-six-blacks.md",
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0101\",\"say\":\"On the eighteenth of August, nineteen thirteen, a roulette wheel in Monte Carlo landed on black twenty-six times in a row.\"},{\"id\":\"p0102\",\"say\":\"As the streak went on, the crowd piled money onto red, because red was due. It wasn't. The wheel has no memory.\"},{\"id\":\"p0103\",\"say\":\"Traders read their losing streaks the same way. Seven losses in a row, and the strategy must be broken.\"},{\"id\":\"p0104\",\"say\":\"So give a thousand traders the same winning strategy for a year. Six hundred and thirty-seven of them will lose seven in a row.\"},{\"id\":\"p0105\",\"pause\":\"The title holds over the crowd: `Why a Winning Strategy` / `Loses 7 Times in a Row`, not spoken.\",\"seconds\":2.2}]",
+        "duration": 30.849,
+        "parts": [
+          {
+            "id": "p0101",
+            "start": 0,
+            "end": 7.505
+          },
+          {
+            "id": "p0102",
+            "start": 7.685,
+            "end": 15.054
+          },
+          {
+            "id": "p0103",
+            "start": 15.234,
+            "end": 21.088
+          },
+          {
+            "id": "p0104",
+            "start": 21.268,
+            "end": 28.649
+          },
+          {
+            "id": "p0105",
+            "start": 28.649,
+            "end": 30.849
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-coin",
+      "title": "The coin",
+      "short": "The coin",
+      "category": "beat",
+      "chapter": "setup",
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "Here's the strategy. It's a coin. Heads, you win 1.2 times what you risked. Tails, you lose what you risked. Traders call that amount 1R. Think of it as a hundred dollars."
+        },
+        {
+          "id": "p0202",
+          "say": "Half the time you win a hundred and twenty, half the time you lose a hundred, so every trade is worth ten dollars to you on average. That's an edge. It's small, but it's real, and over two hundred and fifty trades a year it adds up to 25R."
+        },
+        {
+          "id": "p0203",
+          "say": "Our trader takes it. Loss. Win, win, win, win, win. Loss, win, loss, win. Ten trades, up 5.4R, and the coin feels like it's on their side."
+        },
+        {
+          "id": "p0204",
+          "say": "Then, in June, this happens."
+        }
+      ],
+      "purpose": "heads +1.2R, tails −1R; +0.1R a trade; ten trades +5.4R; then a run of eight losses starts.",
+      "start": 30.849,
+      "end": 72.393,
+      "camera": {
+        "shot": "Flat, straight on: the Ledger page (cream graph paper), 1600 × 900.",
+        "angle": "Front on, orthographic",
+        "move": "Pans and zooms only.",
+        "transition": "Travel or dissolve, no hard cut."
+      },
+      "visuals": [
+        "Back to one bean. The flat coin flips once above it. On *Heads* the coin shows its H face and a cobalt card `+1.2R` slides out; on *Tails* its T face and a crimson card `−1R`. On *1R* a mono slip: `1R = $100`.",
+        "Two stacks of dollar bars, `+$120` and `−$100`, settle against each other and leave a sliver, `+$10`. On *two hundred and fifty* the sliver copies itself along a ruled line into a strip of 250 slivers, `+25R`.",
+        "Trader #188's real first ten: the coin flips over the bean on each word and each result drops into a row as a tile (crimson L, cobalt W). A mono tally above runs `−1.0 · +0.2 · +1.4 · … · +5.4R`, and an ink equity line grows under the tiles.",
+        "The row runs on fast through trades 11–116 (a blur of tiles and the tally climbing), then slows at trade 117."
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0201\",\"say\":\"Here's the strategy. It's a coin. Heads, you win 1.2 times what you risked. Tails, you lose what you risked. Traders call that amount 1R. Think of it as a hundred dollars.\"},{\"id\":\"p0202\",\"say\":\"Half the time you win a hundred and twenty, half the time you lose a hundred, so every trade is worth ten dollars to you on average. That's an edge. It's small, but it's real, and over two hundred and fifty trades a year it adds up to 25R.\"},{\"id\":\"p0203\",\"say\":\"Our trader takes it. Loss. Win, win, win, win, win. Loss, win, loss, win. Ten trades, up 5.4R, and the coin feels like it's on their side.\"},{\"id\":\"p0204\",\"say\":\"Then, in June, this happens.\"}]",
+        "duration": 41.544,
+        "parts": [
+          {
+            "id": "p0201",
+            "start": 0,
+            "end": 12.191
+          },
+          {
+            "id": "p0202",
+            "start": 12.371,
+            "end": 28.279
+          },
+          {
+            "id": "p0203",
+            "start": 28.459,
+            "end": 38.678
+          },
+          {
+            "id": "p0204",
+            "start": 38.858,
+            "end": 41.194
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "one-year",
+      "title": "One year",
+      "short": "One year",
+      "category": "beat",
+      "chapter": "setup",
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "Eight losses in a row. Eight hundred dollars gone in a week and a half, on the same coin it always was."
+        },
+        {
+          "id": "p0302",
+          "say": "Here's the whole year: two hundred and fifty trades. The streak that hurt in June is one patch of red among dozens."
+        },
+        {
+          "id": "p0303",
+          "say": "And the year ends up 25R, exactly what the coin promised. So was June bad luck? It wasn't even unusual."
+        }
+      ],
+      "purpose": "eight losses in a row, −8R; the whole year has many red patches; it ends at +25R.",
+      "start": 72.393,
+      "end": 94.337,
+      "camera": {
+        "shot": "Flat, straight on: the Ledger page (cream graph paper), 1600 × 900.",
+        "angle": "Front on, orthographic",
+        "move": "Pans and zooms only.",
+        "transition": "Travel or dissolve, no hard cut."
+      },
+      "visuals": [
+        "Eight crimson tiles fall one per beat, counted `1 … 8`; the tally drops `−8R` and the equity line steps down eight times. The bean takes a step back after the fifth. On *same coin* the coin flips once more over the bean: still `+1.2R / −1R`.",
+        "The row folds into a calendar block of 250 tiles, 10 rows of 25. The June run is outlined in ink; on *dozens* every other losing run gets a thin crimson outline too.",
+        "On *25R* the tally lands on `+25.0R` and the strip of 250 slivers from scene 2 slides in beside it, the same length. On *unusual* the outlined June run lifts out of the block."
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0301\",\"say\":\"Eight losses in a row. Eight hundred dollars gone in a week and a half, on the same coin it always was.\"},{\"id\":\"p0302\",\"say\":\"Here's the whole year: two hundred and fifty trades. The streak that hurt in June is one patch of red among dozens.\"},{\"id\":\"p0303\",\"say\":\"And the year ends up 25R, exactly what the coin promised. So was June bad luck? It wasn't even unusual.\"}]",
+        "duration": 21.944,
+        "parts": [
+          {
+            "id": "p0301",
+            "start": 0,
+            "end": 6.993
+          },
+          {
+            "id": "p0302",
+            "start": 7.173,
+            "end": 14.541
+          },
+          {
+            "id": "p0303",
+            "start": 14.721,
+            "end": 21.594
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "why-seven",
+      "title": "Why seven",
+      "short": "Why seven",
+      "category": "mechanism",
+      "chapter": "mechanism",
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "Here's why. This year had sixty-four losing streaks, half of them a single loss."
+        },
+        {
+          "id": "p0402",
+          "say": "Follow one. A loss. Does it reach two? That's a coin flip, and it's a loss. Three? Loss again. Four? A win, and it stops at three."
+        },
+        {
+          "id": "p0403",
+          "say": "Every streak lives or dies on the same flip, so at each step about half of them end. Thirty-two made it to two. Twelve of those got to three, and so on down."
+        },
+        {
+          "id": "p0404",
+          "say": "On average, the halving comes out clean: sixty-three, thirty-one, sixteen, eight, four, two, one. That one is your seven."
+        },
+        {
+          "id": "p0405",
+          "say": "So here's the formula. The number of streaks at least that long, in a year, is about your trades, times your win rate, times your loss rate for every loss in the streak. Where that falls to one is your normal worst streak."
+        },
+        {
+          "id": "p0406",
+          "say": "Worked out exactly, a coin-flip strategy has a 63% chance of seven in a row in any one year. Five in a row is close to certain. Over three years, seven in a row is a 95% chance."
+        },
+        {
+          "id": "p0407",
+          "say": "On average, a run of seven comes once every two hundred and fifty-four trades. Trade once a day, and that's about once a year."
+        }
+      ],
+      "purpose": "one streak followed flip by flip; 64 streaks in this year, roughly halving at each length; on average 63, 31, 16, 8, 4, 2, 1; the formula; 63% for seven, 95% over three years.",
+      "start": 94.337,
+      "end": 167.053,
+      "camera": {
+        "shot": "Flat, straight on: the Ledger page (cream graph paper), 1600 × 900.",
+        "angle": "Front on, orthographic",
+        "move": "Pans and zooms only.",
+        "transition": "Travel or dissolve, no hard cut."
+      },
+      "visuals": [
+        "Every losing run in #188's year lifts out of the calendar as a crimson strip and they sort into stacks by length on one base line: a tall stack of 1s, then 2s, 3s… `64` over the first stack.",
+        "One crimson strip comes forward. The coin flips over its end at each question; tails adds a tile (`2`, `3`), heads lays a cobalt cap and the strip drops into the 3s stack.",
+        "Counts write over each stack as it is named: `32`, then `12 · 10 · 4 · 1 · 1 · 1`.",
+        "A dotted ink outline of the expected staircase lays over the stacks, its numbers written as said: `63 31 16 8 4 2 1`. On *seven* the last step lights.",
+        "The formula card: `STREAKS OF k OR MORE ≈ TRADES × WIN RATE × LOSS RATE^k`. On *falls to one* it fills in: `250 × 0.5 × 0.5⁷ ≈ 1`, and `k = 7` is underlined in crimson.",
+        "Three slips on one line, each with a strip of crimson tiles: `≥5 · 98.6%`, `≥7 · 62.7%`, `≥7 IN 3 YEARS · 95.0%`.",
+        "A ruler of 254 ticks; one crimson block of seven at its end. On *once a day* the ruler is marked `JAN … DEC`."
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0401\",\"say\":\"Here's why. This year had sixty-four losing streaks, half of them a single loss.\"},{\"id\":\"p0402\",\"say\":\"Follow one. A loss. Does it reach two? That's a coin flip, and it's a loss. Three? Loss again. Four? A win, and it stops at three.\"},{\"id\":\"p0403\",\"say\":\"Every streak lives or dies on the same flip, so at each step about half of them end. Thirty-two made it to two. Twelve of those got to three, and so on down.\"},{\"id\":\"p0404\",\"say\":\"On average, the halving comes out clean: sixty-three, thirty-one, sixteen, eight, four, two, one. That one is your seven.\"},{\"id\":\"p0405\",\"say\":\"So here's the formula. The number of streaks at least that long, in a year, is about your trades, times your win rate, times your loss rate for every loss in the streak. Where that falls to one is your normal worst streak.\"},{\"id\":\"p0406\",\"say\":\"Worked out exactly, a coin-flip strategy has a 63% chance of seven in a row in any one year. Five in a row is close to certain. Over three years, seven in a row is a 95% chance.\"},{\"id\":\"p0407\",\"say\":\"On average, a run of seven comes once every two hundred and fifty-four trades. Trade once a day, and that's about once a year.\"}]",
+        "duration": 72.716,
+        "parts": [
+          {
+            "id": "p0401",
+            "start": 0,
+            "end": 5.159
+          },
+          {
+            "id": "p0402",
+            "start": 5.339,
+            "end": 16.317
+          },
+          {
+            "id": "p0403",
+            "start": 16.497,
+            "end": 28.131
+          },
+          {
+            "id": "p0404",
+            "start": 28.311,
+            "end": 37.03
+          },
+          {
+            "id": "p0405",
+            "start": 37.21,
+            "end": 50.458
+          },
+          {
+            "id": "p0406",
+            "start": 50.638,
+            "end": 64.074
+          },
+          {
+            "id": "p0407",
+            "start": 64.254,
+            "end": 72.366
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "same-edge",
+      "title": "Same edge",
+      "short": "Same edge",
+      "category": "twist",
+      "chapter": "twist",
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "And that's a strategy that wins half the time. Plenty win less often and make up for it with bigger wins."
+        },
+        {
+          "id": "p0502",
+          "say": "So give three traders the same edge, ten dollars a trade, three ways: win half the time at 1.2R, forty percent at 1.75R, or a quarter of the time at 3.4R."
+        },
+        {
+          "id": "p0503",
+          "say": "Same money on average. Very different years. Their normal worst streaks are seven, nine and fifteen."
+        },
+        {
+          "id": "p0504",
+          "say": "At forty percent, ten in a row comes in almost half of all years. At a quarter, fifteen in a row is the typical year."
+        },
+        {
+          "id": "p0505",
+          "say": "So when you pick a win rate, you're also picking your streak, and the formula tells you roughly which one before the market does."
+        }
+      ],
+      "purpose": "three strategies, same +0.1R; their normal worst streaks 7, 9, 15.",
+      "start": 167.053,
+      "end": 208.703,
+      "camera": {
+        "shot": "Flat, straight on: the Ledger page (cream graph paper), 1600 × 900.",
+        "angle": "Front on, orthographic",
+        "move": "Pans and zooms only.",
+        "transition": "Travel or dissolve, no hard cut."
+      },
+      "visuals": [
+        "The coin becomes a flat spinner, half cobalt and half crimson. Beside it two more spinners: 40% cobalt and 25% cobalt.",
+        "Under each spinner a card: `50% · +1.2R`, `40% · +1.75R`, `25% · +3.4R`; on *same edge* one cobalt `+0.1R` tag stamps onto all three.",
+        "Each spinner runs a year of tiles below it; its longest run lifts out as a crimson strip, lengths `7 · 9 · 15`, all three strips side by side on one base line.",
+        "Slips under the second and third strips: `≥10 · 45%`, `≥15 · 57%`.",
+        "The formula card slides back over the three strips and fills in for each in turn, beside the strip's length: `7.0`, `9.0`, `14.4`."
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0501\",\"say\":\"And that's a strategy that wins half the time. Plenty win less often and make up for it with bigger wins.\"},{\"id\":\"p0502\",\"say\":\"So give three traders the same edge, ten dollars a trade, three ways: win half the time at 1.2R, forty percent at 1.75R, or a quarter of the time at 3.4R.\"},{\"id\":\"p0503\",\"say\":\"Same money on average. Very different years. Their normal worst streaks are seven, nine and fifteen.\"},{\"id\":\"p0504\",\"say\":\"At forty percent, ten in a row comes in almost half of all years. At a quarter, fifteen in a row is the typical year.\"},{\"id\":\"p0505\",\"say\":\"So when you pick a win rate, you're also picking your streak, and the formula tells you roughly which one before the market does.\"}]",
+        "duration": 41.65,
+        "parts": [
+          {
+            "id": "p0501",
+            "start": 0,
+            "end": 5.814
+          },
+          {
+            "id": "p0502",
+            "start": 5.994,
+            "end": 18.883
+          },
+          {
+            "id": "p0503",
+            "start": 19.063,
+            "end": 25.897
+          },
+          {
+            "id": "p0504",
+            "start": 26.077,
+            "end": 34.776
+          },
+          {
+            "id": "p0505",
+            "start": 34.956,
+            "end": 41.3
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "a-thousand-traders",
+      "title": "A thousand traders",
+      "short": "A thousand traders",
+      "category": "beat",
+      "chapter": "crowd",
+      "narration": [
+        {
+          "id": "p0601",
+          "say": "Back to the coin, and back to those thousand traders, every one with exactly the same edge."
+        },
+        {
+          "id": "p0602",
+          "say": "After one month, four hundred and seven of them are down money. After three months, two hundred and twenty-six. After a whole year, seventy-three traders with a winning strategy have lost money."
+        },
+        {
+          "id": "p0603",
+          "say": "Their longest streaks spread out from four all the way to sixteen."
+        },
+        {
+          "id": "p0604",
+          "say": "This one lost sixteen in a row in the spring and ended the year 30R down. This one never lost more than five and ended 76R up. Same coin."
+        },
+        {
+          "id": "p0605",
+          "say": "If you were the first one, you'd feel cursed. Jared Tendler, a mental game coach for traders, calls what comes next injustice tilt: the feeling that you get more bad luck than you deserve, and that the market owes you."
+        },
+        {
+          "id": "p0606",
+          "say": "But a crowd always has a bottom tenth. Here, the bottom hundred averaged minus 5R and the top hundred plus 55R, all on the same coin."
+        },
+        {
+          "id": "p0607",
+          "say": "And each trader's biggest fall, from a high to a later low, was typically 12R. One in ten fell 20."
+        }
+      ],
+      "purpose": "1,000 identical beans; 407 down after a month, 226 after a quarter, 73 after a year; longest streaks 4 to 16; −30R and +76R; INJUSTICE TILT; bottom hundred −5R, top hundred +55R; deepest drops 12R typical, 20R for one in ten.",
+      "start": 208.703,
+      "end": 270.592,
+      "camera": {
+        "shot": "Flat, straight on: the Ledger page (cream graph paper), 1600 × 900.",
+        "angle": "Front on, orthographic",
+        "move": "Pans and zooms only.",
+        "transition": "Travel or dissolve, no hard cut."
+      },
+      "visuals": [
+        "The 40 × 25 crowd again; every bean has the same small coin over it.",
+        "A month counter in the corner. Beans turn crimson when they are below zero and back to ink when they climb over it. The count is on screen: `407` at month one, `226` at month three, `73` at month twelve.",
+        "The beans walk into columns by their longest streak, a histogram made of beans, `4 … 16`, the tallest column at 7.",
+        "Two beans step out of the crowd: #263 from the 16 column, #949 from the 5 column. Under each, its year as a strip of tiles: #263's sixteen crimson in a row outlined, `−30R`; #949's, `+76R`. On *Same coin* one coin flips above both.",
+        "#263 alone. On *Jared Tendler* a credit slip: `JARED TENDLER · THE MENTAL GAME OF TRADING (2021)`. On *injustice tilt* a torn card slip with a marker underline: `INJUSTICE TILT`.",
+        "The crowd's year as a strip of 1,000 bean-sized ticks sorted by result; the bottom hundred bracket crimson, `−5R AVG`, the top hundred cobalt, `+55R AVG`.",
+        "Each bean's tick grows a crimson bracket down from its peak, the deepest drop of its year; the brackets sort into a row. `12R` marks the middle one, `20R` the one at the nine-tenths mark."
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0601\",\"say\":\"Back to the coin, and back to those thousand traders, every one with exactly the same edge.\"},{\"id\":\"p0602\",\"say\":\"After one month, four hundred and seven of them are down money. After three months, two hundred and twenty-six. After a whole year, seventy-three traders with a winning strategy have lost money.\"},{\"id\":\"p0603\",\"say\":\"Their longest streaks spread out from four all the way to sixteen.\"},{\"id\":\"p0604\",\"say\":\"This one lost sixteen in a row in the spring and ended the year 30R down. This one never lost more than five and ended 76R up. Same coin.\"},{\"id\":\"p0605\",\"say\":\"If you were the first one, you'd feel cursed. Jared Tendler, a mental game coach for traders, calls what comes next injustice tilt: the feeling that you get more bad luck than you deserve, and that the market owes you.\"},{\"id\":\"p0606\",\"say\":\"But a crowd always has a bottom tenth. Here, the bottom hundred averaged minus 5R and the top hundred plus 55R, all on the same coin.\"},{\"id\":\"p0607\",\"say\":\"And each trader's biggest fall, from a high to a later low, was typically 12R. One in ten fell 20.\"}]",
+        "duration": 61.889,
+        "parts": [
+          {
+            "id": "p0601",
+            "start": 0,
+            "end": 5.401
+          },
+          {
+            "id": "p0602",
+            "start": 5.581,
+            "end": 16.605
+          },
+          {
+            "id": "p0603",
+            "start": 16.785,
+            "end": 20.666
+          },
+          {
+            "id": "p0604",
+            "start": 20.846,
+            "end": 31.692
+          },
+          {
+            "id": "p0605",
+            "start": 31.872,
+            "end": 44.181
+          },
+          {
+            "id": "p0606",
+            "start": 44.361,
+            "end": 54
+          },
+          {
+            "id": "p0607",
+            "start": 54.18,
+            "end": 61.539
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-scale",
+      "title": "The scale",
+      "short": "The scale",
+      "category": "mechanism",
+      "chapter": "mind",
+      "narration": [
+        {
+          "id": "p0701",
+          "say": "Knowing these odds won't make that feeling go away, and Tendler says as much. His point is that the cursed feeling is built, not seen. Picture a scale with your bad luck on one side and your good luck on the other."
+        },
+        {
+          "id": "p0702",
+          "say": "Two habits tip it. A mistake, like a trade you shouldn't have taken, gets filed as bad luck. A lucky win gets filed as skill, and comes off the scale."
+        },
+        {
+          "id": "p0703",
+          "say": "Do that for a few months and the scale says you're cursed, whatever the coin did. His fix is plain: keep a log of your lucky breaks, and whenever you call a loss unlucky, check whether it was a mistake."
+        }
+      ],
+      "purpose": "a balance scale with BAD LUCK and GOOD LUCK pans; a MISTAKE weight relabelled BAD LUCK; a LUCK weight relabelled SKILL and taken off; the luck log.",
+      "start": 270.592,
+      "end": 305.931,
+      "camera": {
+        "shot": "Flat, straight on: the Ledger page (cream graph paper), 1600 × 900.",
+        "angle": "Front on, orthographic",
+        "move": "Pans and zooms only.",
+        "transition": "Travel or dissolve, no hard cut."
+      },
+      "visuals": [
+        "A flat balance scale on the paper, level. Pans labelled `BAD LUCK` and `GOOD LUCK`, each holding a few equal weights.",
+        "On *mistake* a weight labelled `MISTAKE` arrives, its label flips to `BAD LUCK`, and it drops onto the left pan. On *lucky win* a weight on the right pan flips to `SKILL` and lifts away. The beam tips left.",
+        "On *few months* more weights repeat the same two moves, quickly, and the beam drops hard. On *log* a small ruled notebook opens: `LUCKY BREAKS` with three ticks. On *mistake* the `SKILL` weight comes back as `LUCK` and the beam levels."
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0701\",\"say\":\"Knowing these odds won't make that feeling go away, and Tendler says as much. His point is that the cursed feeling is built, not seen. Picture a scale with your bad luck on one side and your good luck on the other.\"},{\"id\":\"p0702\",\"say\":\"Two habits tip it. A mistake, like a trade you shouldn't have taken, gets filed as bad luck. A lucky win gets filed as skill, and comes off the scale.\"},{\"id\":\"p0703\",\"say\":\"Do that for a few months and the scale says you're cursed, whatever the coin did. His fix is plain: keep a log of your lucky breaks, and whenever you call a loss unlucky, check whether it was a mistake.\"}]",
+        "duration": 35.339,
+        "parts": [
+          {
+            "id": "p0701",
+            "start": 0,
+            "end": 12.399
+          },
+          {
+            "id": "p0702",
+            "start": 12.579,
+            "end": 23.9
+          },
+          {
+            "id": "p0703",
+            "start": 24.08,
+            "end": 34.989
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "results-lie",
+      "title": "Results lie",
+      "short": "Results lie",
+      "category": "mechanism",
+      "chapter": "mind",
+      "narration": [
+        {
+          "id": "p0801",
+          "say": "And your results can't argue you out of it. After a full year, only three of these traders in ten could tell from their profit that the coin beats no edge at all. For four out of five, it takes about nine hundred and fifty trades. That's nearly four years of trading every day."
+        },
+        {
+          "id": "p0802",
+          "say": "So if your confidence follows your profit, it lurches every time a streak hits. Tendler calls the alternative stable confidence: built on your execution, not on short-term profit. And pin it to what the coin is worth, too."
+        },
+        {
+          "id": "p0803",
+          "say": "It cuts both ways. In October the same trader won eight in a row, as long as June's losing run. That one felt like skill."
+        }
+      ],
+      "purpose": "a no-edge band around zero; after one year 30% of the crowd's lines are above it, after about 950 trades 80%; two confidence needles, one riding the P&L and one pinned to +0.1R; an eight-win run in October and the weight that flips to SKILL.",
+      "start": 305.931,
+      "end": 342.987,
+      "camera": {
+        "shot": "Flat, straight on: the Ledger page (cream graph paper), 1600 × 900.",
+        "angle": "Front on, orthographic",
+        "move": "Pans and zooms only.",
+        "transition": "Travel or dissolve, no hard cut."
+      },
+      "visuals": [
+        "A slate band widens from zero along a ruler `YEAR 1 … YEAR 4`: what a coin with no edge could show, 19 times in 20. The crowd's thousand equity lines run inside it as faint ink. On *full year* the lines above the band at year one light cobalt, `30%`; on *nine hundred and fifty* the count reaches `80%` and a tick marks `950 TRADES`.",
+        "Two flat needle gauges above the line, both marked `CONFIDENCE`. The first rides #188's equity and swings hard in June. On *stable confidence* a torn card slip, `STABLE CONFIDENCE`; the second needle is pinned to `EXECUTION · +0.1R` and barely moves.",
+        "Trade 202: eight cobalt tiles in a row, outlined like June's. On *skill* the scale from scene 7 slides in at the edge, and a `LUCK` weight flips to `SKILL` and lifts off its pan."
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0801\",\"say\":\"And your results can't argue you out of it. After a full year, only three of these traders in ten could tell from their profit that the coin beats no edge at all. For four out of five, it takes about nine hundred and fifty trades. That's nearly four years of trading every day.\"},{\"id\":\"p0802\",\"say\":\"So if your confidence follows your profit, it lurches every time a streak hits. Tendler calls the alternative stable confidence: built on your execution, not on short-term profit. And pin it to what the coin is worth, too.\"},{\"id\":\"p0803\",\"say\":\"It cuts both ways. In October the same trader won eight in a row, as long as June's losing run. That one felt like skill.\"}]",
+        "duration": 37.056,
+        "parts": [
+          {
+            "id": "p0801",
+            "start": 0,
+            "end": 15.158
+          },
+          {
+            "id": "p0802",
+            "start": 15.338,
+            "end": 28.449
+          },
+          {
+            "id": "p0803",
+            "start": 28.629,
+            "end": 36.706
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "after-the-streak",
+      "title": "After the streak",
+      "short": "After the streak",
+      "category": "twist",
+      "chapter": "mind",
+      "narration": [
+        {
+          "id": "p0901",
+          "say": "A streak costs you a few R. What you do on the eighth trade can undo the strategy."
+        },
+        {
+          "id": "p0902",
+          "say": "You skip the next trade, though the coin hasn't changed. You quit the strategy: if seven in a row is your signal to quit, sixty-three percent of these traders quit a winning strategy in the first year, and ninety-five percent within three. Or you go big to win it back, with a risk the strategy never planned."
+        },
+        {
+          "id": "p0903",
+          "say": "None of that is in the strategy. The coin didn't change. You did."
+        }
+      ],
+      "purpose": "three moves after seven losses: skip, quit, triple size; 637 → 950 quitters; \"the coin didn't change\".",
+      "start": 342.987,
+      "end": 371.872,
+      "camera": {
+        "shot": "Flat, straight on: the Ledger page (cream graph paper), 1600 × 900.",
+        "angle": "Front on, orthographic",
+        "move": "Pans and zooms only.",
+        "transition": "Travel or dissolve, no hard cut."
+      },
+      "visuals": [
+        "#188's June strip, seven crimson tiles; the eighth slot is empty and glowing.",
+        "Three branches from the empty slot. *Skip:* a slate outline tile. *Quit:* the crowd, 637 beans greyed with a `QUIT` stamp, then more grey to `95%` with a `3 YEARS` slip. *Go big:* a tile three times the width drops in, crimson, `−3R`.",
+        "The three branches fade back; the coin flips over the empty slot, still `+1.2R / −1R`."
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0901\",\"say\":\"A streak costs you a few R. What you do on the eighth trade can undo the strategy.\"},{\"id\":\"p0902\",\"say\":\"You skip the next trade, though the coin hasn't changed. You quit the strategy: if seven in a row is your signal to quit, sixty-three percent of these traders quit a winning strategy in the first year, and ninety-five percent within three. Or you go big to win it back, with a risk the strategy never planned.\"},{\"id\":\"p0903\",\"say\":\"None of that is in the strategy. The coin didn't change. You did.\"}]",
+        "duration": 28.885,
+        "parts": [
+          {
+            "id": "p0901",
+            "start": 0,
+            "end": 5.75
+          },
+          {
+            "id": "p0902",
+            "start": 5.93,
+            "end": 23.762
+          },
+          {
+            "id": "p0903",
+            "start": 23.942,
+            "end": 28.535
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "streak-card",
+      "title": "The streak card",
+      "short": "The streak card",
+      "category": "close",
+      "chapter": "close",
+      "narration": [
+        {
+          "id": "p1001",
+          "say": "So before the streak comes, write it down: your win rate, your trades a year, the streak your strategy will hand you anyway, and the drop that comes with it."
+        },
+        {
+          "id": "p1002",
+          "say": "At a coin-flip win rate, seven is a normal year. A review line at twelve in a row would go off by chance about one year in thirty-five. One at seven would go off nearly two years in three."
+        },
+        {
+          "id": "p1003",
+          "say": "Real trades aren't coin flips. When losses bunch up as the market changes mood, streaks run longer than this. Your own trade history gives your real numbers; the coin gives you a baseline."
+        }
+      ],
+      "purpose": "an index card with WIN RATE, TRADES A YEAR, NORMAL WORST, NORMAL DROP, and how often a review line goes off by chance; real streaks run longer than the coin's.",
+      "start": 371.872,
+      "end": 403.631,
+      "camera": {
+        "shot": "Flat, straight on: the Ledger page (cream graph paper), 1600 × 900.",
+        "angle": "Front on, orthographic",
+        "move": "Pans and zooms only.",
+        "transition": "Travel or dissolve, no hard cut."
+      },
+      "visuals": [
+        "A ruled index card, written in the marker hand as said: `WIN RATE 50%`, `TRADES A YEAR 250`, `NORMAL WORST 7`, `NORMAL DROP 12R`.",
+        "Two lines at the foot of the card: `REVIEW AT 12 → 1 YEAR IN 35`, then `REVIEW AT 7 → 2 YEARS IN 3`, the second struck through in crimson.",
+        "A second strip slides under the coin's: its crimson runs grouped into thicker clumps. On *baseline* the card's `7` is underlined in ink."
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1001\",\"say\":\"So before the streak comes, write it down: your win rate, your trades a year, the streak your strategy will hand you anyway, and the drop that comes with it.\"},{\"id\":\"p1002\",\"say\":\"At a coin-flip win rate, seven is a normal year. A review line at twelve in a row would go off by chance about one year in thirty-five. One at seven would go off nearly two years in three.\"},{\"id\":\"p1003\",\"say\":\"Real trades aren't coin flips. When losses bunch up as the market changes mood, streaks run longer than this. Your own trade history gives your real numbers; the coin gives you a baseline.\"}]",
+        "duration": 31.759,
+        "parts": [
+          {
+            "id": "p1001",
+            "start": 0,
+            "end": 8.563
+          },
+          {
+            "id": "p1002",
+            "start": 8.743,
+            "end": 20.4
+          },
+          {
+            "id": "p1003",
+            "start": 20.58,
+            "end": 31.409
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "sign-off",
+      "title": "Sign-off",
+      "short": "Sign-off",
+      "category": "close",
+      "chapter": "close",
+      "narration": [
+        {
+          "id": "p1101",
+          "say": "So seven in a row is normal. Then why does a normal streak still end in a trade far too big? That's what happens inside your head next."
+        },
+        {
+          "id": "p1102",
+          "say": "Thanks for watching, and if this helped, subscribe."
+        },
+        {
+          "id": "p1103",
+          "pause": "End screen: the subscribe button and the links, not spoken.",
+          "seconds": 5
+        }
+      ],
+      "purpose": "",
+      "start": 403.631,
+      "end": 421.021,
+      "camera": {
+        "shot": "Flat, straight on: the Ledger page (cream graph paper), 1600 × 900.",
+        "angle": "Front on, orthographic",
+        "move": "Pans and zooms only.",
+        "transition": "Travel or dissolve, no hard cut."
+      },
+      "visuals": [
+        "The `−3R` tile from scene 9 comes back alone. Beside it the next episode's card: `WHY YOU REVENGE TRADE`, with the crimson tile on it.",
+        "The pressed paper subscribe button; 5 s of silence for the end-screen links."
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1101\",\"say\":\"So seven in a row is normal. Then why does a normal streak still end in a trade far too big? That's what happens inside your head next.\"},{\"id\":\"p1102\",\"say\":\"Thanks for watching, and if this helped, subscribe.\"},{\"id\":\"p1103\",\"pause\":\"End screen: the subscribe button and the links, not spoken.\",\"seconds\":5}]",
+        "duration": 17.39,
+        "parts": [
+          {
+            "id": "p1101",
+            "start": 0,
+            "end": 9.446
+          },
+          {
+            "id": "p1102",
+            "start": 9.626,
+            "end": 12.39
+          },
+          {
+            "id": "p1103",
+            "start": 12.39,
+            "end": 17.39
+          }
+        ]
+      },
+      "visualClocks": []
+    }
+  ]
+}

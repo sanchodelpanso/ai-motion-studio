@@ -182,7 +182,7 @@ export default function ScenePlayer({ doc, index, look, clock, sound, comments, 
 
   // A comment's moment, asked from its card: paused on it, its area drawn.
   useEffect(() => { if (seekTo && seekTo.at < s.end && seekTo.at >= s.start - 0.01) { pause(); seek(seekTo.at - s.start); } }, [seekTo?.k]);
-  const seek = (sec: number) => { time.current = Math.max(0, Math.min(d - 0.01, sec)); setT(time.current); if (!playing) draw(time.current); clock.seek(s.start + time.current); };
+  const seek = (sec: number) => { time.current = Math.max(0, Math.min(d - 0.01, sec)); setT(time.current); clock.seek(s.start + time.current); };   // (drawn by the clock's frame, below: drawn here as well, a seek was drawn twice)
   const comment = (on: boolean) => { setCommenting(on); cancelArea(); if (on) pause(); };
   // pictures for the comment: several at once (from the computer, a paste or a drop), each uploaded and appended
   const uploadImageFiles = async (files: File[]) => {

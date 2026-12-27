@@ -1,0 +1,258 @@
+// Sorting, simulated (the sorting race, video 1): every algorithm runs on the same input and leaves a trace with one
+// tick per comparison, the race's clock. The row is always a reordering of the same values (merges and insertions
+// move values by rotation, never by copying), so every frame shows each value once. Self-contained, no imports: the
+// board's parts include this file as it is, and the website can later.
+//   SORT_INPUT(n, seed, kind)  → values 1…n; kind 'shuffled' | 'nearly' (sorted, a few neighbours swapped) | 'reversed'
+//   SORT_RUN(name, input)      → { name, n, ticks, frames: Uint8Array (ticks + 1) × n, the row before each comparison
+//                                  and at the end; pairs: Int16Array ticks × 2, the two places compared at each tick;
+//                                  spans: Int16Array ticks × 2, the part of the row being worked on [lo, hi); held:
+//                                  Int16Array ticks, the place of the value the algorithm holds (selection's smallest
+//                                  so far, insertion's value moving left, heap's sinking parent, quick's pivot), or -1 }
+//   SORT_PLACED(run, k)        → how many places hold their final value at tick k
+//   SORTS                      → the names, in the race's lane order
+const SORTS = ['bubble', 'selection', 'insertion', 'shell', 'merge', 'heap', 'quick', 'tim'];
+
+function SORT_INPUT(n = 64, seed = 7, kind = 'shuffled') {
+  let s = seed >>> 0 || 1;
+  const rnd = () => { s ^= s << 13; s >>>= 0; s ^= s >>> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
+  const a = Array.from({ length: n }, (_, i) => i + 1);
+  if (kind === 'reversed') return a.reverse();
+  // almost in order, visibly: sorted, with two tall values moved early (31 to place 3 and 24 to place 14 of 32)
+  if (kind === 'almost') { for (const [from, to] of [[n - 2, Math.round(n / 16)], [Math.round(n * 0.75) - 1, Math.round(n * 0.42)]]) { const [v] = a.splice(from, 1); a.splice(to, 0, v); } return a; }
+  if (kind === 'nearly') { for (let k = 0; k < Math.max(1, Math.round(n / 16)); k++) { const i = Math.floor(rnd() * (n - 1)); [a[i], a[i + 1]] = [a[i + 1], a[i]]; } return a; }
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+function SORT_RUN(name, input) {
+  const a = input.slice(), n = a.length, rec = [], pairs = [], spans = [], held = [];
+  // what the algorithm is working on (set before its comparisons): the span [S0, S1) and the held place H
+  let S0 = 0, S1 = n, H = -1;
+  const span = (lo, hi, h = -1) => { S0 = lo; S1 = hi; H = h; };
+  // a tick: is the value at i smaller than the value at j? (the row is recorded as it was before the comparison)
+  const lt = (i, j) => { rec.push(a.slice()); pairs.push(i, j); spans.push(S0, S1); held.push(H); return a[i] < a[j]; };
+  const swap = (i, j) => { const t = a[i]; a[i] = a[j]; a[j] = t; };
+  // the value at `from` moves to `to` (to < from), the ones between step right by one
+  const rot = (to, from) => { const v = a[from]; for (let k = from; k > to; k--) a[k] = a[k - 1]; a[to] = v; };
+  // merge the sorted runs [lo, mid) and [mid, hi) in place: the same comparisons as a merge through a buffer
+  const merge = (lo, mid, hi) => { span(lo, hi); let i = lo, j = mid; while (i < j && j < hi) { if (lt(j, i)) { rot(i, j); j++; } i++; } };
+  const algos = {
+    bubble() { for (let end = n - 1; end > 0; end--) { span(0, end + 1); let moved = false; for (let i = 0; i < end; i++) if (lt(i + 1, i)) { swap(i, i + 1); moved = true; } if (!moved) break; } },
+    selection() { for (let i = 0; i < n - 1; i++) { let m = i; for (let j = i + 1; j < n; j++) { span(i, n, m); if (lt(j, m)) m = j; } if (m !== i) swap(i, m); } },
+    insertion() { for (let i = 1; i < n; i++) for (let j = i; j > 0; j--) { span(0, i + 1, j); if (!lt(j, j - 1)) break; swap(j, j - 1); } },
+    // Ciura's gaps; the span is the pair a gap apart
+    shell() { for (const g of [57, 23, 10, 4, 1].filter(g => g < n)) for (let i = g; i < n; i++) for (let j = i; j >= g; j -= g) { span(j - g, j + 1, j); if (!lt(j, j - g)) break; swap(j, j - g); } },
+    merge() { const sort = (lo, hi) => { if (hi - lo < 2) return; const mid = (lo + hi) >> 1; sort(lo, mid); sort(mid, hi); merge(lo, mid, hi); }; sort(0, n); },
+    heap() {
+      const down = (i, size) => { for (;;) { span(0, size, i); let m = i; const l = 2 * i + 1, r = l + 1; if (l < size && lt(m, l)) m = l; if (r < size && lt(m, r)) m = r; if (m === i) return; swap(i, m); i = m; } };
+      for (let i = (n >> 1) - 1; i >= 0; i--) down(i, n);
+      for (let end = n - 1; end > 0; end--) { swap(0, end); down(0, end); }
+    },
+    // the middle value as the pivot, moved to the end; Lomuto's partition
+    quick() {
+      const sort = (lo, hi) => {
+        if (lo >= hi) return;
+        swap((lo + hi) >> 1, hi); let i = lo; span(lo, hi + 1, hi);
+        for (let j = lo; j < hi; j++) if (lt(j, hi)) { swap(i, j); i++; }
+        swap(i, hi); sort(lo, i - 1); sort(i + 1, hi);
+      };
+      sort(0, n - 1);
+    },
+    // simplified Timsort: natural runs (a falling one reversed), each grown to minrun by binary insertion, merged by the
+    // run stack's rules; no galloping (it changes little at this size)
+    tim() {
+      let r = 0, m = n; while (m >= 64) { r |= m & 1; m >>= 1; } const minrun = m + r, runs = [];
+      const mergeAt = (s) => { const A = runs[s], B = runs[s + 1]; merge(A.at, B.at, B.at + B.len); runs.splice(s, 2, { at: A.at, len: A.len + B.len }); };
+      const collapse = () => {
+        while (runs.length > 1) {
+          let s = runs.length - 2;
+          if ((s > 0 && runs[s - 1].len <= runs[s].len + runs[s + 1].len) || (s > 1 && runs[s - 2].len <= runs[s - 1].len + runs[s].len)) { if (runs[s - 1].len < runs[s + 1].len) s--; }
+          else if (runs[s].len > runs[s + 1].len) break;
+          mergeAt(s);
+        }
+      };
+      for (let lo = 0; lo < n;) {
+        let hi = lo + 1; span(lo, n);
+        if (hi < n) {
+          if (lt(hi, lo)) { while (hi + 1 < n && lt(hi + 1, hi)) hi++; for (let x = lo, y = hi; x < y; x++, y--) swap(x, y); }
+          else while (hi + 1 < n && !lt(hi + 1, hi)) hi++;
+        }
+        hi++;
+        for (const end = Math.min(n, lo + minrun); hi < end; hi++) { span(lo, hi + 1, hi); let l = lo, h = hi; while (l < h) { const mid = (l + h) >> 1; if (lt(hi, mid)) h = mid; else l = mid + 1; } rot(l, hi); }
+        runs.push({ at: lo, len: hi - lo }); collapse(); lo = hi;
+      }
+      while (runs.length > 1) mergeAt(runs.length - 2);
+    },
+  };
+  if (!algos[name]) throw new Error(`no sort "${name}"`);
+  algos[name]();
+  rec.push(a.slice());
+  for (let k = 0; k < n; k++) if (a[k] !== k + 1) throw new Error(`${name} did not sort`);
+  const ticks = pairs.length / 2, frames = new Uint8Array((ticks + 1) * n);
+  rec.forEach((row, k) => frames.set(row, k * n));
+  return { name, n, ticks, frames, pairs: Int16Array.from(pairs), spans: Int16Array.from(spans), held: Int16Array.from(held) };
+}
+function SORT_PLACED(run, k) { const n = run.n, at = Math.min(run.ticks, Math.max(0, k | 0)) * n; let c = 0; for (let i = 0; i < n; i++) if (run.frames[at + i] === i + 1) c++; return c; }
+
+// The stage (sorting video, the array-ops pattern of docs/channel-design-system-plan.md PS-07): one row of the race's
+// values as columns, sorted by one algorithm a comparison a tick (scripts/sorting/sim/sorts.js, put in front of this
+// file when the part is pushed). Same units as the race (scripts/sorting/parts/race.js): a column 21 wide every 24,
+// value v stands 6 + 3.2·v tall, so a lane of the race and this row are the same thing. The row runs along x round the
+// part's origin, on the ground line, facing +z.
+//   params: algo (bubble…tim), kind (shuffled | almost | nearly | reversed), n, seed, name (the chip's text; algo if
+//   empty), held (what the held pointer says: '' = the algorithm's own word)
+//   in 0…1       the columns dropped in, left to right          name 0…1   the name chip, left of the row
+//   meter 0…1    the counter card, right of the row              tick       the clock, in comparisons
+//   hot 0…1      the compared pair in the hero colour            values 0…1 each column's value on its face
+//   index 0…1    the places, 0 … n−1, printed on the paper in front of the row
+//   ptr 0…1      pointers under the row: the compared places (i, j) and the held one (min, key, pivot, parent)
+//   bracket 0…1  the compare bracket over the pair               arcs 0…1   the swap arcs over the values that move
+//   frame 0…1    the frame: corner marks round the part being worked on
+//   lift 0…1     slow moves: a moving value lifts higher (5 → 40) as it passes
+//   wave 0…1     the hero wash crossing the row left to right (a finished row), gone at both ends
+//   loop 0…1     the pencil loop round the counter card
+const ST = { step: 24, w: 21, h: (v) => 6 + 3.2 * v };
+const __st = {};
+function stageRun(p) {
+  const key = `${p.algo}|${p.kind}|${p.n}|${p.seed}`;
+  return __st[key] ??= SORT_RUN(p.algo || 'bubble', SORT_INPUT(p.n || 32, p.seed || 5, p.kind || 'shuffled'));
+}
+const __sx = (n, k) => (k - (n - 1) / 2) * ST.step;
+const __back = (p) => 1 + 2.70158 * Math.pow(p - 1, 3) + 1.70158 * Math.pow(p - 1, 2);
+const __e = (p) => p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2, __c = (v) => Math.max(0, Math.min(1, v));
+const HELD = { selection: 'min', insertion: 'key', shell: 'key', heap: 'parent', quick: 'pivot', tim: 'key' };
+// the row at a fractional tick: per value [x, lift, dz]; the pair compared, the span, the held place, the movers. A
+// value that moves steps out of the row in depth while it travels (left-going in front, right-going behind) and
+// lifts, so no column passes through another
+function stageAt(run, t, lift) {
+  const n = run.n, k = Math.max(0, Math.min(run.ticks, Math.floor(t))), f = t >= run.ticks ? 0 : __c(t - k), a = k * n, b = Math.min(run.ticks, k + 1) * n;
+  const pa = new Int16Array(n), pb = new Int16Array(n);
+  for (let i = 0; i < n; i++) { pa[run.frames[a + i] - 1] = i; pb[run.frames[b + i] - 1] = i; }
+  const e = __e(f), arc = Math.sin(Math.PI * f), out = [], movers = [];
+  for (let v = 0; v < n; v++) {
+    const i0 = pa[v], i1 = pb[v];
+    if (i0 === i1) { out.push([__sx(n, i0), 0, 0]); continue; }
+    movers.push([v, i0, i1]);
+    out.push([__sx(n, i0) + (__sx(n, i1) - __sx(n, i0)) * e, arc * (5 + 35 * lift), arc * (i1 < i0 ? 1 : -1) * Math.min(30, 14 + 4 * Math.abs(i1 - i0))]);
+  }
+  const live = k < run.ticks, at = (q) => run.frames[a + q] - 1;
+  const span = live ? [run.spans[2 * k], run.spans[2 * k + 1]] : [0, n], span1 = k + 1 < run.ticks ? [run.spans[2 * k + 2], run.spans[2 * k + 3]] : span;
+  return {
+    at: out, f, k, live, movers: movers.sort((x, y) => Math.abs(y[2] - y[1]) - Math.abs(x[2] - x[1])),
+    cmp: live ? [run.pairs[2 * k], run.pairs[2 * k + 1]] : null, cmpV: live ? [at(run.pairs[2 * k]), at(run.pairs[2 * k + 1])] : null,
+    held: live ? run.held[k] : -1, span: span.map((s, q) => s + (span1[q] - s) * e), frame: (q) => run.frames[a + q],
+  };
+}
+
+function build(p, x) {
+  const g = new THREE.Group(), run = stageRun(p), n = run.n, X = (k) => __sx(n, k), W = ST.w;
+  const x0 = X(0) - ST.step / 2, x1 = X(n - 1) + ST.step / 2;
+  const bars = DS.bars(Array.from({ length: n }, (_, v) => ST.h(v + 1)), 1, { w: W, d: W, r: 4, seed: 11 });
+  g.add(bars);
+  g.add(DS.ground({ x0: x0 - 30, x1: x1 + 30, z: W / 2 + 2 }));
+  g.add(DS.mark('under', (c, m) => {
+    const segs = Math.ceil(n / 4);
+    for (let s = 0; s < segs; s++) {
+      const xa = x0 + s * (x1 - x0) / segs, xb = xa + (x1 - x0) / segs, A = m.at([xa, 0, 0]), B = m.at([xb, 0, 0]), F = m.at([xa, 0, 14]);
+      KIT2D.smudge(c, (A[0] + B[0]) / 2, (A[1] + B[1]) / 2 + 2, Math.abs(B[0] - A[0]) * 1.08, { h: Math.max(4, Math.abs(F[1] - A[1]) * 1.6), a: 0.85, seed: 40 + s });
+    }
+  }, {}));
+  // each value's number on its column's face
+  const vals = Array.from({ length: n }, (_, v) => {
+    const m = DS.printFront(W - 2, 16, (c, w, h) => DS.textEm(c, String(v + 1), w / 2, h / 2, 12, { face: 'numeral', align: 'center', base: 'middle', col: 'ink' }), { ppu: 8 });
+    m.visible = false; g.add(m); return m;
+  });
+  // the places, printed on the paper in front of the row
+  const index = DS.print(x1 - x0, 16, (c, w, h) => { for (let k = 0; k < n; k++) DS.textEm(c, String(k), (X(k) - x0) * w / (x1 - x0), h / 2, 9, { face: 'code', align: 'center', base: 'middle', col: 'muted' }); }, { ppu: 6 });
+  index.position.set((x0 + x1) / 2, 0.3, W / 2 + 16); index.visible = false; g.add(index);
+  // pointers: chips standing on the paper in front of the places, an arrow up to the place
+  const ptrOf = (txt, hero) => { const o = { size: 20, fill: hero ? 'hero' : 'chip' }, s = DS.chipSize(txt, o), m = DS.printFront(s[0] + 10, s[1] + 12, (c, w, h) => DS.chipDraw(c, txt, w / 2 - 2, h / 2 - 3, o), { ppu: 6 }); m.userData.face = 'camera'; m.visible = false; g.add(m); return m; };
+  const heldWord = p.held || HELD[p.algo] || 'key';
+  const ptrs = { i: ptrOf('i'), j: ptrOf('j'), held: ptrOf(heldWord) };
+  const ptrMark = DS.mark('over', (c, m) => {
+    const st = m.state; if (!(st.a > 0.01)) return;
+    c.save(); c.globalAlpha *= st.a;
+    for (const px of st.xs) { const [ax, ay] = m.at([px, 0, W / 2 + 40]), [bx, by] = m.at([px, 0, W / 2 + 25]); KIT2D.flow(c, ax, ay, bx, by, 1, { lw: 1.6, dash: false, head: true, seed: 31 + Math.round(px) }); }
+    c.restore();
+  }, { a: 0, xs: [] });
+  g.add(ptrMark);
+  // the compare bracket over the pair, and the swap arcs over the values that move
+  const brMark = DS.mark('over', (c, m) => {
+    const st = m.state; if (!(st.a > 0.01) || st.xa === undefined) return;
+    const [ax, ay] = m.at([st.xa, st.ya, 0]), [bx, by] = m.at([st.xb, st.yb, 0]), y = Math.min(ay, by) - 14, lw = T.line.mark;
+    c.save(); c.globalAlpha *= st.a;
+    KIT2D.pline(c, ax, ay - 4, ax, y, 1, { lw, seed: 11 }); KIT2D.pline(c, ax, y, bx, y, 1, { lw, seed: 12 }); KIT2D.pline(c, bx, y, bx, by - 4, 1, { lw, seed: 13 });
+    c.restore();
+  }, { a: 0 });
+  const arcMark = DS.mark('over', (c, m) => {
+    const st = m.state; if (!(st.a > 0.01)) return;
+    c.save(); c.globalAlpha *= st.a;
+    for (const [xa, xb, top, sd] of st.arcs) { const [ax, ay] = m.at([xa, top + 16, 0]), [bx, by] = m.at([xb, top + 16, 0]); KIT2D.flow(c, ax, ay, bx, by, st.p, { lw: 2, dash: false, head: true, bend: Math.sign(bx - ax) * 0.32, seed: sd }); }
+    c.restore();
+  }, { a: 0, arcs: [], p: 0 });
+  // the frame round the part being worked on: four corner marks on the paper
+  const frMark = DS.mark('under', (c, m) => {
+    const st = m.state; if (!(st.a > 0.01)) return;
+    const za = -W / 2 - 10, zb = W / 2 + 8, arm = 14, lw = T.line.mark;
+    c.save(); c.globalAlpha *= st.a;
+    [[st.x0, 1], [st.x1, -1]].forEach(([xx, s], q) => [[za, 1], [zb, -1]].forEach(([zz, t], r) => {
+      const P = m.at([xx, 0, zz]), A = m.at([xx + s * arm, 0, zz]), B = m.at([xx, 0, zz + t * arm * 0.8]);
+      KIT2D.pline(c, A[0], A[1], P[0], P[1], 1, { lw, seed: 50 + q * 2 + r }); KIT2D.pline(c, P[0], P[1], B[0], B[1], 1, { lw, seed: 60 + q * 2 + r });
+    }));
+    c.restore();
+  }, { a: 0, x0: 0, x1: 0 });
+  g.add(brMark, arcMark, frMark);
+  // the name chip, left of the row, and the counter card, right of it
+  const name = p.name || p.algo || 'bubble', cs = DS.chipSize(name, { size: 26 }), nm = DS.printFront(cs[0] + 12, cs[1] + 14, (c, w, h) => DS.chipDraw(c, name, w / 2 - 2, h / 2 - 3, { size: 26 }), { ppu: 5 });
+  nm.position.set(x0 - 34 - (cs[0] + 12) / 2, 26, 0); nm.userData.face = 'camera'; g.add(nm);
+  const cw = 118, chh = 84;
+  const cnt = DS.printFront(cw, chh, (c, w, h, st) => {
+    c.save(); c.translate(w / 2, h / 2); c.fillStyle = DS.color('cream'); KIT2D.wobRR(c, w - 6, h - 6, 8, 61, 0.5); c.fill(); c.strokeStyle = DS.color('line'); c.lineWidth = 1.6; c.stroke(); c.restore();
+    DS.textEm(c, String(st ? st.n : 0), w / 2, h * 0.44, 34, { face: 'numeral', align: 'center', base: 'middle', col: 'ink' });
+    DS.captionDraw(c, 'comparisons', w / 2, h * 0.8, { size: 9, spacing: 2, align: 'center' });
+  }, { ppu: 5, state: { n: 0 } });
+  cnt.position.set(x1 + 34 + cw / 2, 47, 0); cnt.userData.face = 'camera'; g.add(cnt);
+  const loop = DS.loop(cnt, { pad: 9, p: 0 }); g.add(loop);
+  g.userData.stage = { bars, vals, index, ptrs, ptrMark, brMark, arcMark, frMark, nm, cnt, loop };
+  return g;
+}
+
+function update(o, p, ch, x) {
+  const S = o.userData.stage, run = stageRun(p), n = run.n, X = (k) => __sx(n, k), W = ST.w;
+  const lift = __c(ch.lift ?? 0), A = stageAt(run, Math.max(0, ch.tick ?? 0), lift), hot = __c(ch.hot ?? 0), grow = __c(ch.in ?? 1), wave = __c(ch.wave ?? 0), va = __c(ch.values ?? 0);
+  const top = (v) => ST.h(v + 1);
+  for (let v = 0; v < n; v++) {
+    const [px, ly, dz] = A.at[v];
+    let k = A.cmpV && (A.cmpV[0] === v || A.cmpV[1] === v) ? hot : 0;
+    // the wave: a band of hero crossing the finished row, by place
+    if (wave > 0 && wave < 1) { const pl = Math.round(px / ST.step + (n - 1) / 2), d = wave * (n + 6) - 3 - pl; k = Math.max(k, d > -3 && d < 3 ? 1 - Math.abs(d) / 3 : 0); }
+    const drop = __c(grow * 1.5 - (v / n) * 0.5), y = (1 - __e(drop)) * 260;
+    S.bars.userData.set(v, 0, { x: px, y: ly + y + (drop <= 0 ? -10000 : 0), z: dz, k });
+    const m = S.vals[v], a = va * (drop >= 1 ? 1 : 0); m.visible = a > 0.01; m.material.opacity = a; m.position.set(px, ly + y + top(v) - 12, dz + W / 2 + 0.6);
+  }
+  { const a = __c(ch.index ?? 0); S.index.visible = a > 0.01; S.index.material.opacity = a; }
+  // pointers: i and j on the compared places (i the left one), the held word on the held place
+  const pa = __c(ch.ptr ?? 0), xs = [];
+  const place = (m, q, on) => { const a = on ? pa : 0; m.visible = a > 0.01; m.material.opacity = a; if (on) { m.position.set(X(q), 12, W / 2 + 52); xs.push(X(q)); } };
+  if (A.cmp) {
+    const [lo, hi] = A.cmp[0] < A.cmp[1] ? A.cmp : [A.cmp[1], A.cmp[0]], h = A.held;
+    place(S.ptrs.i, lo, h !== lo); place(S.ptrs.j, hi, h !== hi); place(S.ptrs.held, h, h >= 0);
+  } else { place(S.ptrs.i, 0, false); place(S.ptrs.j, 0, false); place(S.ptrs.held, 0, false); }
+  DS.set(S.ptrMark, { a: pa, xs });
+  // the compare bracket over the pair (both places' columns as they stand)
+  if (A.cmp) { const [qa, qb] = A.cmp, va0 = A.frame(qa) - 1, vb0 = A.frame(qb) - 1; DS.set(S.brMark, { a: __c(ch.bracket ?? 0) * (1 - Math.sin(Math.PI * A.f)), xa: X(Math.min(qa, qb)), xb: X(Math.max(qa, qb)), ya: top(qa < qb ? va0 : vb0), yb: top(qa < qb ? vb0 : va0) }); }
+  else DS.set(S.brMark, { a: 0 });
+  // swap arcs: the longest move, and its partner when two values trade places
+  const arcs = [], mv = A.movers;
+  if (mv.length && A.f > 0) {
+    const [v, i0, i1] = mv[0]; arcs.push([X(i0), X(i1), Math.max(top(v), ...mv.slice(0, 2).map(q => top(q[0]))), 71]);
+    if (mv.length === 2 && mv[1][1] === i1 && mv[1][2] === i0) arcs.push([X(mv[1][1]), X(mv[1][2]), arcs[0][2], 73]);
+  }
+  DS.set(S.arcMark, { a: __c(ch.arcs ?? 0) * (A.f > 0 ? 1 : 0), arcs, p: __c(A.f * 1.25) });
+  // the frame: the span's edges, sliding
+  DS.set(S.frMark, { a: __c(ch.frame ?? 0) * (A.live ? 1 : 0), x0: X(A.span[0]) - ST.step / 2 - 4, x1: X(A.span[1] - 1) + ST.step / 2 + 4 });
+  // chips
+  { const a = __c(ch.name ?? 1); S.nm.visible = a > 0.01; S.nm.material.opacity = a; S.nm.scale.setScalar(0.8 + 0.2 * __e(a)); }
+  { const a = __c(ch.meter ?? 1); S.cnt.visible = a > 0.01; S.cnt.material.opacity = a; DS.reprint(S.cnt, { n: Math.min(run.ticks, Math.max(0, Math.floor(ch.tick ?? 0))) }); }
+  DS.set(S.loop, { p: __c(ch.loop ?? 0) });
+}

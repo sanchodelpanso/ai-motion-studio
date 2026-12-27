@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<!-- Look 3 for video D (decision 6): coloured pencil, from library/looks/penil-drawing.json (v2). Graphite outlines with
+     a slight wobble, fills laid in as pencil strokes with paper tooth, front-on toy objects on one ruled ground line,
+     lots of paper. Recall is the hero orange; re-reading is putty grey. Mono labels on near-black chips with an orange
+     ✦, numbers in a heavy condensed face. ?m=s01 | s05 | s08 -->
+<html><head><meta charset="utf-8"><title>D · pencil</title>
+<style>
+@font-face { font-family: 'Roboto Condensed'; src: url('/node_modules/@fontsource/roboto-condensed/files/roboto-condensed-latin-800-normal.woff2') format('woff2'); font-weight: 800; }
+@font-face { font-family: 'Roboto Condensed'; src: url('/node_modules/@fontsource/roboto-condensed/files/roboto-condensed-latin-600-normal.woff2') format('woff2'); font-weight: 600; }
+@font-face { font-family: 'JetBrains Mono'; src: url('/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff2') format('woff2'); font-weight: 500; }
+@font-face { font-family: 'JetBrains Mono'; src: url('/node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff2') format('woff2'); font-weight: 700; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #ECEAE5; }
+canvas { display: block; }
+</style></head><body><canvas id="c" width="3840" height="2160" style="width:1920px;height:1080px"></canvas>
+<script type="module">
+const M = new URLSearchParams(location.search).get('m') || 's01';
+const C = { paper: '#ECEAE5', gr: '#2B2724', orange: '#E06A3E', rust: '#B9482B', putty: '#DDD7CB', chip: '#1F1D1B', cream: '#F2E4CF', grey: '#8C857C' };
+const COND = (s, w = 800) => `${w} ${s}px "Roboto Condensed", sans-serif`;
+const MONO = (s, w = 500) => `${w} ${s}px "JetBrains Mono", monospace`;
+await Promise.all([COND(40), COND(40, 600), MONO(40), MONO(40, 700)].map(f => document.fonts.load(f)));
+const cv = document.getElementById('c'), g = cv.getContext('2d'); g.scale(2, 2);
+
+function rnd(seed) { let s = seed >>> 0; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 0x9E3779B9 >>> 0) / 4294967296); }
+let SEED = 1; const R = rnd(99);
+
+// ── shapes as point lists ──
+function rrPts(x, y, w, h, r) {
+  const pts = [], k = 8;
+  const arc = (cx, cy, a0) => { for (let i = 0; i <= k; i++) { const a = a0 + i / k * Math.PI / 2; pts.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); } };
+  arc(x + w - r, y + r, -Math.PI / 2); arc(x + w - r, y + h - r, 0); arc(x + r, y + h - r, Math.PI / 2); arc(x + r, y + r, Math.PI);
+  return pts;
+}
+function rot(pts, cx, cy, a) { const c = Math.cos(a), s = Math.sin(a); return pts.map(([x, y]) => [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]); }
+function resample(pts, closed, step = 5) {
+  const out = [], P = closed ? [...pts, pts[0]] : pts;
+  for (let i = 0; i < P.length - 1; i++) {
+    const [x0, y0] = P[i], [x1, y1] = P[i + 1], n = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / step));
+    for (let j = 0; j < n; j++) out.push([x0 + (x1 - x0) * j / n, y0 + (y1 - y0) * j / n]);
+  }
+  if (!closed) out.push(P[P.length - 1]);
+  return out;
+}
+function pathOf(pts) { g.beginPath(); g.moveTo(...pts[0]); for (const p of pts.slice(1)) g.lineTo(...p); g.closePath(); }
+
+// ── pencil ──
+// a graphite line: two passes, a slow wobble, pressure that swells and fades
+function line(pts, { closed = true, lw = 2.5, col = C.gr, jit = 1.2, alpha = .92 } = {}) {
+  const s = resample(pts, closed, 5), r = rnd(SEED++);
+  for (let pass = 0; pass < 2; pass++) {
+    const ph = [r() * 9, r() * 9, r() * 9];
+    g.strokeStyle = col; g.lineCap = 'round'; g.lineJoin = 'round';
+    for (let i = 0; i < s.length - (closed ? 0 : 1); i++) {
+      const a = s[i], b = s[(i + 1) % s.length];
+      const nx = -(b[1] - a[1]), ny = b[0] - a[0], L = Math.hypot(nx, ny) || 1;
+      const off = k => jit * (Math.sin(k * .21 + ph[0]) + .6 * Math.sin(k * .67 + ph[1])) * (pass ? 1.6 : 1);
+      g.globalAlpha = alpha * (pass ? .42 : 1) * (.72 + .28 * Math.sin(i * .09 + ph[2]));
+      g.lineWidth = lw * (pass ? .6 : 1) * (.8 + .3 * Math.sin(i * .13 + ph[1]));
+      g.beginPath(); g.moveTo(a[0] + nx / L * off(i), a[1] + ny / L * off(i)); g.lineTo(b[0] + nx / L * off(i + 1), b[1] + ny / L * off(i + 1)); g.stroke();
+    }
+  }
+  g.globalAlpha = 1;
+}
+// coloured pencil laid in strokes: a light wash, then broken diagonal strokes, a second layer darker at one side
+function fill(pts, col, { ang = -1.05, gap = 3.1, lw = 1.5, alpha = .78, wash = .30, shade = null } = {}) {
+  const r = rnd(SEED++);
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const mx = (x0 + x1) / 2, my = (y0 + y1) / 2, D = Math.hypot(x1 - x0, y1 - y0) / 2 + 8;
+  g.save(); pathOf(pts); g.clip();
+  g.globalAlpha = wash; g.fillStyle = col; g.fillRect(x0 - 4, y0 - 4, x1 - x0 + 8, y1 - y0 + 8);
+  const layer = (c, a, an, gp, al) => {
+    const dx = Math.cos(an), dy = Math.sin(an), nx = -dy, ny = dx;
+    g.strokeStyle = c; g.lineCap = 'round';
+    for (let o = -D; o < D; o += gp * (.75 + r() * .5)) {
+      let t = -D;
+      while (t < D) {
+        const seg = 18 + r() * 46, cx = mx + nx * o, cy = my + ny * o;
+        g.globalAlpha = al * (.35 + r() * .65); g.lineWidth = lw * (.65 + r() * .7);
+        g.beginPath(); g.moveTo(cx + dx * t, cy + dy * t); g.lineTo(cx + dx * (t + seg) + nx * (r() - .5) * 1.4, cy + dy * (t + seg) + ny * (r() - .5) * 1.4); g.stroke();
+        t += seg - 3 + r() * 6;
+      }
+    }
+  };
+  layer(col, 1, ang, gap, alpha);
+  if (shade) { // a darker pass towards the lower right, as the pencil presses harder in the shade
+    const gr = g.createLinearGradient(x0, y0, x1, y1);
+    g.save(); layer(shade, 1, ang + .5, gap * 1.6, alpha * .55); g.restore();
+  }
+  g.restore(); g.globalAlpha = 1;
+}
+function mix(a, b, k) { const h = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const x = h(a), y = h(b); return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * k)).join(',')})`; }
+function shape(pts, col, o = {}) {
+  if (col) { g.fillStyle = mix(col, C.paper, o.tint ?? .55); pathOf(pts); g.fill(); fill(pts, col, o); }
+  line(pts, o.line || {});
+}
+// the hatched graphite smudge under a thing standing on the ground
+function smudge(cx, y, w) {
+  const r = rnd(SEED++); g.strokeStyle = C.gr; g.lineCap = 'round';
+  for (let i = 0; i < 26; i++) {
+    const k = 1 - Math.abs(i / 25 - .5) * 2, ww = w * (.35 + .65 * k) * (.8 + r() * .3), yy = y + 2 + (i % 5) * 1.6;
+    g.globalAlpha = .07 + .16 * k * r(); g.lineWidth = .9 + r();
+    g.beginPath(); g.moveTo(cx - ww / 2 + r() * 8, yy); g.lineTo(cx + ww / 2 - r() * 8, yy + (r() - .5) * 1.5); g.stroke();
+  }
+  g.globalAlpha = 1;
+}
+function ground(y, x0 = 120, x1 = 1800) { line([[x0, y], [x1, y + 1]], { closed: false, lw: 2, jit: .5, alpha: .75 }); }
+function chip(text, x, y, { star = false, size = 19, align = 'left', fg = C.cream, bg = C.chip } = {}) {
+  g.font = MONO(size, 700); const tw = g.measureText(text).width + (star ? size * 1.25 : 0), w = tw + size * 1.4, h = size * 2;
+  const lx = align === 'center' ? x - w / 2 : align === 'right' ? x - w : x;
+  g.fillStyle = bg; g.beginPath(); g.roundRect(lx, y - h / 2, w, h, h * .32); g.fill();
+  let tx = lx + size * .7;
+  if (star) { g.fillStyle = C.orange; g.font = MONO(size, 700); g.fillText('✦', tx, y + size * .36); tx += size * 1.25; g.font = MONO(size, 700); }
+  g.fillStyle = fg; g.fillText(text, tx, y + size * .36);
+}
+function caps(text, x, y, size, col = C.grey, align = 'center') { g.font = MONO(size, 500); g.letterSpacing = `${size * .28}px`; g.fillStyle = col; g.textAlign = align; g.fillText(text, x, y); g.textAlign = 'left'; g.letterSpacing = '0px'; }
+function big(text, x, y, size, col = C.gr, align = 'left') { g.font = COND(size); g.fillStyle = col; g.textAlign = align; g.fillText(text, x, y); g.textAlign = 'left'; }
+function paper() {
+  g.fillStyle = C.paper; g.fillRect(0, 0, 1920, 1080);
+  const r = rnd(7);
+  for (let i = 0; i < 90000; i++) { g.globalAlpha = .05 * r(); g.fillStyle = r() < .5 ? '#FFFFFF' : '#9C958A'; g.fillRect(r() * 1920, r() * 1080, .6 + r() * 1.6, .5 + r()); }
+  g.globalAlpha = 1;
+}
+// paper tooth: pigment skips the valleys of the paper
+function tooth() {
+  const r = rnd(8); g.fillStyle = C.paper;
+  for (let i = 0; i < 160000; i++) { g.globalAlpha = .35 + r() * .4; g.fillRect(r() * 1920, r() * 1080, .5 + r() * .9, .5 + r() * .7); }
+  g.globalAlpha = 1;
+}
+
+// ── objects ──
+function page(x, y, w, h, a = 0) {
+  const cx = x + w / 2, cy = y + h / 2;
+  shape(rot(rrPts(x, y, w, h, 10), cx, cy, a), C.cream, { alpha: .5, wash: .45 });
+  g.save(); g.translate(cx, cy); g.rotate(a); g.translate(-cx, -cy);
+  big('SEA OTTERS', x + 22, y + 46, 30);
+  const r = rnd(SEED++);
+  for (let i = 0; i < 9; i++) { const lw = (i % 4 === 3 ? .5 : .82 + r() * .14) * (w - 44); line([[x + 22, y + 76 + i * 22], [x + 22 + lw, y + 76 + i * 22]], { closed: false, lw: 2.6, col: C.grey, jit: .6, alpha: .55 }); }
+  g.restore();
+}
+function tally(cx, gy, n, col) {
+  const w = 118, h = 92, x = cx - w / 2, y = gy - h;
+  smudge(cx, gy, w * 1.1);
+  shape(rrPts(x + 46, y - 22, 26, 26, 6), C.putty);
+  line([[x + w, y + h * .55], [x + w + 26, y + h * .55]], { closed: false, lw: 3 });
+  shape(rrPts(x + w + 22, y + h * .55 - 18, 36, 36, 18), null, { line: { lw: 3.2 } });
+  shape(rrPts(x, y, w, h, 22), col, { shade: C.rust });
+  g.fillStyle = C.chip; g.beginPath(); g.roundRect(x + 16, y + 24, w - 32, 42, 8); g.fill();
+  g.font = COND(36); g.fillStyle = C.cream; g.textAlign = 'center'; g.fillText(String(n).padStart(2, '0'), cx, y + 58); g.textAlign = 'left';
+}
+function stack(cx, gy, n, col, tilt = 0) { // slips piled flat, seen from the front
+  smudge(cx, gy, 120);
+  const r = rnd(SEED++);
+  for (let i = 0; i < n; i++) { const y = gy - 11 - i * 11, dx = (r() - .5) * 12; shape(rot(rrPts(cx - 52 + dx, y, 104, 10, 4), cx, y, (r() - .5) * .05 + tilt), col, { alpha: .7, wash: .5, line: { lw: 1.6, jit: .5 } }); }
+}
+function flyer(cx, cy, a, col) { shape(rot(rrPts(cx - 34, cy - 7, 68, 14, 5), cx, cy, a), col, { alpha: .7, wash: .5, line: { lw: 1.7, jit: .6 } }); }
+function wind(x, y, len) { const r = rnd(SEED++); for (let i = 0; i < 3; i++) line([[x, y + i * 14], [x + len * (.6 + r() * .4), y + i * 14 - 6]], { closed: false, lw: 1.6, alpha: .5, jit: .8 }); }
+function gauge(cx, cy, k, col) {
+  const r = 86, outer = [];
+  for (let i = 0; i <= 24; i++) { const a = Math.PI + i / 24 * Math.PI; outer.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]); }
+  const body = [...outer, [cx + r, cy + 16], [cx - r, cy + 16]];
+  shape(body, C.putty, { alpha: .6 });
+  const arc = [];
+  for (let i = 0; i <= 24; i++) { const a = Math.PI + i / 24 * Math.PI * k; arc.push([cx + Math.cos(a) * (r - 14), cy + Math.sin(a) * (r - 14)]); }
+  for (let i = 24; i >= 0; i--) { const a = Math.PI + i / 24 * Math.PI * k; arc.push([cx + Math.cos(a) * (r - 34), cy + Math.sin(a) * (r - 34)]); }
+  fill(arc, col, { alpha: .9, wash: .5 });
+  const a = Math.PI * (1 + k);
+  line([[cx, cy], [cx + Math.cos(a) * (r - 22), cy + Math.sin(a) * (r - 22)]], { closed: false, lw: 4.5, jit: .3 });
+  shape(rrPts(cx - 9, cy - 9, 18, 18, 9), C.gr, { alpha: 1, wash: .9 });
+  caps('CONFIDENCE', cx, cy + 46, 13);
+}
+function calendar(cx, gy) {
+  const w = 150, h = 130, x = cx - w / 2, y = gy - h;
+  smudge(cx, gy, w * 1.1);
+  shape(rrPts(x, y, w, h, 14), C.cream, { alpha: .45, wash: .5 });
+  shape(rrPts(x, y, w, 36, 12), C.orange, { shade: C.rust });
+  for (const dx of [-38, 38]) line(rrPts(cx + dx - 6, y - 14, 12, 26, 6), { lw: 2.2 });
+  big('+7', cx, y + 108, 70, C.gr, 'center');
+  g.font = MONO(15, 700); g.fillStyle = C.chip; g.textAlign = 'center'; g.letterSpacing = '4px'; g.fillText('DAYS', cx + 2, y + 25); g.letterSpacing = '0px'; g.textAlign = 'left';
+}
+function lessonMap(cx, y, ticked) {
+  const icons = [
+    (x) => line([[x - 24, y + 20], [x - 12, y + 4], [x, y + 22], [x + 12, y + 6], [x + 24, y + 18]], { closed: false, lw: 3 }),
+    (x) => { shape(rrPts(x - 24, y + 6, 48, 18, 5), C.putty); },
+    (x) => { shape(rrPts(x - 16, y - 2, 32, 30, 4), C.cream, { alpha: .5 }); },
+    (x) => { shape(rrPts(x - 18, y, 26, 28, 3), C.cream, { alpha: .5 }); line([[x + 2, y + 24], [x + 22, y]], { closed: false, lw: 5 }); },
+  ];
+  icons.forEach((f, i) => {
+    const x = cx + (i - 1.5) * 92; f(x);
+    const box = rrPts(x - 12, y + 42, 24, 24, 5);
+    if (i < ticked) { fill(box, C.orange, { alpha: .95, wash: .7 }); line(box, { lw: 2 }); line([[x - 6, y + 54], [x - 1, y + 60], [x + 8, y + 47]], { closed: false, lw: 3 }); }
+    else line(box, { lw: 2, alpha: .6 });
+  });
+}
+
+// ── S01 ──
+function s01() {
+  paper();
+  const GY = 800; ground(GY, 140, 1780);
+  calendar(960, GY);
+  // the readers: 14 readings, a thin pile, the ideas blowing away; the needle high
+  page(250, 470, 230, 300, -.03); smudge(365, GY, 240);
+  tally(600, GY, 14, C.putty); chip('AVG', 600, 640, { align: 'center', size: 16 });
+  stack(400, GY - 2 + 0, 0, C.cream); stack(800, GY, 6, C.putty);
+  [[720, 600, .5], [660, 540, -.6], [590, 470, .9], [700, 440, -.2], [560, 390, .4]].forEach(([x, y, a]) => flyer(x, y, a, C.putty));
+  wind(760, 520, 120);
+  gauge(370, 330, .78, C.grey);
+  // the recall group: 3 readings, a tall pile that stays; the needle lower
+  page(1150, 470, 230, 300, .03); smudge(1265, GY, 240);
+  tally(1500, GY, 3, C.orange); chip('AVG', 1500, 640, { align: 'center', size: 16, star: true });
+  stack(1690, GY, 16, C.orange);
+  gauge(1270, 330, .55, C.orange);
+  tooth();
+}
+
+// ── S05: memory, drawn as a cabinet of drawers in graphite; the third pull, a rope ──
+function s05() {
+  paper();
+  const GY = 940; ground(GY, 140, 1780);
+  const X = 640, Y = 120, cols = 7, rows = 6, dw = 138, dh = 104, gp = 14, W = cols * (dw + gp) + gp, H = rows * (dh + gp) + gp;
+  smudge(X + W / 2, GY, W * .9);
+  shape(rrPts(X, Y, W, H + (GY - Y - H), 18), C.gr, { alpha: .55, wash: .55, gap: 2.6 });
+  const open = [3, 2];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    const x = X + gp + c * (dw + gp), y = Y + gp + r * (dh + gp);
+    if (c === open[0] && r === open[1]) { fill(rrPts(x, y, dw, dh, 10), '#0E0D0C', { alpha: .9, wash: .85 }); continue; }
+    shape(rrPts(x, y, dw, dh, 12), C.putty, { alpha: .55, wash: .4, line: { lw: 2 } });
+    line(rrPts(x + dw / 2 - 24, y + 18, 48, 18, 3), { lw: 1.6, alpha: .7 });
+    line([[x + dw / 2 - 18, y + dh - 24], [x + dw / 2 + 18, y + dh - 24]], { closed: false, lw: 4, jit: .4 });
+  }
+  // the pulled drawer, run out towards us (down and left): its inside, its right side, the answer rising out of it, its front
+  const sx = X + gp + open[0] * (dw + gp), sy = Y + gp + open[1] * (dh + gp);
+  const fw = dw * 1.3, fh = dh * 1.3, fx = sx - 120, fy = sy + 120;
+  shape([[sx + dw, sy], [sx + dw, sy + dh], [fx + fw, fy + fh], [fx + fw, fy]], C.putty, { shade: C.gr, alpha: .8, tint: .3 });
+  shape([[sx, sy], [sx + dw, sy], [fx + fw, fy], [fx, fy]], C.gr, { alpha: .9, tint: .1 });
+  const AW = 250, AH = 150, ax = fx + fw / 2 - AW / 2 + 6, ay = fy - AH + 46;
+  shape(rot(rrPts(ax, ay, AW, AH, 10), ax + AW / 2, ay + AH, -.06), C.cream, { alpha: .45, wash: .5, tint: .4 });
+  g.save(); g.translate(ax + AW / 2, ay + AH); g.rotate(-.06); g.translate(-(ax + AW / 2), -(ay + AH));
+  big('the densest fur', ax + 20, ay + 50, 33); big('of any animal', ax + 20, ay + 88, 33); g.restore();
+  shape(rrPts(fx, fy, fw, fh, 14), C.orange, { shade: C.rust, alpha: .85 });
+  line(rrPts(fx + fw / 2 - 30, fy + 22, 60, 22, 3), { lw: 1.8 });
+  // the question card on the left, standing on the ground
+  const QX = 170, QW = 380, QH = 230, QY = GY - QH - 150;
+  line([[QX + QW / 2 - 40, QY + QH], [QX + QW / 2 - 60, GY]], { closed: false, lw: 3 }); line([[QX + QW / 2 + 40, QY + QH], [QX + QW / 2 + 60, GY]], { closed: false, lw: 3 });
+  smudge(QX + QW / 2, GY, 200);
+  shape(rrPts(QX, QY, QW, QH, 14), C.cream, { alpha: .5, wash: .55 });
+  chip('Q', QX + 26, QY + 44, { star: true, size: 20 });
+  big('HOW DO SEA OTTERS', QX + 26, QY + 128, 40); big('KEEP WARM?', QX + 26, QY + 176, 40);
+  // the rope from the card to the drawer's pull: an orange band with its strands laid round it
+  const pts = []; const P0 = [QX + QW - 6, QY + QH * .62], P3 = [fx + fw / 2, fy + fh - 26], C1 = [QX + QW + 220, QY + QH + 240], C2 = [P3[0] - 300, P3[1] + 260];
+  for (let i = 0; i <= 60; i++) { const t = i / 60, u = 1 - t; pts.push([u * u * u * P0[0] + 3 * u * u * t * C1[0] + 3 * u * t * t * C2[0] + t * t * t * P3[0], u * u * u * P0[1] + 3 * u * u * t * C1[1] + 3 * u * t * t * C2[1] + t * t * t * P3[1]]); }
+  const side = (s) => pts.map((p, i) => { const q = pts[Math.min(i + 1, 60)], o = pts[Math.max(i - 1, 0)], nx = -(q[1] - o[1]), ny = q[0] - o[0], L = Math.hypot(nx, ny); return [p[0] + nx / L * 13 * s, p[1] + ny / L * 13 * s]; });
+  const band = [...side(1), ...side(-1).reverse()];
+  shape(band, C.orange, { shade: C.rust, alpha: .9, wash: .45 });
+  const a = side(1), b = side(-1);
+  for (let i = 2; i < 60; i += 2) line([[a[i][0], a[i][1]], [b[i + 1][0], b[i + 1][1]]], { closed: false, lw: 1.8, col: C.rust, alpha: .7, jit: .3 });
+  shape(rrPts(P3[0] - 22, P3[1] - 8, 44, 16, 8), C.gr, { alpha: 1, wash: .9 });
+  tooth();
+}
+
+// ── S08: a week later; each tray at its new count, the lines from the 5-minute marks cross ──
+function s08() {
+  paper();
+  const Y = p => 1130 - p * 11.2, AX = 470, TX = 980, TW = 440;
+  lessonMap(960, 40, 1);
+  // the ruler: a putty bar with ticks, the 5-minute marks on it
+  shape(rrPts(AX - 16, Y(95), 32, Y(25) - Y(95), 8), C.putty, { alpha: .6 });
+  for (let p = 30; p <= 90; p += 10) line([[AX - 16, Y(p)], [AX - 2, Y(p)]], { closed: false, lw: 1.6 });
+  for (const [p0, p1, col] of [[83, 40, C.gr], [71, 61, C.orange]]) {
+    const r = rnd(SEED++);
+    for (let t = 0; t < 1; t += .045) { const x0 = AX + 22 + (TX - 30 - AX - 22) * t, x1 = AX + 22 + (TX - 30 - AX - 22) * (t + .025); line([[x0, Y(p0) + (Y(p1) - Y(p0)) * t], [x1, Y(p0) + (Y(p1) - Y(p0)) * (t + .025)]], { closed: false, lw: 3, col, jit: .3, alpha: .85 }); }
+    shape(rrPts(AX - 13, Y(p0) - 13, 26, 26, 13), col === C.gr ? C.putty : C.orange, { alpha: .95, wash: .7 });
+    big(p0 + '%', AX - 34, Y(p0) + 13, 36, C.gr, 'right');
+  }
+  caps('5 MIN LATER', AX, Y(25) + 56, 16);
+  caps('1 WEEK LATER', TX + TW / 2, Y(25) + 56, 16, C.gr);
+  // the trays, front-on: an open box, slips standing in it
+  const tray = (cy, n, col, tied) => {
+    const x = TX, y = cy - 46, h = 96;
+    const r = rnd(SEED++);
+    for (let i = 0; i < n; i++) { const sx = x + 30 + (i % 9) * 42 + r() * 4, sh = 34 + r() * 28; shape(rot(rrPts(sx, y - sh + 30, 30, sh, 5), sx + 15, y + 30, (r() - .5) * .25), col, { alpha: .6, wash: .5, line: { lw: 1.5, jit: .4 } }); }
+    if (tied) for (let k = 0; k < 2; k++) line([[x - 6, y + 4 + k * 16], [x + 120, y - 4 + k * 16], [x + 260, y + 2 + k * 16], [x + TW + 6, y - 2 + k * 16]], { closed: false, lw: 3.4, col: C.rust, jit: 1 });
+    shape(rrPts(x, y + 10, TW, h - 10, 12), C.putty, { shade: C.gr, alpha: .7 });
+    smudge(x + TW / 2, y + h + 4, TW * .9);
+  };
+  tray(Y(61), 16, C.orange, true);
+  tray(Y(40), 9, C.cream, false);
+  [[970, Y(40) - 70, .6], [900, Y(40) - 130, -.5], [820, Y(40) - 170, 1.1], [740, Y(40) - 230, -.2]].forEach(([x, y, a]) => flyer(x, y, a, C.cream));
+  wind(860, Y(40) - 70, 110);
+  chip('RECALL', TX + TW + 40, Y(61) - 42, { star: true, size: 18 });
+  big('61%', TX + TW + 36, Y(61) + 58, 108, C.orange);
+  chip('RE-READ', TX + TW + 40, Y(40) - 42, { size: 18, bg: C.putty, fg: C.gr });
+  big('40%', TX + TW + 36, Y(40) + 58, 108, C.gr);
+  tooth();
+}
+
+({ s01, s05, s08 })[M]();
+window.__ready = true;
+</script></body></html>

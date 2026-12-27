@@ -1,0 +1,12 @@
+{"id":"coin0-in-k1","target":"coin0","verb":"keys","channel":"in","keys":[[0,0],[0.43333,0],[0.5,1,"linear"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}
+{"id":"coin0-fall-k2","target":"coin0","verb":"keys","channel":"fall","keys":[[0,0],[0.43333,0],[0.55,1,"eout"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}
+{"id":"coin1-in-k3","target":"coin1","verb":"keys","channel":"in","keys":[[0,0],[0.48,0],[0.54667,1,"linear"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}
+{"id":"coin1-fall-k4","target":"coin1","verb":"keys","channel":"fall","keys":[[0,0],[0.48,0],[0.59667,1,"eout"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}
+{"id":"coin2-in-k5","target":"coin2","verb":"keys","channel":"in","keys":[[0,0],[0.52667,0],[0.59333,1,"linear"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}
+{"id":"coin2-fall-k6","target":"coin2","verb":"keys","channel":"fall","keys":[[0,0],[0.52667,0],[0.64333,1,"eout"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}
+{"id":"coin3-in-k7","target":"coin3","verb":"keys","channel":"in","keys":[[0,0],[0.57333,0],[0.64,1,"linear"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}
+{"id":"coin3-fall-k8","target":"coin3","verb":"keys","channel":"fall","keys":[[0,0],[0.57333,0],[0.69,1,"eout"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}
+{"id":"panel-draw-k9","target":"panel","verb":"keys","channel":"draw","keys":[[0,0],[0.01667,0],[0.16667,1,"eio"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}
+{"id":"stack-n-k10","target":"stack","verb":"keys","channel":"n","keys":[[0,0],[0.08333,0],[0.46667,7,"linear"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}
+{"id":"line-in-k11","target":"line","verb":"keys","channel":"in","keys":[[0,0],[0.06667,0],[0.16667,1,"linear"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}
+{"id":"line-draw-k12","target":"line","verb":"keys","channel":"draw","keys":[[0,0],[0.15,0],[0.6,1,"eio"]],"start":{"at":0},"length":6,"by":"hand","moment":"at-0"}

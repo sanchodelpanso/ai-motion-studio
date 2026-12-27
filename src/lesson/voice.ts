@@ -4,6 +4,7 @@
 // the file is decoded once too, for its waveform. Word times come from the line (forced-aligned when it was spoken),
 // or are estimated from where the speech is in the file. A recording of the lesson (lesson-record-page.ts) is told of each
 // line as it starts and as it is cut (`tap`), and mixes the files into a track of its own.
+import { performance, requestAnimationFrame, cancelAnimationFrame, lessonClock } from './clock.ts';
 import type { Line } from './types.ts';
 
 export interface Playing { id: string; rate: number; stop(): void }
@@ -20,7 +21,20 @@ export class Voice {
   /** Told of each line as it starts (its rate) and as it is cut short (a recording of the lesson). */
   tap: ((e: { id: string; rate: number } | { stop: string }) => void) | null = null;
 
-  constructor(readonly lines: Record<string, Line>, private readonly root: URL, private readonly muted: () => boolean) {}
+  constructor(readonly lines: Record<string, Line>, private readonly root: URL, private readonly muted: () => boolean) {
+    this.unheard = lessonClock.listen(() => this.sync());
+  }
+  private readonly unheard: () => void;
+
+  /** The line's sound held to the lesson's clock (the studio's pause, speed and seek): stopped, or on from its moment. */
+  private sync() {
+    const c = this.current;
+    if (!c?.el) return;
+    if (!lessonClock.running) { c.el.pause(); return; }
+    c.el.playbackRate = c.rate * lessonClock.rate;
+    c.el.currentTime = Math.max(0, (performance.now() - c.t0) / 1000 * c.rate);
+    if (c.el.paused) void c.el.play().catch(() => { if (this.current === c) c.el = null; });
+  }
 
   /** Every line's file fetched and decoded (for waveforms), and an element made ready to play it. */
   async load() {
@@ -95,9 +109,9 @@ export class Voice {
     const cur: Current = { id, el, raf: 0, t0: performance.now() - from / rate * 1000, rate, done: false, tick, end };
     this.current = cur;
     if (el) {
-      el.playbackRate = rate; el.currentTime = from;
+      el.playbackRate = rate * lessonClock.rate; el.currentTime = from;
       // a refused play (no press yet) leaves the clock to say it silently
-      el.play().catch(() => { if (this.current === cur) cur.el = null; });
+      if (lessonClock.running) el.play().catch(() => { if (this.current === cur) cur.el = null; });
     }
     const step = () => {
       if (this.current !== cur || cur.done) return;
@@ -131,5 +145,5 @@ export class Voice {
   setMuted(m: boolean) { const c = this.current; if (c?.el && m) { c.el.pause(); c.el = null; } }
   get playing(): string | null { return this.current?.id ?? null; }
 
-  dispose() { this.stop(); this.els.forEach(e => { e.removeAttribute('src'); e.load(); }); this.els.clear(); }
+  dispose() { this.unheard(); this.stop(); this.els.forEach(e => { e.removeAttribute('src'); e.load(); }); this.els.clear(); }
 }

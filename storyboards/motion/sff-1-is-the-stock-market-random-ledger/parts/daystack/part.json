@@ -1,0 +1,30 @@
+{
+ "$name": "daystack",
+ "about": "Every day of the board’s data (2,528 daily returns) as one slate mark. draw sets them on in the order they came, each a hairline up or down from zero (the static); stack sends each one to its quarter-percent bin, losses left and gains right, where they pile into the histogram on a baseline with percent ticks. bell draws the model’s curve over them in cobalt; excess turns what stands above the curve crimson; tail turns the days beyond that many sigmas crimson; lift magnifies the heights so single days at the edges can be seen; drops are dashed lines at each sigma; mean a cobalt line at the average beside a dashed zero.",
+ "size": [1200,520],
+ "params": {
+  "w": {"kind":"number","default":1200},
+  "h": {"kind":"number","default":520},
+  "span": {"kind":"number","default":5.2,"about":"percent from the middle to the frame’s edge"},
+  "bin": {"kind":"number","default":0.25,"about":"a bin’s width in percent"},
+  "full": {"kind":"number","default":350,"about":"days a full-height bar holds"},
+  "tone": {"kind":"choice","default":"slate"},
+  "sigmas": {"kind":"number","default":3,"about":"dashed drops out to this sigma"},
+  "from": {"kind":"text","default":"1977"},
+  "to": {"kind":"text","default":"1987"},
+  "back": {"kind":"choice","default":"yes","about":"yes: the bars step back a little under the curve"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0: not drawn; 1: whole"},
+  "draw": {"kind":"progress","default":1,"about":"the days set on, from the first"},
+  "stack": {"kind":"progress","default":1,"about":"0: in the order they came; 1: stacked by size"},
+  "bell": {"kind":"progress","default":0,"about":"the model’s curve drawn over"},
+  "excess": {"kind":"progress","default":0,"about":"what stands above the curve turned crimson"},
+  "tail": {"kind":"number","default":0,"about":"days beyond this many sigmas turned crimson; 0 for none"},
+  "lift": {"kind":"number","default":1,"about":"heights magnified this many times"},
+  "drops": {"kind":"progress","default":0,"about":"dashed lines at each sigma"},
+  "mean": {"kind":"progress","default":0,"about":"the average’s cobalt line and a dashed zero"}
+ },
+ "code": {"file":"parts/daystack/daystack.js"},
+ "made": {"by":"hand","at":1796765203618}
+}

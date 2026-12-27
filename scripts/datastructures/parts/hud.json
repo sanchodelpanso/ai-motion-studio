@@ -1,0 +1,3 @@
+{ "about": "What keeps its place all video: the sign-up box (a name typed, its answer stamped), the dial N with its place, the meter (time for one check against a line at 1 ms) and the board (the three marks, one chip a structure). Everything comes from its spec.",
+  "size": [1600, 900], "params": { "spec": "{}" },
+  "channels": { "in": { "about": "shown", "min": 0, "max": 1, "default": 1 } } }

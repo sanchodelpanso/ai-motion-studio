@@ -1,0 +1,33 @@
+{
+ "$name": "the-race@pencil",
+ "scene": "the-race",
+ "length": 43.745,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[12,32.7,-44.6,45,35.26,2400,24,1000]},"id":"camera","type":"camera","about":"Isometric, orthographic: the flight card, a slow push; wide on the eight lanes; in on the ? lane as it wins, wide for bubble's 496, the deal and race 2.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"race","type":"race","about":"Eight lanes of the same 32 shuffled columns, each sorted by its own algorithm one comparison a tick; the ? lane wins; dealt again almost in order, bubble comes second.","means":"every sorting algorithm, raced on the same data","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"fl","type":"flights","about":"The flight list: a million results, the Price button pressed, the rows snapping into price order; then frozen under a spinner.","means":"sorting, felt: the same click, a fast sort or a slow one","at":{"x":629.1,"y":725.5,"z":723.9,"a":1,"rot":0,"sc":0.72}},
+  {"params":{"fmt":"s2"},"id":"sw1","type":"stopwatch","about":"The fast sort's stopwatch: 0.02 s.","at":{"x":1058.8,"y":926.1,"z":266.8,"a":1,"rot":0.785,"sc":1.25}},
+  {"params":{"fmt":"mmss","hero":1},"id":"sw2","type":"stopwatch","about":"The wrong sort's stopwatch, running to 8:00 (orange).","at":{"x":1218,"y":607.7,"z":426,"a":1,"rot":0.785,"sc":1.25}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.79],"ids":["fl"],"why":"a million flights; the pointer on Price"},
+  {"at":[3.79,7.518],"ids":["fl","sw1"],"why":"pressed: the rows snap into price order; 0.02 s"},
+  {"at":[7.518,12.325],"ids":["fl","sw2"],"why":"the wrong sort: frozen under a spinner, the second stopwatch running to 8:00"},
+  {"at":[12.325,15.989],"ids":["fl","race"],"why":"the card folds away; the seven textbook lanes"},
+  {"at":[15.989,17.23],"ids":["race"],"why":"the eighth: the ? lane, in front"},
+  {"at":[17.23,26.099],"ids":["race"],"why":"the sort inside Chrome, Python and Android"},
+  {"at":[26.099,30.541],"ids":["race"],"why":"the race: only the ? lane is orange"},
+  {"at":[30.541,32.369],"ids":["race"],"why":"the winner: the ? lane, 114; the logos in front of it"},
+  {"at":[32.369,33.734],"ids":["race"],"why":"less than a quarter of bubble sort's work: 114 against 496"},
+  {"at":[33.734,41.464],"ids":["race"],"why":"dealt again: a price list almost in order"},
+  {"at":[41.464,43.745],"ids":["race"],"why":"bubble sort jumps to second; the ? lane drops to fifth"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1797023652116,
+  "notes": "Scene 1 staged by hand from plan docs/sorting/plans/01-03-pilot.md v3 (scripts/sorting/takes/01-the-race.mjs)."
+ },
+ "dim": "3d"
+}

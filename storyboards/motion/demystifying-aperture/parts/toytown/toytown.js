@@ -21,7 +21,7 @@ function __loadLayout(g) {
   // (the layout's own anchors, and each peak's upper slope as peak1 … peakN, left to right: a view names the one it shows)
   return fetch(DIORAMA + 'layout.json').then(r => r.json()).then(l => {
     const peaks = Object.fromEntries((l.peaks || []).slice().sort((a, b) => a[0] - b[0]).map((p, i) => [`peak${i + 1}`, [p[0], p[3] * 1.12, p[1]]]));
-    g.userData.anchors = { ...l.anchors, ...peaks };
+    g.userData.anchors = { ...l.anchors, ...peaks, pinwheel: [WHEEL.x, WHEEL.y, WHEEL.z], cabinFar: [430, 40, 1240] };
     return l;
   });
 }
@@ -82,8 +82,8 @@ function __grass(g, layout, heights, lm, intensity) {
     im.setColorAt(i, c);
   });
   im.instanceMatrix.needsUpdate = true; im.instanceColor.needsUpdate = true;
-  im.frustumCulled = false; im.userData.noPick = true; im.userData.outdoors = true;
-  g.add(named(im, 'grass'));
+  im.frustumCulled = false; im.userData.noPick = true;
+  g.userData.out.add(named(im, 'grass'));
 }
 
 /** The baked diorama's pieces given the look's materials: light maps, the toys' reflections, the windows' glow, the bulbs. */
@@ -135,11 +135,83 @@ function __recolor(map) {
   return t;
 }
 
+// ---- the garden pinwheel by the road: four folded sails on a pin, spinning in the wind ----
+// spin 0 → 1: one turn (what is shown: slowed down, for the eye). Its smear is the real thing's: TURNS a second over the
+// camera's shutter time, which in A follows the aperture (1/4000 s at f/1.4 … 1/15 s at f/22) and in M stays 1/250 s.
+const WHEEL = { x: 257, y: 74, z: 672, ground: .4, R: 31, turn: .42, tip: -.05, TURNS: 4 };
+// one sail: the triangle between two half-diagonals of a paper square, the corner at one's end rolled over to the middle
+function __sail(L, n) {
+  const r = .12 * L, x0 = (L - Math.PI * r) / 2, pos = [], idx = [], id = (i, j) => i * (n + 1) - i * (i - 1) / 2 + j;
+  for (let i = 0; i <= n; i++) for (let j = 0; j <= n - i; j++) {
+    const x = i / n * L, y = j / n * L;
+    if (x < x0) pos.push(x, y, 0);
+    else if (x < x0 + Math.PI * r) { const a = (x - x0) / r; pos.push(x0 + r * Math.sin(a), y, r * (1 - Math.cos(a))); }
+    else pos.push(x0 - (x - x0 - Math.PI * r), y, 2 * r);
+  }
+  for (let i = 0; i < n; i++) for (let j = 0; j < n - i; j++) {
+    idx.push(id(i, j), id(i + 1, j), id(i, j + 1));
+    if (j < n - i - 1) idx.push(id(i + 1, j), id(i + 1, j + 1), id(i, j + 1));
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  return { g, top: 2 * r };
+}
+function __pinwheel() {
+  const all = named(new THREE.Group(), 'pinwheel'); all.position.set(WHEEL.x, 0, WHEEL.z);
+  // (it is its own step's: in the car's views it would stand cut by the picture's edge)
+  all.userData.within = 420;
+  const toy = (col, rough, metal) => { const m = new THREE.MeshStandardMaterial({ color: col, roughness: rough, metalness: metal ?? 0, envMapIntensity: .8 }); golden(e => { m.envMap = e; m.needsUpdate = true; }); return m; };
+  const wood = toy('#E0B070', .55), brass = toy('#F5A524', .3);
+  const stick = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.7, WHEEL.y + 2 - WHEEL.ground, 20), wood); stick.position.y = (WHEEL.y + 2 + WHEEL.ground) / 2 - 1; all.add(stick);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(2.4, 24, 16), wood); knob.position.y = WHEEL.y + 2.4; all.add(knob);
+  const head = new THREE.Group(); head.position.y = WHEEL.y; head.rotation.set(WHEEL.tip, Math.PI + WHEEL.turn, 0, 'YXZ'); all.add(head);
+  // the sails: glossy paper, two of each colour, light showing through them as it does through paper
+  const paper = new THREE.MeshStandardMaterial({ color: '#FFFFFF', roughness: .42, envMapIntensity: .8, side: THREE.DoubleSide });
+  golden(e => { paper.envMap = e; paper.needsUpdate = true; });
+  paper.onBeforeCompile = sh => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aFront; attribute vec3 aBack; varying vec3 vFront; varying vec3 vBack;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvFront = aFront; vBack = aBack;');
+    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vFront; varying vec3 vBack;').replace('#include <color_fragment>', 'diffuseColor.rgb = gl_FrontFacing ? vFront : vBack;')
+      .replace('#include <lights_fragment_maps>', THREE.ShaderChunk.lights_fragment_maps.replace('iblIrradiance += getIBLIrradiance( geometryNormal );', 'iblIrradiance += .9 * getIBLIrradiance( geometryNormal ) + .75 * getIBLIrradiance( -geometryNormal );'));
+  };
+  paper.customProgramCacheKey = () => 'pinwheel-paper';
+  const rotor = new THREE.Group(), { g: sail, top } = __sail(WHEEL.R, 26), col = h => new THREE.Color(h), n = sail.attributes.position.count;
+  const CORAL = col('#E2432B'), CREAM = col('#F6E9CC'), AMBER = col('#F5A524'), TEAL = col('#1F8F87');
+  for (let i = 0; i < 4; i++) {
+    const s = sail.clone(), [f, b] = i % 2 ? [CREAM, TEAL] : [CORAL, AMBER], A = c => { const a = new Float32Array(n * 3); for (let k = 0; k < n; k++) a.set([c.r, c.g, c.b], k * 3); return new THREE.BufferAttribute(a, 3); };
+    s.setAttribute('aFront', A(f)); s.setAttribute('aBack', A(b));
+    const m = new THREE.Mesh(s, paper); m.rotation.z = i * Math.PI / 2; rotor.add(m);
+  }
+  const shot = exposure(rotor, WHEEL.R * 1.16); shot.position.z = 3.2; head.add(shot);
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(.9, .9, 5, 16), brass); pin.rotation.x = Math.PI / 2; pin.position.z = 1.6; head.add(pin);
+  const cap = new THREE.Mesh(new THREE.SphereGeometry(2.6, 28, 18), brass); cap.scale.z = .62; cap.position.z = 3.2 + top + .8; head.add(cap);
+  // what a tap on it meets (the sails are drawn as an exposure, not as meshes of the scene)
+  const hit = new THREE.Mesh(new THREE.CircleGeometry(WHEEL.R, 40), new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, side: THREE.DoubleSide })); hit.position.z = 3.2; head.add(hit);
+  all.traverse(o => { o.userData.part = 'pinwheel'; });
+  all.userData.shot = shot;
+  return all;
+}
+
+function update(g, p, ch) {
+  const w = g.userData.wheel?.userData.shot;
+  if (!w) return;
+  const s = Math.max(0, Math.min(8, (ch.aperture ?? 0) * 8)), shutter = 1 / 250 * ((ch.mode ?? 0) > .5 ? 1 : Math.pow(2, s - 4));
+  w.userData.angle = (ch.spin ?? 0) * Math.PI * 2;
+  w.userData.sweep = WHEEL.TURNS * Math.PI * 2 * shutter;
+}
+
 function build() {
   const g = new THREE.Group();
   setSky(DIORAMA + 'sky.hdr');
   g.userData.anchors = {};
-  const holder = new THREE.Group(); holder.scale.setScalar(1000); g.add(holder);
+  // (out of the lens's own studio altogether: nothing of it shows there)
+  const out = g.userData.out = new THREE.Group(); out.userData.outdoors = true; g.add(out);
+  const holder = new THREE.Group(); holder.scale.setScalar(1000); out.add(holder);
+  out.add(g.userData.wheel = __pinwheel());
+  // low far hills over the foot of the mountains as the pinwheel's view sees them (they stand past the meadow's edge)
+  // (lit from above by their slope, as the meadow's bake is)
+  const hill = new THREE.MeshBasicMaterial({ vertexColors: true }), dome = new THREE.SphereGeometry(1, 64, 32), lo = new THREE.Color('#857650'), hi = new THREE.Color('#B7A67C'), c = new THREE.Color(), cols = [];
+  for (let i = 0; i < dome.attributes.position.count; i++) { c.copy(lo).lerp(hi, Math.pow(Math.max(0, dome.attributes.position.getY(i)), 1.4)); cols.push(c.r, c.g, c.b); }
+  dome.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
+  for (const [x, z, w, h] of [[540, 2400, 400, 150], [840, 2470, 380, 168], [280, 2420, 330, 128]]) { const m = new THREE.Mesh(dome, hill); m.scale.set(w, h, 110); m.position.set(x, 12, z); out.add(named(m, 'hills')); }
   Promise.all([fetch(DIORAMA + 'manifest.json').then(r => r.json()), __loadLayout(g), fetch(DIORAMA + 'height.bin').then(r => r.arrayBuffer())]).then(([manifest, layout, hb]) => {
     holder.add(MODELS.load(DIORAMA + manifest.glb, root => __dress(root, g, manifest, layout)));
     MODELS.texture(DIORAMA + manifest.lightmaps.ground.file).then(t => __grass(g, layout, new Int16Array(hb), __pixels(t), manifest.lightmaps.ground.intensity));

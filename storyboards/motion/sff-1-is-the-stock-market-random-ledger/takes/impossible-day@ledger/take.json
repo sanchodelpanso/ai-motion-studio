@@ -1,0 +1,45 @@
+{
+ "$name": "impossible-day@ledger",
+ "scene": "impossible-day",
+ "length": 51.393,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight on the page; pushes in on the fact sheet’s first row.","at":{"x":0,"y":0,"z":0}},
+  {"params":{},"id":"paper","type":"paper","about":"Cream graph paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":680,"h":460,"name":"Coin flips","nameTone":"ink"},"id":"boxA","type":"panel","about":"The left chart’s frame; named COIN FLIPS on the answer.","at":{"x":-390,"y":0,"z":-40,"a":1,"rot":0,"sc":1},"means":"a hundred coin flips"},
+  {"params":{"w":680,"h":460,"name":"The real market","nameTone":"cobalt"},"id":"boxB","type":"panel","about":"The right chart’s frame; named THE REAL MARKET on the answer.","at":{"x":390,"y":0,"z":-40,"a":1,"rot":0,"sc":1},"means":"a hundred real trading days"},
+  {"params":{"w":600,"h":370,"n":101,"rules":5,"lo":47.6,"hi":60.4,"tone":"ink","dot":"no","lw":5,"series":"coin100"},"id":"lineA","type":"linechart","about":"A hundred coin flips as a price, in ink.","at":{"x":-390,"y":0,"z":-40,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":600,"h":370,"n":101,"rules":5,"lo":47.6,"hi":60.4,"tone":"ink","dot":"no","lw":5,"series":"dow100","tone2":"cobalt"},"id":"lineB","type":"linechart","about":"A hundred real days of the Dow, in the same ink; cobalt on the answer.","at":{"x":390,"y":0,"z":-40,"a":1,"rot":0,"sc":1}},
+  {"params":{"glyph":"H","back":"T","r":62},"id":"coin","type":"coin","about":"The coin: H on one side, T on the other.","at":{"x":-58,"y":0,"z":356,"a":1,"rot":0,"sc":1},"means":"heads up, tails down"},
+  {"params":{"dir":"up","tone":"cobalt","len":120},"id":"up","type":"arrow","about":"Heads: the line goes up.","at":{"x":60,"y":0,"z":356,"a":1,"rot":0,"sc":1}},
+  {"params":{"dir":"down","tone":"crimson","len":120},"id":"down","type":"arrow","about":"Tails: the line goes down.","at":{"x":60,"y":0,"z":356,"a":1,"rot":0,"sc":1}},
+  {"params":{"head":0,"foot":0.4},"id":"wedge","type":"wedge","about":"The dark ground sweeping in from the right, its edge a diagonal.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"kind":"crash","seed":9,"n":38,"w":640,"h":780,"tone":"crimson","night":"yes","rules":0,"axis":"no","lw":8},"id":"fall","type":"linechart","about":"The Dow’s days before, then Monday’s fall, with an arrowhead.","at":{"x":-240,"y":0,"z":2,"a":1,"rot":0,"sc":1},"means":"the fall"},
+  {"params":{"text":"Monday, 19 Oct 1987","size":38,"night":"yes","bar":"crimson"},"id":"date","type":"label","about":"The date.","at":{"x":132,"y":0,"z":-350,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"−22.6%","size":160,"night":"yes"},"id":"loss","type":"bignum","about":"The day’s loss.","at":{"x":436,"y":0,"z":-214,"a":1,"rot":0,"sc":1},"means":"the market lost 22.6% in one day"},
+  {"params":{"value":"−3.2%","label":"A coin’s worst day in ten years","tone":"cobalt","size":62,"from":"right"},"id":"model","type":"callout","about":"A coin’s worst day in ten years.","at":{"x":330,"y":0,"z":2,"a":1,"rot":0,"sc":1},"means":"the model’s own worst day"},
+  {"params":{"glyph":"H","back":"T","r":46},"id":"coin2","type":"coin","about":"That coin again, beside its figure.","at":{"x":716,"y":0,"z":2,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"Age of the universe  13,800,000,000 years","size":24,"weight":500,"night":"yes"},"id":"age","type":"label","about":"The age of the universe, for scale.","at":{"x":132,"y":0,"z":178,"a":1,"rot":0,"sc":1}},
+  {"params":{"name":"The model’s wait for a day like this","max":66,"per":22,"size":40,"night":"yes","lead":"4"},"id":"wait","type":"digits","about":"The wait the model gives for such a day: a number that keeps growing.","at":{"x":132,"y":0,"z":266,"a":1,"rot":0,"sc":1},"means":"longer than the universe has existed"},
+  {"params":{"rows":[["Volatility","cobalt","15.8%","none"],["Average return","ink","9.4%","none"],["Compound return","ink","8.2%","none"],["Beta","ink","0.92","none"],["Sharpe ratio","ink","0.54","none"],["Max drawdown","crimson","−34.2%","none"],["Value at risk","crimson","−2.3%","none"]],"w":1040,"rowH":88,"size":46,"title":"Global Equity Fund · fact sheet","pick":0},"id":"sheet","type":"table","about":"The fund’s fact sheet: seven rows, volatility first; that row is picked out.","at":{"x":0,"y":0,"z":20,"a":1,"rot":0,"sc":1},"means":"the same math, on every fund’s fact sheet"},
+  {"params":{"text":"Is the Stock\nMarket Random?","size":158,"w":1340,"bar":"crimson"},"id":"title","type":"headline","about":"The episode’s question over its crimson rule.","at":{"x":0,"y":0,"z":-80,"a":1,"rot":0,"sc":1},"means":"the episode’s question"},
+  {"params":{"text":"Statistics for finance","size":30,"weight":500,"tone":"inkSoft"},"id":"series","type":"label","about":"The series’ name.","at":{"x":-670,"y":0,"z":190,"a":1,"rot":0,"sc":1}},
+  {"params":{"glyph":"H","back":"T","r":92,"tilt":0.15},"id":"coin3","type":"coin","about":"The coin the idea starts with.","at":{"x":560,"y":0,"z":266,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,15.628],"ids":["lineA","lineB"],"why":"two charts of a hundred days: one is the market, one a coin"},
+  {"at":[15.628,18.731],"ids":["lineB","boxB"],"why":"the real market is the one on the right"},
+  {"at":[18.731,26.912],"ids":["fall","loss"],"why":"Monday, 19 October 1987: −22.6% in a day"},
+  {"at":[26.912,33.24],"ids":["model","loss"],"why":"the coin’s math: its worst day in ten years is −3.2%"},
+  {"at":[33.24,36.023],"ids":["wait","age"],"why":"it puts a day like this beyond the age of the universe"},
+  {"at":[36.023,46.061],"ids":["sheet"],"why":"the same math is on the fund’s fact sheet, in one number: volatility"},
+  {"at":[46.061,51.393],"ids":["title"],"why":"the question: is the stock market random?"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796756906426,
+  "notes": "Episode 1 restaged in Ledger: the opening, built from the look’s components."
+ },
+ "dim": "3d"
+}

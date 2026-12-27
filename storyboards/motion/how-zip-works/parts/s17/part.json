@@ -1,0 +1,42 @@
+{
+ "$name": "s17",
+ "about": "SC 17 prediction, the machine: two \"?\" chips flip into the two tricks (the note slip with its arc: REPEAT; the letter e and its code 010: COMMON LETTER); a SIZE bar under each shrinks; a third column lands, ALL ZEROS, its bar nearly empty; the prize card: HUTTER PRIZE, Wikipedia 1 GB to 110 MB; all clears; a tape of zeros, each pointing back to the one before, packs into the envelope 42.zip; counter 4.5 PB to 42 KB; black.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "chips": {"kind":"progress","default":0,"about":"three paper chips with a \"?\" drop into a row"},
+  "f1": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the first chip turns over: the note slip ← 1 ⊓ 258 with its arc (this will repeat); tagged REPEAT"
+  },
+  "f2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the second: the letter e and its short code 010 (this letter is common); tagged COMMON LETTER"
+  },
+  "bars": {"kind":"progress","default":0,"about":"under each, its SIZE as an amber bar, full; the row named SIZE"},
+  "shrink": {"kind":"progress","default":0,"about":"the bars shrink by how sure the guess is: SURER GUESS → SMALLER FILE"},
+  "z4": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a fourth column lands: all zeros, tagged ALL ZEROS, its SIZE bar nearly empty"
+  },
+  "card": {"kind":"progress","default":0,"about":"the prize card slides up: HUTTER PRIZE; the tricks dim"},
+  "rule": {"kind":"progress","default":0,"about":"on the card: SMALLEST WIKIPEDIA WINS"},
+  "wiki": {"kind":"progress","default":0,"about":"on it, Wikipedia: a bar, 1 GB"},
+  "best": {"kind":"progress","default":0,"about":"the bar shrinks to the record: BEST SO FAR · 110 MB"},
+  "link": {"kind":"progress","default":0,"about":"on the card: THE BEST PREDICTOR WINS, a line up to the bars"},
+  "clear": {"kind":"progress","default":0,"about":"the tricks, bars and card fall away"},
+  "zeros": {"kind":"progress","default":0,"about":"a tape of 0 tiles runs in from the left"},
+  "arcs": {"kind":"progress","default":0,"about":"each zero points back to the one before (an arc after another)"},
+  "env": {"kind":"progress","default":0,"about":"the envelope comes up from below, open"},
+  "pack": {"kind":"progress","default":0,"about":"the zeros slide into it"},
+  "shut": {"kind":"progress","default":0,"about":"its flap shuts and the tape goes on"},
+  "pb": {"kind":"progress","default":0,"about":"the counter types 4.5 PB"},
+  "kb": {"kind":"progress","default":0,"about":"→ 42 KB; the envelope glows"},
+  "black": {"kind":"progress","default":0,"about":"the frame goes to black"}
+ },
+ "code": {"file":"parts/s17/s17.js"},
+ "made": {"by":"hand","at":1796770872827}
+}

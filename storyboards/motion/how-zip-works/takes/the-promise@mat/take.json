@@ -1,0 +1,23 @@
+{
+ "$name": "the-promise@mat",
+ "scene": "the-promise",
+ "length": 22.623,
+ "transition": {"kind":"dissolve","length":0.4},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2193.9,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"m02","about":"The dive, then the case file: the folder, its gauge and ratio, two tabs.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.1],"ids":["it"],"why":"look inside: sixteen more zip files"},
+  {"at":[3.1,7.95],"ids":["it"],"why":"inside each, sixteen more; five layers down, a million files"},
+  {"at":[7.95,9.85],"ids":["it"],"why":"4.3 GB each"},
+  {"at":[9.85,12],"ids":["it"],"why":"a hundred billion to one"},
+  {"at":[12,15.5],"ids":["it"],"why":"a normal zip: 3 to 1"},
+  {"at":[15.5,17.8],"ids":["it"],"why":"how did someone break it this badly?"},
+  {"at":[17.8,22.623],"ids":["it"],"why":"the loophole: inside the two tricks"}
+ ],
+ "dim": "3d",
+ "made": {"by":"hand","at":1796771347848}
+}

@@ -11,7 +11,8 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 from fontTools.pens.svgPathPen import SVGPathPen
 
-HERE = os.path.dirname(os.path.abspath(__file__))
+# another system's fonts (FONTS_HOME: its fonts/ folder, with its own fonts.json; the pencil system, 2026-12-11)
+HERE = os.environ.get('FONTS_HOME') or os.path.dirname(os.path.abspath(__file__))
 SPEC = json.load(open(os.path.join(HERE, 'fonts.json')))
 OUT = os.path.join(HERE, '..', 'glyphs')
 CAPS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'; LOW = 'abcdefghijklmnopqrstuvwxyz'; DIG = '0123456789'

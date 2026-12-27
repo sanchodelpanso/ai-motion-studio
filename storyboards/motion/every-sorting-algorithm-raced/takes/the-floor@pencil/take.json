@@ -1,0 +1,42 @@
+{
+ "$name": "the-floor@pencil",
+ "scene": "the-floor",
+ "length": 83.519,
+ "transition": {"kind":"dissolve","length":0.8},
+ "instances": [
+  {"params":{"orbit":[10,150,0,0,0,2400,24,650]},"id":"camera","type":"camera","about":"Flat front view: the row; up to the halving bar over it; in on the floor mark; up to the dots, the two loopholes, the flights bar, the structures.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"merge","kind":"shuffled","n":32,"seed":5,"tall":8,"plane":"front","verdictAs":"word","memo":"tim: 114"},"id":"row","type":"stage","about":"The race's 32 values sorted, its counter and the floor mark under it.","means":"the floor: no sort by questions beats 118 on average","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"263,130,836,933,693,530,167,218,012,160,000,000","size":24,"dark":0},"id":"fact","type":"pill","about":"How many orders 32 numbers can stand in: 32!, 36 digits.","means":"32 numbers can be arranged in 263 decillion orders","at":{"x":0,"y":560,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"label":"every order of 32 numbers"},"id":"hv","type":"halve","about":"Every order of the 32, halved by each yes-or-no question: 118 halvings to one.","means":"log₂(32!) ≈ 118 questions","at":{"x":0,"y":470,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"dots","type":"dots","about":"Timsort's comparisons on 400 shuffles of 32: race one's 114, the floor 118, the average 120.","means":"one shuffle can get lucky; on average Timsort sits on the floor","at":{"x":0,"y":520,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"rx","type":"radix","about":"Radix sort: the row dropped into digit buckets twice, no comparisons.","means":"radix sort breaks the rules: zero comparisons","at":{"x":-380,"y":620,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"bg","type":"bogo","about":"Bogosort: shuffles at random; its time runs past the age of the universe.","means":"bogosort: 600 million times the age of the universe","at":{"x":380,"y":620,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"of":"1000000","unit":"flights","cuts":20,"strip":1,"label":"a million flights, sorted by price"},"id":"hv2","type":"halve","about":"A sorted million flights, halved by binary search: 20 questions.","means":"binary search: any price in 20 questions","at":{"x":0,"y":620,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"st","type":"structs","about":"An array, a linked list, a hash table and a B-tree: ways to store the numbers; then each in a lane of its own.","means":"data structures: the next race","at":{"x":0,"y":650,"z":0,"a":1,"rot":0,"sc":0.9}},
+  {"params":{"title":"every data structure","sub":"raced · next","size":96},"id":"next","type":"title","about":"The next video's card.","means":"next: every data structure, raced","at":{"x":0,"y":960,"z":0,"a":1,"rot":0,"sc":0.55}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0.62,3.788],"ids":["row"],"why":"the floor mark again, faint: ?"},
+  {"at":[3.788,6.164],"ids":["row"],"why":"each comparison is a question"},
+  {"at":[6.164,8.258],"ids":["row"],"why":"is there a floor for 32 numbers?"},
+  {"at":[8.258,13.708],"ids":["fact"],"why":"32! orders: a number 36 digits long"},
+  {"at":[13.708,22.632],"ids":["hv"],"why":"each question rules out at best half: 118 halvings"},
+  {"at":[22.632,32.792],"ids":["row"],"why":"the floor: 118 on average; merge sort's 122 just above"},
+  {"at":[32.792,38.617],"ids":["dots"],"why":"one race can get lucky: 114"},
+  {"at":[38.617,48.662],"ids":["dots"],"why":"400 shuffles: average 120"},
+  {"at":[48.662,56.316],"ids":["rx"],"why":"radix sort: digit buckets, zero comparisons"},
+  {"at":[56.316,63.726],"ids":["bg"],"why":"bogosort: 600,000,000 × the age of the universe"},
+  {"at":[63.726,70.301],"ids":["hv2"],"why":"the same halving, reversed: binary search on a million sorted flights"},
+  {"at":[70.301,73.969],"ids":["hv2"],"why":"any price in 20 questions"},
+  {"at":[73.969,80.644],"ids":["st"],"why":"stored the right way: an array, a linked list, a hash table, a B-tree"},
+  {"at":[80.644,81.786],"ids":["next"],"why":"next: every data structure, raced"},
+  {"at":[81.786,83.519],"ids":["st"],"why":"the four in lanes: the next race's line-up"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1797027690950,
+  "notes": "Scene 13 staged by hand from the creator's script v4 (scripts/sorting/takes/13-the-floor.mjs)."
+ },
+ "dim": "3d"
+}

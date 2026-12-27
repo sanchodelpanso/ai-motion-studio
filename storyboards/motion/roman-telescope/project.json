@@ -3,6 +3,10 @@
  "version": 1,
  "look": {"library":"deep-space-hud","version":"v1","dim":"3d"},
  "components": {"$files":"parts/*/part.json","order":["studio","prop","photo"]},
- "sequences": {"$files":"takes/*/take.json","order":["nine-hours@hud","the-spy-mirror@hud"]},
- "play": {"nine-hours":"nine-hours@hud","the-spy-mirror":"the-spy-mirror@hud"}
+ "sequences": {"$files":"takes/*/take.json","order":["nine-hours@hud","the-spy-mirror@hud","the-spy-mirror@v2"]},
+ "play": {"nine-hours":"nine-hours@hud","the-spy-mirror":"the-spy-mirror@v2"},
+ "stills": {
+  "$files": "stills/*.json",
+  "order": ["scene-2-beat-2-reshaped-resurfaced","scene-2-beat-4-x200-sky-footprint","scene-2-beats-5-6-18-chips-data-link"]
+ }
 }

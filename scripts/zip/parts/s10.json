@@ -1,0 +1,91 @@
+{
+ "about": "SC 10 deflate: lights off; the Hamlet tape pulled from its roll through two paper stations (repeats \u2192 notes, then short codes), thinner after each; arcs; goal note ticks 2; tag DEFLATE \u00b7 1993; sizes tagged where each comes out: 190 KB in, 100 KB after the notes station, 70 KB after the codes station.",
+ "size": [
+  1600,
+  900
+ ],
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "zip",
+   "about": "the look of the compression video"
+  }
+ },
+ "channels": {
+  "clear": {
+   "kind": "progress",
+   "default": 0,
+   "about": "S9's codebook slides away left, its strip and word lift off"
+  },
+  "mach": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the stations drop in, the roll rolls in, the tape is pulled left through both"
+  },
+  "flow": {
+   "kind": "number",
+   "default": 0,
+   "about": "the tape's text runs left (the character at x 162)"
+  },
+  "arcs": {
+   "kind": "progress",
+   "default": 0,
+   "about": "arcs flick back from station 1's mouth to earlier copies"
+  },
+  "glow1": {
+   "kind": "progress",
+   "default": 0,
+   "about": "station 1 outlined amber"
+  },
+  "glow2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "station 2 outlined amber"
+  },
+  "goal": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the goal note drops in (left of centre)"
+  },
+  "tick": {
+   "kind": "number",
+   "default": 0,
+   "about": "its ticks (1 \u2192 2)"
+  },
+  "tag": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the tag DEFLATE hung under the pair"
+  },
+  "year": {
+   "kind": "progress",
+   "default": 0,
+   "about": "\u00b7 1993 typed on the tag"
+  },
+  "c1": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the tag 190 KB on the tape going in (right, under it)"
+  },
+  "c2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the tag 100 KB on the tape after station 1 (between the stations)"
+  },
+  "c3": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the tag 70 KB on the tape after station 2 (left), amber-warm"
+  },
+  "r1": {
+   "kind": "progress",
+   "default": 0,
+   "about": "Hamlet's ratio, 2.7\u00d7, bottom left"
+  },
+  "r2": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the bomb's ratio under it, 100,000,000,000\u00d7, red"
+  }
+ }
+}

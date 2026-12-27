@@ -1,0 +1,27 @@
+{
+ "$name": "m14",
+ "about": "SC 14 layers on the mat: the grid of 10 tiles gathers onto one card, 4.2 MB; one 10 marked, then ribbons leap between the tiles; the card is fed right into the DEFLATE machine and a small orange slip comes out: 4 KB; all lifts away; sixteen 4 KB slips gather into the first of five stacked layer cards (16, 256, 4,096, 65,536, 1,048,576 files), ×16 slips between them; at the right the envelope, its slip growing 4 KB → 42 KB (outside); the last card turns orange, × 4.3 GB each; a red card: inside 4.5 PB; the envelope's slip 42 KB turns orange.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "card": {"kind":"progress","default":0,"about":"the grid of 10s gathers onto one card: 4.2 MB"},
+  "pick": {"kind":"progress","default":0,"about":"corner marks round one 10"},
+  "arcs": {"kind":"progress","default":0,"about":"ribbons leap from each 10 back to the one before"},
+  "feed": {"kind":"progress","default":0,"about":"the machine drops in; the card is fed into it, left to right"},
+  "small": {"kind":"progress","default":0,"about":"the slip 4 KB comes out at the right"},
+  "clear": {"kind":"progress","default":0,"about":"card, machine and slip lift away"},
+  "copies": {"kind":"progress","default":0,"about":"sixteen 4 KB slips in a 4 × 4 grid"},
+  "layer": {
+   "kind": "number",
+   "default": 0,
+   "about": "the layer cards laid down (0…5); the envelope at the right grows with them"
+  },
+  "mult": {"kind":"progress","default":0,"about":"×16 slips between the layer cards"},
+  "outside": {"kind":"progress","default":0,"about":"the envelope's slip named: outside"},
+  "each": {"kind":"progress","default":0,"about":"the last card turns orange; × 4.3 GB each"},
+  "total": {"kind":"progress","default":0,"about":"the red card: inside, 4.5 PB"},
+  "inside": {"kind":"progress","default":0,"about":"the envelope's slip 42 KB grows and turns orange"}
+ },
+ "code": {"file":"parts/m14/m14.js"},
+ "made": {"by":"hand","at":1796777389354}
+}

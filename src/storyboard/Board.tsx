@@ -1,5 +1,5 @@
 import { DevMonitor } from './DevMonitor.tsx';
-import { Aperture, BookOpen, Camera as CameraIcon, Lightbulb, ListTree, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, SquareDashed, Timer, Undo2, Users, X, MessageSquareOff, History } from 'lucide-react';
+import { Aperture, BookOpen, Columns2, Camera as CameraIcon, Lightbulb, ListTree, Maximize, MessageSquare, Minimize, PanelRight, Pause, Play as PlayIcon, Redo2, Scissors, SearchCheck, SkipBack, SkipForward, SquareDashed, Timer, Undo2, Users, X, MessageSquareOff, History } from 'lucide-react';
 import { openPerspectives } from '../looks/PerspectiveOverview.tsx';
 import { tr } from '../i18n/index.ts';
 import { BlenderMenu, useBlenderFrame, type BlenderEngine } from './BlenderFrame.tsx';
@@ -39,6 +39,7 @@ import MotionComponents, { OBJECTS_VIEWS, isObjectsView, type ObjectsView } from
 import { ChapterDraftDialog, ChapterTakeSwitch } from './ChapterDraft.tsx';
 import { ReviewLoopButton } from './ReviewLoop.tsx';
 import { TakePicker } from './TakePicker.tsx';
+import { RevisionPicker } from './Revisions.tsx';
 import { chapterTakes, drawnTakes, type ChapterDraft, type ChapterPlay } from './chapter-draft.ts';
 import FinalReview from './FinalReview.tsx';
 import OverviewPanel from './OverviewPanel.tsx';
@@ -76,6 +77,7 @@ import { SKETCH_FONTS, drawGuides, drawSketch, drawnInLook, type FrameNode } fro
 import { changedSinceDrawn } from './staleness.ts';
 import { SceneCommentsButton, noteArea, noteState, noteWords, sceneNotes, typing, type SceneClock } from './ScenePlayer.tsx';
 import NotePictures, { MAX_NOTE_PICTURES, imagesIn } from './NotePictures.tsx';
+import { areaPicture, onSplitMessage, paneSide, splitSend, type SplitMessage } from './SplitView.tsx';
 import { api as devApi } from './dev-server.ts';
 import { activeTake, chapterStart, durationOf, fpsOf, frameOf, framesWords, noteFrameList, noteFrames, type EditNote, isPause, pad2, pauseSeconds, sceneAt, shotName, takeFrameUrl, takeUrl, timecode, timecodeTenths, wordCount, type NarrationItem, type ChapterTheme, type StoryboardDoc, type StoryboardPatch, hasOwnLook, noteImages, openNotes, sceneLookOf } from './types.ts';
 
@@ -222,7 +224,19 @@ interface Props {
   voiceRuns?: string;
 }
 
+/** The fewest pictures a second the player draws while it plays or the playhead is dragged. */
+const PICTURES = 30;
+
+/** An HTML stage's page (doc.stage): its size in CSS px, and what it puts on its window. */
+const STAGE_W = 1920;
+type StageWindow = Window & { __stage?: { ready?: Promise<unknown>; seek(t: number): void } };
+
 export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }: Props) {
+  // The HTML stage's take that plays (doc.stage): the first, until another is picked in the frame.
+  const [stageTake, setStageTake] = useUIState<string>(doc.id, 'stage-take', doc.stage?.takes[0]?.id ?? '');
+  const stagePlayed = doc.stage?.takes.find(k => k.id === stageTake) ?? doc.stage?.takes[0];
+  const stageLive = useRef({ scenes: [] as string[], src: '' });
+  stageLive.current = { scenes: doc.stage?.scenes ?? [], src: stagePlayed?.src ?? '' };
   const [workspace, setWorkspace] = useUIState<Workspace>(doc.id, 'workspace', doc.kind === 'lesson' ? 'lesson' : 'overview', v => shownWorkspaces(doc).some(w => w.id === v));
   /** The title being edited, in About this storyboard. */
   const [renaming, setRenaming] = useState(false);
@@ -468,6 +482,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
   const outsideCanvas = useRef<HTMLCanvasElement>(null);
   const sketchCanvas = useRef<HTMLCanvasElement>(null);
   const takeVideo = useRef<HTMLVideoElement>(null);
+  /** The board's HTML stage (doc.stage) over the frame, and the take whose page has loaded and is ready to seek. */
+  const stageFrame = useRef<HTMLIFrameElement>(null);
+  const stageReady = useRef('');
+  /** Why the stage's page did not start (shown on the frame, so a broken stage is never just missing). */
+  const [stageError, setStageError] = useState('');
   const guideCanvas = useRef<HTMLCanvasElement>(null);
   const editorPlayhead = useRef<HTMLDivElement>(null);
   const editorClock = useRef<HTMLSpanElement>(null);
@@ -647,7 +666,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
   /** The view the Camera button goes back to. */
   const beforeCamera = useRef<View>('render');
   const toggleCamera = () => { if (view === 'camera') setView(beforeCamera.current); else { beforeCamera.current = view; setView('camera'); } };
-  // A motion graph video (graphBased) with no 2D look of its own plays in the board's frame: its drafts and takes (MG-20).
+  // A board planned as a graph, or with takes chosen to play (a board built from takes, with no plan field), with no 2D
+  // look of its own plays in the board's frame: its drafts and takes (MG-20).
   const graphFrame = graphBased && !produced;
   // The render of a video in a look plays in the 2D animatic's scene player, with the scene's take rail, beats and
   // comments, but for a scene playing its Blender take; the board's frame shows every other scene and view.
@@ -735,14 +755,15 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
 
   useEffect(() => {
     const sketch = sketchCanvas.current!.getContext('2d')!, overlay = guideCanvas.current!.getContext('2d')!;
-    let raf = 0, last = 0, disposed = false;
+    let raf = 0, last = 0, drawnAt = -1e9, disposed = false;
     wake.current = () => { if (!raf && !disposed) raf = requestAnimationFrame(tick); };
     const fit = () => {
       if (disposed || !frame.current) return;
       const r = frame.current.getBoundingClientRect();
       if (!r.width) return;
       const [fw, fh] = frameOf(live.current.doc), dpr = Math.min(2, window.devicePixelRatio || 1), w = Math.round(r.width * dpr), h = Math.round(w * fh / fw);
-      for (const canvas of [sketchCanvas.current!, guideCanvas.current!]) if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+      for (const canvas of [sketchCanvas.current!, guideCanvas.current!]) if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; drawnAt = -1e9; }   // (sized, it is blank: drawn at once)
+      if (stageFrame.current) stageFrame.current.style.transform = `scale(${r.width / STAGE_W})`;
       // the Camera view's path pane, beside the frame: any shape, as big as it is shown
       const out = outsideCanvas.current, or = out?.parentElement?.getBoundingClientRect();
       if (out && or && or.width) { const ow = Math.round(or.width * dpr), oh = Math.round(or.height * dpr); if (out.width !== ow || out.height !== oh) { out.width = ow; out.height = oh; } }
@@ -770,6 +791,16 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
         L.dirty = true;
       }
       audio.current!.sync(T.current, L.playing, speed);
+      // The picture is drawn as often as the video has frames (PICTURES a second at least), not as often as the display
+      // refreshes: a 120 Hz screen drew a 24 fps video's 3D, its shadows and its passes five times a frame, playing and
+      // under a dragged playhead alike. The playhead itself moves at the display's rate.
+      const every = 1000 / Math.max(PICTURES, fpsOf(d)) - 2;
+      if (now - drawnAt < every) {
+        if (editorPlayhead.current) editorPlayhead.current.style.left = `${T.current / d.duration * 100}%`;
+        wake.current();
+        return;
+      }
+      drawnAt = now;
       const i = sceneAt(d, T.current), s = d.scenes[i], local = T.current - s.start, f = local / durationOf(s);
       // The render plays a scene's Blender take where that is the take it plays; the rest is drawn.
       const view = L.view, take = L.frameShown && view === 'render' && L.blender[i] ? L.takes[i] : null;
@@ -797,7 +828,14 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
         const inspecting = (L.selectArea || L.objectsOpen) && !L.playing, tree: FrameNode[] | undefined = inspecting ? [] : undefined;
         // A scene's transition in shows the scene before it, when that one is drawn here too.
         const joined = i > 0 && !(view === 'render' && L.blender[i - 1]);
-        if (L.frameShown && !take) {
+        // The HTML stage draws the scenes it has (doc.stage): told the time, over the frame, which is not drawn under it.
+        const stageEl = stageFrame.current, sl = stageLive.current;
+        const staged = !!stageEl && L.frameShown && view === 'render' && !take && sl.scenes.includes(s.id) && stageReady.current === sl.src;
+        if (stageEl) {
+          stageEl.style.visibility = staged ? 'visible' : 'hidden';
+          if (staged) try { (stageEl.contentWindow as StageWindow | null)?.__stage?.seek(T.current); } catch { /* a stage that throws keeps its last frame */ }
+        }
+        if (L.frameShown && !take && !staged) {
           // the Focus view: the scene greyed, what the voice is on filled in, what it left behind hatched; the Overlap
           // view: what hides what, and what the frame cuts. A scene that plays no graph has no nodes to mark, and shows
           // as its picture greyed
@@ -1125,6 +1163,49 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
     cancelArea(); setSelectedNote(id);
   };
 
+  /**
+   * Split view (SplitView.tsx): a comment on this side refers to an area of the video on the other. refAsked: this
+   * side's comment waits for it; refPick: the other side's comment asked, and the next area dragged here goes to it.
+   */
+  const [refAsked, setRefAsked] = useState(false), [refPick, setRefPick] = useState(false);
+  const askRef = () => { setRefAsked(true); splitSend({ kind: 'pick' }); };
+  const endPick = (sent: boolean) => { setRefPick(false); closeInspect(); if (!sent) splitSend({ kind: 'ref-cancel' }); };
+  /** The area dragged here, sent to the other side's comment: the frame with it outlined and up close, and where it is. */
+  const sendRef = async (m: NonNullable<typeof marquee>) => {
+    const box = marqueeBounds(m), c = sketchCanvas.current!, v = takeVideo.current, img = frame.current?.querySelector<HTMLImageElement>('img.still');
+    const source: CanvasImageSource = show3d && v?.videoWidth ? v : img?.naturalWidth ? img : c;
+    try {
+      const blob = await areaPicture(source, c.width, c.height, box);
+      const { path } = await devApi.uploadReference(new File([blob], `${doc.id}-${s.id}-area.png`, { type: 'image/png' }));
+      const ps = play.scenes[index], fps = fpsOf(doc), [x, y, w, h] = box.map(v => Math.round(v * 100));
+      const parts = shownObjects.map(o => o.label ? `${o.type} "${o.label}"` : o.type).slice(0, 8);
+      const text = `[Reference: @board:${doc.id}/${s.id} "${doc.title}", ${tr('SC')} ${pad2(index + 1)} ${s.short} at ${frameTimecode(T.current, true, fps)} (${(T.current - (ps?.start ?? 0)).toFixed(1)} s into the scene), area x ${x}–${x + w}%, y ${y}–${y + h}% of the frame${parts.length ? `; covers ${parts.join(', ')}` : ''}; picture attached]`;
+      splitSend({ kind: 'ref', image: path, text });
+      endPick(true);
+    } catch (e) { setAreaImageError((e as Error).message); endPick(false); }
+  };
+  const onSplit = useRef<(m: SplitMessage) => void>(() => {});
+  onSplit.current = m => {
+    if (m.kind === 'pick') { setPlaying(false); cancelArea(); setSelectArea(true); setRefPick(true); invalidate(); }
+    if (m.kind === 'pick-cancel' && refPick) { setRefPick(false); closeInspect(); }
+    if (m.kind === 'ref-cancel') setRefAsked(false);
+    if (m.kind === 'ref' && refAsked) {
+      setRefAsked(false);
+      setAreaImages(list => [...list, m.image].slice(0, MAX_NOTE_PICTURES));
+      setAreaText(t => `${t.trim()}${t.trim() ? '\n' : ''}${m.text}`);
+      window.focus(); setTimeout(() => frame.current?.querySelector<HTMLTextAreaElement>('.inspect-dialog textarea')?.focus());
+    }
+  };
+  useEffect(() => onSplitMessage(m => onSplit.current(m)), []);
+  // picking stops when the area tool is put away here, or on Esc
+  useEffect(() => { if (refPick && !selectArea) { setRefPick(false); splitSend({ kind: 'ref-cancel' }); } }, [selectArea]);
+  useEffect(() => {
+    if (!refPick) return;
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') endPick(false); };
+    window.addEventListener('keydown', esc);
+    return () => window.removeEventListener('keydown', esc);
+  }, [refPick]);
+
   /** Whether a pointer is on the Camera view's sun (the key light), as it was last drawn. */
   const onLight = (e: { clientX: number; clientY: number; currentTarget: Element }) => {
     const at = live.current.nav?.light?.at;
@@ -1153,7 +1234,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
   const frameSource = shownView === 'stills' ? still ? tr(' · STILL') : '' : shownView === 'graph' ? tr(' · GRAPH') : shownView === 'camera' ? tr(' · CAMERA')
     : shownView === 'focus' ? hasGraph && !graphs.get(s.id)?.shown().seq.focus?.length ? tr(' · FOCUS, GUESSED') : tr(' · FOCUS') : shownView === 'overlap' ? tr(' · OVERLAP')
     : show3d ? ` · BLENDER ${take!.quality.toUpperCase()}` : hasGraph ? tr(' · MOTION GRAPH') : inLook ? ' · 2D' : '';
-  const frameMissing = shownView === 'stills' ? still ? '' : tr('No still at this moment') : shownView === 'focus' || shownView === 'overlap' ? hasGraph ? '' : tr('No motion graph for this scene: nothing to mark') : shownView === 'graph' || shownView === 'camera' ? hasGraph ? '' : tr('No motion graph for this scene')
+  const stageHere = shownView === 'render' && !show3d && !!doc.stage?.scenes.includes(s.id);
+  const frameMissing = stageHere ? '' : shownView === 'stills' ? still ? '' : tr('No still at this moment') : shownView === 'focus' || shownView === 'overlap' ? hasGraph ? '' : tr('No motion graph for this scene: nothing to mark') : shownView === 'graph' || shownView === 'camera' ? hasGraph ? '' : tr('No motion graph for this scene')
     : !show3d && !hasGraph && !inLook ? tr('Not rendered yet') : '';
   /** A scene playing its Blender take that has another (its drawing, a chapter draft or its graph), to go back to. */
   const otherTake = show3d && (inLook || !!drafted.byScene[s.id] || hasGraph);
@@ -1428,7 +1510,7 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
                 if (!selectArea || !e.currentTarget.hasPointerCapture(e.pointerId) || !marquee) return;
                 e.currentTarget.releasePointerCapture(e.pointerId);
                 if (Math.abs(marquee.x1 - marquee.x0) > 0.02 && Math.abs(marquee.y1 - marquee.y0) > 0.02) {
-                   setShowAreaDialog(true);
+                   if (refPick) void sendRef(marquee); else setShowAreaDialog(true);
                 } else {
                    setMarquee(null);
                 }
@@ -1436,6 +1518,22 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
             >
               <canvas ref={sketchCanvas} className="sketch" aria-label={tr('Animatic preview of the current scene')} />
               <video ref={takeVideo} className="take" muted playsInline preload="auto" aria-label={tr('Blender render of the current scene')} onSeeked={invalidate} onLoadedData={invalidate} />
+              {!!stagePlayed && <iframe ref={stageFrame} className="stage" src={stagePlayed.src} title={tr('The HTML stage of this video')} tabIndex={-1}
+                onLoad={e => {
+                  const el = e.currentTarget, src = stagePlayed.src, w = el.contentWindow as StageWindow | null, r = frame.current?.getBoundingClientRect();
+                  stageReady.current = '';
+                  setStageError('');
+                  if (r?.width) el.style.transform = `scale(${r.width / STAGE_W})`;
+                  // A page may put its stage on its window after it loads (once its data is fetched): looked for until it does.
+                  let tries = 0;
+                  const look = () => {
+                    if (!w || el.getAttribute('src') !== src) return;
+                    if (!w.__stage) { if (++tries < 300) window.setTimeout(look, 100); else setStageError(tr('its page never set window.__stage (a script error stops it: open the page on its own to see it)')); return; }
+                    void Promise.resolve(w.__stage.ready).then(() => { if (el.getAttribute('src') === src) { stageReady.current = src; invalidate(); } },
+                      (e: unknown) => { if (el.getAttribute('src') === src) setStageError(e instanceof Error ? e.message : String(e)); });
+                  };
+                  look();
+                }} />}
               {still && <img className="still" src={stillsApi.url(doc.id, still.file)} alt={`${tr('Still of scene')} ${pad2(index + 1)}`} />}
               <canvas ref={guideCanvas} className="guides" aria-hidden="true" />
               <div className="frame-tag">{tr('SC')} {pad2(index + 1)} · {s.short.toUpperCase()}{frameSource}</div>
@@ -1443,10 +1541,15 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
               {frameMissing && (graphFrame && shownView === 'render' && !hasGraph && !show3d
                 ? <button type="button" className="frame-tag right frame-tag-go" onClick={() => openWorkspace('motion')} data-tooltip={tr('This scene has no take yet: it plays as its plan. Stage it in the Motion graph.')}>{tr('No take yet · Stage it')}</button>
                 : <div className="frame-tag right">{frameMissing}</div>)}
+              {stageHere && stageError && <div className="frame-tag right stage-error" role="alert" data-tooltip={stagePlayed?.src}>{`${tr('Stage did not start')}: ${stageError}`}</div>}
+              {stageHere && (doc.stage?.takes.length ?? 0) > 1 && <button type="button" className="frame-take-switch low" onClick={() => {
+                const ts = doc.stage!.takes, k = ts.findIndex(x => x.id === stagePlayed?.id);
+                setStageTake(ts[(k + 1) % ts.length].id);
+              }} data-tooltip={tr('Which build of the HTML stage plays: click for the next one')}>{`${tr('Stage take')}: ${stagePlayed?.label ?? ''}`}</button>}
               {otherTake && <button type="button" className="frame-take-switch" onClick={() => playBlender(index, false)} title={tr('Play the scene’s other take in the render instead of its Blender take')}>
                 {hasGraph ? tr('Play its motion graph') : tr('Play its drawing')}</button>}
 
-              {selectArea && !marquee && <div className="frame-tag sides">{commentFrames ? `${tr('Drag over the part of the picture that is wrong in')} ${framesWords(commentFrames)}` : tr('Drag over the frame to select an area')}</div>}
+              {selectArea && !marquee && <div className={`frame-tag sides${refPick ? ' ref-pick' : ''}`}>{refPick ? tr('Drag over the area to refer to in the comment on the other side (Esc cancels)') : commentFrames ? `${tr('Drag over the part of the picture that is wrong in')} ${framesWords(commentFrames)}` : tr('Drag over the frame to select an area')}</div>}
               {notesOnVideo && !selectArea && !areaEdit && shownView !== 'overlap' && openNotes(doc).flatMap(n => { const a = noteArea(n.text), at = onPlay(n.start), end = onPlay(n.end); return a && tenth >= at - .3 && tenth <= end + .3 ? [{ n, a }] : []; })
                 .map(({ n, a }) => <div key={n.id} className={`note-area ${noteState(n)}`} style={boxStyle(a)}>
                   {/* its label takes the mouse (the box does not): a double click opens the comment to edit */}
@@ -1490,8 +1593,11 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
                   }} />
                   <NotePictures images={areaImages} busy={areaImageBusy} error={areaImageError} onAdd={files => void attachAreaImages(files)} onRemove={i => setAreaImages(list => list.filter((_, k) => k !== i))} />
                   <div className="inspect-actions">
-                    <button className="quiet" onClick={cancelArea}>{tr('Cancel')}</button>
-                    <button className="go" disabled={(!areaText.trim() && !areaImages.length) || areaImageBusy} onClick={addAreaNote}>{tr('Send note')}</button>
+                    <button className="quiet" onClick={() => { if (refAsked) { setRefAsked(false); splitSend({ kind: 'pick-cancel' }); } cancelArea(); }}>{tr('Cancel')}</button>
+                    {paneSide() && <button className="quiet" disabled={refAsked || areaImageBusy || areaImages.length >= MAX_NOTE_PICTURES} onClick={askRef}
+                      title={refAsked ? tr('Drag over an area of the video on the other side') : tr('Refer to the other side: drag over an area of the video there, and its picture and where it is (scene, moment, area) are added to this comment')}>
+                      <Columns2 className="glyph" /> {refAsked ? tr('Waiting…') : tr('Other side')}</button>}
+                    <button className="go" disabled={(!areaText.trim() && !areaImages.length) || areaImageBusy} onClick={() => { if (refAsked) { setRefAsked(false); splitSend({ kind: 'pick-cancel' }); } void addAreaNote(); }}>{tr('Send note')}</button>
                   </div>
                   </div>}
               {selectArea && marquee && <div className="inspect-marquee" style={boxStyle(marqueeBounds(marquee))} />}
@@ -1552,6 +1658,8 @@ export default function Board({ doc, onPatch, onRefresh, onReplace, voiceRuns }:
               </div> : <span className="spacer" />}
               {/* the take the scene plays, picked here as in the Motion graph: a shot in every scene it spans */}
               {graphBased && s && <TakePicker doc={doc} scene={s.id} playing={graphs.get(s.id)?.played.key} />}
+              {/* what this scene drew before, to switch back to */}
+              {graphBased && s && <RevisionPicker board={doc.id} scene={s.id} />}
               {playerTools}
               <span className="ctrl-sep" aria-hidden="true" />
               <button className="icon" aria-pressed={lightOpen} disabled={!has3d} onClick={() => setLightOpen(!lightOpen)} aria-label={tr('Look')}

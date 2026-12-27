@@ -1,0 +1,22 @@
+{
+ "$name": "staying-put@cb",
+ "scene": "staying-put",
+ "length": 22.81,
+ "dim": "3d",
+ "transition": {"kind":"dissolve","length":0.7},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The table.","params":{"cx":-1782},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{"ym":2026.5},"id":"city-dallas","type":"city","about":"dallas's start districts.","at":{"x":-3000,"y":0,"z":0},"params":{"metro":"dallas","built":true,"skip":""}},
+  {"ch":{"move":0},"id":"street","type":"street","about":"A street of buyers.","at":{"x":-1782,"y":0,"z":1300}},
+  {"ch":{"up":0},"id":"stay","type":"plate","about":"WHETHER YOU STAY","at":{"x":-1782,"y":0,"z":1720},"params":{"lines":["WHETHER YOU STAY"],"w":300,"h":90}},
+  {"ch":{"up":0},"id":"never","type":"plate","about":"34 IN 100 · NEVER SOLD · AHEAD AT 30","at":{"x":-2082,"y":0,"z":1720},"params":{"lines":["34 IN 100","NEVER SOLD · AHEAD AT 30"],"w":330,"h":110}},
+  {"ch":{"up":0},"id":"moved","type":"plate","about":"27 IN 100 · MOVED · AHEAD AT 30","at":{"x":-1482,"y":0,"z":1720},"params":{"lines":["27 IN 100","MOVED · AHEAD AT 30"],"w":330,"h":110}},
+  {"ch":{},"id":"camera","type":"camera","about":"The camera.","params":{"orbit":[-1782,110,1300,0,12,2150,30]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797204946068,
+  "notes": "stage3.pooled.boot (sold any 0.564, within 10 years 0.266); forcedSplit.boot (never sold 0.341, moved 0.270); costs 6% and 3%."
+ }
+}

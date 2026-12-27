@@ -1,0 +1,21 @@
+{
+ "$name": "short-codes@zip",
+ "scene": "short-codes",
+ "length": 13.008,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,22,0,90,2065.4,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"s08","about":"Scissors cut the e, t, o, a strips to 010, 011, 100, 1011; z gets ten squares; 8 → 4.5 bits.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.55],"ids":["it"],"why":"codes by how common"},
+  {"at":[3.55,5.827],"ids":["it"],"why":"the common get three bits: 010, 011, 100, 1011"},
+  {"at":[5.827,7.869],"ids":["it"],"why":"the rare get ten"},
+  {"at":[7.869,9.943],"ids":["it"],"why":"across all of Hamlet"},
+  {"at":[9.943,13.008],"ids":["it"],"why":"the old eight; 8 → 4.5 bits a letter"}
+ ],
+ "made": {"by":"hand","at":1796597053581,"notes":"SC 08 staged by hand (scripts/zip/takes/08-short-codes.mjs)."},
+ "dim": "3d"
+}

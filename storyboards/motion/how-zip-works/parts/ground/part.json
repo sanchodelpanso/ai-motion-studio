@@ -1,0 +1,16 @@
+{
+ "$name": "ground",
+ "about": "The ground: pale graph paper (the bench) or the near-black grid (the machine), the same lines in both. dark 0 the bench, 1 the machine; turning it is lights off / lights on.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "dark": {"kind":"progress","default":0,"about":"0 the bench (graph paper), 1 the machine (charcoal)"},
+  "mat": {
+   "kind": "progress",
+   "default": 0,
+   "about": "1: the dark side is the navy cutting mat of the …@mat takes (0 the charcoal machine)"
+  }
+ },
+ "code": {"file":"parts/ground/ground.js"},
+ "made": {"by":"hand","at":1796771143304}
+}

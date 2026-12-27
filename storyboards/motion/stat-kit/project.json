@@ -1,0 +1,21 @@
+{
+ "$format": 2,
+ "version": 1,
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["bell","bignum","coin","coinstack","dotgrid","equation","headline","histogram","linechart","magnifier","panel","paper","spikes","table","callout","wedge","arrow","digits","label","daystack","binom","galton","sqgaps","daysquare","ruler","crowd","pushes","level","subscribe"]
+ },
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["ref-bell@ledger","ref-coins@ledger","ref-crash@ledger","ref-tails@ledger","ref-title@ledger","sheet@ledger"]
+ },
+ "look": "video",
+ "play": {
+  "ref-bell": "ref-bell@ledger",
+  "ref-coins": "ref-coins@ledger",
+  "ref-crash": "ref-crash@ledger",
+  "ref-tails": "ref-tails@ledger",
+  "ref-title": "ref-title@ledger",
+  "sheet": "sheet@ledger"
+ }
+}

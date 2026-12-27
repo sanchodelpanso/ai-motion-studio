@@ -1,0 +1,3 @@
+# A faceted pine. Base at z 0.
+trunk = cyl(1.5, 7, segs=6, at=(0,0,2)) | mat("bark", color=(0.47,0.37,0.29), roughness=0.95)
+crown = cone(7.4, 1.6, 11, segs=7, at=(0,0,9.5)) | add(cone(6.0, 1.2, 10, segs=7, at=(0,0,16), rot=(0,0,24))) | add(cone(4.4, 0.35, 10, segs=7, at=(0,0,22.5), rot=(0,0,48))) | flat() | mat("pine", color=(0.45,0.58,0.47), roughness=0.95)

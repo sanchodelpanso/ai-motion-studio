@@ -264,3 +264,17 @@ Visual reviewers went over every scene after the polish. Their must-fix findings
   - the Rule of 16's noise strip is tucked under its card, in from the corner.
 - **Left as they are:** the title's satin ribbon (it could be paper) and the hard shadow of the high coin toss (right for a coin that high).
 - **Gotcha:** never put a `//` comment in the middle of a line with code after it. Everything after it is comment; it swallowed code twice here (`edges.js`, `pushes.js`).
+
+## Re-cut (2026-12-07)
+
+Made from the published video's retention (about 45 engaged viewers): half had left by 0:46, the curve was flat through the coin game, and it fell from 40% to 20% across the Rule of 16 (3:50–5:47), recovering at the next scene. The video is 9:12 (was 10:07). The state before the re-cut is in `renders/backups/sff1-v4-before-recut-2026-12-07/` (board, takes, voice, scripts).
+
+- **The opening is the game.** The two charts and their answer (p0201, p0202) moved from `the-coin` to the start of `impossible-day`; their audio is the same clips, copied under the new clip ids. Each chart carries a pale ? until the answer, which comes on "the real market" and stands for 3 s (the pause p0107 is 2 s). The crash follows at 0:19 and the fact sheet's promise at 0:36. The slips slide off left as the black sheet slides in (`takes/01`, `c0 = S('p0101').t`).
+- **One line bridges the game and the crash**, p0102, spoken new: "The math Wall Street used to measure risk treats the market like that coin. And it said a day like this shouldn't happen once in the entire lifetime of the universe."
+- **`the-coin` starts on Malkiel's chartist.** His sheet comes in while the title is still leaving, so the desk is never bare.
+- **The Rule of 16 is 68 s (was 117 s).** Out: the fan chart's line p0803 and its sixteen-day fan, the three investments (p0805) and the headline (p0806). p0808 now carries the reason alone and was spoken new: "Random swings don't add up day by day. They grow with the square root of time. Stack the days into a square, …". Under its first two sentences the chart's first step plays, close up: four days the same way reach 4%, one turns, the path ends at 2% (CANCEL). The reviewers asked for it: without it nothing shows why the days do not add up. Then the first four days arrive one by one under a close camera. `rule16.js` and `END16` still hold the removed drawings' channels; nothing keys them.
+- **The ending lost p0704** (11 s). p0702 stays: it drives the ORDINARY DAYS / EXTREME CRASHES sheets.
+- **The counts slip's header** (THE BELL EXPECTS / THE DOW HAD) is larger (`edges.js`).
+- **Music:** a new cue `m-open` (the explain track's unused tail, from 211 s) plays under the game; `m-hook` now starts on the crash (19.6 s, fixed times, no scene anchor: move both cues if the opening's length changes); `m-close` starts 20.7 s into its file so its own ending still falls on the video's end.
+- **Not done:** the digit wall and 24.6σ stay in `the-edges`. The opening already shows the bell card and the 13.8 BN YEARS mark, and the wall is this episode's reveal.
+- **Reviewers' round** (two, on frame sheets): applied the late answer, the unlabelled charts, the missing reason in the Rule of 16 and its bare stretch. Left: the cream half beside the crash sheet stays empty until the bell card (as published), the two universe figures on the crash page (2.7 billion years on the note, 13.8 bn on the mark), and a coin beside the bell card on "like that coin".

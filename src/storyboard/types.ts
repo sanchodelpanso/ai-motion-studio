@@ -306,6 +306,14 @@ export interface StoryboardDoc {
    */
   kind?: 'lesson';
   /**
+   * A video drawn as an HTML stage (showcases/videos/<video>/stage): a 1920 × 1080 page whose window.__stage.seek(t)
+   * draws the video at t seconds once window.__stage.ready has settled. The board's frame shows it on the video's
+   * clock for the scenes it draws; its takes are builds of the same stage, the first playing unless another is picked.
+   * The video export draws the take picked there, photographed frame by frame by the API (tools/stage-frames.ts); a
+   * Short does not.
+   */
+  stage?: { scenes: string[]; takes: { id: string; label: string; src: string }[] };
+  /**
    * The frame in frame px, [width, height]: [1600, 900] (16:9) when left out, [900, 1600] for a vertical video (9:16:
    * reels, shorts). Its scenes are drawn, looked at and exported in it (frameOf).
    */
@@ -1240,6 +1248,8 @@ export interface VoiceSettings {
   fit?: number;
   /** Speak numbers of four digits or more as quantities ("1016" → "one thousand sixteen"). */
   numbers?: boolean;
+  /** Noise heard in the pauses of a clip is taken out as soon as it is spoken (tools/voice-noise.ts); left out, only when asked. */
+  clean?: boolean;
   /** ElevenLabs: the model, and how the voice is spoken (ED-16). VoiceStudio: the engine it speaks with (voxcpm2, omnivoice, …). */
   model?: string;
   eleven?: ElevenSettings;
@@ -2020,11 +2030,12 @@ export function checkStoryboard(raw: unknown): { doc?: StoryboardDoc; errors: st
     || typeof d.voice.speed !== 'number' || !(d.voice.speed >= 0.5 && d.voice.speed <= 2)
     || (d.voice.fit !== undefined && (typeof d.voice.fit !== 'number' || !(d.voice.fit >= d.voice.speed && d.voice.fit <= 2)))
     || (d.voice.numbers !== undefined && typeof d.voice.numbers !== 'boolean')
+    || (d.voice.clean !== undefined && typeof d.voice.clean !== 'boolean')
     || (d.voice.source !== undefined && d.voice.source !== 'narration' && d.voice.source !== 'script')
     || (d.voice.generated !== undefined && (!d.voice.generated || typeof d.voice.generated !== 'object' || d.voice.generated.engine === 'mic'
       || (d.voice.generated.engine !== undefined && !VOICE_ENGINES.includes(d.voice.generated.engine)) || typeof d.voice.generated.voice !== 'string' || typeof d.voice.generated.speed !== 'number'))
     || (d.voice.convert !== undefined && !isConvertTo(d.voice.convert)))) {
-    errors.push('voice must be {script, engine? "kokoro", "qwen", "silero", "xtts", "voicestudio" or "elevenlabs", model?, eleven? {stability, similarity, style 0–1, speakerBoost, language?}, voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, source? "narration" or "script"}.');
+    errors.push('voice must be {script, engine? "kokoro", "qwen", "silero", "xtts", "voicestudio" or "elevenlabs", model?, eleven? {stability, similarity, style 0–1, speakerBoost, language?}, voice (a preset for that engine), instructions? up to 1000 characters, speed 0.5–2, fit? at least speed and at most 2, numbers?, clean?, source? "narration" or "script"}.');
   }
   if (d.dubs !== undefined && (!Array.isArray(d.dubs) || new Set(d.dubs.map(x => x?.id)).size !== d.dubs.length || !d.dubs.every(isDub))) {
     errors.push(`dubs must be a list of {id (unique, like "ru"), language, voice {engine?, voice (a preset for that engine), speed 0.5–2, …}, lines {<scene>__<part>: text up to ${MAX_DUB_LINE} characters}, pacing? "slow" or "hold"}.`);

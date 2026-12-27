@@ -1,6 +1,7 @@
 // The lesson's interface: real HTML over the 3D canvas, in a shadow root so the host page's styles never reach it.
 // Laid out on a fixed 960 × 600 card (the design system's lesson stage) scaled to the width it is given, so text and
 // the canvas line up at any size. Tokens and sizes: showcases/photography/design-system.md (Optical Daylight).
+import { performance, setTimeout, clearTimeout, requestAnimationFrame } from './clock.ts';
 import { CHROME_CSS, confetti, floatPoints, geoOf, Hud } from './chrome.ts';
 import { GAMES_CSS, StepGames, type GameHandlers } from './games.ts';
 import { StepTalk, TALK_CSS, type TalkHandlers } from './talk.ts';
@@ -909,7 +910,7 @@ export class UI {
   announce(text: string, now = false) {
     clearTimeout(this.announceTimer);
     const say = () => { this.live.textContent = ''; requestAnimationFrame(() => { this.live.textContent = text; }); };
-    if (now) say(); else this.announceTimer = window.setTimeout(say, 350);
+    if (now) say(); else this.announceTimer = setTimeout(say, 350);
   }
 
   /**

@@ -1,0 +1,5 @@
+{
+  "name": "AI mechanisms",
+  "about": "Lane A, how AI works: sage green.",
+  "tokens": { "role": { "hero": { "color": "sage.500" }, "heroLit": { "color": "sage.300" }, "heroShade": { "color": "sage.700" } } }
+}

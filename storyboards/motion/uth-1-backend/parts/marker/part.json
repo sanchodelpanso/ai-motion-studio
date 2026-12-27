@@ -1,0 +1,13 @@
+{
+ "$name": "marker",
+ "about": "A rider's marker: a sign on a post with the rider's number. kind square (rider 7103: always square and dark) or round (rider 4821: always round and teal). The sign faces +z: turn the node to the camera.",
+ "size": [120,210],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/….glb"},
+  "kind": {"kind":"text","default":"square","about":"square | round"},
+  "text": {"kind":"text","default":"7103","about":"the number"}
+ },
+ "channels": {},
+ "code": {"file":"parts/marker/marker.js"},
+ "made": {"by":"hand","at":1796259796533}
+}

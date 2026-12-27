@@ -1,0 +1,32 @@
+{
+ "$name": "binom",
+ "about": "What a coin’s day can add up to: cobalt bars for the chance of each total when the day is k flips of a fixed step (±0.2%), on the same percent axis as the stacked days. At k = 1 it is two bars; as k rises to 20 the bars spread into a bell. A small count in its top-left corner names k.",
+ "size": [700,400],
+ "params": {
+  "w": {"kind":"number","default":700},
+  "h": {"kind":"number","default":400},
+  "span": {"kind":"number","default":5.2},
+  "step": {"kind":"number","default":0.2,"about":"one flip’s push in percent"},
+  "max": {"kind":"number","default":20},
+  "tone": {"kind":"choice","default":"cobalt"},
+  "count": {"kind":"choice","default":"yes","about":"yes: the flips-a-day count"},
+  "size": {"kind":"number","default":26},
+  "dens": {
+   "kind": "number",
+   "default": 0,
+   "about": "share of all days per percent that a full-height bar stands for (0.554 to match the stacked days); 0: its tallest bar fills the height"
+  }
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0: not drawn; 1: whole"},
+  "k": {"kind":"number","default":20,"about":"flips in a day"},
+  "grow": {"kind":"progress","default":1,"about":"the bars risen"},
+  "line": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the solid bars turned to a stepped cobalt outline, to lay over other bars"
+  }
+ },
+ "code": {"file":"parts/binom/binom.js"},
+ "made": {"by":"hand","at":1796756896670}
+}

@@ -1,0 +1,12 @@
+{
+ "$name": "structs",
+ "about": "Four small pencil drawings facing the viewer, side by side: an array (a row of numbered boxes), a linked list (boxes joined by arrows), a hash table (four buckets, each with its chain), a B-tree (a node of two keys over three); they draw on one after another, then each gets a lane of its own (the next race's line-up).",
+ "size": [1440,330],
+ "params": {},
+ "channels": {
+  "in": {"about":"how many have drawn on (fractional: the one drawing)","min":0,"max":4,"default":4},
+  "lanes": {"about":"the lanes under them: dashed line, start mark, lane number","min":0,"max":1,"default":0}
+ },
+ "code": {"file":"parts/structs/structs.js"},
+ "made": {"by":"hand","at":1797018895117}
+}

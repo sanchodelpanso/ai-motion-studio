@@ -35,7 +35,6 @@ function draw(c, p, ch, x) {
       c.save(); c.globalAlpha *= aa; arrow(c, _sdAx(1), y, _sdAx(1) + (_sdAx(d) - _sdAx(1)) * dist, y, 1, { col: P.ink, lw: 2.6, head: true }); c.restore();
       num(c, _sdSgn(dd), _sdAx(d) + (dd > 0 ? 14 : -14), y, { size: 20, col: P.ink, align: dd > 0 ? 'left' : 'right', a: aa * (1 - .6 * ca) });
     });
-    if (ca > .4) { num(c, 'they cancel:  = 0', 0, _sdAY + 200, { size: 24, col: P.ink, align: 'center', a: (ca - .4) / .6 * (1 - sq) }); }
   }
   // the squares, each in its column, bottom on y 250
   if (sq > 0) _sdD.forEach((d, i) => {

@@ -210,6 +210,8 @@ export async function geminiStatus(): Promise<GeminiStatus> {
 
 /** `agent`: the custom agent an agy run answers as (AGY_LOCKED_AGENT for a locked run). */
 export function geminiArgs(model: string, bin = geminiBin(), prompt?: string, agent?: string) {
+  // Argon never existed in the Antigravity CLI (`agy models`): a chat saved with it runs on the Neon of the same level
+  model = model.replace(/^gemini-4-argon-/, 'gemini-4-neon-');
   if (model !== GEMINI_DEFAULT_MODEL && !MODEL.test(model)) throw new Error(`Invalid Gemini model "${model}".`);
   const isAgy = isAgyBin(bin);
   if (isAgy) {

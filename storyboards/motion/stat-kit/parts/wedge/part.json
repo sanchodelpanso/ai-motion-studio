@@ -1,0 +1,14 @@
+{
+ "$name": "wedge",
+ "about": "The dark ground laid over the page as a wedge: charcoal with its own grid, its edge a straight diagonal from the frame’s top-left down to the bottom, sweeping in from the right. What lies on it is drawn in the night colours.",
+ "size": [1600,900],
+ "params": {
+  "w": {"kind":"number","default":1600},
+  "h": {"kind":"number","default":900},
+  "foot": {"kind":"number","default":0.55,"about":"where the diagonal meets the bottom edge, as a share of the width"},
+  "head": {"kind":"number","default":0,"about":"where it meets the top edge"}
+ },
+ "channels": {"in":{"kind":"progress","default":1,"about":"0: not drawn; 1: whole"}},
+ "code": {"file":"parts/wedge/wedge.js"},
+ "made": {"by":"hand","at":1796739339299}
+}

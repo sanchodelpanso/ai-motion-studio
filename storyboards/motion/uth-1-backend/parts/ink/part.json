@@ -1,0 +1,24 @@
+{
+ "$name": "ink",
+ "about": "Flush floor ink, 1 mm above the grid, no shadow: a line of type lying along +x (text; px its size in mm; col a palette name; face code | strong; align), or a drafting mark (kind ticks: a ruler; spark: a small plot line; bars: a small histogram; w its length, seed). in (0 → 1) types it on; value fills a \"#\" in the text with a running number; strike (0 → 1) rules it out; glow lights it (it then stays lit in the dark).",
+ "size": [300,40],
+ "params": {
+  "stand": {"kind":"toggle","default":false,"about":"it stands (a label in the air, a print on a face) instead of lying"},
+  "text": {"kind":"text","default":"","about":"the words; \"#\" is the running value"},
+  "px": {"kind":"number","default":22,"about":"type size, mm"},
+  "col": {"kind":"text","default":"ink","about":"palette name or colour"},
+  "face": {"kind":"text","default":"code","about":"code | strong"},
+  "align": {"kind":"text","default":"center","about":"left | center | right"},
+  "kind": {"kind":"text","default":"text","about":"text | ticks | spark | bars"},
+  "w": {"kind":"number","default":160,"about":"a mark's length, mm"},
+  "seed": {"kind":"number","default":1,"about":"a mark's shape"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"typed on, 0 → 1"},
+  "value": {"kind":"number","default":0,"about":"the running number"},
+  "strike": {"kind":"number","default":0,"about":"ruled out, 0 → 1"},
+  "glow": {"kind":"number","default":0,"about":"lit, 0 → 1"}
+ },
+ "code": {"file":"parts/ink/ink.js"},
+ "made": {"by":"hand","at":1796259158619}
+}

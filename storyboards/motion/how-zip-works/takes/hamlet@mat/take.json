@@ -1,0 +1,20 @@
+{
+ "$name": "hamlet@mat",
+ "scene": "hamlet",
+ "length": 21.138,
+ "transition": {"kind":"dissolve","length":0.4},
+ "instances": [
+  {"params":{"orbit":[0,0,2,0,90,2055.4,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"m06","about":"Hamlet as a roll of tape: repeats arc back along it; three callouts; the roll shrinks, 190 KB → 100 KB.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,2.6],"ids":["it"],"why":"one line saves 3 bytes"},
+  {"at":[2.6,8],"ids":["it"],"why":"Hamlet: 190 KB"},
+  {"at":[8,16],"ids":["it"],"why":"repeats everywhere"},
+  {"at":[16,21.138],"ids":["it"],"why":"190 KB → 100 KB"}
+ ],
+ "dim": "3d",
+ "made": {"by":"hand","at":1796771831546}
+}

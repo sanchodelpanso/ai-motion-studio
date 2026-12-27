@@ -1,0 +1,7 @@
+{"id":"pair-detroit-2006-litBuy-k1","target":"pair-detroit-2006","verb":"keys","channel":"litBuy","keys":[[0,0],[0.436778,0],[0.476502,1,"eout"]],"start":{"at":0},"length":16.363,"by":"hand","moment":"at-0"}
+{"id":"pair-detroit-2006-litRent-k2","target":"pair-detroit-2006","verb":"keys","channel":"litRent","keys":[[0,0],[0.517998,0],[0.557722,1,"eout"]],"start":{"at":0},"length":16.363,"by":"hand","moment":"at-0"}
+{"id":"pair-detroit-2006-cards-k3","target":"pair-detroit-2006","verb":"keys","channel":"cards","keys":[[0,0],[0.55161,0],[0.59439,1,"eout"]],"start":{"at":0},"length":16.363,"by":"hand","moment":"at-0"}
+{"id":"pair-detroit-2006-m-k4","target":"pair-detroit-2006","verb":"keys","channel":"m","keys":[[0,0],[0.629286,0],[0.783597,30,"eio"],[0.835177,30],[0.945487,121,"eio"]],"start":{"at":0},"length":16.363,"by":"hand","moment":"at-0"}
+{"id":"clock-m-k5","target":"clock","verb":"keys","channel":"m","keys":[[0,0],[0.629286,0],[0.783597,30,"eio"],[0.835177,30],[0.945487,121,"eio"]],"start":{"at":0},"length":16.363,"by":"hand","moment":"at-0"}
+{"id":"city-detroit-ym-k6","target":"city-detroit","verb":"keys","channel":"ym","keys":[[0,2006.17],[0.629286,2006.17],[0.783597,2008.67,"eio"],[0.835177,2008.67],[0.945487,2016.2533,"eio"]],"start":{"at":0},"length":16.363,"by":"hand","moment":"at-0"}
+{"id":"camera-orbit-k7","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[1218,105,720,0,10,900,28]],[0.488908,[1218,105,720,0,10,720,28],"eio"],[1,[1218,105,720,0,10,780,28],"eio"]],"start":{"at":0},"length":16.363,"by":"hand","moment":"at-0"}

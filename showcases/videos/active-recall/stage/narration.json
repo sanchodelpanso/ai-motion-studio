@@ -1,0 +1,233 @@
+{
+ "board": "active-recall",
+ "scenes": [
+  {
+   "id": "fourteen-vs-three",
+   "title": "Fourteen readings against three",
+   "parts": [
+    {
+     "id": "p0101",
+     "say": "Students who read a text 14 times remembered less a week later than students who read it 3 times, and the ones who read it 14 times were more sure they'd remember it."
+    }
+   ]
+  },
+  {
+   "id": "what-they-did",
+   "title": "What the other group did",
+   "parts": [
+    {
+     "id": "p0201",
+     "say": "The three-times group read only in their first session, then spent the other three writing down everything they remembered, with the text out of sight."
+    },
+    {
+     "id": "p0202",
+     "say": "That's active recall. In the next five minutes you'll see why it works and the proof, walk through a real example, and try it yourself on this very video."
+    }
+   ]
+  },
+  {
+   "id": "re-reading-feels",
+   "title": "Why re-reading feels so good",
+   "parts": [
+    {
+     "id": "p0301",
+     "say": "Re-reading feels like learning because every pass goes smoother than the last, the words look familiar, and soon most of the page is yellow."
+    },
+    {
+     "id": "p0302",
+     "say": "But that feeling is only recognition, and of course an answer looks right when it's sitting in front of you."
+    }
+   ]
+  },
+  {
+   "id": "what-a-test-asks",
+   "title": "What a test asks for",
+   "parts": [
+    {
+     "id": "p0401",
+     "say": "A test doesn't put the answer in front of you, though. It gives you a question and an empty line, so what you need is a way back to the answer from memory, and re-reading never practises that."
+    }
+   ]
+  },
+  {
+   "id": "pulling-builds",
+   "title": "Pulling builds the way back",
+   "parts": [
+    {
+     "id": "p0501",
+     "say": "Recall does, because every time you pull something out of memory, the way back to it gets a little stronger and easier to find next time."
+    },
+    {
+     "id": "p0502",
+     "say": "So the struggle to remember isn't a sign that it's failing, it's the very part that's doing the work."
+    }
+   ]
+  },
+  {
+   "id": "the-study",
+   "title": "The study",
+   "parts": [
+    {
+     "id": "p0601",
+     "say": "The study from the start was run by Henry Roediger and Jeffrey Karpicke, with a short passage about sea otters."
+    },
+    {
+     "id": "p0602",
+     "say": "One group spent four five-minute sessions reading it, while the other read it in the first session and then spent three ten-minute sessions writing from memory, without checking."
+    }
+   ]
+  },
+  {
+   "id": "five-minutes-later",
+   "title": "Five minutes later",
+   "parts": [
+    {
+     "id": "p0701",
+     "say": "Tested five minutes after the last session, the readers came out ahead, with 83 percent of the ideas to 71, so re-reading does work, if the test is five minutes away."
+    }
+   ]
+  },
+  {
+   "id": "a-week-later",
+   "title": "A week later",
+   "parts": [
+    {
+     "id": "p0801",
+     "say": "A week later, though, the readers were down to 40 percent, because they'd forgotten half of what they knew."
+    },
+    {
+     "id": "p0802",
+     "say": "The recall group still had 61, and had lost only about a seventh."
+    }
+   ]
+  },
+  {
+   "id": "less-reading",
+   "title": "Less reading, more kept",
+   "parts": [
+    {
+     "id": "p0901",
+     "say": "So the recall group read the text 3 times to the readers' 14 and kept one and a half times as much, and yet it was the readers who'd rated themselves more likely to remember it."
+    }
+   ]
+  },
+  {
+   "id": "same-time",
+   "title": "Same time, same result",
+   "parts": [
+    {
+     "id": "p1001",
+     "say": "The recall sessions did run longer, ten minutes against five, so was it just the extra time? It wasn't, because the same paper's first experiment gave everyone seven minutes to read the passage and then another seven, either re-reading it or writing it from memory."
+    },
+    {
+     "id": "p1002",
+     "say": "A week later, recall kept 56 percent and re-reading 42."
+    }
+   ]
+  },
+  {
+   "id": "rated-by-the-field",
+   "title": "Rated by the field",
+   "parts": [
+    {
+     "id": "p1101",
+     "say": "And when a 2013 review by Dunlosky and colleagues rated ten popular study methods, practice testing and spaced practice came out on top, while re-reading and highlighting landed near the bottom."
+    }
+   ]
+  },
+  {
+   "id": "close-the-book",
+   "title": "Close the book",
+   "parts": [
+    {
+     "id": "p1201",
+     "say": "So here are the three steps on a real topic, like how blood moves through the heart."
+    },
+    {
+     "id": "p1202",
+     "say": "You've read the chapter once, and now you close the book."
+    }
+   ]
+  },
+  {
+   "id": "blank-page",
+   "title": "The blank page",
+   "parts": [
+    {
+     "id": "p1301",
+     "say": "The first step is a blank page, where you give yourself three minutes to draw and write everything you can remember without peeking."
+    },
+    {
+     "id": "p1302",
+     "say": "Then you open the book and check it in a different colour, and whatever you add in red is exactly what you didn't know yet."
+    }
+   ]
+  },
+  {
+   "id": "gaps-become-questions",
+   "title": "Gaps become questions",
+   "parts": [
+    {
+     "id": "p1401",
+     "say": "The second step turns each red mark into a question on your notes, with the answer folded under, so next time you have to pull it from memory instead of reading it again."
+    },
+    {
+     "id": "p1402",
+     "say": "Where does the blood go after the right ventricle? To the lungs."
+    }
+   ]
+  },
+  {
+   "id": "come-back",
+   "title": "Come back to them",
+   "parts": [
+    {
+     "id": "p1501",
+     "say": "And the third step is to come back to those questions tomorrow, again in three days and again in a week, and each time you miss fewer and it takes less effort."
+    },
+    {
+     "id": "p1502",
+     "say": "If you'd rather not keep the dates yourself, a flashcard app like Anki will keep them for you."
+    }
+   ]
+  },
+  {
+   "id": "your-turn",
+   "title": "On this video",
+   "parts": [
+    {
+     "id": "p1601",
+     "say": "Now it's your turn, and the topic is this video."
+    },
+    {
+     "id": "p1602",
+     "say": "Pause it here with a blank page and give yourself two minutes to write down what you remember, starting with why re-reading fools you, then the study's two groups and their numbers, and last the three steps you'd use on your own notes."
+    }
+   ]
+  },
+  {
+   "id": "check-it",
+   "title": "Check it",
+   "parts": [
+    {
+     "id": "p1701",
+     "say": "Now check your sheet against this page. Writing it from memory has already done the work, and the check just shows you which gaps to turn into questions."
+    }
+   ]
+  },
+  {
+   "id": "tonight",
+   "title": "Tonight",
+   "parts": [
+    {
+     "id": "p1801",
+     "say": "Tonight, take one page of your own notes, turn it face down and write what you remember."
+    },
+    {
+     "id": "p1802",
+     "say": "Then check it and turn the gaps into questions for tomorrow, and that's how you study less and remember more."
+    }
+   ]
+  }
+ ]
+}

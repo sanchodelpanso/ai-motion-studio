@@ -1,0 +1,19 @@
+{
+ "$name": "ref-coins@ledger",
+ "scene": "ref-coins",
+ "length": 6,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"id":"camera","type":"camera","about":"Straight on the page, holding.","params":{"view":[800,450,1]},"at":{"x":0,"y":0}},
+  {"id":"paper","type":"paper","about":"Cream graph paper.","params":{},"space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"id":"panel","type":"panel","about":"The frame, its left half a pale crimson block.","params":{"w":1400,"h":760,"fill":"crimson","share":0.5},"space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"id":"stack","type":"coinstack","about":"The stack the coins land on.","params":{"max":7,"r":84},"space":"screen","at":{"x":330,"y":560,"a":1,"rot":0,"sc":1}},
+  {"id":"line","type":"linechart","about":"The price: a crimson walk.","params":{"kind":"walk","seed":11,"n":40,"w":640,"h":560,"tone":"crimson","rules":7},"space":"screen","at":{"x":1150,"y":450,"a":1,"rot":0,"sc":1}},
+  {"id":"coin0","type":"coin","about":"A coin in the air above the stack.","params":{"glyph":"$","tilt":0.55,"turn":-8,"r":66},"space":"screen","at":{"x":330,"y":130,"a":1,"rot":0,"sc":1}},
+  {"id":"coin1","type":"coin","about":"A coin in the air above the stack.","params":{"glyph":"€","tilt":0.5,"turn":6,"r":66},"space":"screen","at":{"x":300,"y":235,"a":1,"rot":0,"sc":1}},
+  {"id":"coin2","type":"coin","about":"A coin in the air above the stack.","params":{"glyph":"¢","tilt":0.45,"turn":-4,"r":66},"space":"screen","at":{"x":470,"y":300,"a":1,"rot":0,"sc":1}},
+  {"id":"coin3","type":"coin","about":"A coin in the air above the stack.","params":{"glyph":"£","tilt":0.5,"turn":10,"r":66},"space":"screen","at":{"x":310,"y":390,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1796739397120}
+}

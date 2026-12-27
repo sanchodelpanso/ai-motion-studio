@@ -88,6 +88,9 @@ body.sb-body #root { height: auto; min-height: 100%; }
 .sb .frame.show-3d canvas.sketch { visibility: hidden; }
 .sb .frame video.take { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; background: #0B0C0E; visibility: hidden; }
 .sb .frame.show-3d video.take { visibility: visible; }
+/* the board's HTML stage (doc.stage): its 1920 × 1080 page scaled to the frame by Board's fit, shown where it draws */
+.sb .frame iframe.stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; border: 0; transform-origin: 0 0; pointer-events: none; visibility: hidden; background: transparent; }
+.sb .frame .frame-tag.stage-error { background: #B3261E; color: #fff; max-width: 70%; white-space: normal; }
 .sb .frame-tag { position: absolute; top: 10px; left: 12px; font-family: var(--mono); font-size: var(--text-label); letter-spacing: .06em; color: rgba(230,232,235,.75); background: rgba(10,11,13,.6); padding: 3px 8px; border-radius: 4px; pointer-events: none; }
 .sb .frame-tag.right { left: auto; right: 12px; }
 .sb .frame-tag.warn { color: var(--warning); }
@@ -95,6 +98,8 @@ body.sb-body #root { height: auto; min-height: 100%; }
 /* A scene playing its Blender take in the render, with another take to go back to. */
 .sb .frame-take-switch { position: absolute; top: 8px; right: 12px; font: inherit; font-size: var(--text-caption); color: var(--text); background: rgba(10,11,13,.72); border: 1px solid var(--line); border-radius: 6px; padding: 4px 10px; cursor: pointer; }
 .sb .frame-take-switch:hover { border-color: var(--cyan); }
+/* the HTML stage's take switch: at the bottom, off the stage's own readout in its top right */
+.sb .frame-take-switch.low { top: auto; bottom: 8px; }
 .sb .frame-take-switch:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 .sb .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; }
 .sb .controls button, .sb .controls select { font: inherit; font-size: var(--text-ui); color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 6px; height: 36px; padding: 0 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
@@ -3623,6 +3628,23 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .fader input[type="range"] { width: 100%; accent-color: var(--cyan); }
 .sb .fader-value { font: var(--text-caption) var(--mono); color: var(--text); text-align: right; font-variant-numeric: tabular-nums; }
 .sb .cut-summary .check { margin: 4px 0 6px; }
+/* The noise in the voice's pauses: the counts, cleaning, and the clips it is heard in. */
+.sb .noise-section { margin: 4px 0 14px; }
+.sb .noise-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.sb .noise-actions button { height: 28px; padding: 0 10px; font-size: var(--text-caption); }
+.sb .noise-list { list-style: none; margin: 0; padding: 0; max-height: 232px; overflow-y: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--panel2); }
+.sb .noise-list li { display: grid; grid-template-columns: 24px 24px minmax(0, 1fr) auto; align-items: center; gap: 2px; height: 29px; padding: 0 8px 0 2px; border-bottom: 1px solid color-mix(in oklab, var(--line) 60%, transparent); }
+.sb .noise-list li:last-child { border-bottom: 0; }
+.sb .noise-list button { height: 24px; padding: 0; border: 0; background: none; }
+.sb .noise-list button.quiet { width: 24px; display: grid; place-items: center; color: var(--soft); }
+.sb .noise-list button.quiet.now { color: var(--cyan); }
+.sb .noise-list button .glyph { width: 11px; height: 11px; }
+.sb .noise-list .words { min-width: 0; padding: 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font: inherit; font-size: var(--text-caption); color: var(--soft); cursor: pointer; }
+.sb .noise-list .words:hover { color: var(--text); }
+.sb .noise-list .words:disabled { cursor: default; color: var(--soft); opacity: 1; }
+.sb .noise-list .mono { font: var(--text-caption) var(--mono); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.sb .noise-list li.noisy .mono, .sb .clips td.noise-noisy { color: var(--warning); }
+.sb .noise-was .clip-player { border-top: 0; }
 /* Editing on the timeline: sentences with trim handles, pauses with a handle at their end, the selection. */
 .sb .editor-item.clip { cursor: grab; touch-action: none; }
 .sb .editor-item.clip.edited { border-color: color-mix(in oklab, var(--cyan) 75%, transparent); }
@@ -4709,6 +4731,31 @@ body.resizing-x iframe, body.resizing-x canvas { pointer-events: none; }
 .sb .light-tabs button { height: 22px; padding: 0 12px; border: 0; border-radius: 6px; background: none; color: var(--muted); font-size: var(--text-caption); cursor: pointer; }
 .sb .light-tabs button.on { background: color-mix(in oklab, var(--cyan) 24%, var(--panel)); color: var(--text); }
 .sb .light-pop .mg-knob { grid-template-columns: 96px 1fr 40px; }
+
+/* Split view (SplitView.tsx): two board pages side by side, each in its own frame; the divider drags. */
+.split-view { position: fixed; inset: 0; display: grid; background: var(--line); }
+.split-view iframe { width: 100%; height: 100%; border: 0; min-width: 0; background: var(--bg); }
+.split-view.dragging iframe { pointer-events: none; }
+.split-view.dragging { cursor: col-resize; }
+.split-divider { cursor: col-resize; background: var(--line); touch-action: none; }
+.split-divider:hover, .split-view.dragging .split-divider { background: var(--accent); }
+.sb .topbar.pane-bar { height: 40px; gap: 8px; padding-inline: 10px; }
+.sb .topbar.pane-bar select { max-width: min(420px, 70%); font-weight: 600; }
+.sb .frame-tag.sides.ref-pick { background: var(--accent); color: var(--accent-ink); }
+
+/* Muting sound effects on the cut's timeline: a muted effect dims (M toggles the selected one); the lane's switch mutes them all. */
+.sb .editor-cue.effect.muted { background: var(--faint); opacity: .55; }
+.sb .editor-names .lane-switch { margin-left: auto; display: inline-grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 4px; background: none; color: var(--muted); }
+.sb .editor-names .lane-switch svg { width: 13px; height: 13px; }
+.sb .editor-names .lane-switch:hover:not(:disabled) { color: var(--text); background: var(--raised); }
+.sb .editor-names .lane-switch[aria-pressed="true"] { color: var(--accent-soft); }
+.sb .editor-names .lane-switch:disabled { opacity: .4; }
+/* A sound effect on the Effects lane: its whole length takes the press (its wave is drawn on the canvas under it). */
+.sb .editor-item.effect { background: none; border: 1px solid transparent; cursor: grab; touch-action: none; }
+.sb .editor-item.effect:hover { border-color: color-mix(in oklab, var(--ok) 55%, transparent); }
+.sb .editor-item.effect.selected { border: 1.5px solid var(--cyan); }
+.sb .editor-item.effect.muted:hover { border-color: color-mix(in oklab, var(--faint) 70%, transparent); }
+.sb .editor-timeline.read-only .editor-item.effect { cursor: inherit; }
 
 /* a comment's fix beside the creator's picture (tools/note-proof.ts) */
 .sb .note-proof img { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); margin-top: 6px; }

@@ -1,0 +1,17 @@
+{
+ "$name": "coinstack",
+ "about": "A stack of flat coins lying one on another, seen a little from above (each a disc with its darker edge), growing as coins land on it; the top coin shows its ring and sign. Origin: the middle of the stack’s foot.",
+ "size": [200,340],
+ "params": {
+  "max": {"kind":"number","default":8,"about":"coins when full"},
+  "tone": {"kind":"choice","default":"cobalt"},
+  "r": {"kind":"number","default":74},
+  "glyph": {"kind":"text","default":"€"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0: not drawn; 1: whole"},
+  "n": {"kind":"number","default":8,"about":"coins on the stack; a fraction is the next one falling in"}
+ },
+ "code": {"file":"parts/coinstack/coinstack.js"},
+ "made": {"by":"hand","at":1796756896797}
+}

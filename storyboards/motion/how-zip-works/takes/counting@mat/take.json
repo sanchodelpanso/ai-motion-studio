@@ -1,0 +1,22 @@
+{
+ "$name": "counting@mat",
+ "scene": "counting",
+ "length": 31.114,
+ "transition": {"kind":"dissolve","length":0.4},
+ "instances": [
+  {"params":{"orbit":[370,0,21,0,90,1579.9,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"m12","about":"Eight 3-bit files, seven shorter places: two must share; then one 0, a row of them: zip bomb.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,2.95],"ids":["it"],"why":"not a weakness: arithmetic"},
+  {"at":[2.95,7.05],"ids":["it"],"why":"every three-bit file: eight"},
+  {"at":[7.05,13.72],"ids":["it"],"why":"every shorter file: seven"},
+  {"at":[13.72,19.9],"ids":["it"],"why":"eight into seven: two share"},
+  {"at":[19.9,24.08],"ids":["it"],"why":"unzipping can't tell which"},
+  {"at":[24.08,31.114],"ids":["it"],"why":"only a pattern compresses: one 0, then two"}
+ ],
+ "dim": "3d",
+ "made": {"by":"hand","at":1796772332606}
+}

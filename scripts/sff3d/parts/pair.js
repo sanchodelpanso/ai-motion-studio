@@ -35,12 +35,14 @@ function draw(c, p, ch, x) {
       g.translate(-452, -cy);
       _prChart(g, 232, _PR.coin, { k: dr, col: mixc('#2B2824', '#4B4033', rv), xl: rv > .5 ? 'Day (one flip a day)' : 'Day', xa: Math.abs(rv - .5) * 2 });
       g.save(); g.font = SANS(66, 700); g.fillStyle = '#6F5F48'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha *= rv; g.fillText('COIN FLIPS', 478, 124 + 10 * (1 - e(rv))); g.restore();
+      g.save(); g.font = SANS(150, 700); g.fillStyle = '#B5A78C'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha *= (1 - clamp(rv * 3)) * clamp(dr * 12); g.fillText('?', 330, 330); g.restore();   // which one is it: readable without the voice
     }); c.restore(); }
   if (r > 0) { const u = up(1); c.save(); c.translate(1176, cy); c.scale(1 + .025 * u, 1 + .025 * u); c.translate(-1176, -cy);
     sheet(c, 1176, cy + 60 * (1 - e(r)) - 6 * u, 692, hh, { col: mixc('#E9DFC9', '#D3DEEB', rv), lift: 13 + 14 * u + 4 * rv, a: r, rot: .005, kx: { col: mixc('#F7F3E9', '#DFE8F3', rv), pin: [0, -hh / 2 + 12], stack: 1 } }, (g) => {
       g.translate(-1176, -cy);
       _prChart(g, 956, _PR.dow, { k: dr, col: mixc('#2B2824', '#16357F', rv), fill: e(clamp(rv * 1.3 - .3)), lab: mixc('#2B2824', '#1C3E8F', rv) });
       g.save(); g.font = SANS(66, 700); g.fillStyle = '#1F479E'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha *= rv; g.fillText('REAL DOW', 1206, 124 + 10 * (1 - e(rv))); g.restore();
+      g.save(); g.font = SANS(150, 700); g.fillStyle = '#B5A78C'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.globalAlpha *= (1 - clamp(rv * 3)) * clamp(dr * 12); g.fillText('?', 1054, 330); g.restore();
     }); c.restore(); }
   c.restore();
 }

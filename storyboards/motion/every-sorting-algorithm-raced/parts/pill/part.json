@@ -1,0 +1,14 @@
+{
+ "$name": "pill",
+ "about": "A tag: a chip facing the viewer, its text with an optional raised part (n squared: text n, sup 2), dark or light.",
+ "size": [160,70],
+ "params": {
+  "text": {"kind":"text","default":"n","about":"the tag's text"},
+  "sup": {"kind":"text","default":"","about":"a raised part after it (an exponent)"},
+  "size": {"kind":"number","default":34,"about":"the text's size"},
+  "dark": {"kind":"number","default":1,"about":"1: cream on near-black; 0: ink on cream"}
+ },
+ "channels": {"in":{"about":"the tag pops in","min":0,"max":1,"default":1}},
+ "code": {"file":"parts/pill/pill.js"},
+ "made": {"by":"hand","at":1797013234102}
+}

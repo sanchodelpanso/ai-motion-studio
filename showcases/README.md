@@ -25,6 +25,7 @@ Five or six showcases for an e-learning agency, made with the studio. Some are v
 | `library/looks3d/blueprint-coast/`, board `east-coast-network` | The logistics look and its pilot board (phase 1 of [logistics/PLAN.md](logistics/PLAN.md)) |
 | photography/Gemini_Generated_Image_….jpeg (3) | Reference pictures for the design system: colours and type, components, layout. Their hex values differ from the markdown's; the spike follows the markdown |
 | [photography/reference-lesson-plan.png](photography/reference-lesson-plan.png) | Reference picture for the lesson. Mood only: its labels are garbled |
+| [videos/PLAN.md](videos/PLAN.md) | The four tutorial videos (map rows 2, 6, 9 and 10): formats, how they are built, the screencast kit A and B share, and seven decisions. One script draft per video in `videos/<slug>/script-v1.md` |
 
 ## Status
 
@@ -42,6 +43,10 @@ Five or six showcases for an e-learning agency, made with the studio. Some are v
 | 2026-11-26 | Languages: "Check-in at the Airport" (the creator's pick over the brief's restaurant), an English for Travel sample lesson on `check-in-at-the-airport`. The creator's rule: images are only generated photos of the airport, the rest is built in code. Ten steps (find the words, sounds, polite requests, a dialogue that pauses to repeat, a bag to bring under 23 kg, a security question, a speech check, a gate announcement, a boarding pass), native voices aligned word by word, speech recognition a marked demo. Played through in the app and reviewed by two reviewer agents |
 | 2026-11-26 | Languages, redesigned ("not that interesting"): an immersive glass look over full-screen photos, Amy the check-in agent, a boarding countdown, points and a streak, sound games and sentence building, branching answers, things flying, the pass printing, a jet taking off, and a live AI conversation with Amy (Claude Haiku 5.5 at low effort, `tools/lesson-talk.ts`). Played through at 2× (playthrough.mjs), two reviewer agents again, every finding fixed |
 | 2026-11-26 | Languages, version 3 (the creator's four reference pictures and step-by-step blueprint, "this level of fidelity"): the player's `editorial` chrome, a 16:9 card with an ivory bar (step pill, LHR → LIS flight path as the rail, boarding countdown, seat), warm cards over full photos, and one paper boarding pass that changes in place (14B → 14A, 10:10 stamped, the way to gate 14, CLEARED TO BOARD). No points or streaks; speaking first everywhere. Amy and the bag drop re-shot over the traveller's shoulder; 30 new British lines. Ten steps after the blueprint ([english/lesson-plan.md](english/lesson-plan.md)), played through at 2× with wrong answers and the live AI |
+| 2026-12-07 | Four tutorial videos planned ([videos/PLAN.md](videos/PLAN.md)), with a script draft for each: Schedule a Month of Content in 30 Minutes (a screencast), Automate Your Email Replies with AI (a screencast with live tests), Screens at Home (character animation, one evening played twice) and Active Recall (a five-minute lesson whose exercise recalls the lesson itself). Nothing built yet; seven decisions wait on the creator |
+| 2026-12-17 | Tutorial videos: the creator's script review applied to all four scripts (logic, facts, hooks, pacing); each script lists its changes at the top, and [videos/PLAN.md](videos/PLAN.md) has the summary. Decisions 1 to 7 still open |
+| 2026-12-17 | Tutorial video A rewritten as [videos/month-of-content/script-v2.md](videos/month-of-content/script-v2.md) from the creator's blank-slate review: one four-station workbench (4 real moments → 24 posts), an HTML/CSS stage with `brand.json`, 2:20 to 2:40 |
+| 2026-12-17 | Video A's pilot (the first 43 s) built as an HTML stage twice, by Claude and by Gemini CLI, voiced and recorded; see [videos/PLAN.md](videos/PLAN.md) |
 
 ## Decisions so far
 
@@ -67,4 +72,4 @@ To settle before building the lesson, not in the spike:
 
 ## Which showcases are interactive
 
-Known so far: photography and languages (interactive lessons) and logistics (interactive 3D marketing demo). The rest are to be decided, some as plain videos.
+Interactive: photography and languages (lessons), logistics (an interactive 3D marketing demo) and modular homes (Fieldhouse). Videos: marketing, AI, parenting and the five-minute lesson ([videos/PLAN.md](videos/PLAN.md)).

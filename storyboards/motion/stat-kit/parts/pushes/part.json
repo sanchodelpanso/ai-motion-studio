@@ -1,0 +1,18 @@
+{
+ "$name": "pushes",
+ "about": "A row of small pushes as thick arrows: half up in cobalt, half down in crimson, cancelling, so the day’s total (the bar at the right, hanging from a dashed zero) is next to nothing. align turns the up arrows over one after another until every push points down, and the total drops into a long crimson arrow.",
+ "size": [1200,300],
+ "params": {
+  "n": {"kind":"number","default":20},
+  "w": {"kind":"number","default":900},
+  "len": {"kind":"number","default":76},
+  "unit": {"kind":"number","default":11,"about":"px of the total per push"},
+  "name": {"kind":"text","default":"The day"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0: not drawn; 1: whole"},
+  "align": {"kind":"progress","default":0,"about":"the up pushes turned down"}
+ },
+ "code": {"file":"parts/pushes/pushes.js"},
+ "made": {"by":"hand","at":1796750358621}
+}

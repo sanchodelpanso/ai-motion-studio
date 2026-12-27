@@ -36,6 +36,7 @@ import { looksApi } from './vite-looks.ts';
 import { machinesApi } from './vite-machines.ts';
 import { chatApi } from './vite-chat.ts';
 import { storyboardApi } from './vite-storyboard.ts';
+import { watchRevisions } from './motion/revisions.ts';
 import { shareApi } from './vite-share.ts';
 import { videoApi } from './vite-video.ts';
 import { voiceApi } from './vite-voice.ts';
@@ -71,6 +72,8 @@ process.on('unhandledRejection', e => console.error('Unhandled rejection:', e));
 
 const routes = routesOf([shareApi(), storyboardApi(), looksApi(), machinesApi(), chatApi(), blenderShotsApi(), claudeApi(), codexApi(), geminiApi(), providersApi(), voiceApi(), soundApi(), editApi(), videoApi(), webglApi(), distillApi(), sgApi(), interiorApi(), youtubeApi(), setupApi(), charactersApi()]);
 enableModelMonitor();
+// what each board draws is kept as its files change, to switch back to (tools/motion/revisions.ts)
+watchRevisions();
 // @references to the look library in any prompt are resolved before the request reaches an engine.
 setRequestExpander(expandLookRefs);
 const started = Date.now();

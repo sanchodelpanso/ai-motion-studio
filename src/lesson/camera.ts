@@ -6,6 +6,7 @@
 // picture's right edge, the viewfinder's telemetry and focus point (it confirms with a beep as the camera settles), a
 // live histogram by the light meter, a picture-in-picture viewfinder beside the lens, a passed task that folds to a
 // badge once the learner turns on (so it never contradicts the picture), and the capture's blackout and its print.
+import { performance, setTimeout, clearTimeout, requestAnimationFrame } from './clock.ts';
 import type { Lesson, Reticle, State, Step } from './types.ts';
 import { CAM, STAGE } from './size.ts';
 
@@ -248,6 +249,17 @@ export const CAMERA_CSS = `
 .cam-check b { font-weight: 700; color: #FFFFFF; }
 .cam-check.ok { background: rgba(105, 166, 95, .14); box-shadow: inset 0 0 0 1.5px rgba(126, 224, 139, .75), 0 0 16px rgba(105, 166, 95, .22); color: #DCEFD9; }
 .cam-check.ok svg { color: #7EE08B; }
+/* the shutter dial: how far a spinning thing turns while the shutter is open */
+.cam-sweep { display: grid; grid-template-columns: 104px 1fr; align-items: center; gap: 16px; padding: 12px 14px; border-radius: 14px; background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px var(--line); }
+.cam-sweep svg { width: 104px; height: 104px; display: block; }
+.cam-sweep .disc { fill: #0B0C0E; stroke: rgba(255, 255, 255, .16); stroke-width: 1.5; }
+.cam-sweep .blade { fill: rgba(255, 255, 255, .1); stroke: rgba(255, 255, 255, .34); stroke-width: 1.2; stroke-linejoin: round; }
+.cam-sweep .arc { fill: rgba(248, 169, 51, .5); stroke: ${AMBER}; stroke-width: 1.6; stroke-linejoin: round; transition: fill 160ms, stroke 160ms; }
+.cam-sweep.ok .arc { fill: rgba(126, 224, 139, .55); stroke: #7EE08B; }
+.cam-sweep .pin { fill: ${AMBER}; }
+.cam-sweep b { display: block; font: 700 26px/30px var(--mono); color: ${AMBER}; transition: color 160ms; }
+.cam-sweep.ok b { color: #7EE08B; }
+.cam-sweep span { display: block; margin-top: 4px; font: 500 14.5px/20px var(--font); color: #B9BEC4; }
 /* the reference to match, the filmstrip */
 .cam-target { display: grid; gap: 9px; }
 .cam-target .k, .cam-film .k { font: 700 14px/18px var(--mono); letter-spacing: .12em; color: ${AMBER}; }
@@ -257,7 +269,7 @@ export const CAMERA_CSS = `
 .cam-target canvas { display: block; width: 100%; height: auto; }
 .cam-target p { margin: 0; font: 500 15.5px/22px var(--font); color: #DAD6CE; }
 .cam-film { display: grid; gap: 8px; }
-.cam-film .row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.cam-film .row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .cam-film button, .cam-film .slot { position: relative; aspect-ratio: 988 / 570; padding: 0; border-radius: 8px; border: 0; overflow: hidden; background: rgba(255, 255, 255, .03); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); }
 .cam-film .slot { box-shadow: none; border: 1px dashed rgba(255, 255, 255, .16); }
 .cam-film button { cursor: pointer; transition: transform 150ms var(--lift), box-shadow 150ms; }
@@ -300,7 +312,7 @@ export const CAMERA_CSS = `
 /* the measure's label on the lens, the opening's note */
 .cam-caliper { position: absolute; z-index: 4; display: inline-flex; align-items: center; gap: 8px; margin: -19px 0 0 14px; height: 38px; padding: 0 14px 0 10px; border-radius: 9999px; background: rgba(12, 14, 17, .8); box-shadow: inset 0 0 0 1.5px rgba(248, 169, 51, .8), 0 0 18px rgba(248, 169, 51, .3); color: #FFFFFF; font: 700 18px/1 var(--mono); pointer-events: none; white-space: nowrap; transition: opacity 200ms; }
 .cam-caliper svg { width: 20px; height: 20px; color: ${AMBER}; }
-.cam-note { position: absolute; z-index: 4; left: 20px; bottom: 18px; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px 0 10px; border-radius: 9999px; background: rgba(12, 14, 17, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); color: #F1EEE8; font: 600 16px/1 var(--mono); pointer-events: none; white-space: nowrap; }
+.cam-note { position: absolute; z-index: 4; right: 20px; bottom: 18px; display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px 0 10px; border-radius: 9999px; background: rgba(12, 14, 17, .78); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14); color: #F1EEE8; font: 600 16px/1 var(--mono); pointer-events: none; white-space: nowrap; }
 .cam-note b { color: ${AMBER}; }
 .cam-note .cam-iris { width: 28px; height: 28px; }
 .cam-note .drag { display: inline-flex; align-items: center; gap: 6px; margin-left: 6px; padding-left: 14px; border-left: 1px solid rgba(255, 255, 255, .16); color: #A3A9B0; font: 500 14px/1 var(--font); }
@@ -393,6 +405,7 @@ const el = <K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string, html?: 
   const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e;
 };
 const esc = (s: string) => s.replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[ch]!);
+const degText = (d: number) => `${d < 10 ? Math.round(d * 10) / 10 : Math.round(d)}°`;
 const evText = (e: number) => `${e > 0 ? '+' : e < 0 ? '−' : ''}${Math.abs(e).toFixed(1)} EV`;
 
 /** What the camera chrome asks of the player. */
@@ -435,6 +448,7 @@ export class CameraChrome {
   private print: HTMLElement | null = null;
   private shutter: HTMLButtonElement | null = null;
   private checks: { el: HTMLElement; text: HTMLElement; icon: HTMLElement }[] = [];
+  private dial: HTMLElement | null = null;
   private caliper: { el: HTMLElement; text: HTMLElement; readout: HTMLElement | null } | null = null;
   private note: HTMLElement | null = null;
   private target: { canvas: HTMLCanvasElement; full: HTMLCanvasElement | null; ghost: HTMLCanvasElement | null } | null = null;
@@ -544,6 +558,8 @@ export class CameraChrome {
       for (const _c of step.checks) { const row = el('div', 'cam-check'), icon = el('span'), text = el('span'); row.append(icon, text); box.append(row); this.checks.push({ el: row, text, icon }); }
       panel.insertBefore(box, before());
     }
+    // the shutter dial
+    if (step.sweep && panel) { this.dial = el('div', 'cam-sweep'); this.dial.setAttribute('role', 'img'); panel.insertBefore(this.dial, before()); }
     // the light meter in the panel: the picture's histogram over it, a balanced zone round its 0
     const meter = this.one('.meter');
     if (meter && panel) {
@@ -672,7 +688,7 @@ export class CameraChrome {
     this.tipKind = kind;
     tip.innerHTML = `<b>${esc(title)}</b>${esc(text)}`; tip.hidden = false;
     this.tele?.querySelectorAll('button').forEach(b => b.classList.toggle('open', b.dataset.k === kind));
-    if (arm) { clearTimeout(this.tipTimer); this.tipTimer = window.setTimeout(() => this.tipHide(), 7000); }
+    if (arm) { clearTimeout(this.tipTimer); this.tipTimer = setTimeout(() => this.tipHide(), 7000); }
   }
   private tipHide() { clearTimeout(this.tipTimer); this.tipKind = ''; if (this.tip) this.tip.hidden = true; this.tele?.querySelectorAll('button').forEach(b => b.classList.remove('open')); }
 
@@ -748,13 +764,16 @@ export class CameraChrome {
     const step = this.step;
     if (!step?.tapFocus || !this.rested || !this.af) return false;
     const z = this.on.depthAt?.(x, y), from = this.focusAt() || 300;
+    // (a tap beside a subject's own mark takes it, as a camera's focus does: two brackets never cross its label)
+    const near = this.on.reticles?.().map(q => this.on.reticleAt?.(q.r)).find(p => p && Math.hypot(p[0] - x, p[1] - y) < 90);
+    if (near) [x, y] = near;
     this.focus = { from, to: Math.max(40, z ?? 60000), t0: performance.now(), at: [x, y] };
     this.hint?.classList.add('gone');
     this.on.beep?.();
     const e = this.af.el;
     e.classList.remove('lock'); e.classList.add('on'); e.style.display = ''; e.style.left = `${x}px`; e.style.top = `${y}px`;
     clearTimeout(this.lockTimer);
-    this.lockTimer = window.setTimeout(() => { e.classList.add('lock'); this.on.retick?.(); this.drawChecks(); this.lockTimer = window.setTimeout(() => e.classList.remove('lock'), 900); }, 270);
+    this.lockTimer = setTimeout(() => { e.classList.add('lock'); this.on.retick?.(); this.drawChecks(); this.lockTimer = setTimeout(() => e.classList.remove('lock'), 900); }, 270);
     this.on.redraw();
     return true;
   }
@@ -777,22 +796,41 @@ export class CameraChrome {
     box.append(canvas, el('span', undefined, '2×'));
     box.style.left = `${at[0]}px`; box.style.top = `${at[1]}px`;
     this.view.append(box); this.extra.push(box);
-    const p = this.peekEl = { el: box, canvas, x: at[0], y: at[1], timer: window.setTimeout(() => { box.classList.add('out'); setTimeout(() => { box.remove(); if (this.peekEl === p) this.peekEl = null; }, 200); }, 2800) };
+    const p = this.peekEl = { el: box, canvas, x: at[0], y: at[1], timer: setTimeout(() => { box.classList.add('out'); setTimeout(() => { box.remove(); if (this.peekEl === p) this.peekEl = null; }, 200); }, 2800) };
     this.on.redraw();
   }
 
   // ---- the step's checks, and what a capture is judged by besides its stop
 
-  private checkStates(): { ok: boolean; text: string }[] {
+  private checkStates(): { ok: boolean; text: string; miss?: string }[] {
     const rs = this.on.reticles?.() ?? [], ev = this.ev();
     return (this.step?.checks ?? []).map(c => {
       let ok = true, why = c.no;
       if (c.reticles) ok = c.reticles.every(l => rs.find(x => x.r.label === l)?.good ?? true);
       if (c.ev) { ok = ev >= c.ev[0] && ev <= c.ev[1]; if (!ok) why = (ev > c.ev[1] ? c.over : c.under) ?? c.no; }
-      return { ok, text: (ok ? c.ok : why).replace(/\{ev\}/g, evText(ev)) };
+      if (c.sweep && this.step?.sweep) ok = this.turned() <= this.step.sweep.max + .01;
+      const fill = (t: string) => t.replace(/\{ev\}/g, evText(ev)).replace(/\{shutter\}/g, `${this.shutterNow()} s`).replace(/\{deg\}/g, degText(this.turned()));
+      return { ok, text: fill(ok ? c.ok : why), ...(!ok && c.miss && { miss: fill(c.miss) }) };
     });
   }
+  private shutterNow() { const sp = this.spec, locked = sp.locked ?? '1/250'; return this.manual ? locked : sp.shutter?.[this.knobs[this.knobName] ?? 0] ?? locked; }
+  /** How far the step's spinning thing turns while the shutter is open (degrees). */
+  private turned(): number {
+    const [a, b] = this.shutterNow().split('/').map(Number);
+    return (this.step?.sweep?.turns ?? 0) * 360 * (b ? a / b : a);
+  }
+  private drawDial() {
+    const d = this.dial, sw = this.step?.sweep;
+    if (!d || !sw) return;
+    const deg = this.turned(), n = sw.blades ?? 4, ok = deg <= sw.max + .01, P = (a: number, r: number) => `${(Math.sin(a) * r).toFixed(2)} ${(-Math.cos(a) * r).toFixed(2)}`, t = Math.min(359.9, deg) * Math.PI / 180;
+    const blades = Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return `<path class="blade" d="M0 0L${P(a, 41)}L${P(a + .62, 33)}Z"/>`; }).join('');
+    d.classList.toggle('ok', ok);
+    d.innerHTML = `<svg viewBox="-52 -52 104 104"><circle class="disc" r="49"/>${blades}<path class="arc" d="M0 0L${P(0, 41)}A41 41 0 ${t > Math.PI ? 1 : 0} 1 ${P(t, 41)}Z"/><circle class="pin" r="4"/></svg>`
+      + `<div><b>${degText(deg)}</b><span>${esc(sw.name ?? 'It')} turns this far in ${esc(this.shutterNow())} s, while the shutter is open.</span></div>`;
+    d.setAttribute('aria-label', `${sw.name ?? 'It'} turns ${degText(deg)} while the shutter is open for ${this.shutterNow()} of a second.`);
+  }
   private drawChecks() {
+    this.drawDial();
     const st = this.checkStates();
     st.forEach((c, i) => {
       const row = this.checks[i], src = this.step!.checks![i];
@@ -810,6 +848,9 @@ export class CameraChrome {
       // "Light is fine, but cabins not sharp yet."
       const st = this.checkStates(), bad = st.filter(c => !c.ok).map(c => c.text), fine = st.map((c, i) => c.ok ? s.checks![i].label : '').filter(Boolean);
       if (!bad.length) return null;
+      // (checks with a sentence of their own say it, one after another)
+      const said = st.filter(c => !c.ok).map(c => c.miss);
+      if (said.every(Boolean)) return said.join(' ');
       const list = bad.join(' and ');
       return fine.length ? `${fine.join(' and ')} is fine, but ${list}.` : `Not yet: ${list}.`;
     }
@@ -855,7 +896,7 @@ export class CameraChrome {
   /** The keepers, one a step (its latest), in the lesson's order. */
   private keepers(): Shot[] {
     const order = this.lesson.steps.map(s => s.id), by = new Map<string, Shot>();
-    for (const s of this.state?.shots ?? []) if (s.ok) by.set(s.step, s);
+    for (const s of this.state?.shots ?? []) if (s.ok && order.includes(s.step)) by.set(s.step, s);
     return [...by.values()].sort((a, b) => order.indexOf(a.step) - order.indexOf(b.step));
   }
   private exifOf(shot: Shot): { stop: string; mm: string; shutter: string; ev: number; mode: string } {
@@ -867,7 +908,8 @@ export class CameraChrome {
     if (!f) return;
     const shots = this.keepers(), row = el('div', 'row');
     f.replaceChildren(el('div', 'k', `FILMSTRIP${shots.length ? '<small>click a shot for its settings</small>' : ''}`), row);
-    for (let i = 0; i < 4; i++) {
+    const slots = this.lesson.steps.filter(x => x.goal?.kind === 'range' && x.goal.capture).length;
+    for (let i = 0; i < Math.max(slots, shots.length); i++) {
       const s = shots[i];
       if (!s) { row.append(el('div', 'slot')); continue; }
       const ex = this.exifOf(s), b = el('button', s.step === fresh ? 'new' : '') as HTMLButtonElement;
@@ -971,7 +1013,7 @@ export class CameraChrome {
     p.append(c, el('div', 'exif', esc(exif)), el('div', 'verdict', `<span>${esc(verdict)}</span><span class="stamp">${ok ? 'KEEPER' : 'RETAKE'}</span>`), x);
     this.view.append(p); this.extra.push(p); this.view.classList.add('printing');
     requestAnimationFrame(() => p.classList.add('in'));
-    if (ok) window.setTimeout(() => { if (this.print === p) away(); }, 4200);
+    if (ok) setTimeout(() => { if (this.print === p) away(); }, 4200);
   }
 
   /** The portfolio: the keepers in a tray under the picture, two of them across a divider over it. */
@@ -981,7 +1023,7 @@ export class CameraChrome {
     for (const f of pf.fill ?? []) if (!shots.some(s => s.step === f.step)) {
       const fs = this.lesson.steps.find(s => s.id === f.step), mk = this.modeKnob, knobs: Record<string, number> = { [this.knobName]: Math.max(0, k.stops.indexOf(f.stop)) };
       if (mk) knobs[mk] = Math.max(0, this.lesson.knobs[mk].stops.indexOf(fs?.hold?.[mk] ?? ''));
-      shots.push({ step: f.step, knobs, ok: true });
+      shots.push({ step: f.step, knobs, ok: true, ...(f.focus && { focus: f.focus }) });
     }
     const order = this.lesson.steps.map(s => s.id);
     shots.sort((a, b) => order.indexOf(a.step) - order.indexOf(b.step));
@@ -1092,7 +1134,7 @@ export class CameraChrome {
     const e = this.af.el;
     e.classList.add('on', 'lock');
     clearTimeout(this.lockTimer);
-    this.lockTimer = window.setTimeout(() => e.classList.remove('lock'), 800);
+    this.lockTimer = setTimeout(() => e.classList.remove('lock'), 800);
   }
 
   /** The picture in picture's canvas, sized for the picture drawn into it, or null when the step has none. */
@@ -1112,6 +1154,6 @@ export class CameraChrome {
     this.extra.forEach(e => e.remove()); this.extra = [];
     this.hud = null; this.tele = null; this.tip = null; this.tipKind = ''; this.switches = []; this.af = null; this.histo = null; this.pip = null; this.print = null; this.shutter = null; this.pipDue = false;
     this.view.classList.remove('wiping', 'printing');
-    this.checks = []; this.caliper = null; this.note = null; this.target = null; this.film = null; this.wipe = null; this.folio = null; this.peekEl = null; this.viewer = null; this.hint = null; this.spots.clear(); this.jobs = []; this.openPin = null;
+    this.checks = []; this.dial = null; this.caliper = null; this.note = null; this.target = null; this.film = null; this.wipe = null; this.folio = null; this.peekEl = null; this.viewer = null; this.hint = null; this.spots.clear(); this.jobs = []; this.openPin = null;
   }
 }

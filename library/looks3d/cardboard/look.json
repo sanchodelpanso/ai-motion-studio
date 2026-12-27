@@ -1,0 +1,6 @@
+{
+  "id": "cardboard",
+  "name": "Cardboard",
+  "notes": "An architect's cardboard model city on a table in a warm studio (rent vs buy, picked 2026-12-13; reference docs/sandbox/rent-vs-buy/look-reference.jpg). Grey-beige card with a fibre texture everywhere: hollow houses with real window openings and a lit card inside, thin card streets and lots, flat cut-out trees, low card hills and plain blocks behind. The only colour is light from inside: amber = an owner, cool blue = a renter, a dim ember = an owner who owes more than the house is worth, grey and unlit = the home was lost; brightness = net worth against the start. Numbers live on cardboard plates standing on the table in dark ink; never flat 2D labels, no people, no hands. Soft warm key from the upper left, a rim from behind for roof edges, ambient occlusion, bloom on the windows, a light vignette and grain. 1 unit = 1 mm of the model (a house is 100 wide).",
+  "examples": []
+}

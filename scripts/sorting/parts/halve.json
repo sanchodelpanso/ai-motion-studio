@@ -1,0 +1,19 @@
+{
+ "about": "The halving bar: every possibility as one long bar facing the viewer; each yes-or-no question cuts it down the middle (an orange line), one half fades away and the kept half stretches back to full width; the question count at the right, what is left under it (a big count as mantissa × 10 with a raised exponent). As a strip, a sorted list of rows (binary search).",
+ "size": [1300, 300],
+ "params": {
+  "of": { "kind": "text", "default": "263130836933693530167218012160000000", "about": "the starting count, digits" },
+  "unit": { "kind": "text", "default": "orders", "about": "what is counted (plural)" },
+  "cuts": { "kind": "number", "default": 118, "about": "how many halvings leave one" },
+  "label": { "kind": "text", "default": "", "about": "the caption over the bar" },
+  "strip": { "kind": "number", "default": 0, "about": "1: the bar is a sorted list of rows" },
+  "w": { "kind": "number", "default": 1000, "about": "the bar's width" },
+  "h": { "kind": "number", "default": 110, "about": "the bar's height" }
+ },
+ "channels": {
+  "in": { "about": "the bar and its caption show", "min": 0, "max": 1, "default": 1 },
+  "cut": { "about": "halvings done; fractional: the cut under way", "min": 0, "max": 200, "default": 0 },
+  "meter": { "about": "the question count", "min": 0, "max": 1, "default": 1 },
+  "left": { "about": "what is left, under the bar", "min": 0, "max": 1, "default": 1 }
+ }
+}

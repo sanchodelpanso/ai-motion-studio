@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<!-- Look 1 for video D (decision 6): A's colour fields. Cream is the desk (the work), ink is memory (the drawers in the
+     dark), forest is the result. White paper objects with soft shadows, Inter + JetBrains Mono, as in
+     month-of-content/stage-v4. A still per key moment: ?m=s01 | s05 | s08. Rendered by render.mjs. -->
+<html><head><meta charset="utf-8"><title>D · colour fields</title>
+<style>
+@font-face { font-family: 'Inter'; src: url('../../month-of-content/stage-v4/fonts/inter-var.woff2') format('woff2'); font-weight: 100 900; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../../month-of-content/stage-v4/fonts/jbmono-600.woff2') format('woff2'); font-weight: 600; }
+@font-face { font-family: 'JetBrains Mono'; src: url('../../month-of-content/stage-v4/fonts/jbmono-500.woff2') format('woff2'); font-weight: 500; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; }
+body { font-family: 'Inter', sans-serif; color: #141413; -webkit-font-smoothing: antialiased; font-feature-settings: 'cv11', 'ss01'; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.abs { position: absolute; }
+.mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+.card { position: absolute; background: #fff; border-radius: 18px; }
+.onlight { box-shadow: 0 1px 2px rgba(70, 50, 20, .08), 0 22px 44px -16px rgba(70, 50, 20, .30); }
+.ondark { box-shadow: 0 2px 6px rgba(0, 0, 0, .35), 0 40px 80px -24px rgba(0, 0, 0, .75); }
+.onforest { box-shadow: 0 2px 6px rgba(6, 40, 28, .35), 0 40px 80px -24px rgba(6, 40, 28, .65); }
+#grain { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay; opacity: .18; }
+svg { overflow: visible; display: block; }
+.chip { position: absolute; height: 40px; padding: 0 16px; border-radius: 20px; font-size: 20px; font-weight: 600; line-height: 40px; white-space: nowrap; }
+</style></head>
+<body><div id="stage"></div>
+<script>
+const M = new URLSearchParams(location.search).get('m') || 's01';
+const st = document.getElementById('stage');
+const CORAL = '#FF5A36', BLUE = '#2C4BFF', SUN = '#FFC53D', INK = '#141413', GREY = '#8A8A84';
+function el(html) { const d = document.createElement('div'); d.innerHTML = html.trim(); const e = d.firstChild; st.appendChild(e); return e; }
+function rnd(seed) { let s = seed >>> 0; return () => ((s = Math.imul(s ^ (s >>> 15), 2246822519) + 0x9E3779B9 >>> 0) / 4294967296); }
+function field(bg, glows) {
+  st.style.background = bg;
+  for (const [x, y, r, col, a] of glows) el(`<div class="abs" style="left:${x - r}px;top:${y - r}px;width:${2 * r}px;height:${2 * r}px;border-radius:50%;background:radial-gradient(circle, ${col} 0%, transparent 70%);opacity:${a}"></div>`);
+}
+function grain() {
+  el(`<svg id="grain" width="1920" height="1080"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="3"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1920" height="1080" filter="url(#g)"/></svg>`);
+}
+// a printed page of the otter passage: title and grey lines of text
+function page(x, y, w, h, o = {}) {
+  const r = rnd(o.seed || 1); let lines = '';
+  for (let i = 0; i < (o.lines || 11); i++) { const lw = (i % 4 === 3 ? .55 : .86 + r() * .12) * (w - 64); lines += `<i class="abs" style="left:32px;top:${104 + i * 26}px;width:${lw}px;height:9px;border-radius:5px;background:#E4E1DA"></i>`; }
+  return el(`<div class="card ${o.shadow || 'onlight'}" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;transform:rotate(${o.rot || 0}deg)">
+    <div class="abs" style="left:32px;top:34px;font-size:30px;font-weight:750;letter-spacing:-.01em">Sea otters</div>
+    <div class="abs" style="right:28px;top:30px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 40% 40%, #B9A58C, #6E5B47)"></div>
+    ${lines}</div>`);
+}
+// an idea slip: a small white strip with one grey line
+function slip(x, y, rot, o = {}) {
+  return el(`<div class="abs" style="left:${x}px;top:${y}px;width:${o.w || 74}px;height:30px;border-radius:7px;background:#fff;transform:rotate(${rot}deg);opacity:${o.a ?? 1};box-shadow:0 1px 1px rgba(0,0,0,.10), 0 8px 14px -6px rgba(${o.sh || '70,50,20'},.35)">
+    <i class="abs" style="left:10px;top:12px;width:${(o.w || 74) - 24}px;height:6px;border-radius:3px;background:${o.line || '#D9D5CC'}"></i></div>`);
+}
+function counter(x, y, n, col) {
+  el(`<div class="card onlight" style="left:${x}px;top:${y}px;width:150px;height:120px;border-radius:22px">
+    <div class="abs mono" style="left:0;right:0;top:12px;text-align:center;font-size:66px;font-weight:600;color:${col}">${n}</div>
+    <div class="abs mono" style="left:0;right:0;top:86px;text-align:center;font-size:18px;font-weight:500;color:${GREY};letter-spacing:.08em">AVG</div></div>`);
+}
+function dial(x, y, k, col) {
+  const cx = 160, cy = 150, R = 110; let ticks = '';
+  for (let i = 0; i <= 6; i++) { const a = Math.PI * (1 - i / 6), x0 = cx + Math.cos(a) * (R - 8), y0 = cy - Math.sin(a) * (R - 8), x1 = cx + Math.cos(a) * (R + 8), y1 = cy - Math.sin(a) * (R + 8); ticks += `<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="#C9C5BC" stroke-width="4" stroke-linecap="round"/>`; }
+  const a = Math.PI * (1 - k), nx = cx + Math.cos(a) * (R - 22), ny = cy - Math.sin(a) * (R - 22);
+  el(`<div class="card onlight" style="left:${x}px;top:${y}px;width:320px;height:210px;border-radius:22px">
+    <svg width="320" height="210"><path d="M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy}" fill="none" stroke="#EFEDE8" stroke-width="18" stroke-linecap="round"/>
+    <path d="M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${nx + (nx - cx) * .2} ${ny + (ny - cy) * .2}" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round" opacity=".9"/>${ticks}
+    <line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="13" fill="${INK}"/></svg>
+    <div class="abs" style="left:0;right:0;top:172px;text-align:center;font-size:20px;font-weight:600;color:${GREY}">Confidence</div></div>`);
+}
+// the lesson map: four objects, each with a tick box
+function lessonMap(cx, y, ticked, dark) {
+  const icons = [
+    `<path d="M6 30 C 18 6, 30 40, 44 14" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>`,
+    `<rect x="4" y="18" width="42" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="5"/><rect x="11" y="10" width="12" height="9" rx="2" fill="currentColor"/><rect x="26" y="7" width="12" height="11" rx="2" fill="currentColor"/>`,
+    `<rect x="9" y="4" width="32" height="42" rx="4" fill="none" stroke="currentColor" stroke-width="5"/><line x1="17" y1="16" x2="33" y2="16" stroke="currentColor" stroke-width="4"/><line x1="17" y1="26" x2="33" y2="26" stroke="currentColor" stroke-width="4"/>`,
+    `<rect x="6" y="6" width="30" height="38" rx="3" fill="none" stroke="currentColor" stroke-width="5"/><path d="M24 38 L44 14 L48 18 L28 42 Z" fill="currentColor"/>`,
+  ];
+  const w = 4 * 92 + 24, x = cx - w / 2;
+  const box = el(`<div class="card ${dark ? 'ondark' : 'onlight'}" style="left:${x}px;top:${y}px;width:${w}px;height:112px;border-radius:24px"></div>`);
+  icons.forEach((ic, i) => {
+    const on = i < ticked;
+    box.insertAdjacentHTML('beforeend', `<svg class="abs" style="left:${12 + i * 92 + 21}px;top:14px;color:${INK}" width="50" height="50" viewBox="0 0 50 50">${ic}</svg>
+      <div class="abs" style="left:${12 + i * 92 + 32}px;top:72px;width:28px;height:28px;border-radius:8px;border:3px solid ${on ? '#1E8E3E' : '#D6D2C9'};background:${on ? '#1E8E3E' : '#fff'}">
+      ${on ? '<svg width="22" height="22" style="margin:0"><path d="M5 11 L10 16 L18 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}</div>`);
+  });
+}
+
+function s01() {
+  field('#F3EFE6', [[380, 260, 520, '#FFFFFF', .7], [1560, 860, 560, '#FFD9C9', .55], [1500, 160, 420, '#D6E0FF', .45]]);
+  // the week that passed: a desk calendar between the lanes
+  el(`<div class="card onlight" style="left:880px;top:330px;width:160px;height:150px;overflow:hidden">
+    <div class="abs" style="left:0;right:0;top:0;height:40px;background:${CORAL}"></div>
+    <div class="abs mono" style="left:0;right:0;top:8px;text-align:center;font-size:20px;font-weight:600;color:#fff;letter-spacing:.1em">WEEK</div>
+    <div class="abs mono" style="left:0;right:0;top:50px;text-align:center;font-size:64px;font-weight:600">+7</div></div>`);
+  // lane 1: read 14 times; lane 2: read 3 times, then written from memory
+  page(330, 180, 360, 440, { seed: 4, rot: -1.5 });
+  counter(714, 228, '14', CORAL);
+  page(1100, 180, 360, 440, { seed: 9, rot: 1.2 });
+  counter(1484, 228, '3', BLUE);
+  // the ideas each lane holds a week later: the readers' pile has blown thin, the recall pile mostly stays
+  const r = rnd(7);
+  for (let i = 0; i < 12; i++) slip(372 + (i % 4) * 78 + r() * 10, 648 + Math.floor(i / 4) * 34 + r() * 6, (r() - .5) * 10);
+  for (let i = 0; i < 9; i++) slip(140 + r() * 150, 400 + i * 52 + r() * 30, (r() - .5) * 70, { a: .85 - i * .07 });
+  for (let i = 0; i < 18; i++) slip(1120 + (i % 4) * 80 + r() * 8, 648 + Math.floor(i / 4) * 34 + r() * 5, (r() - .5) * 7);
+  slip(1500, 700, 24, { a: .8 }); slip(1540, 770, -18, { a: .6 });
+  // confidence: the readers are surer
+  dial(350, 820, .78, CORAL);
+  dial(1120, 820, .55, BLUE);
+  grain();
+}
+
+function s05() {
+  field('#15171C', [[1180, 520, 760, '#2C4BFF', .22], [380, 520, 420, '#FFC53D', .10]]);
+  lessonMap(960, 56, 1, true);
+  // the wall of drawers in the dark
+  const cols = 7, rows = 4, dw = 150, dh = 118, gx = 16, gy = 16, X0 = 700, Y0 = 250;
+  const open = [3, 2];
+  for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+    if (r === open[0] - 1 && c === open[1]) continue;
+    const x = X0 + c * (dw + gx), y = Y0 + r * (dh + gy), dim = .55 + .45 * Math.exp(-((c - open[1]) ** 2 + (r - open[0] + 1) ** 2) / 6);
+    el(`<div class="abs" style="left:${x}px;top:${y}px;width:${dw}px;height:${dh}px;border-radius:12px;background:linear-gradient(#2B2F38,#23262E);box-shadow:inset 0 2px 0 rgba(255,255,255,.07), 0 10px 20px -10px rgba(0,0,0,.8);opacity:${dim}">
+      <i class="abs" style="left:${dw / 2 - 26}px;top:24px;width:52px;height:20px;border-radius:4px;border:2px solid rgba(255,255,255,.14)"></i>
+      <i class="abs" style="left:${dw / 2 - 18}px;top:${dh - 40}px;width:36px;height:12px;border-radius:6px;background:#4A4F5B"></i></div>`);
+  }
+  // the open drawer, pulled towards us, with the answer rising out of it
+  const ox = X0 + open[1] * (dw + gx), oy = Y0 + (open[0] - 1) * (dh + gy);
+  const fw = dw * 1.3, fh = dh * 1.3, fx = ox + dw / 2 - fw / 2 - 26, fy = oy + dh / 2 - fh / 2 + 40;
+  el(`<div class="abs" style="left:${ox}px;top:${oy}px;width:${dw}px;height:${dh}px;border-radius:12px;background:#07080B;box-shadow:inset 0 10px 24px rgba(0,0,0,.9)"></div>`);
+  el(`<svg class="abs" style="left:0;top:0" width="1920" height="1080">
+    <polygon points="${ox},${oy} ${ox + dw},${oy} ${fx + fw},${fy} ${fx},${fy}" fill="#4A505E"/>
+    <polygon points="${ox + dw},${oy} ${ox + dw},${oy + dh} ${fx + fw},${fy + fh} ${fx + fw},${fy}" fill="#20232B"/>
+    <polygon points="${ox},${oy} ${ox},${oy + dh} ${fx},${fy + fh} ${fx},${fy}" fill="#2A2E37"/></svg>`);
+  el(`<div class="card ondark" style="left:${fx + 6}px;top:${fy - 132}px;width:${fw + 140}px;height:150px;border-radius:14px;transform:rotate(-3deg);transform-origin:20% 100%">
+    <div class="abs" style="left:26px;top:22px;width:${fw + 80}px;font-size:30px;font-weight:700;line-height:1.22;letter-spacing:-.01em">the densest fur of any animal</div></div>`);
+  el(`<div class="abs" style="left:${fx}px;top:${fy}px;width:${fw}px;height:${fh}px;border-radius:14px;background:linear-gradient(#4C5262,#363B47);box-shadow:0 40px 70px -20px rgba(0,0,0,.95), inset 0 2px 0 rgba(255,255,255,.14)">
+    <i class="abs" style="left:${fw / 2 - 34}px;top:34px;width:68px;height:26px;border-radius:5px;border:2px solid rgba(255,255,255,.22)"></i>
+    <i class="abs" style="left:${fw / 2 - 30}px;top:${fh - 50}px;width:60px;height:18px;border-radius:9px;background:${SUN}"></i></div>`);
+  // the question card on the left
+  el(`<div class="card ondark" style="left:150px;top:420px;width:400px;height:200px">
+    <div class="chip mono" style="left:28px;top:26px;background:#141413;color:#fff;font-size:18px">Q</div>
+    <div class="abs" style="left:28px;top:84px;width:350px;font-size:32px;font-weight:700;line-height:1.2;letter-spacing:-.01em">How do sea otters keep warm?</div></div>`);
+  // the way back, after the third pull: a rope from the card to the drawer
+  const x0 = 550, y0 = 520, x1 = fx + fw / 2, y1 = fy + fh - 41;
+  const d = `M ${x0} ${y0} C ${x0 + 220} ${y0 + 160}, ${x1 - 260} ${y1 + 150}, ${x1} ${y1}`;
+  el(`<svg class="abs" style="left:0;top:0" width="1920" height="1080">
+    <path d="${d}" fill="none" stroke="rgba(0,0,0,.55)" stroke-width="22" stroke-linecap="round" transform="translate(0,14)"/>
+    <path d="${d}" fill="none" stroke="${SUN}" stroke-width="20" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="#D99A1A" stroke-width="20" stroke-linecap="butt" stroke-dasharray="6 10" opacity=".7"/>
+    <path d="${d}" fill="none" stroke="#FFE7A8" stroke-width="4" stroke-linecap="round" transform="translate(-3,-5)" opacity=".8"/></svg>`);
+  grain();
+}
+
+function s08() {
+  field('#2E6B48', [[700, 300, 700, '#5FAF7E', .35], [1500, 800, 600, '#123D28', .55]]);
+  lessonMap(960, 56, 1, false);
+  const Y = p => 1010 - p * 9.6, XL = 470, XR = 1160;
+  // chalk: where the 5-minute counts stood, and the lines to the counts a week later
+  const tw = 470, th = 168;
+  const pts = [[83, 40, CORAL], [71, 61, '#6E86FF']];
+  let svg = '';
+  for (const [a, b, col] of pts) {
+    svg += `<line x1="${XL}" y1="${Y(a)}" x2="${XR - tw / 2 + 10}" y2="${Y(b)}" stroke="rgba(255,255,255,.92)" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>`;
+    svg += `<circle cx="${XL}" cy="${Y(a)}" r="15" fill="none" stroke="rgba(255,255,255,.92)" stroke-width="5"/>`;
+  }
+  el(`<svg class="abs" style="left:0;top:0" width="1920" height="1080">${svg}
+    <line x1="${XL}" y1="${Y(95)}" x2="${XL}" y2="${Y(25)}" stroke="rgba(255,255,255,.25)" stroke-width="3"/>
+    <line x1="${XR}" y1="${Y(95)}" x2="${XR}" y2="${Y(25)}" stroke="rgba(255,255,255,.25)" stroke-width="3"/></svg>`);
+  el(`<div class="abs mono" style="left:${XL - 150}px;top:${Y(83) - 22}px;width:120px;text-align:right;font-size:28px;font-weight:600;color:rgba(255,255,255,.85)">83%</div>`);
+  el(`<div class="abs mono" style="left:${XL - 150}px;top:${Y(71) - 22}px;width:120px;text-align:right;font-size:28px;font-weight:600;color:rgba(255,255,255,.85)">71%</div>`);
+  el(`<div class="chip mono" style="left:${XL - 92}px;top:${Y(25) + 20}px;background:rgba(0,0,0,.28);color:#fff">5 min later</div>`);
+  el(`<div class="chip mono" style="left:${XR - 98}px;top:${Y(25) + 20}px;background:#fff;color:${INK}">1 week later</div>`);
+  // the trays a week later: the readers' slips lie loose and blow away; the recall group's are tied down
+  function tray(cx, cy, label, col, n, tied, pct) {
+    const x = cx - tw / 2, y = cy - th / 2;
+    el(`<div class="card onforest" style="left:${x}px;top:${y}px;width:${tw}px;height:${th}px;border-radius:20px;background:#F7F5F0">
+      <div class="abs" style="left:14px;top:14px;right:14px;bottom:14px;border-radius:12px;background:#E9E5DC;box-shadow:inset 0 3px 8px rgba(0,0,0,.12)"></div>
+</div>`);
+    el(`<div class="chip" style="left:${cx + tw / 2 + 42}px;top:${cy - 104}px;background:${col};color:#fff">${label}</div>`);
+    const r = rnd(n * 13);
+    const pos = [];
+    for (let i = 0; i < n; i++) { const sx = x + 30 + (i % 6) * 70 + r() * 6, sy = y + 32 + Math.floor(i / 6) * 38 + r() * 4; pos.push([sx, sy]); slip(sx, sy, (r() - .5) * 8, { w: 58, sh: '0,0,0' }); }
+    if (tied) {
+      let t = '';
+      for (const [sx, sy] of pos) t += `<path d="M ${sx + 29} ${sy + 15} q 6 ${10 + r() * 6} ${2} ${th - (sy - y) - 16}" fill="none" stroke="${col}" stroke-width="2.5" opacity=".9"/>`;
+      el(`<svg class="abs" style="left:0;top:0" width="1920" height="1080">${t}</svg>`);
+    }
+    el(`<div class="abs mono" style="left:${cx + tw / 2 + 36}px;top:${cy - 52}px;font-size:92px;font-weight:600;color:#fff;letter-spacing:-.02em">${pct}</div>`);
+  }
+  tray(XR, Y(61), 'Recall', BLUE, 18, true, '61%');
+  tray(XR, Y(40), 'Re-read', CORAL, 12, false, '40%');
+  // loose slips caught by the wind, above and left of the readers' tray
+  const r = rnd(5);
+  for (let i = 0; i < 6; i++) slip(XR - tw / 2 - 150 - i * 70 + r() * 30, Y(40) + 40 - i * 46 + r() * 20, (r() - .5) * 80, { w: 58, a: .9 - i * .12, sh: '0,0,0' });
+  grain();
+}
+
+({ s01, s05, s08 })[M]();
+document.fonts.ready.then(() => { window.__ready = true; });
+</script></body></html>

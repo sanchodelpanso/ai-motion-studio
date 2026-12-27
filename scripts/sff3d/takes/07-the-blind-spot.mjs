@@ -31,7 +31,7 @@ export function build(style = '') {
   go('limits', 'right', cannot - .1, cannot + .8, 0, 1, 'linear'); go('limits', 'q', worst - .1, worst + .4, 0, 1, 'eout'); go('limits', 'ext', get - .1, get + .7, 0, 1); go('limits', 'coin', T('quietly') - .2, T('quietly') + .6, 0, 1, 'linear'); go('limits', 'toss', T('baked') - .1, T('baked') + 1.2, 0, 1, 'linear');
   X.beat(its, ['limits'], 'a ruler for ordinary days; no word on the worst ones');
   // a coin has no October 1987 inside it: the camera comes down to the desk's level, the dark board stands before it
-  const coin = T('coin', 1, 'p0703'), oct = T('october'), never = T('never'), heres = T('here\'s');
+  const coin = T('coin', 1, 'p0703'), oct = T('october'), never = T('never'), heres = S('p0705').t;   // (re-cut of 2026-12-07: p0704 is out; the card comes in on "In the next episode")
   if (X.style === 'collage') {
     // the second style: the camera slides right along the desk onto the black sheet that lies there
     k('split', 'at.x', 0, 2440); k('split', 'in', 0, 1); go('split', 'paper', its + .5, its + 1.5, 0, 1); k('split', 'lines', 0, 0); go('split', 'lines', coin - 1.0, coin - .4, 0, 1); go('light', 'k', coin - 1.0, coin - .2, 1, 0);
@@ -51,9 +51,9 @@ export function build(style = '') {
   go('fund', 'worst', worst2 - .3, worst2 + .7, 0, 1, 'eio'); go('fund', 'hist', hist - .3, hist + .9, 0, 1, 'linear'); go('fund', 'calm', calm - .4, calm + .3, 0, 1, 'linear'); go('fund', 'draw', calm, T('nothing') + .2, 0, 1, 'linear'); k('fund', 'clus', 0, 0); go('fund', 'clus', T('wild', 0, 'p0706') - .2, T('clusters') + .4, 0, 1, 'linear'); go('fund', 'dd', T('actually', 0, 'p0706') - .4, T('through') + .6, 0, 1, 'linear');
   X.beat(never - .5, ['fund'], 'read it with the worst drop it has lived through, and remember calm does not last');
   // the bridge to episode 2
-  const those = T('those'), f50 = T('50', 0, 'p0705'), l50 = T('50', 1, 'p0705'), doesnt = T('doesn\'t', 0, 'p0705'), hidden = T('hidden');
+  const f50 = T('50', 0, 'p0705'), l50 = T('50', 1, 'p0705'), doesnt = T('doesn\'t', 0, 'p0705'), hidden = T('hidden');
   k('teaser', 'in', 0, 0); k('teaser', 'in', heres - .3, 1); go('fund', 'at.x', heres - .4, heres + .6, 800, -1300, 'eio'); go('fund', 'in', heres + .6, heres + .7, 1, 0);
-  go('teaser', 'base', heres + .2, heres + 1.6, 0, 1, 'linear'); go('teaser', 'swing', heres + .9, those + 3.6, 0, 1, 'linear');
+  go('teaser', 'base', heres + .2, heres + 1.6, 0, 1, 'linear'); go('teaser', 'swing', heres + .7, f50 + .1, 0, 1, 'linear');
   go('teaser', 'up', f50 - .3, f50 + .6, 0, 1, 'linear'); go('teaser', 'down', l50 - .3, l50 + .7, 0, 1, 'linear'); go('teaser', 'gap', doesnt, doesnt + 1.2, 0, 1, 'linear'); go('teaser', 'ep', T('episode') - .2, T('episode') + .5, 0, 1); go('teaser', 'tax', hidden - .1, T('year', 0, 'p0705') + .5, 0, 1, 'linear');
   X.beat(heres, ['teaser'], 'next: why +50% then −50% leaves you at −25%');
   k('camera', 'view', heres - .4, [838, 462, 1.01]); k('camera', 'view', heres + .6, [800, 450, 1], 'eio');

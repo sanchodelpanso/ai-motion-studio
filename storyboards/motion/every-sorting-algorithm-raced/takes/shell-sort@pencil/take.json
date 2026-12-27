@@ -1,0 +1,37 @@
+{
+ "$name": "shell-sort@pencil",
+ "scene": "shell-sort",
+ "length": 42.596,
+ "transition": {"kind":"dissolve","length":0.8},
+ "instances": [
+  {"params":{"orbit":[10,150,0,0,0,2400,24,650]},"id":"camera","type":"camera","about":"Flat front view of the row; a little lower for insertion's long arc.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"insertion","kind":"shuffled","n":32,"seed":5,"tall":8,"plane":"front","verdictAs":"word","mark":"1","travelOnly":"1"},"id":"ins","type":"stage","about":"Insertion sort's row one key short of done: the 1 still at place 31.","means":"insertion sort's weak spot: a far number moves one place at a time","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"shell","kind":"shuffled","n":32,"seed":5,"tall":8,"plane":"front","verdictAs":"word","memo":"insertion: 278|? 114"},"id":"row","type":"stage","about":"The race's 32 shuffled values, sorted by shell sort (gaps 23, 10, 4, 1).","means":"shell sort, step by step","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"insertion sort across shrinking gaps: 23 · 10 · 4 · 1","size":20,"dark":0},"id":"rule","type":"pill","about":"The rule tag above the row.","means":"the algorithm in one line","at":{"x":0,"y":392,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"1959","size":20,"dark":0},"id":"y1959","type":"pill","about":"The year shell sort was published.","means":"shell sort is from 1959","at":{"x":-226,"y":300,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"2001","size":20,"dark":0},"id":"y2001","type":"pill","about":"The year these gaps were found by experiment.","means":"the gaps 23, 10, 4, 1 date from 2001","at":{"x":398,"y":392,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"gap 23","size":20,"dark":1},"id":"g23","type":"pill","about":"The gap shell sort is using: 23.","means":"values 23 places apart are insertion-sorted","at":{"x":-318,"y":246,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"gap 10","size":20,"dark":1},"id":"g10","type":"pill","about":"The gap shell sort is using: 10.","means":"values 10 places apart are insertion-sorted","at":{"x":-318,"y":246,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"gap 4","size":20,"dark":1},"id":"g4","type":"pill","about":"The gap shell sort is using: 4.","means":"values 4 places apart are insertion-sorted","at":{"x":-318,"y":246,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"gap 1","size":20,"dark":1},"id":"g1","type":"pill","about":"The gap shell sort is using: 1.","means":"values 1 places apart are insertion-sorted","at":{"x":-318,"y":246,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"chase","type":"chase","about":"The chase tracker: race 1's counts so far under the ? lane's 114, in the frame's lower right corner.","means":"which textbook sort comes closest to the ? lane","params":{"rows":"bubble:496,selection:496,insertion:278","add":"shell:149","q":114},"at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,4.767],"ids":["ins"],"why":"insertion sort's weak spot: the 1, far from home"},
+  {"at":[4.767,9.188],"ids":["ins"],"why":"the 1 slides 31 places, one comparison each"},
+  {"at":[9.188,12.994],"ids":["row","y1959","rule"],"why":"shell sort, 1959: insertion sort across shrinking gaps"},
+  {"at":[12.994,18.022],"ids":["row"],"why":"numbers 23 apart first, then 10, 4, and 1"},
+  {"at":[18.022,20.917],"ids":["row"],"why":"gap 10: small numbers jump left in long strides"},
+  {"at":[20.917,25.569],"ids":["row"],"why":"by gap 1 the row is nearly sorted"},
+  {"at":[25.569,28.756],"ids":["row"],"why":"gap 1 zips through: insertion sort on a nearly sorted row"},
+  {"at":[28.756,35.345],"ids":["rule","y2001"],"why":"the gaps: found by experiment, 2001"},
+  {"at":[35.345,42.596],"ids":["row"],"why":"149: nearly half of insertion's 278, still 35 short of 114"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1797018459086,
+  "notes": "Scene 7 staged by hand from the creator's script v4 (scripts/sorting/takes/07-shell-sort.mjs)."
+ },
+ "dim": "3d"
+}

@@ -1,0 +1,49 @@
+{
+ "$name": "table",
+ "about": "A ledger table in a hairline frame: each row a name in bold serif capitals, a dot of a role’s colour, mono figures in columns and an arrow up or down at the right, rows parted by hairlines and set one after another. A crimson row prints its figures in crimson.",
+ "size": [760,430],
+ "params": {
+  "rows": {
+   "kind": "list",
+   "default": [
+    ["TRADING","cobalt","+1.24%","0.89","94.2","up"],
+    ["RISK","cobalt","+0.62%","1.12","88.0","up"],
+    ["TRENDS","crimson","−2.10%","0.71","61.3","down"],
+    ["VOLATILITY","ink","+0.05%","1.00","75.9","down"]
+   ],
+   "about": "[name, tone, figure…, up|down|none] per row"
+  },
+  "w": {"kind":"number","default":760},
+  "rowH": {"kind":"number","default":64},
+  "size": {"kind":"number","default":34},
+  "title": {"kind":"text","default":"","about":"a small mono name above its top-left corner"},
+  "pick": {"kind":"number","about":"the row (from 0) the pick channel singles out"},
+  "heads": {"kind":"list","default":[],"about":"a small mono head over each figure column"},
+  "figTones": {
+   "kind": "list",
+   "default": [],
+   "about": "a role per figure column (cobalt for what the model expects, crimson for what happened)"
+  }
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0: not drawn; 1: whole"},
+  "rows": {"kind":"number","default":99,"about":"rows set so far; a fraction is the next one arriving"},
+  "pick": {
+   "kind": "progress",
+   "default": 0,
+   "about": "one row picked out: a cobalt box drawn round it, a pale cobalt ground, the other rows stepped back"
+  },
+  "row": {
+   "kind": "number",
+   "default": -1,
+   "about": "the picked row, when it moves from one row to another; −1: the pick param’s row"
+  },
+  "cells": {
+   "kind": "number",
+   "default": 999,
+   "about": "figures set so far, counted along each row in turn: lets a row’s second figure arrive after its first"
+  }
+ },
+ "code": {"file":"parts/table/table.js"},
+ "made": {"by":"hand","at":1796750882223}
+}

@@ -1,0 +1,1859 @@
+{
+  "version": 1,
+  "id": "every-data-structure",
+  "title": "Every Data Structure, From 10 Items to 10 Billion",
+  "kicker": "Every X, simulated",
+  "lede": "Memory is one numbered line of cells. One dial climbs from ten usernames to ten billion, and every time the layout breaks, a new data structure is drawn on the same line.",
+  "source": "Script v2, 2026-12-12 (docs/data-structures/script.md, facts.md). Source: scripts/datastructures/board.mjs.",
+  "duration": 810.852,
+  "legend": [],
+  "categories": {
+    "open": {
+      "label": "The box",
+      "color": "#E06A3E"
+    },
+    "small": {
+      "label": "Ten to ten thousand",
+      "color": "#E06A3E"
+    },
+    "million": {
+      "label": "A million",
+      "color": "#E06A3E"
+    },
+    "country": {
+      "label": "A hundred million",
+      "color": "#E06A3E"
+    },
+    "billion": {
+      "label": "A billion",
+      "color": "#E06A3E"
+    },
+    "ten": {
+      "label": "Ten billion",
+      "color": "#E06A3E"
+    },
+    "close": {
+      "label": "Back to ten",
+      "color": "#E06A3E"
+    }
+  },
+  "chapters": [
+    {
+      "id": "open",
+      "name": "The box",
+      "title": "The box"
+    },
+    {
+      "id": "small",
+      "name": "Ten to ten thousand",
+      "title": "Ten to ten thousand"
+    },
+    {
+      "id": "million",
+      "name": "A million",
+      "title": "A million"
+    },
+    {
+      "id": "country",
+      "name": "A hundred million",
+      "title": "A hundred million"
+    },
+    {
+      "id": "billion",
+      "name": "A billion",
+      "title": "A billion"
+    },
+    {
+      "id": "ten",
+      "name": "Ten billion",
+      "title": "Ten billion"
+    },
+    {
+      "id": "close",
+      "name": "Back to ten",
+      "title": "Back to ten"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "the-box",
+      "title": "The box",
+      "short": "The box",
+      "start": 0,
+      "end": 28.339,
+      "category": "open",
+      "chapter": "open",
+      "camera": {
+        "shot": "Flat, front-on: the picture above, the strip of cells below",
+        "angle": "From the front",
+        "move": "Pans and zooms only; never a cut inside a scene",
+        "transition": "Travel"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "Type a username into an app with three billion users, and before you finish, it says: taken. It did not check three billion names."
+        },
+        {
+          "id": "p0102",
+          "say": "To see what it did, start with ten names, and turn one dial up to ten billion. Every time something breaks, a new data structure appears. At a billion, memory itself runs out."
+        },
+        {
+          "id": "p0103",
+          "say": "Textbooks draw them as trees, rings and webs. To a program, memory is one numbered line of cells, and every shape has to be built on it."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Type\": the box alone, large: mia types itself; taken stamps at once, 3,000,000,000 under it",
+        "8.4s On \"To\": the dial arrives at 10; its marks to 10,000,000,000 show for a moment, the 1,000,000,000 mark orange",
+        "19.6s On \"Textbooks\": top half: a faint pencil tree, ring and web. The strip draws along the bottom, cells numbered from 0, labelled memory; the three shapes sink onto it and become runs of cells. The legend's three places are empty"
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Type\": the box alone, large: mia types itself; taken stamps at once, 3,000,000,000 under it",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          8.398,
+          "On \"To\": the dial arrives at 10; its marks to 10,000,000,000 show for a moment, the 1,000,000,000 mark orange",
+          {
+            "part": "p0102"
+          }
+        ],
+        [
+          19.618,
+          "On \"Textbooks\": top half: a faint pencil tree, ring and web. The strip draws along the bottom, cells numbered from 0, labelled memory; the three shapes sink onto it and become runs of cells. The legend's three places are empty",
+          {
+            "part": "p0103"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The picture and the strip share the frame; the box, the dial and the meter keep their places.",
+      "purpose": "The box",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0101\",\"say\":\"Type a username into an app with three billion users, and before you finish, it says: taken. It did not check three billion names.\"},{\"id\":\"p0102\",\"say\":\"To see what it did, start with ten names, and turn one dial up to ten billion. Every time something breaks, a new data structure appears. At a billion, memory itself runs out.\"},{\"id\":\"p0103\",\"say\":\"Textbooks draw them as trees, rings and webs. To a program, memory is one numbered line of cells, and every shape has to be built on it.\"}]",
+        "duration": 28.339,
+        "parts": [
+          {
+            "id": "p0101",
+            "start": 0,
+            "end": 8.218
+          },
+          {
+            "id": "p0102",
+            "start": 8.398,
+            "end": 19.438
+          },
+          {
+            "id": "p0103",
+            "start": 19.618,
+            "end": 27.989
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "ten",
+      "title": "Ten",
+      "short": "Ten",
+      "start": 28.339,
+      "end": 69.027,
+      "category": "small",
+      "chapter": "small",
+      "camera": {
+        "shot": "Flat, front-on: the picture above, the strip of cells below",
+        "angle": "From the front",
+        "move": "Pans and zooms only; never a cut inside a scene",
+        "transition": "Travel"
+      },
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "Ten names. A family group chat. They sit in memory side by side: one block, every name in a slot of the same size."
+        },
+        {
+          "id": "p0202",
+          "say": "Is mia taken? Look at the first slot, the next, the next. Ten looks at most, about ten nanoseconds: ten billionths of a second."
+        },
+        {
+          "id": "p0203",
+          "say": "And to reach slot seven there is nothing to search. Take where the block starts and add seven slots: one sum, one jump. That is the first trick. This plain block is called an array."
+        },
+        {
+          "id": "p0204",
+          "say": "One more thing. The processor never fetches a single cell. It fetches a whole neighbourhood, sixty-four bytes at a time. Read one name, and the next seven arrive with it."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Ten\": dial 10, a house. Strip: ten names in cells 0 to 9. Top: the same ten as a neat numbered row",
+        "8.4s On \"Is\": box: mia. A mark steps along the strip and the row together, stops on mia; taken; meter 10 ns, far under its 1 ms line",
+        "17.7s On \"And\": start + 7 writes itself over the strip; the mark leaps in one arc to cell 7. The arc shrinks into the legend's first place. Chip array with the arc",
+        "29.8s On \"One\": a bracket 64 B drops over eight cells; all eight light together when one is read"
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Ten\": dial 10, a house. Strip: ten names in cells 0 to 9. Top: the same ten as a neat numbered row",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          8.424,
+          "On \"Is\": box: mia. A mark steps along the strip and the row together, stops on mia; taken; meter 10 ns, far under its 1 ms line",
+          {
+            "part": "p0202"
+          }
+        ],
+        [
+          17.732,
+          "On \"And\": start + 7 writes itself over the strip; the mark leaps in one arc to cell 7. The arc shrinks into the legend's first place. Chip array with the arc",
+          {
+            "part": "p0203"
+          }
+        ],
+        [
+          29.815,
+          "On \"One\": a bracket 64 B drops over eight cells; all eight light together when one is read",
+          {
+            "part": "p0204"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The picture and the strip share the frame; the box, the dial and the meter keep their places.",
+      "purpose": "Ten",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0201\",\"say\":\"Ten names. A family group chat. They sit in memory side by side: one block, every name in a slot of the same size.\"},{\"id\":\"p0202\",\"say\":\"Is mia taken? Look at the first slot, the next, the next. Ten looks at most, about ten nanoseconds: ten billionths of a second.\"},{\"id\":\"p0203\",\"say\":\"And to reach slot seven there is nothing to search. Take where the block starts and add seven slots: one sum, one jump. That is the first trick. This plain block is called an array.\"},{\"id\":\"p0204\",\"say\":\"One more thing. The processor never fetches a single cell. It fetches a whole neighbourhood, sixty-four bytes at a time. Read one name, and the next seven arrive with it.\"}]",
+        "duration": 40.688,
+        "parts": [
+          {
+            "id": "p0201",
+            "start": 0,
+            "end": 8.244
+          },
+          {
+            "id": "p0202",
+            "start": 8.424,
+            "end": 17.552
+          },
+          {
+            "id": "p0203",
+            "start": 17.732,
+            "end": 29.635
+          },
+          {
+            "id": "p0204",
+            "start": 29.815,
+            "end": 40.338
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "ten-thousand",
+      "title": "Ten thousand",
+      "short": "Ten thousand",
+      "start": 69.027,
+      "end": 162.599,
+      "category": "small",
+      "chapter": "small",
+      "camera": {
+        "shot": "Flat, front-on: the picture above, the strip of cells below",
+        "angle": "From the front",
+        "move": "Pans and zooms only; never a cut inside a scene",
+        "transition": "Travel"
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "Turn the dial. Ten thousand: a small town joins in one evening. Sign-ups arrive faster than we can handle them, so they wait in line, in the array, oldest first."
+        },
+        {
+          "id": "p0302",
+          "say": "Serve the first one and slot zero is empty. So everyone else steps one slot forward. Every one of them, every time. Serving the whole line this way takes fifty million moves."
+        },
+        {
+          "id": "p0303",
+          "say": "The fix moves nothing. Keep two offsets: where the line starts, and where it ends. Serve someone, and the start steps forward. At the last slot, the end wraps round to slot zero, which is free by now. A ring buffer. That is a queue."
+        },
+        {
+          "id": "p0304",
+          "say": "Add and take at the same end, and one offset is enough. The last one in is the first one out: a stack. It is how undo works."
+        },
+        {
+          "id": "p0305",
+          "say": "Now someone in the middle of the line gives up. Closing the gap shifts everyone behind them. So here is the second trick. Let every slot also hold the address of the next one: an arrow. To take someone out, repoint one arrow. Nothing shifts."
+        },
+        {
+          "id": "p0306",
+          "say": "Programmers call the arrow a pointer, and the chain a linked list. But look at the strip. The next name can live anywhere, and after a while it does. Every hop lands outside the neighbourhood the processor fetched, and waits for memory."
+        },
+        {
+          "id": "p0307",
+          "say": "Walking ten thousand arrows can take a hundred times longer than walking ten thousand neighbours. And to cut someone out you first have to find them: that slow walk. So arrows pay only when you already know exactly where to cut. Hold that thought."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Turn\": dial 10,000, a town. The strip zooms out to a long block; the magnifier shows its front cells. Top: a line of names waiting",
+        "10.2s On \"Serve\": the front name leaves; the whole block slides one cell, orange, and again; a counter of moves races to 49,995,000",
+        "24.4s On \"The\": two markers start and end on the strip; names stay put while start steps; end wraps to cell 0. Moves counter 0. Top: the block bends into a ring. Chip queue with the arc",
+        "40.3s On \"Add\": top: the block stands on end; three edits to a profile stack up, a single marker top on the strip; undo takes the last one off. Chip stack with the arc",
+        "49.5s On \"Now\": a middle name fades; the cells behind flash orange. Then each cell grows a second half holding a cell number, and an arrow draws to that cell. One arrow swings past the leaver. The arrow lands in the legend's second place",
+        "64.9s On \"Programmers\": top: a tidy chain. Strip: the same chain as long arrows criss-crossing; the 64 B bracket lands, the next hop leaves it: orange",
+        "79.7s On \"Walking\": two meters side by side: neighbours 10 µs, arrows 1 ms. Chip linked list with the arrow"
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Turn\": dial 10,000, a town. The strip zooms out to a long block; the magnifier shows its front cells. Top: a line of names waiting",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          10.209,
+          "On \"Serve\": the front name leaves; the whole block slides one cell, orange, and again; a counter of moves races to 49,995,000",
+          {
+            "part": "p0302"
+          }
+        ],
+        [
+          24.369,
+          "On \"The\": two markers start and end on the strip; names stay put while start steps; end wraps to cell 0. Moves counter 0. Top: the block bends into a ring. Chip queue with the arc",
+          {
+            "part": "p0303"
+          }
+        ],
+        [
+          40.296,
+          "On \"Add\": top: the block stands on end; three edits to a profile stack up, a single marker top on the strip; undo takes the last one off. Chip stack with the arc",
+          {
+            "part": "p0304"
+          }
+        ],
+        [
+          49.463,
+          "On \"Now\": a middle name fades; the cells behind flash orange. Then each cell grows a second half holding a cell number, and an arrow draws to that cell. One arrow swings past the leaver. The arrow lands in the legend's second place",
+          {
+            "part": "p0305"
+          }
+        ],
+        [
+          64.863,
+          "On \"Programmers\": top: a tidy chain. Strip: the same chain as long arrows criss-crossing; the 64 B bracket lands, the next hop leaves it: orange",
+          {
+            "part": "p0306"
+          }
+        ],
+        [
+          79.665,
+          "On \"Walking\": two meters side by side: neighbours 10 µs, arrows 1 ms. Chip linked list with the arrow",
+          {
+            "part": "p0307"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The picture and the strip share the frame; the box, the dial and the meter keep their places.",
+      "purpose": "Ten thousand",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0301\",\"say\":\"Turn the dial. Ten thousand: a small town joins in one evening. Sign-ups arrive faster than we can handle them, so they wait in line, in the array, oldest first.\"},{\"id\":\"p0302\",\"say\":\"Serve the first one and slot zero is empty. So everyone else steps one slot forward. Every one of them, every time. Serving the whole line this way takes fifty million moves.\"},{\"id\":\"p0303\",\"say\":\"The fix moves nothing. Keep two offsets: where the line starts, and where it ends. Serve someone, and the start steps forward. At the last slot, the end wraps round to slot zero, which is free by now. A ring buffer. That is a queue.\"},{\"id\":\"p0304\",\"say\":\"Add and take at the same end, and one offset is enough. The last one in is the first one out: a stack. It is how undo works.\"},{\"id\":\"p0305\",\"say\":\"Now someone in the middle of the line gives up. Closing the gap shifts everyone behind them. So here is the second trick. Let every slot also hold the address of the next one: an arrow. To take someone out, repoint one arrow. Nothing shifts.\"},{\"id\":\"p0306\",\"say\":\"Programmers call the arrow a pointer, and the chain a linked list. But look at the strip. The next name can live anywhere, and after a while it does. Every hop lands outside the neighbourhood the processor fetched, and waits for memory.\"},{\"id\":\"p0307\",\"say\":\"Walking ten thousand arrows can take a hundred times longer than walking ten thousand neighbours. And to cut someone out you first have to find them: that slow walk. So arrows pay only when you already know exactly where to cut. Hold that thought.\"}]",
+        "duration": 93.572,
+        "parts": [
+          {
+            "id": "p0301",
+            "start": 0,
+            "end": 10.029
+          },
+          {
+            "id": "p0302",
+            "start": 10.209,
+            "end": 24.189
+          },
+          {
+            "id": "p0303",
+            "start": 24.369,
+            "end": 40.116
+          },
+          {
+            "id": "p0304",
+            "start": 40.296,
+            "end": 49.283
+          },
+          {
+            "id": "p0305",
+            "start": 49.463,
+            "end": 64.683
+          },
+          {
+            "id": "p0306",
+            "start": 64.863,
+            "end": 79.485
+          },
+          {
+            "id": "p0307",
+            "start": 79.665,
+            "end": 93.222
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "find-a-name",
+      "title": "A million: find a name",
+      "short": "A million: find a name",
+      "start": 162.599,
+      "end": 255.053,
+      "category": "million",
+      "chapter": "million",
+      "camera": {
+        "shot": "Flat, front-on: the picture above, the strip of cells below",
+        "angle": "From the front",
+        "move": "Pans and zooms only; never a cut inside a scene",
+        "transition": "Travel"
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "A million. A city. Checking a name still means walking the block, and a name that is free means looking at every one. A million looks: a millisecond. A thousand people typing at once, and one processor does nothing else."
+        },
+        {
+          "id": "p0402",
+          "say": "First idea: keep the names in alphabetical order. Then jump to the middle. Is mia before or after? Throw away the wrong half, and jump to the middle of what is left. Twenty jumps for a million names."
+        },
+        {
+          "id": "p0403",
+          "say": "But a new name has to go in at its alphabetical place, and half a million names shift over to make room. On every single sign-up."
+        },
+        {
+          "id": "p0404",
+          "say": "So turn the name itself into a number. Scramble its letters with arithmetic, and use the result as the offset. Mia always computes to the same slot. One sum, one jump, and there it is: taken. Ten times more names, and it is still one jump."
+        },
+        {
+          "id": "p0405",
+          "say": "Sometimes two names compute the same slot. The second one takes the next free neighbour. Fill the table up and those walks get long, so it keeps about a third of its slots empty. That is the price of a hash map: space."
+        },
+        {
+          "id": "p0406",
+          "say": "And it trusts the arithmetic. In two thousand and eleven, researchers chose thousands of words that all computed to one slot, and a single web request kept a server busy for minutes. Languages now scramble with a secret number."
+        },
+        {
+          "id": "p0407",
+          "say": "There is one more blind spot. Scrambling destroys the order. Ask a hash map for every name between mia and mio, and it has no idea where to start."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"A\": the top clears. Dial 1,000,000, a skyline. Box: mia_x9. The mark crawls the whole zoomed-out strip; the meter climbs to its 1 ms line and turns orange; free",
+        "14.7s On \"First\": the strip re-orders A to Z. The mark leaps to the middle; half the strip greys out; again; a count of jumps to 20. Meter 1 µs. Chip sorted array with the arc",
+        "29.2s On \"But\": noa arrives; everything after N slides one cell, orange; 500,000 moved",
+        "37.0s On \"So\": mia drops into a small grinder; out comes 417,203; the mark leaps to that cell, which holds mia; taken. Meter 0.1 µs. The dial flicks to 10,000,000 and back: the meter does not move",
+        "54.8s On \"Sometimes\": mio computes the same cell, steps one to the right. Top: the same table of slots, empty ones shaded: 30 % empty. Chip hash map with the arc",
+        "68.8s On \"And\": a card 28 Dec 2011; a stream of words all landing on one cell, each stepping further along: the meter shoots over the line; then a key drops into the grinder and they scatter",
+        "82.4s On \"There\": box: mia … mio; the names between light up scattered all over the strip; the answer stamp stays blank"
+      ],
+      "beats": [
+        [
+          0,
+          "On \"A\": the top clears. Dial 1,000,000, a skyline. Box: mia_x9. The mark crawls the whole zoomed-out strip; the meter climbs to its 1 ms line and turns orange; free",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          14.706,
+          "On \"First\": the strip re-orders A to Z. The mark leaps to the middle; half the strip greys out; again; a count of jumps to 20. Meter 1 µs. Chip sorted array with the arc",
+          {
+            "part": "p0402"
+          }
+        ],
+        [
+          29.202,
+          "On \"But\": noa arrives; everything after N slides one cell, orange; 500,000 moved",
+          {
+            "part": "p0403"
+          }
+        ],
+        [
+          37.047,
+          "On \"So\": mia drops into a small grinder; out comes 417,203; the mark leaps to that cell, which holds mia; taken. Meter 0.1 µs. The dial flicks to 10,000,000 and back: the meter does not move",
+          {
+            "part": "p0404"
+          }
+        ],
+        [
+          54.791,
+          "On \"Sometimes\": mio computes the same cell, steps one to the right. Top: the same table of slots, empty ones shaded: 30 % empty. Chip hash map with the arc",
+          {
+            "part": "p0405"
+          }
+        ],
+        [
+          68.793,
+          "On \"And\": a card 28 Dec 2011; a stream of words all landing on one cell, each stepping further along: the meter shoots over the line; then a key drops into the grinder and they scatter",
+          {
+            "part": "p0406"
+          }
+        ],
+        [
+          82.401,
+          "On \"There\": box: mia … mio; the names between light up scattered all over the strip; the answer stamp stays blank",
+          {
+            "part": "p0407"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The picture and the strip share the frame; the box, the dial and the meter keep their places.",
+      "purpose": "A million: find a name",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0401\",\"say\":\"A million. A city. Checking a name still means walking the block, and a name that is free means looking at every one. A million looks: a millisecond. A thousand people typing at once, and one processor does nothing else.\"},{\"id\":\"p0402\",\"say\":\"First idea: keep the names in alphabetical order. Then jump to the middle. Is mia before or after? Throw away the wrong half, and jump to the middle of what is left. Twenty jumps for a million names.\"},{\"id\":\"p0403\",\"say\":\"But a new name has to go in at its alphabetical place, and half a million names shift over to make room. On every single sign-up.\"},{\"id\":\"p0404\",\"say\":\"So turn the name itself into a number. Scramble its letters with arithmetic, and use the result as the offset. Mia always computes to the same slot. One sum, one jump, and there it is: taken. Ten times more names, and it is still one jump.\"},{\"id\":\"p0405\",\"say\":\"Sometimes two names compute the same slot. The second one takes the next free neighbour. Fill the table up and those walks get long, so it keeps about a third of its slots empty. That is the price of a hash map: space.\"},{\"id\":\"p0406\",\"say\":\"And it trusts the arithmetic. In two thousand and eleven, researchers chose thousands of words that all computed to one slot, and a single web request kept a server busy for minutes. Languages now scramble with a secret number.\"},{\"id\":\"p0407\",\"say\":\"There is one more blind spot. Scrambling destroys the order. Ask a hash map for every name between mia and mio, and it has no idea where to start.\"}]",
+        "duration": 92.454,
+        "parts": [
+          {
+            "id": "p0401",
+            "start": 0,
+            "end": 14.526
+          },
+          {
+            "id": "p0402",
+            "start": 14.706,
+            "end": 29.022
+          },
+          {
+            "id": "p0403",
+            "start": 29.202,
+            "end": 36.867
+          },
+          {
+            "id": "p0404",
+            "start": 37.047,
+            "end": 54.611
+          },
+          {
+            "id": "p0405",
+            "start": 54.791,
+            "end": 68.613
+          },
+          {
+            "id": "p0406",
+            "start": 68.793,
+            "end": 82.221
+          },
+          {
+            "id": "p0407",
+            "start": 82.401,
+            "end": 92.104
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "in-order",
+      "title": "A million: in order",
+      "short": "A million: in order",
+      "start": 255.053,
+      "end": 334.73,
+      "category": "million",
+      "chapter": "million",
+      "camera": {
+        "shot": "Flat, front-on: the picture above, the strip of cells below",
+        "angle": "From the front",
+        "move": "Pans and zooms only; never a cut inside a scene",
+        "transition": "Travel"
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "To keep names in order without shifting half a million of them, the arrows earn their place. Each name points to a smaller name on its left and a larger one on its right. A new name walks down and hangs where it belongs. Nothing shifts."
+        },
+        {
+          "id": "p0502",
+          "say": "Left alone, the tree grows lopsided: sign up names in alphabetical order and it becomes one long chain. So it rotates its own branches to stay level. A balanced tree."
+        },
+        {
+          "id": "p0503",
+          "say": "Every name between mia and mio? Walk down to mia, then along. The cost is on the strip. Twenty-odd hops, each one an arrow to somewhere far away: twenty waits for memory, where the hash map had one."
+        },
+        {
+          "id": "p0504",
+          "say": "And some jobs don't need the whole order. Every account has something on a timer: a login code good for ten minutes, a trial good for a month. Which one runs out next? A tree would answer, with twenty waits every time."
+        },
+        {
+          "id": "p0505",
+          "say": "So arrange them so that every parent runs out before its children. The earliest is always at the top. And look at the strip: this tree has no arrows. It is one plain block. Slot zero's children are slots one and two. Slot one's are three and four. The tree is only a way of counting."
+        },
+        {
+          "id": "p0506",
+          "say": "Take the earliest. The last one moves to the top and sinks back into place: twenty swaps at most, for a million timers. A binary heap."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"To\": the top clears. Top: a search tree of names. Strip: cells with two arrows each. noa walks down, attaches; no cell moves",
+        "13.6s On \"Left\": names arriving A, B, C… hang in one long diagonal, orange; a branch rotates and the tree levels. Chip balanced tree with the arrow",
+        "24.9s On \"Every\": box: mia … mio answered, the names lighting in order. Strip: the hops orange, each outside the bracket. Meters: hash map 0.1 µs, tree 2 µs",
+        "36.9s On \"And\": each name gets a small clock with a different time. Box becomes next to run out: ?",
+        "50.2s On \"So\": top: a tree, the earliest time at its root. Strip: one unbroken block, cells 0 to 6 numbered large; arcs leap from 0 to 1 and 2, then from 1 to 3 and 4. No stored arrows",
+        "69.7s On \"Take\": the root leaves; the last cell's time jumps to slot 0 and trades places downward, on the tree and the strip together; 20 swaps. Chip heap with the arc"
+      ],
+      "beats": [
+        [
+          0,
+          "On \"To\": the top clears. Top: a search tree of names. Strip: cells with two arrows each. noa walks down, attaches; no cell moves",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          13.617,
+          "On \"Left\": names arriving A, B, C… hang in one long diagonal, orange; a branch rotates and the tree levels. Chip balanced tree with the arrow",
+          {
+            "part": "p0502"
+          }
+        ],
+        [
+          24.9,
+          "On \"Every\": box: mia … mio answered, the names lighting in order. Strip: the hops orange, each outside the bracket. Meters: hash map 0.1 µs, tree 2 µs",
+          {
+            "part": "p0503"
+          }
+        ],
+        [
+          36.939,
+          "On \"And\": each name gets a small clock with a different time. Box becomes next to run out: ?",
+          {
+            "part": "p0504"
+          }
+        ],
+        [
+          50.247,
+          "On \"So\": top: a tree, the earliest time at its root. Strip: one unbroken block, cells 0 to 6 numbered large; arcs leap from 0 to 1 and 2, then from 1 to 3 and 4. No stored arrows",
+          {
+            "part": "p0505"
+          }
+        ],
+        [
+          69.651,
+          "On \"Take\": the root leaves; the last cell's time jumps to slot 0 and trades places downward, on the tree and the strip together; 20 swaps. Chip heap with the arc",
+          {
+            "part": "p0506"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The picture and the strip share the frame; the box, the dial and the meter keep their places.",
+      "purpose": "A million: in order",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0501\",\"say\":\"To keep names in order without shifting half a million of them, the arrows earn their place. Each name points to a smaller name on its left and a larger one on its right. A new name walks down and hangs where it belongs. Nothing shifts.\"},{\"id\":\"p0502\",\"say\":\"Left alone, the tree grows lopsided: sign up names in alphabetical order and it becomes one long chain. So it rotates its own branches to stay level. A balanced tree.\"},{\"id\":\"p0503\",\"say\":\"Every name between mia and mio? Walk down to mia, then along. The cost is on the strip. Twenty-odd hops, each one an arrow to somewhere far away: twenty waits for memory, where the hash map had one.\"},{\"id\":\"p0504\",\"say\":\"And some jobs don't need the whole order. Every account has something on a timer: a login code good for ten minutes, a trial good for a month. Which one runs out next? A tree would answer, with twenty waits every time.\"},{\"id\":\"p0505\",\"say\":\"So arrange them so that every parent runs out before its children. The earliest is always at the top. And look at the strip: this tree has no arrows. It is one plain block. Slot zero's children are slots one and two. Slot one's are three and four. The tree is only a way of counting.\"},{\"id\":\"p0506\",\"say\":\"Take the earliest. The last one moves to the top and sinks back into place: twenty swaps at most, for a million timers. A binary heap.\"}]",
+        "duration": 79.677,
+        "parts": [
+          {
+            "id": "p0501",
+            "start": 0,
+            "end": 13.437
+          },
+          {
+            "id": "p0502",
+            "start": 13.617,
+            "end": 24.72
+          },
+          {
+            "id": "p0503",
+            "start": 24.9,
+            "end": 36.759
+          },
+          {
+            "id": "p0504",
+            "start": 36.939,
+            "end": 50.067
+          },
+          {
+            "id": "p0505",
+            "start": 50.247,
+            "end": 69.471
+          },
+          {
+            "id": "p0506",
+            "start": 69.651,
+            "end": 79.327
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "as-you-type",
+      "title": "As you type",
+      "short": "As you type",
+      "start": 334.73,
+      "end": 379.408,
+      "category": "country",
+      "chapter": "country",
+      "camera": {
+        "shot": "Flat, front-on: the picture above, the strip of cells below",
+        "angle": "From the front",
+        "move": "Pans and zooms only; never a cut inside a scene",
+        "transition": "Travel"
+      },
+      "narration": [
+        {
+          "id": "p0601",
+          "say": "A hundred million. A country. Now people search for each other, and the box suggests names while they type. One letter in, m, and eight million names match. The tree hands them over in alphabetical order. We want the five most followed, and walking eight million names to find them takes far too long."
+        },
+        {
+          "id": "p0602",
+          "say": "So use a tree of letters. From the top follow m, then i, then a. Three hops. And let every letter keep a short list of the five best names below it. The cost is the length of what you typed, not the size of the country. A trie."
+        },
+        {
+          "id": "p0603",
+          "say": "Built from boxes and arrows, a trie is larger than the names it holds. So real ones squeeze the letters back into one block. You will see that pattern again."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"A\": the top clears. Dial 100,000,000, a country's outline. Box, with a magnifier: m; 8,000,000 match; a walk along the tree's leaves, orange; meter over the line",
+        "18.8s On \"So\": top: a tree with one letter on each branch; the path m, i, a lights; each letter box shows a small list of five; the box's list fills. 3 hops, meter under the line",
+        "34.1s On \"Built\": strip: each letter cell with a fan of arrows, mostly empty; a bar names against a longer bar trie, orange. Then the cells slide together into one block. Chip trie with the arrow"
+      ],
+      "beats": [
+        [
+          0,
+          "On \"A\": the top clears. Dial 100,000,000, a country's outline. Box, with a magnifier: m; 8,000,000 match; a walk along the tree's leaves, orange; meter over the line",
+          {
+            "part": "p0601"
+          }
+        ],
+        [
+          18.756,
+          "On \"So\": top: a tree with one letter on each branch; the path m, i, a lights; each letter box shows a small list of five; the box's list fills. 3 hops, meter under the line",
+          {
+            "part": "p0602"
+          }
+        ],
+        [
+          34.068,
+          "On \"Built\": strip: each letter cell with a fan of arrows, mostly empty; a bar names against a longer bar trie, orange. Then the cells slide together into one block. Chip trie with the arrow",
+          {
+            "part": "p0603"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The picture and the strip share the frame; the box, the dial and the meter keep their places.",
+      "purpose": "As you type",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0601\",\"say\":\"A hundred million. A country. Now people search for each other, and the box suggests names while they type. One letter in, m, and eight million names match. The tree hands them over in alphabetical order. We want the five most followed, and walking eight million names to find them takes far too long.\"},{\"id\":\"p0602\",\"say\":\"So use a tree of letters. From the top follow m, then i, then a. Three hops. And let every letter keep a short list of the five best names below it. The cost is the length of what you typed, not the size of the country. A trie.\"},{\"id\":\"p0603\",\"say\":\"Built from boxes and arrows, a trie is larger than the names it holds. So real ones squeeze the letters back into one block. You will see that pattern again.\"}]",
+        "duration": 44.678,
+        "parts": [
+          {
+            "id": "p0601",
+            "start": 0,
+            "end": 18.576
+          },
+          {
+            "id": "p0602",
+            "start": 18.756,
+            "end": 33.888
+          },
+          {
+            "id": "p0603",
+            "start": 34.068,
+            "end": 44.328
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "who-follows-whom",
+      "title": "Who follows whom",
+      "short": "Who follows whom",
+      "start": 379.408,
+      "end": 431.778,
+      "category": "country",
+      "chapter": "country",
+      "camera": {
+        "shot": "Flat, front-on: the picture above, the strip of cells below",
+        "angle": "From the front",
+        "move": "Pans and zooms only; never a cut inside a scene",
+        "transition": "Travel"
+      },
+      "narration": [
+        {
+          "id": "p0701",
+          "say": "People follow each other. Not a line and not a tree: anyone can point at anyone. Two hundred follows each makes twenty billion arrows. That web is called a graph."
+        },
+        {
+          "id": "p0702",
+          "say": "Store it the way it is drawn, a box and an arrow for every follow, and it comes to almost five hundred gigabytes: more memory than this machine has."
+        },
+        {
+          "id": "p0703",
+          "say": "So give every person a number, and lay everyone's follows end to end in one giant block of numbers. A second block holds one offset per person: where their part begins. No arrows at all, and a sixth of the size."
+        },
+        {
+          "id": "p0704",
+          "say": "Who does person five follow? Offset five says fourteen. Offset six says seventeen. So cells fourteen, fifteen and sixteen: neighbours, read together. The web is still what it means. On the strip it is two flat blocks."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"People\": the top clears. Top: names joined by a web of arrows, growing denser. 20,000,000,000",
+        "11.8s On \"Store\": strip: scattered boxes, each a number and an arrow; a bar 480 GB overshoots the machine's 256 GB, orange",
+        "21.0s On \"So\": the boxes fall into one long block of numbers with a short block of offsets above it; the bar shrinks to 80 GB, under the line",
+        "34.8s On \"Who\": magnifier: offsets cell 5 holds 14, cell 6 holds 17; cells 14 to 16 of the big block light at once: 2 · 8 · 9. Top: the web stays, person 5's three arrows lit. Chip graph: the arrow struck through, the arc beside it"
+      ],
+      "beats": [
+        [
+          0,
+          "On \"People\": the top clears. Top: names joined by a web of arrows, growing denser. 20,000,000,000",
+          {
+            "part": "p0701"
+          }
+        ],
+        [
+          11.811,
+          "On \"Store\": strip: scattered boxes, each a number and an arrow; a bar 480 GB overshoots the machine's 256 GB, orange",
+          {
+            "part": "p0702"
+          }
+        ],
+        [
+          20.978,
+          "On \"So\": the boxes fall into one long block of numbers with a short block of offsets above it; the bar shrinks to 80 GB, under the line",
+          {
+            "part": "p0703"
+          }
+        ],
+        [
+          34.841,
+          "On \"Who\": magnifier: offsets cell 5 holds 14, cell 6 holds 17; cells 14 to 16 of the big block light at once: 2 · 8 · 9. Top: the web stays, person 5's three arrows lit. Chip graph: the arrow struck through, the arc beside it",
+          {
+            "part": "p0704"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The picture and the strip share the frame; the box, the dial and the meter keep their places.",
+      "purpose": "Who follows whom",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0701\",\"say\":\"People follow each other. Not a line and not a tree: anyone can point at anyone. Two hundred follows each makes twenty billion arrows. That web is called a graph.\"},{\"id\":\"p0702\",\"say\":\"Store it the way it is drawn, a box and an arrow for every follow, and it comes to almost five hundred gigabytes: more memory than this machine has.\"},{\"id\":\"p0703\",\"say\":\"So give every person a number, and lay everyone's follows end to end in one giant block of numbers. A second block holds one offset per person: where their part begins. No arrows at all, and a sixth of the size.\"},{\"id\":\"p0704\",\"say\":\"Who does person five follow? Offset five says fourteen. Offset six says seventeen. So cells fourteen, fifteen and sixteen: neighbours, read together. The web is still what it means. On the strip it is two flat blocks.\"}]",
+        "duration": 52.37,
+        "parts": [
+          {
+            "id": "p0701",
+            "start": 0,
+            "end": 11.631
+          },
+          {
+            "id": "p0702",
+            "start": 11.811,
+            "end": 20.798
+          },
+          {
+            "id": "p0703",
+            "start": 20.978,
+            "end": 34.661
+          },
+          {
+            "id": "p0704",
+            "start": 34.841,
+            "end": 52.02
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-busy-million",
+      "title": "The busy million",
+      "short": "The busy million",
+      "start": 431.778,
+      "end": 489.473,
+      "category": "country",
+      "chapter": "country",
+      "camera": {
+        "shot": "Flat, front-on: the picture above, the strip of cells below",
+        "angle": "From the front",
+        "move": "Pans and zooms only; never a cut inside a scene",
+        "transition": "Travel"
+      },
+      "narration": [
+        {
+          "id": "p0801",
+          "say": "Now the app suggests people you may know: the people followed by the people you follow. Two hundred times two hundred: forty thousand people to count and rank, for one suggestion, every time someone opens the app."
+        },
+        {
+          "id": "p0802",
+          "say": "But most of the country is asleep, and the same million people keep coming back. So keep their answers ready, on a shelf with room for a million and no more. Finding an answer on it is a hash map: one jump."
+        },
+        {
+          "id": "p0803",
+          "say": "When the shelf is full, the one unused the longest has to go. To know which, keep the answers in a chain, most recent first, with two arrows each: one to the answer ahead, one to the answer behind."
+        },
+        {
+          "id": "p0804",
+          "say": "This is where arrows finally pay. The hash map jumps straight to an answer, so we already know where to cut. Repoint its neighbours' arrows, and it is at the front."
+        },
+        {
+          "id": "p0805",
+          "say": "And when a new answer arrives, the one at the back drops off. Least recently used goes first: an LRU cache."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Now\": the top clears. Under the box a row people you may know; a fan of 200 opening into 200 each; 40,000; meter 4 ms, orange",
+        "13.0s On \"But\": a shelf 1,000,000 places on top; answers land on it; a name asks, one arc to its answer; meter drops under the line",
+        "26.1s On \"When\": the shelf is full. The same entries drawn as a chain; each cell on the strip has two arrow halves, forward and back",
+        "39.7s On \"This\": one arc lands on a cell in the middle of the chain; four arrows swing; it is first. Nothing drops, no orange",
+        "50.2s On \"And\": a new answer joins at the front; the last cell falls off the shelf. Chip LRU cache with the arc and the arrow"
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Now\": the top clears. Under the box a row people you may know; a fan of 200 opening into 200 each; 40,000; meter 4 ms, orange",
+          {
+            "part": "p0801"
+          }
+        ],
+        [
+          12.995,
+          "On \"But\": a shelf 1,000,000 places on top; answers land on it; a name asks, one arc to its answer; meter drops under the line",
+          {
+            "part": "p0802"
+          }
+        ],
+        [
+          26.12,
+          "On \"When\": the shelf is full. The same entries drawn as a chain; each cell on the strip has two arrow halves, forward and back",
+          {
+            "part": "p0803"
+          }
+        ],
+        [
+          39.735,
+          "On \"This\": one arc lands on a cell in the middle of the chain; four arrows swing; it is first. Nothing drops, no orange",
+          {
+            "part": "p0804"
+          }
+        ],
+        [
+          50.158,
+          "On \"And\": a new answer joins at the front; the last cell falls off the shelf. Chip LRU cache with the arc and the arrow",
+          {
+            "part": "p0805"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The picture and the strip share the frame; the box, the dial and the meter keep their places.",
+      "purpose": "The busy million",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0801\",\"say\":\"Now the app suggests people you may know: the people followed by the people you follow. Two hundred times two hundred: forty thousand people to count and rank, for one suggestion, every time someone opens the app.\"},{\"id\":\"p0802\",\"say\":\"But most of the country is asleep, and the same million people keep coming back. So keep their answers ready, on a shelf with room for a million and no more. Finding an answer on it is a hash map: one jump.\"},{\"id\":\"p0803\",\"say\":\"When the shelf is full, the one unused the longest has to go. To know which, keep the answers in a chain, most recent first, with two arrows each: one to the answer ahead, one to the answer behind.\"},{\"id\":\"p0804\",\"say\":\"This is where arrows finally pay. The hash map jumps straight to an answer, so we already know where to cut. Repoint its neighbours' arrows, and it is at the front.\"},{\"id\":\"p0805\",\"say\":\"And when a new answer arrives, the one at the back drops off. Least recently used goes first: an LRU cache.\"}]",
+        "duration": 57.695,
+        "parts": [
+          {
+            "id": "p0801",
+            "start": 0,
+            "end": 12.815
+          },
+          {
+            "id": "p0802",
+            "start": 12.995,
+            "end": 25.94
+          },
+          {
+            "id": "p0803",
+            "start": 26.12,
+            "end": 39.555
+          },
+          {
+            "id": "p0804",
+            "start": 39.735,
+            "end": 49.978
+          },
+          {
+            "id": "p0805",
+            "start": 50.158,
+            "end": 57.345
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-wall",
+      "title": "The wall",
+      "short": "The wall",
+      "start": 489.473,
+      "end": 573.357,
+      "category": "billion",
+      "chapter": "billion",
+      "camera": {
+        "shot": "Flat, front-on: the picture above, the strip of cells below",
+        "angle": "From the front",
+        "move": "Pans and zooms only; never a cut inside a scene",
+        "transition": "Travel"
+      },
+      "narration": [
+        {
+          "id": "p0901",
+          "say": "A billion. The size of the largest apps on Earth. Every account, with everything in it, comes to about a terabyte. Memory that large costs many times more than disk, and it forgets everything when the power drops. So the accounts move to disk."
+        },
+        {
+          "id": "p0902",
+          "say": "A disk is also one numbered line. But it is read a page at a time, sixteen thousand bytes together, and it is slow. If one step between neighbours took a second, a trip to memory would take two minutes, and one page from a fast disk more than a day."
+        },
+        {
+          "id": "p0903",
+          "say": "A hash map on disk could still find one exact name. But a database also has to answer in order, so it needs a tree. And our balanced tree needs thirty hops for a billion names: thirty pages, a month on that clock. Three milliseconds for one check."
+        },
+        {
+          "id": "p0904",
+          "say": "So make every hop count. Fill a whole page with names in order: a small sorted array, hundreds of names, and beside each gap the number of the page to read next. One read narrows a billion names to a couple of million. A second, to a few thousand."
+        },
+        {
+          "id": "p0905",
+          "say": "Four pages deep is enough, and the top two levels fit in memory. So mia, among a billion names, costs one or two reads. Among three billion, the same. That is how the box said taken."
+        },
+        {
+          "id": "p0906",
+          "say": "A B plus tree. Nearly every database you have used finds its rows this way."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"A\": the top clears. Dial 1,000,000,000, a globe, orange. The memory strip overflows its frame: 1 TB. A second, wider strip draws under it, cut into pages, labelled disk; the accounts slide down onto it",
+        "15.7s On \"A\": one page lifts out: 16 KB. Three bars grow in turn: neighbour 1 s, memory 2 min, disk page 1 day",
+        "31.2s On \"A\": top: the tall tree; each hop pulls a page from the disk strip, one after another, 30 reads; the bar 30 days. Meter over the line: 3 ms",
+        "48.6s On \"So\": a page opens large: a row of names with page numbers between them. The count beside it: 1,000,000,000 → 2,000,000 → 4,000",
+        "65.9s On \"Four\": top: a wide, shallow tree, four levels; its top two levels slide up into the memory strip. Box: mia, two pages lift, taken. Meter 0.2 ms. The dial flicks to 3,000,000,000: still four levels",
+        "79.0s On \"A\": chip B+ tree with the arc and the arrow"
+      ],
+      "beats": [
+        [
+          0,
+          "On \"A\": the top clears. Dial 1,000,000,000, a globe, orange. The memory strip overflows its frame: 1 TB. A second, wider strip draws under it, cut into pages, labelled disk; the accounts slide down onto it",
+          {
+            "part": "p0901"
+          }
+        ],
+        [
+          15.695,
+          "On \"A\": one page lifts out: 16 KB. Three bars grow in turn: neighbour 1 s, memory 2 min, disk page 1 day",
+          {
+            "part": "p0902"
+          }
+        ],
+        [
+          31.241,
+          "On \"A\": top: the tall tree; each hop pulls a page from the disk strip, one after another, 30 reads; the bar 30 days. Meter over the line: 3 ms",
+          {
+            "part": "p0903"
+          }
+        ],
+        [
+          48.623,
+          "On \"So\": a page opens large: a row of names with page numbers between them. The count beside it: 1,000,000,000 → 2,000,000 → 4,000",
+          {
+            "part": "p0904"
+          }
+        ],
+        [
+          65.914,
+          "On \"Four\": top: a wide, shallow tree, four levels; its top two levels slide up into the memory strip. Box: mia, two pages lift, taken. Meter 0.2 ms. The dial flicks to 3,000,000,000: still four levels",
+          {
+            "part": "p0905"
+          }
+        ],
+        [
+          79.005,
+          "On \"A\": chip B+ tree with the arc and the arrow",
+          {
+            "part": "p0906"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The picture and the strip share the frame; the box, the dial and the meter keep their places.",
+      "purpose": "The wall",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0901\",\"say\":\"A billion. The size of the largest apps on Earth. Every account, with everything in it, comes to about a terabyte. Memory that large costs many times more than disk, and it forgets everything when the power drops. So the accounts move to disk.\"},{\"id\":\"p0902\",\"say\":\"A disk is also one numbered line. But it is read a page at a time, sixteen thousand bytes together, and it is slow. If one step between neighbours took a second, a trip to memory would take two minutes, and one page from a fast disk more than a day.\"},{\"id\":\"p0903\",\"say\":\"A hash map on disk could still find one exact name. But a database also has to answer in order, so it needs a tree. And our balanced tree needs thirty hops for a billion names: thirty pages, a month on that clock. Three milliseconds for one check.\"},{\"id\":\"p0904\",\"say\":\"So make every hop count. Fill a whole page with names in order: a small sorted array, hundreds of names, and beside each gap the number of the page to read next. One read narrows a billion names to a couple of million. A second, to a few thousand.\"},{\"id\":\"p0905\",\"say\":\"Four pages deep is enough, and the top two levels fit in memory. So mia, among a billion names, costs one or two reads. Among three billion, the same. That is how the box said taken.\"},{\"id\":\"p0906\",\"say\":\"A B plus tree. Nearly every database you have used finds its rows this way.\"}]",
+        "duration": 83.884,
+        "parts": [
+          {
+            "id": "p0901",
+            "start": 0,
+            "end": 15.515
+          },
+          {
+            "id": "p0902",
+            "start": 15.695,
+            "end": 31.061
+          },
+          {
+            "id": "p0903",
+            "start": 31.241,
+            "end": 48.443
+          },
+          {
+            "id": "p0904",
+            "start": 48.623,
+            "end": 65.734
+          },
+          {
+            "id": "p0905",
+            "start": 65.914,
+            "end": 78.825
+          },
+          {
+            "id": "p0906",
+            "start": 79.005,
+            "end": 83.534
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "writes",
+      "title": "Writes",
+      "short": "Writes",
+      "start": 573.357,
+      "end": 634.769,
+      "category": "billion",
+      "chapter": "billion",
+      "camera": {
+        "shot": "Flat, front-on: the picture above, the strip of cells below",
+        "angle": "From the front",
+        "move": "Pans and zooms only; never a cut inside a scene",
+        "transition": "Travel"
+      },
+      "narration": [
+        {
+          "id": "p1001",
+          "say": "Reading is solved. Writing is not. A billion people open the app, and each time one small fact changes: last seen, now. A hundred thousand changes a second, each on a different page. Read the page, change one line, write the page back, somewhere else on the disk every time."
+        },
+        {
+          "id": "p1002",
+          "say": "Disks are much better at one thing: adding to the end. So stop editing in place. Note each change at the end of a log on disk, so a power cut loses nothing, and collect the changes in memory, kept in order. When that fills up, write it out as one sorted file, in a single pass."
+        },
+        {
+          "id": "p1003",
+          "say": "In the background, old files are merged into bigger sorted ones. Nothing is ever changed where it lies. A log-structured merge tree, or LSM tree. Apps that keep trillions of messages run on it."
+        },
+        {
+          "id": "p1004",
+          "say": "But reading pays for it. A name could be in any of those files. One that exists is found in the first file that has it. A name that is free means opening every file to be sure."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Reading\": the top clears. last seen stamps flick on names all over the tree; pages lift and drop at random along the disk strip, orange; 100,000 a second",
+        "19.2s On \"Disks\": each change lands twice: a line at the end of a log on the disk strip, and into a small sorted block on the memory strip. The block fills and slides down onto the end of the disk strip as one file. Nothing earlier is touched",
+        "37.0s On \"In\": two files zip together into one larger file. Top: files stacked in levels, newest on top. Chip LSM tree with the arc",
+        "49.7s On \"But\": box: mia, the search stops at the second file, taken. Box: mia_x9, the search opens one file after another to the last"
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Reading\": the top clears. last seen stamps flick on names all over the tree; pages lift and drop at random along the disk strip, orange; 100,000 a second",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          19.165,
+          "On \"Disks\": each change lands twice: a line at the end of a log on the disk strip, and into a small sorted block on the memory strip. The block fills and slides down onto the end of the disk strip as one file. Nothing earlier is touched",
+          {
+            "part": "p1002"
+          }
+        ],
+        [
+          37.01,
+          "On \"In\": two files zip together into one larger file. Top: files stacked in levels, newest on top. Chip LSM tree with the arc",
+          {
+            "part": "p1003"
+          }
+        ],
+        [
+          49.66,
+          "On \"But\": box: mia, the search stops at the second file, taken. Box: mia_x9, the search opens one file after another to the last",
+          {
+            "part": "p1004"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The picture and the strip share the frame; the box, the dial and the meter keep their places.",
+      "purpose": "Writes",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1001\",\"say\":\"Reading is solved. Writing is not. A billion people open the app, and each time one small fact changes: last seen, now. A hundred thousand changes a second, each on a different page. Read the page, change one line, write the page back, somewhere else on the disk every time.\"},{\"id\":\"p1002\",\"say\":\"Disks are much better at one thing: adding to the end. So stop editing in place. Note each change at the end of a log on disk, so a power cut loses nothing, and collect the changes in memory, kept in order. When that fills up, write it out as one sorted file, in a single pass.\"},{\"id\":\"p1003\",\"say\":\"In the background, old files are merged into bigger sorted ones. Nothing is ever changed where it lies. A log-structured merge tree, or LSM tree. Apps that keep trillions of messages run on it.\"},{\"id\":\"p1004\",\"say\":\"But reading pays for it. A name could be in any of those files. One that exists is found in the first file that has it. A name that is free means opening every file to be sure.\"}]",
+        "duration": 61.412,
+        "parts": [
+          {
+            "id": "p1001",
+            "start": 0,
+            "end": 18.985
+          },
+          {
+            "id": "p1002",
+            "start": 19.165,
+            "end": 36.83
+          },
+          {
+            "id": "p1003",
+            "start": 37.01,
+            "end": 49.48
+          },
+          {
+            "id": "p1004",
+            "start": 49.66,
+            "end": 61.062
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "free",
+      "title": "Free",
+      "short": "Free",
+      "start": 634.769,
+      "end": 696.249,
+      "category": "ten",
+      "chapter": "ten",
+      "camera": {
+        "shot": "Flat, front-on: the picture above, the strip of cells below",
+        "angle": "From the front",
+        "move": "Pans and zooms only; never a cut inside a scene",
+        "transition": "Travel"
+      },
+      "narration": [
+        {
+          "id": "p1101",
+          "say": "Ten billion. More accounts than there are people. And now the expensive answer is the simple one: free. Twelve files, twelve reads, for a name nobody has. Almost two weeks on that clock."
+        },
+        {
+          "id": "p1102",
+          "say": "The way out is the third trick, and it is a strange one: be wrong on purpose, a little. Give each file a strip of plain bits in memory, all zero. For every name in the file, scramble it seven different ways, and set those seven bits to one."
+        },
+        {
+          "id": "p1103",
+          "say": "Now someone types a name. Scramble it the same seven ways and look. If even one of those bits is zero, the name is not in that file. That is certain. Twelve strips say no: free, and the disk was never touched."
+        },
+        {
+          "id": "p1104",
+          "say": "If all seven are one, the name is probably there, so read the file. But other names set those bits too, so about one time in a hundred it is a false alarm. It is never wrong the other way."
+        },
+        {
+          "id": "p1105",
+          "say": "The price is ten bits a name: twelve gigabytes of memory guarding ten terabytes of disk. A Bloom filter."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Ten\": the top clears. Dial 10,000,000,000, a globe with one more ring. Box: mia_x9; twelve pages lift from the disk strip one by one; the bar 12 days; meter 1.2 ms, orange",
+        "13.4s On \"The\": the memory strip zooms in until each cell is a single 0, one short strip per file. A name passes seven small grinders, each with its own key; seven bits flip to 1. More names; the strip speckles. ≈ lands in the legend's third place",
+        "28.8s On \"Now\": box: mia_x9; seven arcs to seven bits; one is 0; no. Twelve strips stamp no in a row; free. The disk strip stays still. Meter under the line",
+        "43.3s On \"If\": another free name whose seven bits are all 1, each tinted by the earlier name that set it; ?; one page lifts; not here. 1 in 100",
+        "54.5s On \"The\": two bars: 12 GB on the memory strip, 10 TB on the disk strip. Top: a gate of bits before the files. Chip Bloom filter with the arc and ≈"
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Ten\": the top clears. Dial 10,000,000,000, a globe with one more ring. Box: mia_x9; twelve pages lift from the disk strip one by one; the bar 12 days; meter 1.2 ms, orange",
+          {
+            "part": "p1101"
+          }
+        ],
+        [
+          13.355,
+          "On \"The\": the memory strip zooms in until each cell is a single 0, one short strip per file. A name passes seven small grinders, each with its own key; seven bits flip to 1. More names; the strip speckles. ≈ lands in the legend's third place",
+          {
+            "part": "p1102"
+          }
+        ],
+        [
+          28.836,
+          "On \"Now\": box: mia_x9; seven arcs to seven bits; one is 0; no. Twelve strips stamp no in a row; free. The disk strip stays still. Meter under the line",
+          {
+            "part": "p1103"
+          }
+        ],
+        [
+          43.349,
+          "On \"If\": another free name whose seven bits are all 1, each tinted by the earlier name that set it; ?; one page lifts; not here. 1 in 100",
+          {
+            "part": "p1104"
+          }
+        ],
+        [
+          54.476,
+          "On \"The\": two bars: 12 GB on the memory strip, 10 TB on the disk strip. Top: a gate of bits before the files. Chip Bloom filter with the arc and ≈",
+          {
+            "part": "p1105"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The picture and the strip share the frame; the box, the dial and the meter keep their places.",
+      "purpose": "Free",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1101\",\"say\":\"Ten billion. More accounts than there are people. And now the expensive answer is the simple one: free. Twelve files, twelve reads, for a name nobody has. Almost two weeks on that clock.\"},{\"id\":\"p1102\",\"say\":\"The way out is the third trick, and it is a strange one: be wrong on purpose, a little. Give each file a strip of plain bits in memory, all zero. For every name in the file, scramble it seven different ways, and set those seven bits to one.\"},{\"id\":\"p1103\",\"say\":\"Now someone types a name. Scramble it the same seven ways and look. If even one of those bits is zero, the name is not in that file. That is certain. Twelve strips say no: free, and the disk was never touched.\"},{\"id\":\"p1104\",\"say\":\"If all seven are one, the name is probably there, so read the file. But other names set those bits too, so about one time in a hundred it is a false alarm. It is never wrong the other way.\"},{\"id\":\"p1105\",\"say\":\"The price is ten bits a name: twelve gigabytes of memory guarding ten terabytes of disk. A Bloom filter.\"}]",
+        "duration": 61.48,
+        "parts": [
+          {
+            "id": "p1101",
+            "start": 0,
+            "end": 13.175
+          },
+          {
+            "id": "p1102",
+            "start": 13.355,
+            "end": 28.656
+          },
+          {
+            "id": "p1103",
+            "start": 28.836,
+            "end": 43.169
+          },
+          {
+            "id": "p1104",
+            "start": 43.349,
+            "end": 54.296
+          },
+          {
+            "id": "p1105",
+            "start": 54.476,
+            "end": 61.13
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "how-many",
+      "title": "How many",
+      "short": "How many",
+      "start": 696.249,
+      "end": 753.842,
+      "category": "ten",
+      "chapter": "ten",
+      "camera": {
+        "shot": "Flat, front-on: the picture above, the strip of cells below",
+        "angle": "From the front",
+        "move": "Pans and zooms only; never a cut inside a scene",
+        "transition": "Travel"
+      },
+      "narration": [
+        {
+          "id": "p1201",
+          "say": "A small lie goes further still when all you need is a count. How many different accounts showed up today? Counting exactly means remembering every one already seen: sixteen gigabytes, for one number on a dashboard."
+        },
+        {
+          "id": "p1202",
+          "say": "So scramble each account number into random-looking bits, and count the zeros it starts with. Twenty zeros in a row is as rare as twenty heads in a row: about one in a million. So if twenty is the longest run you have seen, about a million different accounts came by."
+        },
+        {
+          "id": "p1203",
+          "say": "One such guess is shaky. So keep sixteen thousand small counters. The first bits of the scramble pick a counter, the rest count zeros, and each counter remembers its longest run. Combine them with an average that one lucky run cannot spoil."
+        },
+        {
+          "id": "p1204",
+          "say": "Twelve kilobytes. It counts billions of accounts to within about one percent, and seeing the same account twice changes nothing. HyperLogLog."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"A\": the top clears; the 12 GB bar stays a moment. Box becomes different accounts today: ?. Account numbers stream in, some repeating; a set of them swells: 16 GB, orange",
+        "15.0s On \"So\": top: a row of coins, heads up, growing to twenty. Each number passes the grinder into a row of bits; its leading zeros are bracketed and counted. One cell keeps the longest run: 7, 12, 20; beside it ≈ 1,000,000",
+        "31.7s On \"One\": a scrambled number splits in two: its first bits become a slot number and an arc leaps to that counter; the rest is counted. The strip: a block of counters, 16,384",
+        "47.6s On \"Twelve\": 12 KB beside the struck 16 GB. A repeated number arrives: the same bits, nothing changes. The answer: 2,013,000,000 ± 1 %. Chip HyperLogLog with the arc and ≈"
+      ],
+      "beats": [
+        [
+          0,
+          "On \"A\": the top clears; the 12 GB bar stays a moment. Box becomes different accounts today: ?. Account numbers stream in, some repeating; a set of them swells: 16 GB, orange",
+          {
+            "part": "p1201"
+          }
+        ],
+        [
+          14.989,
+          "On \"So\": top: a row of coins, heads up, growing to twenty. Each number passes the grinder into a row of bits; its leading zeros are bracketed and counted. One cell keeps the longest run: 7, 12, 20; beside it ≈ 1,000,000",
+          {
+            "part": "p1202"
+          }
+        ],
+        [
+          31.704,
+          "On \"One\": a scrambled number splits in two: its first bits become a slot number and an arc leaps to that counter; the rest is counted. The strip: a block of counters, 16,384",
+          {
+            "part": "p1203"
+          }
+        ],
+        [
+          47.634,
+          "On \"Twelve\": 12 KB beside the struck 16 GB. A repeated number arrives: the same bits, nothing changes. The answer: 2,013,000,000 ± 1 %. Chip HyperLogLog with the arc and ≈",
+          {
+            "part": "p1204"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The picture and the strip share the frame; the box, the dial and the meter keep their places.",
+      "purpose": "How many",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1201\",\"say\":\"A small lie goes further still when all you need is a count. How many different accounts showed up today? Counting exactly means remembering every one already seen: sixteen gigabytes, for one number on a dashboard.\"},{\"id\":\"p1202\",\"say\":\"So scramble each account number into random-looking bits, and count the zeros it starts with. Twenty zeros in a row is as rare as twenty heads in a row: about one in a million. So if twenty is the longest run you have seen, about a million different accounts came by.\"},{\"id\":\"p1203\",\"say\":\"One such guess is shaky. So keep sixteen thousand small counters. The first bits of the scramble pick a counter, the rest count zeros, and each counter remembers its longest run. Combine them with an average that one lucky run cannot spoil.\"},{\"id\":\"p1204\",\"say\":\"Twelve kilobytes. It counts billions of accounts to within about one percent, and seeing the same account twice changes nothing. HyperLogLog.\"}]",
+        "duration": 57.593,
+        "parts": [
+          {
+            "id": "p1201",
+            "start": 0,
+            "end": 14.809
+          },
+          {
+            "id": "p1202",
+            "start": 14.989,
+            "end": 31.524
+          },
+          {
+            "id": "p1203",
+            "start": 31.704,
+            "end": 47.454
+          },
+          {
+            "id": "p1204",
+            "start": 47.634,
+            "end": 57.243
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "back-to-ten",
+      "title": "Back to ten",
+      "short": "Back to ten",
+      "start": 753.842,
+      "end": 810.852,
+      "category": "close",
+      "chapter": "close",
+      "camera": {
+        "shot": "Flat, front-on: the picture above, the strip of cells below",
+        "angle": "From the front",
+        "move": "Pans and zooms only; never a cut inside a scene",
+        "transition": "Travel"
+      },
+      "narration": [
+        {
+          "id": "p1301",
+          "say": "Now look at the whole board. Every structure in this video is made of jumps, arrows, or a small lie."
+        },
+        {
+          "id": "p1302",
+          "say": "And look where the arrows went. The heap never had any. The graph became two flat blocks. A real trie is packed into one. The B plus tree kept its arrows, but only between pages, and each page is a sorted array. Even the hash maps in today's languages were rebuilt to check a whole group of neighbouring slots at once."
+        },
+        {
+          "id": "p1303",
+          "say": "The reason is that clock. A trip to memory costs a hundred steps between neighbours, and neighbours arrive together. So whatever is used together gets packed together."
+        },
+        {
+          "id": "p1304",
+          "say": "Even the sign-up box, at three billion names. Taken is a page or two of sorted names. Free can be just a few bits."
+        },
+        {
+          "id": "p1305",
+          "say": "So the plain block from the family chat, one of the oldest structures there is, is what the others keep turning back into, all the way to ten billion. The shapes are how we think. The line of cells is what is there."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Now\": the top clears. The board grows to fill the top half: fifteen chips with their marks",
+        "6.6s On \"And\": chip by chip: heap pulses; on graph and trie the arrow is struck and the arc takes its place; on B+ tree the arrow shrinks beside a page of cells; under hash map a group of slots lights in one flash, small labels Go · Rust · C++. linked list, balanced tree and LRU cache keep their arrows",
+        "26.1s On \"The\": the three bars from 0902; the 64 B bracket from 0204 over a run of cells, all lighting at once",
+        "36.8s On \"Even\": the box: mia, two pages, taken; mia_x9, seven bits, free",
+        "44.5s On \"So\": the dial runs back from 10,000,000,000 to 10: the ten names in their block. Above it the pictures of every structure, faint; below, the strip, dark"
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Now\": the top clears. The board grows to fill the top half: fifteen chips with their marks",
+          {
+            "part": "p1301"
+          }
+        ],
+        [
+          6.642,
+          "On \"And\": chip by chip: heap pulses; on graph and trie the arrow is struck and the arc takes its place; on B+ tree the arrow shrinks beside a page of cells; under hash map a group of slots lights in one flash, small labels Go · Rust · C++. linked list, balanced tree and LRU cache keep their arrows",
+          {
+            "part": "p1302"
+          }
+        ],
+        [
+          26.109,
+          "On \"The\": the three bars from 0902; the 64 B bracket from 0204 over a run of cells, all lighting at once",
+          {
+            "part": "p1303"
+          }
+        ],
+        [
+          36.777,
+          "On \"Even\": the box: mia, two pages, taken; mia_x9, seven bits, free",
+          {
+            "part": "p1304"
+          }
+        ],
+        [
+          44.49,
+          "On \"So\": the dial runs back from 10,000,000,000 to 10: the ten names in their block. Above it the pictures of every structure, faint; below, the strip, dark",
+          {
+            "part": "p1305"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The picture and the strip share the frame; the box, the dial and the meter keep their places.",
+      "purpose": "Back to ten",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1301\",\"say\":\"Now look at the whole board. Every structure in this video is made of jumps, arrows, or a small lie.\"},{\"id\":\"p1302\",\"say\":\"And look where the arrows went. The heap never had any. The graph became two flat blocks. A real trie is packed into one. The B plus tree kept its arrows, but only between pages, and each page is a sorted array. Even the hash maps in today's languages were rebuilt to check a whole group of neighbouring slots at once.\"},{\"id\":\"p1303\",\"say\":\"The reason is that clock. A trip to memory costs a hundred steps between neighbours, and neighbours arrive together. So whatever is used together gets packed together.\"},{\"id\":\"p1304\",\"say\":\"Even the sign-up box, at three billion names. Taken is a page or two of sorted names. Free can be just a few bits.\"},{\"id\":\"p1305\",\"say\":\"So the plain block from the family chat, one of the oldest structures there is, is what the others keep turning back into, all the way to ten billion. The shapes are how we think. The line of cells is what is there.\"}]",
+        "duration": 57.01,
+        "parts": [
+          {
+            "id": "p1301",
+            "start": 0,
+            "end": 6.462
+          },
+          {
+            "id": "p1302",
+            "start": 6.642,
+            "end": 25.929
+          },
+          {
+            "id": "p1303",
+            "start": 26.109,
+            "end": 36.597
+          },
+          {
+            "id": "p1304",
+            "start": 36.777,
+            "end": 44.31
+          },
+          {
+            "id": "p1305",
+            "start": 44.49,
+            "end": 56.66
+          }
+        ]
+      },
+      "visualClocks": []
+    }
+  ],
+  "entities": [],
+  "production": {
+    "heroShots": [],
+    "continuity": [
+      "One stage all video: the textbook picture on top, the strip of numbered cells below, the sign-up box, the dial N, one meter with a line at 1 ms, the board of marks.",
+      "Pencil design system, lane C: orange only on what breaks.",
+      "No caption repeats the narrator; numbers, labels and term names stay."
+    ]
+  },
+  "brief": {
+    "topic": "Every data structure as a layout on one flat line of memory cells, from ten usernames to ten billion.",
+    "hook": {
+      "mode": "supplied",
+      "text": "Type a username into an app with three billion users, and before you finish, it says: taken. It did not check three billion names. To see what it did, start with ten names, and turn one dial up to ten billion. Every time something breaks, a new data structure appears. At a billion, memory itself runs out. Textbooks draw them as trees, rings and webs. To a program, memory is one numbered line of cells, and every shape has to be built on it."
+    },
+    "minutes": 14,
+    "notes": [
+      "The creator's angle (2026-12-12): one flat line of bytes + a scale dial. Stills first, one a scene, for the creator's review."
+    ]
+  },
+  "voice": {
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "voice": "26df0f64",
+    "speed": 1,
+    "numbers": true,
+    "source": "narration",
+    "script": ""
+  },
+  "assets": [],
+  "edit": {
+    "version": 1,
+    "duck": {
+      "on": true,
+      "amount": -4.5,
+      "attack": 0.15,
+      "lookahead": 0.05,
+      "release": 0.35
+    },
+    "buses": {
+      "music": 0
+    },
+    "music": [
+      {
+        "id": "mu-the-box",
+        "asset": "music/mxjplzslpts.wav",
+        "gain": -4,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "the-box"
+          }
+        },
+        "start": 0,
+        "end": 28.339,
+        "fadeIn": 0.6
+      },
+      {
+        "id": "mu-ten",
+        "asset": "music/mxjpm3pv23z.wav",
+        "gain": -5.5,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "ten"
+          }
+        },
+        "start": 28.339,
+        "end": 69.027,
+        "crossfade": 1.2
+      },
+      {
+        "id": "mu-ten-thousand",
+        "asset": "music/mxjpm6sc0s4.wav",
+        "gain": -3.9,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "ten-thousand"
+          }
+        },
+        "start": 69.027,
+        "end": 162.599,
+        "crossfade": 1.2
+      },
+      {
+        "id": "mu-find-a-name",
+        "asset": "music/mxjpmc3jk96.wav",
+        "gain": -3.1,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "find-a-name"
+          }
+        },
+        "start": 162.599,
+        "end": 255.053,
+        "crossfade": 1.2
+      },
+      {
+        "id": "mu-in-order",
+        "asset": "music/mxjpmhn1nqd.wav",
+        "gain": -4.6,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "in-order"
+          }
+        },
+        "start": 255.053,
+        "end": 334.73,
+        "crossfade": 1.2
+      },
+      {
+        "id": "mu-as-you-type",
+        "asset": "music/mxjpmmfnjgy.wav",
+        "gain": -3.4,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "as-you-type"
+          }
+        },
+        "start": 334.73,
+        "end": 379.408,
+        "crossfade": 1.2
+      },
+      {
+        "id": "mu-who-follows-whom",
+        "asset": "music/mxjpmplj3pi.wav",
+        "gain": -3.1,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "who-follows-whom"
+          }
+        },
+        "start": 379.408,
+        "end": 431.778,
+        "crossfade": 1.2
+      },
+      {
+        "id": "mu-the-busy-million",
+        "asset": "music/mxjpmt76qu6.wav",
+        "gain": -3.9,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "the-busy-million"
+          }
+        },
+        "start": 431.778,
+        "end": 489.473,
+        "crossfade": 1.2
+      },
+      {
+        "id": "mu-the-wall",
+        "asset": "music/mxjpmx832on.wav",
+        "gain": -6.3,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "the-wall"
+          }
+        },
+        "start": 489.473,
+        "end": 573.357,
+        "crossfade": 1.2
+      },
+      {
+        "id": "mu-writes",
+        "asset": "music/mxjpn2bxhhf.wav",
+        "gain": -0.7,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "writes"
+          }
+        },
+        "start": 573.357,
+        "end": 634.769,
+        "crossfade": 1.2
+      },
+      {
+        "id": "mu-free",
+        "asset": "music/mxjpn6b534b.wav",
+        "gain": -3.4,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "free"
+          }
+        },
+        "start": 634.769,
+        "end": 696.249,
+        "crossfade": 1.2
+      },
+      {
+        "id": "mu-how-many",
+        "asset": "music/mxjpnae3xjs.wav",
+        "gain": -4.4,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "how-many"
+          }
+        },
+        "start": 696.249,
+        "end": 753.842,
+        "crossfade": 1.2
+      },
+      {
+        "id": "mu-back-to-ten",
+        "asset": "music/mxjpneftyrp.wav",
+        "gain": -7.7,
+        "duck": true,
+        "anchor": {
+          "from": {
+            "scene": "back-to-ten"
+          }
+        },
+        "start": 753.842,
+        "end": 810.852,
+        "crossfade": 1.2,
+        "fadeOut": 2.5
+      }
+    ]
+  }
+}

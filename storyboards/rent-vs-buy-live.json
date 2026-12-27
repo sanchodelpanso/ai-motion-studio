@@ -1,0 +1,607 @@
+{
+  "version": 1,
+  "id": "rent-vs-buy-live",
+  "title": "We Ran Rent vs Buy 10,000 Times. One Number Decides It",
+  "kicker": "A live simulation run: real prices, rents, rates and layoffs since 1975",
+  "lede": "Two identical households, one buys, one rents. We run their lives on real history and watch who ends up richer.",
+  "source": "Written by hand on 2026-12-14 from docs/sandbox/rent-vs-buy/beats-v3.md; figures from renders/sandbox/rent-vs-buy/stage4-seed20261213.",
+  "duration": 96.145,
+  "legend": [],
+  "categories": {
+    "pair": {
+      "label": "One pair, two starts",
+      "color": "#C9822F"
+    }
+  },
+  "chapters": [
+    {
+      "id": "pair",
+      "name": "One pair, two starts",
+      "title": "One pair, two starts"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "cold-open",
+      "title": "Two houses drop",
+      "short": "Cold open",
+      "start": 0,
+      "end": 17.74,
+      "category": "pair",
+      "chapter": "pair",
+      "hero": true,
+      "camera": {
+        "shot": "Two cardboard houses under one spotlight on a dark table",
+        "angle": "Three-quarter, low",
+        "move": "Slow orbit",
+        "transition": "Opens the video"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "Detroit, March two thousand six."
+        },
+        {
+          "id": "p0102",
+          "say": "Two households. Same pay, same street, the same house. One buys. One rents, next door."
+        },
+        {
+          "id": "p0103",
+          "say": "Thirty years from now, one of them will be far richer, and the reason is not the one people argue about. So let's run it, and watch."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Detroit\": Black. A spotlight clicks on over an empty table; a flip clock reads MARCH 2006.",
+        "2.4s On \"households\": Two cardboard houses drop onto the table one after the other.",
+        "6.0s On \"buys\": The left window warms amber, the right goes blue.",
+        "9.8s On \"richer\": A rope stretched between them over a 0–100 rail sits dead centre: 50 / 50.",
+        "13.6s On \"run\": A PLAY lever drops; the clock starts to roll."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Detroit\": Black. A spotlight clicks on over an empty table; a flip clock reads MARCH 2006.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          2.42,
+          "On \"households\": Two cardboard houses drop onto the table one after the other.",
+          {
+            "part": "p0102"
+          }
+        ],
+        [
+          6.044,
+          "On \"buys\": The left window warms amber, the right goes blue.",
+          {
+            "part": "p0102"
+          }
+        ],
+        [
+          9.848,
+          "On \"richer\": A rope stretched between them over a 0–100 rail sits dead centre: 50 / 50.",
+          {
+            "part": "p0103"
+          }
+        ],
+        [
+          13.619,
+          "On \"run\": A PLAY lever drops; the clock starts to roll.",
+          {
+            "part": "p0103"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "MARCH 2006",
+        "50 / 50"
+      ],
+      "composition": "",
+      "purpose": "The question as a race that has not been run yet: no verdict.",
+      "assumes": [],
+      "establishes": [
+        "Amber = owner, blue = renter",
+        "The rope: who is ahead"
+      ],
+      "link": "Press play.",
+      "keep": [
+        "The rope and the flip clock stay with every run"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0101\",\"say\":\"Detroit, March two thousand six.\"},{\"id\":\"p0102\",\"say\":\"Two households. Same pay, same street, the same house. One buys. One rents, next door.\"},{\"id\":\"p0103\",\"say\":\"Thirty years from now, one of them will be far richer, and the reason is not the one people argue about. So let's run it, and watch.\"}]",
+        "duration": 17.74,
+        "parts": [
+          {
+            "id": "p0101",
+            "start": 0,
+            "end": 2.24
+          },
+          {
+            "id": "p0102",
+            "start": 2.42,
+            "end": 9.668
+          },
+          {
+            "id": "p0103",
+            "start": 9.848,
+            "end": 17.39
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          0.23,
+          "the spotlight snaps on"
+        ],
+        [
+          2.64,
+          "the renter's house drops onto the table"
+        ],
+        [
+          3.09,
+          "the buyer's house drops"
+        ],
+        [
+          7.2,
+          "the buyer's light comes on"
+        ],
+        [
+          8.26,
+          "the renter's light comes on"
+        ],
+        [
+          16.07,
+          "PLAY: the clock starts"
+        ]
+      ]
+    },
+    {
+      "id": "press-play",
+      "title": "Press play",
+      "short": "Press play",
+      "start": 17.74,
+      "end": 34.754,
+      "category": "pair",
+      "chapter": "pair",
+      "camera": {
+        "shot": "The pair close, plates in front",
+        "angle": "Three-quarter, street level",
+        "move": "Push in, then the studio cools",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "Month three, the first repair bill lands on the buyer alone."
+        },
+        {
+          "id": "p0202",
+          "say": "Then two thousand eight. Detroit prices start to fall, and they keep falling."
+        },
+        {
+          "id": "p0203",
+          "say": "By that summer, the buyer owes the bank more than the house is worth. The renter's savings dip with the market, then come back."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"repair\": The clock rolls month by month; WORTH, OWES and SAVINGS count live. A red brick with the repair cost drops on the buyer's roof.",
+        "4.1s On \"fall\": The studio light cools; the city behind dims block by block as the calendar reaches 2008.",
+        "9.5s On \"owes\": OWES passes WORTH: the WORTH plate flips red, UNDERWATER. The rope slides towards the renter."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"repair\": The clock rolls month by month; WORTH, OWES and SAVINGS count live. A red brick with the repair cost drops on the buyer's roof.",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          4.057,
+          "On \"fall\": The studio light cools; the city behind dims block by block as the calendar reaches 2008.",
+          {
+            "part": "p0202"
+          }
+        ],
+        [
+          9.511,
+          "On \"owes\": OWES passes WORTH: the WORTH plate flips red, UNDERWATER. The rope slides towards the renter.",
+          {
+            "part": "p0203"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "WORTH",
+        "OWES",
+        "SAVINGS",
+        "UNDERWATER"
+      ],
+      "composition": "",
+      "purpose": "Watch the crash happen to one pair, month by month (pack/heroes.json detroit-2006: underwater from 2008-07).",
+      "assumes": [],
+      "establishes": [],
+      "link": "Five years later, a layoff.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0201\",\"say\":\"Month three, the first repair bill lands on the buyer alone.\"},{\"id\":\"p0202\",\"say\":\"Then two thousand eight. Detroit prices start to fall, and they keep falling.\"},{\"id\":\"p0203\",\"say\":\"By that summer, the buyer owes the bank more than the house is worth. The renter's savings dip with the market, then come back.\"}]",
+        "duration": 17.014,
+        "parts": [
+          {
+            "id": "p0201",
+            "start": 0,
+            "end": 3.877
+          },
+          {
+            "id": "p0202",
+            "start": 4.057,
+            "end": 9.331
+          },
+          {
+            "id": "p0203",
+            "start": 9.511,
+            "end": 16.664
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          0.68,
+          "the repair brick lands on the roof"
+        ],
+        [
+          4.16,
+          "the clock races to 2008"
+        ],
+        [
+          6.95,
+          "the studio goes cold, the city dims"
+        ],
+        [
+          10.95,
+          "the card turns red: UNDERWATER"
+        ]
+      ]
+    },
+    {
+      "id": "job-loss",
+      "title": "The layoff",
+      "short": "Layoff",
+      "start": 34.754,
+      "end": 60.067,
+      "category": "pair",
+      "chapter": "pair",
+      "camera": {
+        "shot": "The buyer's house on its shelf beside a glass coin tube",
+        "angle": "Low, close",
+        "move": "Tilt as the shelf tips",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "Five years later, the same layoff hits both households. That is one of our rules: what happens to one happens to the other."
+        },
+        {
+          "id": "p0302",
+          "say": "The buyer's paycheck stops. The mortgage does not. The savings drain, month after month, to nothing."
+        },
+        {
+          "id": "p0303",
+          "say": "Four missed payments. In March two thousand sixteen, the buyer sells for whatever the house will fetch. The renter, laid off the same months, still has a cushion."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"layoff\": JOB LOSS on both houses; the buyer's shelf tilts.",
+        "7.6s On \"drain\": The glass coin tube beside the buyer drains coin by coin to empty (savings $25K to $0).",
+        "14.6s On \"sells\": Four red tallies; the buyer's light clicks off and a red flag drops on the roof: FORCED SALE. The rope swings hard to the renter.",
+        "19.8s On \"cushion\": The renter's tube is still more than half full."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"layoff\": JOB LOSS on both houses; the buyer's shelf tilts.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          7.591,
+          "On \"drain\": The glass coin tube beside the buyer drains coin by coin to empty (savings $25K to $0).",
+          {
+            "part": "p0302"
+          }
+        ],
+        [
+          14.563,
+          "On \"sells\": Four red tallies; the buyer's light clicks off and a red flag drops on the roof: FORCED SALE. The rope swings hard to the renter.",
+          {
+            "part": "p0303"
+          }
+        ],
+        [
+          19.763,
+          "On \"cushion\": The renter's tube is still more than half full.",
+          {
+            "part": "p0303"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "JOB LOSS",
+        "FORCED SALE"
+      ],
+      "composition": "",
+      "purpose": "The forced sale as a mechanism you can watch (detroit-2006: job loss months 90–124, savings to 0 by month 110, sale month 120).",
+      "assumes": [],
+      "establishes": [],
+      "link": "Now rewind.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0301\",\"say\":\"Five years later, the same layoff hits both households. That is one of our rules: what happens to one happens to the other.\"},{\"id\":\"p0302\",\"say\":\"The buyer's paycheck stops. The mortgage does not. The savings drain, month after month, to nothing.\"},{\"id\":\"p0303\",\"say\":\"Four missed payments. In March two thousand sixteen, the buyer sells for whatever the house will fetch. The renter, laid off the same months, still has a cushion.\"}]",
+        "duration": 25.313,
+        "parts": [
+          {
+            "id": "p0301",
+            "start": 0,
+            "end": 7.411
+          },
+          {
+            "id": "p0302",
+            "start": 7.591,
+            "end": 14.383
+          },
+          {
+            "id": "p0303",
+            "start": 14.563,
+            "end": 24.963
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          0.34,
+          "the clock races to 2013"
+        ],
+        [
+          1.64,
+          "JOB LOSS tags slap down"
+        ],
+        [
+          11.98,
+          "coins drain out of the tube"
+        ],
+        [
+          14.6,
+          "four missed payments tallied"
+        ],
+        [
+          17.11,
+          "the buyer's light goes out, the flag drops"
+        ]
+      ]
+    },
+    {
+      "id": "rewind",
+      "title": "Rewind to 2012",
+      "short": "Rewind",
+      "start": 60.067,
+      "end": 76.354,
+      "category": "pair",
+      "chapter": "pair",
+      "camera": {
+        "shot": "The same table, the same pair",
+        "angle": "Three-quarter, street level",
+        "move": "Everything runs backwards, then forwards fast",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "Now rewind."
+        },
+        {
+          "id": "p0402",
+          "say": "Same city, the same kind of household, the same kind of house. But this time they start in March two thousand twelve, near the bottom."
+        },
+        {
+          "id": "p0403",
+          "say": "Prices climb from the first month. Ten years in, the buyer is far ahead, and still in the house."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"rewind\": Tape rewind: the clock spins back, the flag lifts off, the light comes back on, the brick flies up.",
+        "1.0s On \"twelve\": The clock stops at MARCH 2012; the studio warms.",
+        "9.5s On \"climb\": PLAY at four times: WORTH climbs away from OWES, the rope swings to the buyer."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"rewind\": Tape rewind: the clock spins back, the flag lifts off, the light comes back on, the brick flies up.",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          1.04,
+          "On \"twelve\": The clock stops at MARCH 2012; the studio warms.",
+          {
+            "part": "p0402"
+          }
+        ],
+        [
+          9.491,
+          "On \"climb\": PLAY at four times: WORTH climbs away from OWES, the rope swings to the buyer.",
+          {
+            "part": "p0403"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "MARCH 2012"
+      ],
+      "composition": "",
+      "purpose": "The opposite world for the same kind of pair (pack/heroes.json detroit-2012: never sold, buyer $78K ahead at year 10).",
+      "assumes": [],
+      "establishes": [],
+      "link": "Same rules, opposite result.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0401\",\"say\":\"Now rewind.\"},{\"id\":\"p0402\",\"say\":\"Same city, the same kind of household, the same kind of house. But this time they start in March two thousand twelve, near the bottom.\"},{\"id\":\"p0403\",\"say\":\"Prices climb from the first month. Ten years in, the buyer is far ahead, and still in the house.\"}]",
+        "duration": 16.287,
+        "parts": [
+          {
+            "id": "p0401",
+            "start": 0,
+            "end": 0.86
+          },
+          {
+            "id": "p0402",
+            "start": 1.04,
+            "end": 9.311
+          },
+          {
+            "id": "p0403",
+            "start": 9.491,
+            "end": 15.937
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          0.35,
+          "tape rewind"
+        ],
+        [
+          7.21,
+          "the 2012 houses drop in"
+        ],
+        [
+          9.37,
+          "fast forward, prices climb"
+        ]
+      ]
+    },
+    {
+      "id": "the-question",
+      "title": "Which one is normal",
+      "short": "The question",
+      "start": 76.354,
+      "end": 96.145,
+      "category": "pair",
+      "chapter": "pair",
+      "camera": {
+        "shot": "The two runs side by side, then the table beyond",
+        "angle": "Three-quarter, rising",
+        "move": "Crane up and back",
+        "transition": "Ends chapter 1"
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "Same rules. Only the start month changed, and it flipped the result."
+        },
+        {
+          "id": "p0502",
+          "say": "To find out which one is normal, we ran every start month since nineteen seventy-five, in three cities, plus ten thousand futures reshuffled from real history."
+        },
+        {
+          "id": "p0503",
+          "say": "Three things decide who wins. The third is the one nobody argues about."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"flipped\": The dark 2006 house and the lit 2012 house side by side, their ropes at opposite ends.",
+        "5.0s On \"ran\": The camera cranes up: behind the pair the table runs on into a city of thousands of houses switching on.",
+        "15.2s On \"Three\": Three plates rise; the third stays face-down."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"flipped\": The dark 2006 house and the lit 2012 house side by side, their ropes at opposite ends.",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          5.03,
+          "On \"ran\": The camera cranes up: behind the pair the table runs on into a city of thousands of houses switching on.",
+          {
+            "part": "p0502"
+          }
+        ],
+        [
+          15.238,
+          "On \"Three\": Three plates rise; the third stays face-down.",
+          {
+            "part": "p0503"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "",
+      "purpose": "Turn one story into the question the whole run answers; the promise.",
+      "assumes": [],
+      "establishes": [],
+      "link": "Into the machine.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0501\",\"say\":\"Same rules. Only the start month changed, and it flipped the result.\"},{\"id\":\"p0502\",\"say\":\"To find out which one is normal, we ran every start month since nineteen seventy-five, in three cities, plus ten thousand futures reshuffled from real history.\"},{\"id\":\"p0503\",\"say\":\"Three things decide who wins. The third is the one nobody argues about.\"}]",
+        "duration": 19.791,
+        "parts": [
+          {
+            "id": "p0501",
+            "start": 0,
+            "end": 4.85
+          },
+          {
+            "id": "p0502",
+            "start": 5.03,
+            "end": 15.058
+          },
+          {
+            "id": "p0503",
+            "start": 15.238,
+            "end": 19.441
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          7.09,
+          "the studio lights come up over every city"
+        ],
+        [
+          10.99,
+          "three plates stand up"
+        ]
+      ]
+    }
+  ],
+  "voice": {
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "voice": "26df0f64",
+    "speed": 1,
+    "numbers": true,
+    "source": "narration",
+    "script": ""
+  }
+}

@@ -1,0 +1,5 @@
+{
+ "id": "sim-sheet",
+ "name": "Sim Sheet",
+ "notes": "A simulation drawn as a flat infographic on cream paper, seen straight on (orthographic, no perspective, no shading). Agents are the vocabulary: small capsules and dots in muted blue, amber, green and warm grey, each with a thin outline a shade darker, jostling in crowds and streaming along paths with two faint ghost copies behind whatever moves. Words are uppercase Helvetica Neue in near-black ink: labels that name a crowd or a place, big bold numerals on a dashboard card (cream, rounded, thin border, soft shadow, thin rules between rows). Tags are rounded boxes with a thin border and a thin leader arrow, neutral (cream and grey), red (pink fill, red border: made by AI) or green. Slots are grey rounded bars; dividers are light grey dashed lines; arrows are thin curved strokes with a small head. Red is kept for one meaning; orange marks the one agent being followed. The camera only pans and pushes slowly; the picture builds as the simulation runs."
+}

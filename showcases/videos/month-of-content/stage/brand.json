@@ -1,0 +1,233 @@
+{
+  "about": "Everything the stage shows that is specific to one client: swap this file to re-skin the module (another studio, another niche, another tool's labels). Fernhill Studio is made up; its numbers are illustrative and consistent (every number in a post is in a note).",
+  "title": "Schedule a Month of Content in 30 Minutes",
+  "promise": {
+    "inputs": 4,
+    "posts": 24,
+    "minutes": 30
+  },
+  "brand": {
+    "name": "Fernhill Studio",
+    "short": "Fernhill",
+    "what": "Industrial design studio · 3 people",
+    "founder": "Mara",
+    "channels": [
+      "LinkedIn",
+      "Instagram"
+    ]
+  },
+  "palette": {
+    "ground": "#F7F6F2",
+    "grid": "#E5E3DC",
+    "hairline": "#E5E3DC",
+    "card": "#FFFFFF",
+    "ink": "#141413",
+    "slate": "#68665F",
+    "muted": "#A3A199",
+    "accent": "#1F6F54",
+    "accentSoft": "#E3EFE9",
+    "slop": "#C93B3B",
+    "slopSoft": "#F8E5E3",
+    "linkedin": "#0A66C2",
+    "instagram": "#D94F5C"
+  },
+  "fonts": {
+    "sans": {
+      "family": "Inter",
+      "file": "fonts/inter-var.woff2",
+      "weights": "100 900"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "files": {
+        "400": "fonts/jbmono-400.woff2",
+        "500": "fonts/jbmono-500.woff2",
+        "600": "fonts/jbmono-600.woff2",
+        "700": "fonts/jbmono-700.woff2"
+      }
+    },
+    "missingGlyphs": "Both files are Latin subsets: → (U+2192) and ✓ (U+2713) are NOT in them. Draw arrows and ticks as inline SVG. − (U+2212), × , · and … are in."
+  },
+  "stations": [
+    {
+      "id": "capture",
+      "num": "01",
+      "name": "Raw inputs",
+      "verb": "Capture",
+      "minutes": 5,
+      "trackEnd": "5:00",
+      "unit": "moments"
+    },
+    {
+      "id": "multiply",
+      "num": "02",
+      "name": "3×4 matrix",
+      "verb": "Multiply",
+      "minutes": 8,
+      "trackEnd": "13:00",
+      "unit": "angles"
+    },
+    {
+      "id": "draft",
+      "num": "03",
+      "name": "Draft & sharpen",
+      "verb": "Draft & sharpen",
+      "minutes": 12,
+      "trackEnd": "25:00",
+      "unit": "drafts"
+    },
+    {
+      "id": "queue",
+      "num": "04",
+      "name": "Live queue",
+      "verb": "Queue & pre-flight",
+      "minutes": 5,
+      "trackEnd": "30:00",
+      "unit": "posts"
+    }
+  ],
+  "track": {
+    "length": "30:00",
+    "marks": [
+      "5:00",
+      "13:00",
+      "25:00",
+      "30:00"
+    ],
+    "stopsAt": "28:40"
+  },
+  "before": {
+    "timeChip": {
+      "spent": "3h 10m",
+      "result": "1 post"
+    },
+    "tabs": [
+      "hook formulas that work",
+      "what to post on LinkedIn",
+      "best time to post 2027",
+      "LinkedIn algorithm, explained",
+      "carousel vs text post",
+      "prompts for founders",
+      "how to write a hook",
+      "Instagram caption length",
+      "content pillars template",
+      "competitor feed",
+      "brand voice (draft)"
+    ],
+    "draft": {
+      "title": "Untitled post",
+      "channel": "LinkedIn",
+      "placeholder": "Start writing…"
+    },
+    "calendar": {
+      "month": "January 2027",
+      "firstWeekday": "Friday",
+      "days": 31,
+      "weekStartsOn": "Monday",
+      "posted": [
+        6,
+        28
+      ],
+      "deadWeeks": [
+        [
+          "2027-01-11",
+          "2027-01-17"
+        ],
+        [
+          "2027-01-18",
+          "2027-01-24"
+        ]
+      ]
+    }
+  },
+  "blankPrompt": "Write a LinkedIn post about our design studio…",
+  "inputs": [
+    {
+      "id": "hinge",
+      "kind": "Prototype fail",
+      "date": "JAN 08",
+      "photo": "assets/hinge.jpg",
+      "photoAlt": "A cracked 3D-printed hinge on the bench",
+      "note": "v3 hinge snapped at 400 opens. Wall too thin. v4 adds a rib.",
+      "details": [
+        {
+          "text": "400 opens",
+          "chip": "400 opens"
+        }
+      ]
+    },
+    {
+      "id": "lamp",
+      "kind": "Client win",
+      "date": "JAN 14",
+      "photo": "assets/lamp.jpg",
+      "photoAlt": "The client's desk lamp on a shop shelf",
+      "note": "Desk lamp now in 40 stores. We merged 2 housing parts into 1: tooling cost −30%.",
+      "details": [
+        {
+          "text": "40 stores",
+          "chip": "40 stores"
+        },
+        {
+          "text": "−30%",
+          "chip": "−30%"
+        }
+      ]
+    },
+    {
+      "id": "foam",
+      "kind": "Process",
+      "date": "JAN 21",
+      "photo": "assets/foam.jpg",
+      "photoAlt": "Rows of foam models on the bench",
+      "note": "Every product starts as ~20 foam blocks. 19 go in the bin.",
+      "details": [
+        {
+          "text": "19 go in the bin",
+          "chip": "19 of 20"
+        }
+      ]
+    },
+    {
+      "id": "cardboard",
+      "kind": "Opinion",
+      "date": "JAN 27",
+      "photo": "assets/cardboard.jpg",
+      "photoAlt": "A rough cardboard-and-tape prototype",
+      "note": "Design workshops are theatre. Build the ugly prototype on day 2.",
+      "details": [
+        {
+          "text": "day 2",
+          "chip": "day 2"
+        }
+      ]
+    }
+  ],
+  "angles": [
+    "Proof",
+    "Process",
+    "Point of view"
+  ],
+  "matrix": {
+    "lamp": [
+      "40 stores, one part fewer",
+      "How two housing parts became one",
+      "Fewer parts beats prettier parts"
+    ]
+  },
+  "month": {
+    "name": "February 2027",
+    "firstWeekday": "Monday",
+    "days": 28,
+    "linkedin": [
+      "Tue",
+      "Wed",
+      "Thu"
+    ],
+    "instagram": [
+      "Mon",
+      "Wed",
+      "Fri"
+    ]
+  }
+}

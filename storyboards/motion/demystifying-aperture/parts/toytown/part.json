@@ -3,7 +3,15 @@
  "about": "A toy town on a felt mat in front of the lens: a road with a coral and an amber vintage car, an orange-and-blue train on a loop of track, houses, pines, snow-capped toy mountains, a painted sky. Anchors: car, car2, train, house, pineNear, peak.",
  "size": [2700,3000],
  "params": {},
- "channels": {},
+ "channels": {
+  "spin": {"kind":"number","default":0,"about":"0 → 1 one turn of the garden pinwheel"},
+  "aperture": {
+   "kind": "progress",
+   "default": 0.5,
+   "about": "0 → 1 f/1.4 → f/22: in A the shutter follows it, and the pinwheel's sails smear by it"
+  },
+  "mode": {"kind":"progress","default":0,"about":"0 aperture priority, 1 manual (the shutter stays 1/250 s)"}
+ },
  "code": {"file":"parts/toytown/toytown.js"},
  "made": {"by":"hand","at":1795653738512}
 }

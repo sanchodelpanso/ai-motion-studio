@@ -1,0 +1,49 @@
+{
+ "$name": "why-it-broke@ledger",
+ "scene": "why-it-broke",
+ "length": 78.438,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight on; pushes in on the histogram’s middle, then back.","at":{"x":0,"y":0,"z":0}},
+  {"params":{},"id":"paper","type":"paper","about":"Cream graph paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":1400,"h":640,"span":5.2,"sigmas":5},"id":"fit","type":"daystack","about":"The ten years before the crash, under the bell.","at":{"x":0,"y":0,"z":20,"a":1,"rot":0,"sc":1},"means":"the ten years before Black Monday"},
+  {"params":{"text":"1977 to Fri 16 Oct 1987 · before the crash","size":30,"weight":500,"bar":"slate"},"id":"when","type":"label","about":"Which days these are.","at":{"x":-700,"y":0,"z":-366,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"Fat tails","size":150,"w":1400,"bar":"crimson"},"id":"fat","type":"headline","about":"The term.","at":{"x":0,"y":0,"z":-260,"a":1,"rot":0,"sc":1},"means":"statisticians call this fat tails"},
+  {"params":{"text":"15.8% ÷ 16 ≈ 1.0% / DAY","mark":"15.8% ÷ 16 ≈ 1.0% / DAY","tone":"cobalt","size":84,"align":"left"},"id":"sum","type":"equation","about":"The arithmetic, which was right.","at":{"x":-670,"y":0,"z":-200,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"Independence","size":150,"w":1340,"bar":"crimson"},"id":"indep","type":"headline","about":"The assumption that broke.","at":{"x":0,"y":0,"z":170,"a":1,"rot":0,"sc":1},"means":"it broke on independence"},
+  {"params":{"glyph":"H","back":"T","r":40},"id":"c0","type":"coin","about":"A coin that knows nothing of the last flip.","at":{"x":-650,"y":0,"z":-330,"a":1,"rot":0,"sc":1}},
+  {"params":{"glyph":"H","back":"T","r":40},"id":"c1","type":"coin","about":"A coin that knows nothing of the last flip.","at":{"x":-546,"y":0,"z":-330,"a":1,"rot":0,"sc":1}},
+  {"params":{"glyph":"H","back":"T","r":40},"id":"c2","type":"coin","about":"A coin that knows nothing of the last flip.","at":{"x":-442,"y":0,"z":-330,"a":1,"rot":0,"sc":1}},
+  {"params":{"glyph":"H","back":"T","r":40},"id":"c3","type":"coin","about":"A coin that knows nothing of the last flip.","at":{"x":-338,"y":0,"z":-330,"a":1,"rot":0,"sc":1}},
+  {"params":{"glyph":"H","back":"T","r":40},"id":"c4","type":"coin","about":"A coin that knows nothing of the last flip.","at":{"x":-234,"y":0,"z":-330,"a":1,"rot":0,"sc":1}},
+  {"params":{"cols":18,"rows":7,"pitch":72,"you":106},"id":"crowd","type":"crowd","about":"A crowd of traders; the selling spreads from one corner until it reaches you.","at":{"x":0,"y":0,"z":70,"a":1,"rot":0,"sc":1},"means":"people watch each other and sell together"},
+  {"params":{"value":"−5%","label":"before lunch","tone":"crimson","size":62,"from":"right"},"id":"drop","type":"callout","about":"What they are watching.","at":{"x":530,"y":0,"z":-330,"a":1,"rot":0,"sc":1}},
+  {"params":{"n":20,"w":1040,"len":110,"unit":17,"name":"The day"},"id":"push","type":"pushes","about":"Small pushes that cancelled, then all turned one way.","at":{"x":-100,"y":0,"z":-70,"a":1,"rot":0,"sc":1},"means":"the pushes stop cancelling and line up"},
+  {"params":{"w":1320,"h":600,"span":5.2},"id":"static","type":"daystack","about":"The ten years of daily returns in order: quiet stretches and storms.","at":{"x":0,"y":0,"z":70,"a":1,"rot":0,"sc":1},"means":"wild days cluster"},
+  {"params":{"value":"0.5%","label":"σ in quiet stretches","tone":"cobalt","size":62,"from":"left"},"id":"calm","type":"callout","about":"Sigma in a quiet stretch.","at":{"x":-470,"y":0,"z":-310,"a":1,"rot":0,"sc":1}},
+  {"params":{"value":"1.7%","label":"σ in storms","tone":"crimson","size":62,"from":"right"},"id":"storm","type":"callout","about":"Sigma in a storm.","at":{"x":470,"y":0,"z":-310,"a":1,"rot":0,"sc":1}},
+  {"params":{"w":1320,"h":520,"at":[0.012,0.262,0.362,0.525,0.542,0.559,0.576,0.84,0.862],"level":"−7%","from":"1987","to":"TODAY","title":"The Dow: days of −7% or worse"},"id":"since","type":"spikes","about":"Every day of −7% or worse since Black Monday, in bunches.","at":{"x":0,"y":0,"z":110,"a":1,"rot":0,"sc":1},"means":"nine more days of −7% or worse"},
+  {"params":{"w":1320,"near":10.5,"far":10.5,"bellH":260,"marks":[[7,"7σ · once in 1.5 billion years","cobalt",300],[7.6,"a −7% day","crimson",150]]},"id":"bellWait","type":"ruler","about":"The sigma ruler again: the bell’s wait at 7σ, and where a −7% day falls.","at":{"x":0,"y":0,"z":170,"a":1,"rot":0,"sc":1},"means":"a 7% drop is past seven sigma"},
+  {"params":{"text":"9","size":170,"tone":"crimson","caption":"since Black Monday"},"id":"nine","type":"bignum","about":"How many came.","at":{"x":500,"y":0,"z":-280,"a":1,"rot":0,"sc":1},"means":"nine times since Black Monday"}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,8.352],"ids":["fit"],"why":"the flaw was already in the ten-year histogram"},
+  {"at":[8.352,15.322],"ids":["fit"],"why":"in the middle the real bars stand above the curve"},
+  {"at":[15.322,22.03],"ids":["fit","fat"],"why":"and at the edges they stick out: fat tails"},
+  {"at":[22.03,29.855],"ids":["sum","indep"],"why":"the arithmetic was right; the assumption of independence broke"},
+  {"at":[29.855,32.598],"ids":["c0","c1","c2","c3","c4"],"why":"coins don’t care about the last flip"},
+  {"at":[32.598,42.388],"ids":["crowd","drop"],"why":"people do: when everyone sells, you sell too"},
+  {"at":[42.388,48.25],"ids":["push"],"why":"instead of cancelling, the pushes line up in one direction"},
+  {"at":[48.25,56.185],"ids":["static"],"why":"wild days cluster"},
+  {"at":[56.185,61.534],"ids":["calm","storm","static"],"why":"sigma swung from 0.5% in quiet stretches to 1.7% in storms"},
+  {"at":[61.534,73.124],"ids":["since","bellWait"],"why":"a 7σ day should take 1.5 billion years"},
+  {"at":[73.124,78.438],"ids":["since","nine"],"why":"since Black Monday the Dow has dropped 7% or more nine times"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1796765203751,
+  "notes": "Episode 1 in Ledger: fat tails, the broken assumption, the crowd, the clusters."
+ },
+ "dim": "3d"
+}

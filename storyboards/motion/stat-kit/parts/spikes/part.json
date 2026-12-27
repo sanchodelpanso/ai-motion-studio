@@ -1,0 +1,25 @@
+{
+ "$name": "spikes",
+ "about": "Wild days in bunches: a thick ink line across the top with crimson spikes hanging down from it, some alone and some in clusters of two or three, dropping one after another from the left; a dashed ink threshold with its label at the left, and a mono caption at each end of the baseline.",
+ "size": [700,380],
+ "params": {
+  "seed": {"kind":"number","default":2},
+  "w": {"kind":"number","default":700},
+  "h": {"kind":"number","default":380},
+  "at": {
+   "kind": "list",
+   "default": [0.06,0.18,0.29,0.31,0.42,0.46,0.49,0.66,0.69,0.75,0.84,0.95],
+   "about": "where the spikes hang, as shares of the width"
+  },
+  "level": {"kind":"text","default":"−7%"},
+  "from": {"kind":"text","default":"1987"},
+  "to": {"kind":"text","default":"TODAY"},
+  "title": {"kind":"text","default":"VOLATILITY CLUSTERING"}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0: not drawn; 1: whole"},
+  "draw": {"kind":"progress","default":1,"about":"the spikes dropped, from the left"}
+ },
+ "code": {"file":"parts/spikes/spikes.js"},
+ "made": {"by":"hand","at":1796739336394}
+}

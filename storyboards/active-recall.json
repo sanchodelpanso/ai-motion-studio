@@ -1,0 +1,1593 @@
+{
+  "version": 1,
+  "id": "active-recall",
+  "title": "Active Recall: Study Less, Remember More",
+  "kicker": "Tutorial video D (agency showcase): a five-minute lesson for a learning platform",
+  "lede": "Students who read a text 14 times remembered less a week later than students who read it 3 times. Why re-reading fools you, the 2006 study that shows it, three steps on a real topic (the heart), and the lesson recalled by the viewer.",
+  "source": "Planned by hand on 2026-12-18 from showcases/videos/active-recall/script-v2.md (approved by the creator).",
+  "duration": 252.102,
+  "legend": [],
+  "categories": {
+    "hook": {
+      "label": "Hook",
+      "color": "#141413"
+    },
+    "why": {
+      "label": "Why it works",
+      "color": "#2C6BED"
+    },
+    "proof": {
+      "label": "The proof",
+      "color": "#1E8E3E"
+    },
+    "example": {
+      "label": "A real topic",
+      "color": "#C93B3B"
+    },
+    "turn": {
+      "label": "Your turn",
+      "color": "#2C4BFF"
+    }
+  },
+  "chapters": [
+    {
+      "id": "hook",
+      "name": "Hook",
+      "title": "Hook"
+    },
+    {
+      "id": "why",
+      "name": "Why it works",
+      "title": "Why it works"
+    },
+    {
+      "id": "proof",
+      "name": "The proof",
+      "title": "The proof"
+    },
+    {
+      "id": "example",
+      "name": "A real topic",
+      "title": "A real topic"
+    },
+    {
+      "id": "turn",
+      "name": "Your turn",
+      "title": "Your turn"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "fourteen-vs-three",
+      "title": "Fourteen readings against three",
+      "short": "The paradox",
+      "start": 0,
+      "end": 10.246,
+      "category": "hook",
+      "chapter": "hook",
+      "hero": true,
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "Students who read a text 14 times remembered less a week later than students who read it 3 times, and the ones who read it 14 times were more sure they'd remember it."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"14\": Two lanes, each a printed page \"Sea otters\"; tally counters run to 14 and 3, each tagged avg.",
+        "3.3s On \"week\": A desk calendar flips seven days; the top pile of idea slips blows thin, the bottom one mostly stays.",
+        "6.6s On \"sure\": Two dials labelled Confidence; the top needle sits higher (held 3 s)."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"14\": Two lanes, each a printed page \"Sea otters\"; tally counters run to 14 and 3, each tagged avg.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          3.299,
+          "On \"week\": A desk calendar flips seven days; the top pile of idea slips blows thin, the bottom one mostly stays.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          6.597,
+          "On \"sure\": Two dials labelled Confidence; the top needle sits higher (held 3 s).",
+          {
+            "part": "p0101"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Sea otters",
+        "14",
+        "3",
+        "avg",
+        "Confidence"
+      ],
+      "composition": "",
+      "purpose": "The paradox: more reading, less remembered, more confidence.",
+      "assumes": [],
+      "establishes": [
+        "The two lanes",
+        "The idea slips",
+        "The Confidence dials"
+      ],
+      "link": "The three-times group did something else.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0101\",\"say\":\"Students who read a text 14 times remembered less a week later than students who read it 3 times, and the ones who read it 14 times were more sure they'd remember it.\"}]",
+        "duration": 10.246,
+        "parts": [
+          {
+            "id": "p0101",
+            "start": 0,
+            "end": 9.896
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "what-they-did",
+      "title": "What the other group did",
+      "short": "Active recall",
+      "start": 10.246,
+      "end": 28.177,
+      "category": "hook",
+      "chapter": "hook",
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "The three-times group read only in their first session, then spent the other three writing down everything they remembered, with the text out of sight."
+        },
+        {
+          "id": "p0202",
+          "say": "That's active recall. In the next five minutes you'll see why it works and the proof, walk through a real example, and try it yourself on this very video."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"writing\": In the bottom lane the page flips face down; three blank sheets fill with pencil writing, the pencil moving by itself.",
+        "8.0s On \"recall\": The title stamps onto the desk: Active Recall: Study Less, Remember More (holds 3.5 s).",
+        "12.8s On \"why\": Four objects slide in as their parts are named (a thread, a tray, a notebook, a pencil on a blank sheet) and rise into the lesson map, each with an empty tick box."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"writing\": In the bottom lane the page flips face down; three blank sheets fill with pencil writing, the pencil moving by itself.",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          8.004,
+          "On \"recall\": The title stamps onto the desk: Active Recall: Study Less, Remember More (holds 3.5 s).",
+          {
+            "part": "p0202"
+          }
+        ],
+        [
+          12.793,
+          "On \"why\": Four objects slide in as their parts are named (a thread, a tray, a notebook, a pencil on a blank sheet) and rise into the lesson map, each with an empty tick box.",
+          {
+            "part": "p0202"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Active Recall: Study Less, Remember More",
+        "the lesson map (icons only)"
+      ],
+      "composition": "",
+      "purpose": "Name it after showing it, then the promise and the title, all by 0:30.",
+      "assumes": [],
+      "establishes": [
+        "The lesson map: thread, tray, notebook, pencil on a blank sheet"
+      ],
+      "link": "Why re-reading feels so good.",
+      "keep": [
+        "The lesson map stays pinned top centre to the end"
+      ],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0201\",\"say\":\"The three-times group read only in their first session, then spent the other three writing down everything they remembered, with the text out of sight.\"},{\"id\":\"p0202\",\"say\":\"That's active recall. In the next five minutes you'll see why it works and the proof, walk through a real example, and try it yourself on this very video.\"}]",
+        "duration": 17.931,
+        "parts": [
+          {
+            "id": "p0201",
+            "start": 0,
+            "end": 7.824
+          },
+          {
+            "id": "p0202",
+            "start": 8.004,
+            "end": 17.581
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "re-reading-feels",
+      "title": "Why re-reading feels so good",
+      "short": "Recognition",
+      "start": 28.177,
+      "end": 43.277,
+      "category": "why",
+      "chapter": "why",
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "Re-reading feels like learning because every pass goes smoother than the last, the words look familiar, and soon most of the page is yellow."
+        },
+        {
+          "id": "p0302",
+          "say": "But that feeling is only recognition, and of course an answer looks right when it's sitting in front of you."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"smoother\": The Confidence dial from the opening creeps up with each pass.",
+        "4.3s On \"yellow\": A highlighter sweeps a page of notes line after line until most of it is yellow.",
+        "8.8s On \"recognition\": The yellow page glows; the dial sits high."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"smoother\": The Confidence dial from the opening creeps up with each pass.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          4.327,
+          "On \"yellow\": A highlighter sweeps a page of notes line after line until most of it is yellow.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          8.835,
+          "On \"recognition\": The yellow page glows; the dial sits high.",
+          {
+            "part": "p0302"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Confidence"
+      ],
+      "composition": "",
+      "purpose": "Why re-reading fools you: recognition feels like knowing.",
+      "assumes": [
+        "The Confidence dials"
+      ],
+      "establishes": [],
+      "link": "A test does not show the answer.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0301\",\"say\":\"Re-reading feels like learning because every pass goes smoother than the last, the words look familiar, and soon most of the page is yellow.\"},{\"id\":\"p0302\",\"say\":\"But that feeling is only recognition, and of course an answer looks right when it's sitting in front of you.\"}]",
+        "duration": 15.1,
+        "parts": [
+          {
+            "id": "p0301",
+            "start": 0,
+            "end": 8.655
+          },
+          {
+            "id": "p0302",
+            "start": 8.835,
+            "end": 14.75
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "what-a-test-asks",
+      "title": "What a test asks for",
+      "short": "The way back",
+      "start": 43.277,
+      "end": 54.052,
+      "category": "why",
+      "chapter": "why",
+      "camera": {
+        "shot": "The wall of drawers in the dark",
+        "angle": "Front-on",
+        "move": "Slow push",
+        "transition": "Dissolve from the desk"
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "A test doesn't put the answer in front of you, though. It gives you a question and an empty line, so what you need is a way back to the answer from memory, and re-reading never practises that."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"question\": The highlighted page slides away; a test sheet lands: \"How do sea otters keep warm?\" and an empty line.",
+        "3.5s On \"memory\": Dissolve into the wall of drawers in the dark; the same question card on the left.",
+        "7.0s On \"never\": No thread: a small light searches the drawers and stops on wrong ones."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"question\": The highlighted page slides away; a test sheet lands: \"How do sea otters keep warm?\" and an empty line.",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          3.475,
+          "On \"memory\": Dissolve into the wall of drawers in the dark; the same question card on the left.",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          6.95,
+          "On \"never\": No thread: a small light searches the drawers and stops on wrong ones.",
+          {
+            "part": "p0401"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "How do sea otters keep warm?"
+      ],
+      "composition": "",
+      "purpose": "What a test asks for: a way back to the answer.",
+      "assumes": [],
+      "establishes": [
+        "The drawers",
+        "The question card"
+      ],
+      "link": "Recall builds the way back.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0401\",\"say\":\"A test doesn't put the answer in front of you, though. It gives you a question and an empty line, so what you need is a way back to the answer from memory, and re-reading never practises that.\"}]",
+        "duration": 10.775,
+        "parts": [
+          {
+            "id": "p0401",
+            "start": 0,
+            "end": 10.425
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "pulling-builds",
+      "title": "Pulling builds the way back",
+      "short": "The thread",
+      "start": 54.052,
+      "end": 67.974,
+      "category": "why",
+      "chapter": "why",
+      "camera": {
+        "shot": "The wall of drawers in the dark",
+        "angle": "Front-on",
+        "move": "Slow push",
+        "transition": "Dissolve from the desk"
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "Recall does, because every time you pull something out of memory, the way back to it gets a little stronger and easier to find next time."
+        },
+        {
+          "id": "p0502",
+          "say": "So the struggle to remember isn't a sign that it's failing, it's the very part that's doing the work."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"pull\": A thread runs from the card into the wall, strains and trembles; the drawer slides out: \"the densest fur of any animal\".",
+        "3.8s On \"stronger\": The drawer closes; on the second pull the thread is a cord and the drawer comes faster, on the third a rope and it comes at once.",
+        "7.9s On \"work\": The lesson map ticks its first box."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"pull\": A thread runs from the card into the wall, strains and trembles; the drawer slides out: \"the densest fur of any animal\".",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          3.84,
+          "On \"stronger\": The drawer closes; on the second pull the thread is a cord and the drawer comes faster, on the third a rope and it comes at once.",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          7.86,
+          "On \"work\": The lesson map ticks its first box.",
+          {
+            "part": "p0502"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "the densest fur of any animal"
+      ],
+      "composition": "",
+      "purpose": "The mechanism: each pull strengthens the way back.",
+      "assumes": [],
+      "establishes": [
+        "The thread: thread, cord, rope"
+      ],
+      "link": "The study from the start.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0501\",\"say\":\"Recall does, because every time you pull something out of memory, the way back to it gets a little stronger and easier to find next time.\"},{\"id\":\"p0502\",\"say\":\"So the struggle to remember isn't a sign that it's failing, it's the very part that's doing the work.\"}]",
+        "duration": 13.922,
+        "parts": [
+          {
+            "id": "p0501",
+            "start": 0,
+            "end": 7.68
+          },
+          {
+            "id": "p0502",
+            "start": 7.86,
+            "end": 13.572
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "the-study",
+      "title": "The study",
+      "short": "Roediger and Karpicke",
+      "start": 67.974,
+      "end": 84.92,
+      "category": "proof",
+      "chapter": "proof",
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p0601",
+          "say": "The study from the start was run by Henry Roediger and Jeffrey Karpicke, with a short passage about sea otters."
+        },
+        {
+          "id": "p0602",
+          "say": "One group spent four five-minute sessions reading it, while the other read it in the first session and then spent three ten-minute sessions writing from memory, without checking."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Roediger\": The paper's first page, redrawn in code: Psychological Science, 2006, \"Test-Enhanced Learning\", Roediger and Karpicke, with a text-free otter photo card clipped on; a highlighter marks Experiment 2.",
+        "6.7s On \"sessions\": Two rows of sheets: four printed pages stamped 5 min; one printed page stamped 5 min, then three blank sheets stamped 10 min that fill with handwriting.",
+        "11.7s On \"memory\": A fine thread drops from the bottom edge of each recall sheet and hangs there."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Roediger\": The paper's first page, redrawn in code: Psychological Science, 2006, \"Test-Enhanced Learning\", Roediger and Karpicke, with a text-free otter photo card clipped on; a highlighter marks Experiment 2.",
+          {
+            "part": "p0601"
+          }
+        ],
+        [
+          6.743,
+          "On \"sessions\": Two rows of sheets: four printed pages stamped 5 min; one printed page stamped 5 min, then three blank sheets stamped 10 min that fill with handwriting.",
+          {
+            "part": "p0602"
+          }
+        ],
+        [
+          11.669,
+          "On \"memory\": A fine thread drops from the bottom edge of each recall sheet and hangs there.",
+          {
+            "part": "p0602"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Psychological Science",
+        "2006",
+        "Test-Enhanced Learning",
+        "Roediger",
+        "Karpicke",
+        "Experiment 2",
+        "5 min",
+        "10 min"
+      ],
+      "composition": "",
+      "purpose": "The real study, with its unequal session times said up front.",
+      "assumes": [],
+      "establishes": [
+        "The two rows of sheets",
+        "Threads on the recall sheets"
+      ],
+      "link": "Five minutes later.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0601\",\"say\":\"The study from the start was run by Henry Roediger and Jeffrey Karpicke, with a short passage about sea otters.\"},{\"id\":\"p0602\",\"say\":\"One group spent four five-minute sessions reading it, while the other read it in the first session and then spent three ten-minute sessions writing from memory, without checking.\"}]",
+        "duration": 16.946,
+        "parts": [
+          {
+            "id": "p0601",
+            "start": 0,
+            "end": 6.563
+          },
+          {
+            "id": "p0602",
+            "start": 6.743,
+            "end": 16.596
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "five-minutes-later",
+      "title": "Five minutes later",
+      "short": "83 against 71",
+      "start": 84.92,
+      "end": 96.57,
+      "category": "proof",
+      "chapter": "proof",
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p0701",
+          "say": "Tested five minutes after the last session, the readers came out ahead, with 83 percent of the ideas to 71, so re-reading does work, if the test is five minutes away."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Tested\": \"5 min later\"; trays of 30 idea slips labelled Re-read and Recall; 25 and 21 slips light up. The recall sheets' threads tie down the Recall tray's slips; the Re-read slips lie loose.",
+        "5.7s On \"83\": 83% and 71%."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Tested\": \"5 min later\"; trays of 30 idea slips labelled Re-read and Recall; 25 and 21 slips light up. The recall sheets' threads tie down the Recall tray's slips; the Re-read slips lie loose.",
+          {
+            "part": "p0701"
+          }
+        ],
+        [
+          5.65,
+          "On \"83\": 83% and 71%.",
+          {
+            "part": "p0701"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "5 min later",
+        "Re-read",
+        "Recall",
+        "83%",
+        "71%"
+      ],
+      "composition": "",
+      "purpose": "The readers win at first.",
+      "assumes": [],
+      "establishes": [
+        "The two trays of 30 slips, tied and loose"
+      ],
+      "link": "A week later, though.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0701\",\"say\":\"Tested five minutes after the last session, the readers came out ahead, with 83 percent of the ideas to 71, so re-reading does work, if the test is five minutes away.\"}]",
+        "duration": 11.65,
+        "parts": [
+          {
+            "id": "p0701",
+            "start": 0,
+            "end": 11.3
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "a-week-later",
+      "title": "A week later",
+      "short": "40 against 61",
+      "start": 96.57,
+      "end": 107.079,
+      "category": "proof",
+      "chapter": "proof",
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p0801",
+          "say": "A week later, though, the readers were down to 40 percent, because they'd forgotten half of what they knew."
+        },
+        {
+          "id": "p0802",
+          "say": "The recall group still had 61, and had lost only about a seventh."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"week\": The trays slide right along the desk as the calendar flips seven days and a wind crosses, leaving chalk marks at the 5-minute counts. The loose slips blow out, 25 → 12: 40%.",
+        "5.7s On \"61\": The tied slips hold; only three on the thinnest threads go, 21 → 18: 61%, under \"1 week later\".",
+        "7.9s On \"seventh\": A line joins each chalk mark to its new count, and the two lines cross."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"week\": The trays slide right along the desk as the calendar flips seven days and a wind crosses, leaving chalk marks at the 5-minute counts. The loose slips blow out, 25 → 12: 40%.",
+          {
+            "part": "p0801"
+          }
+        ],
+        [
+          5.726,
+          "On \"61\": The tied slips hold; only three on the thinnest threads go, 21 → 18: 61%, under \"1 week later\".",
+          {
+            "part": "p0802"
+          }
+        ],
+        [
+          7.943,
+          "On \"seventh\": A line joins each chalk mark to its new count, and the two lines cross.",
+          {
+            "part": "p0802"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "1 week later",
+        "40%",
+        "61%"
+      ],
+      "composition": "",
+      "purpose": "The reversal, and the thread visibly holding.",
+      "assumes": [
+        "The two trays"
+      ],
+      "establishes": [],
+      "link": "So the recall group read less and kept more.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0801\",\"say\":\"A week later, though, the readers were down to 40 percent, because they'd forgotten half of what they knew.\"},{\"id\":\"p0802\",\"say\":\"The recall group still had 61, and had lost only about a seventh.\"}]",
+        "duration": 10.509,
+        "parts": [
+          {
+            "id": "p0801",
+            "start": 0,
+            "end": 5.546
+          },
+          {
+            "id": "p0802",
+            "start": 5.726,
+            "end": 10.159
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "less-reading",
+      "title": "Less reading, more kept",
+      "short": "3 readings, not 14",
+      "start": 107.079,
+      "end": 117.507,
+      "category": "proof",
+      "chapter": "proof",
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p0901",
+          "say": "So the recall group read the text 3 times to the readers' 14 and kept one and a half times as much, and yet it was the readers who'd rated themselves more likely to remember it."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"read\": The tally counters come back beside the trays: 14.2 and 3.4, on average.",
+        "5.0s On \"rated\": The Confidence dials, marked 1 to 7, settle at 4.8 for Re-read and 4.0 for Recall."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"read\": The tally counters come back beside the trays: 14.2 and 3.4, on average.",
+          {
+            "part": "p0901"
+          }
+        ],
+        [
+          5.039,
+          "On \"rated\": The Confidence dials, marked 1 to 7, settle at 4.8 for Re-read and 4.0 for Recall.",
+          {
+            "part": "p0901"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "14.2",
+        "3.4",
+        "avg",
+        "4.8",
+        "4.0"
+      ],
+      "composition": "",
+      "purpose": "Study less: a quarter of the reading, half as much again kept; the confidence trap.",
+      "assumes": [
+        "The tally counters",
+        "The Confidence dials"
+      ],
+      "establishes": [],
+      "link": "Was it just the extra time?",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0901\",\"say\":\"So the recall group read the text 3 times to the readers' 14 and kept one and a half times as much, and yet it was the readers who'd rated themselves more likely to remember it.\"}]",
+        "duration": 10.428,
+        "parts": [
+          {
+            "id": "p0901",
+            "start": 0,
+            "end": 10.078
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "same-time",
+      "title": "Same time, same result",
+      "short": "Equal time",
+      "start": 117.507,
+      "end": 140.156,
+      "category": "proof",
+      "chapter": "proof",
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p1001",
+          "say": "The recall sessions did run longer, ten minutes against five, so was it just the extra time? It wasn't, because the same paper's first experiment gave everyone seven minutes to read the passage and then another seven, either re-reading it or writing it from memory."
+        },
+        {
+          "id": "p1002",
+          "say": "A week later, recall kept 56 percent and re-reading 42."
+        },
+        {
+          "id": "p1003",
+          "pause": "the trays hold, the loose slips rustling",
+          "seconds": 2.5
+        }
+      ],
+      "visuals": [
+        "0.0s On \"longer\": The 5 min and 10 min stamps pulse once; the rows clear.",
+        "7.6s On \"seven\": Two new rows, each a printed page with a 7 min sand timer; then a second printed page on top and a blank recall sheet below, each with the same 7 min timer, side by side.",
+        "15.4s On \"56\": The calendar flips seven days; trays: Recall 56% (17 tied slips) and Re-read 42% (13 loose), held at least 8 s."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"longer\": The 5 min and 10 min stamps pulse once; the rows clear.",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          7.591,
+          "On \"seven\": Two new rows, each a printed page with a 7 min sand timer; then a second printed page on top and a blank recall sheet below, each with the same 7 min timer, side by side.",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          15.362,
+          "On \"56\": The calendar flips seven days; trays: Recall 56% (17 tied slips) and Re-read 42% (13 loose), held at least 8 s.",
+          {
+            "part": "p1002"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "7 min",
+        "1 week later",
+        "Recall 56%",
+        "Re-read 42%"
+      ],
+      "composition": "",
+      "purpose": "Answer the doubt: equal time, recall still wins.",
+      "assumes": [],
+      "establishes": [],
+      "link": "The field agrees.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1001\",\"say\":\"The recall sessions did run longer, ten minutes against five, so was it just the extra time? It wasn't, because the same paper's first experiment gave everyone seven minutes to read the passage and then another seven, either re-reading it or writing it from memory.\"},{\"id\":\"p1002\",\"say\":\"A week later, recall kept 56 percent and re-reading 42.\"},{\"id\":\"p1003\",\"pause\":\"the trays hold, the loose slips rustling\",\"seconds\":2.5}]",
+        "duration": 22.649,
+        "parts": [
+          {
+            "id": "p1001",
+            "start": 0,
+            "end": 15.182
+          },
+          {
+            "id": "p1002",
+            "start": 15.362,
+            "end": 20.149
+          },
+          {
+            "id": "p1003",
+            "start": 20.149,
+            "end": 22.649
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "rated-by-the-field",
+      "title": "Rated by the field",
+      "short": "The 2013 review",
+      "start": 140.156,
+      "end": 153.353,
+      "category": "proof",
+      "chapter": "proof",
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p1101",
+          "say": "And when a 2013 review by Dunlosky and colleagues rated ten popular study methods, practice testing and spaced practice came out on top, while re-reading and highlighting landed near the bottom."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"rated\": A tag: Dunlosky et al., 2013. Ten technique cards drop onto a ladder with rungs High, Moderate and Low.",
+        "4.3s On \"top\": Practice testing and spaced practice land on High.",
+        "8.6s On \"bottom\": Re-reading and highlighting land on Low; the other six are muted. The lesson map ticks its second box."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"rated\": A tag: Dunlosky et al., 2013. Ten technique cards drop onto a ladder with rungs High, Moderate and Low.",
+          {
+            "part": "p1101"
+          }
+        ],
+        [
+          4.282,
+          "On \"top\": Practice testing and spaced practice land on High.",
+          {
+            "part": "p1101"
+          }
+        ],
+        [
+          8.565,
+          "On \"bottom\": Re-reading and highlighting land on Low; the other six are muted. The lesson map ticks its second box.",
+          {
+            "part": "p1101"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Dunlosky et al., 2013",
+        "High",
+        "Moderate",
+        "Low",
+        "Practice testing",
+        "Spaced practice",
+        "Re-reading",
+        "Highlighting"
+      ],
+      "composition": "",
+      "purpose": "The wider evidence, and spaced practice set up for step 3.",
+      "assumes": [],
+      "establishes": [],
+      "link": "Now a real topic.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1101\",\"say\":\"And when a 2013 review by Dunlosky and colleagues rated ten popular study methods, practice testing and spaced practice came out on top, while re-reading and highlighting landed near the bottom.\"}]",
+        "duration": 13.197,
+        "parts": [
+          {
+            "id": "p1101",
+            "start": 0,
+            "end": 12.847
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "close-the-book",
+      "title": "Close the book",
+      "short": "The heart",
+      "start": 153.353,
+      "end": 161.651,
+      "category": "example",
+      "chapter": "example",
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p1201",
+          "say": "So here are the three steps on a real topic, like how blood moves through the heart."
+        },
+        {
+          "id": "p1202",
+          "say": "You've read the chapter once, and now you close the book."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"heart\": A textbook spread with a clear heart diagram: four chambers, arrows, labels in code.",
+        "4.7s On \"read\": The highlighter rolls up to the page, stops at its edge and rolls away.",
+        "6.3s On \"close\": The book closes by itself."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"heart\": A textbook spread with a clear heart diagram: four chambers, arrows, labels in code.",
+          {
+            "part": "p1201"
+          }
+        ],
+        [
+          4.743,
+          "On \"read\": The highlighter rolls up to the page, stops at its edge and rolls away.",
+          {
+            "part": "p1202"
+          }
+        ],
+        [
+          6.346,
+          "On \"close\": The book closes by itself.",
+          {
+            "part": "p1202"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "the heart diagram's labels"
+      ],
+      "composition": "",
+      "purpose": "The example topic, and the highlighter refused without words.",
+      "assumes": [],
+      "establishes": [
+        "The textbook"
+      ],
+      "link": "The first step is a blank page.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1201\",\"say\":\"So here are the three steps on a real topic, like how blood moves through the heart.\"},{\"id\":\"p1202\",\"say\":\"You've read the chapter once, and now you close the book.\"}]",
+        "duration": 8.298,
+        "parts": [
+          {
+            "id": "p1201",
+            "start": 0,
+            "end": 4.563
+          },
+          {
+            "id": "p1202",
+            "start": 4.743,
+            "end": 7.948
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "blank-page",
+      "title": "The blank page",
+      "short": "Step 1",
+      "start": 161.651,
+      "end": 176.49,
+      "category": "example",
+      "chapter": "example",
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p1301",
+          "say": "The first step is a blank page, where you give yourself three minutes to draw and write everything you can remember without peeking."
+        },
+        {
+          "id": "p1302",
+          "say": "Then you open the book and check it in a different colour, and whatever you add in red is exactly what you didn't know yet."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"blank\": Step stamp 1 · Blank page and a three-minute timer. A pencil draws the four chambers and the path, with two short lines of notes; it swaps the right atrium and right ventricle labels and leaves out the lungs.",
+        "7.4s On \"red\": The book opens beside it; a red pen adds \"lungs\" in the gap and circles the swapped pair: two red marks."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"blank\": Step stamp 1 · Blank page and a three-minute timer. A pencil draws the four chambers and the path, with two short lines of notes; it swaps the right atrium and right ventricle labels and leaves out the lungs.",
+          {
+            "part": "p1301"
+          }
+        ],
+        [
+          7.404,
+          "On \"red\": The book opens beside it; a red pen adds \"lungs\" in the gap and circles the swapped pair: two red marks.",
+          {
+            "part": "p1302"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "1 · Blank page",
+        "3:00",
+        "lungs"
+      ],
+      "composition": "",
+      "purpose": "Step 1: recall on a blank page, then check in red.",
+      "assumes": [],
+      "establishes": [
+        "Two red marks"
+      ],
+      "link": "Each red mark becomes a question.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1301\",\"say\":\"The first step is a blank page, where you give yourself three minutes to draw and write everything you can remember without peeking.\"},{\"id\":\"p1302\",\"say\":\"Then you open the book and check it in a different colour, and whatever you add in red is exactly what you didn't know yet.\"}]",
+        "duration": 14.839,
+        "parts": [
+          {
+            "id": "p1301",
+            "start": 0,
+            "end": 7.224
+          },
+          {
+            "id": "p1302",
+            "start": 7.404,
+            "end": 14.489
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "gaps-become-questions",
+      "title": "Gaps become questions",
+      "short": "Step 2",
+      "start": 176.49,
+      "end": 189.894,
+      "category": "example",
+      "chapter": "example",
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p1401",
+          "say": "The second step turns each red mark into a question on your notes, with the answer folded under, so next time you have to pull it from memory instead of reading it again."
+        },
+        {
+          "id": "p1402",
+          "say": "Where does the blood go after the right ventricle? To the lungs."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"question\": Step stamp 2 · Q&A notes. The two red marks lift off and become two questions down the left half of a notes page; the answers fold under.",
+        "9.6s On \"lungs\": The flap lifts to show \"lungs\"."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"question\": Step stamp 2 · Q&A notes. The two red marks lift off and become two questions down the left half of a notes page; the answers fold under.",
+          {
+            "part": "p1401"
+          }
+        ],
+        [
+          9.556,
+          "On \"lungs\": The flap lifts to show \"lungs\".",
+          {
+            "part": "p1402"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "2 · Q&A notes",
+        "Where does the blood go after the right ventricle?",
+        "lungs"
+      ],
+      "composition": "",
+      "purpose": "Step 2: the gaps become questions with hidden answers.",
+      "assumes": [
+        "Two red marks"
+      ],
+      "establishes": [
+        "The folded question notes"
+      ],
+      "link": "Come back to them.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1401\",\"say\":\"The second step turns each red mark into a question on your notes, with the answer folded under, so next time you have to pull it from memory instead of reading it again.\"},{\"id\":\"p1402\",\"say\":\"Where does the blood go after the right ventricle? To the lungs.\"}]",
+        "duration": 13.404,
+        "parts": [
+          {
+            "id": "p1401",
+            "start": 0,
+            "end": 9.376
+          },
+          {
+            "id": "p1402",
+            "start": 9.556,
+            "end": 13.054
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "come-back",
+      "title": "Come back to them",
+      "short": "Step 3",
+      "start": 189.894,
+      "end": 205.706,
+      "category": "example",
+      "chapter": "example",
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p1501",
+          "say": "And the third step is to come back to those questions tomorrow, again in three days and again in a week, and each time you miss fewer and it takes less effort."
+        },
+        {
+          "id": "p1502",
+          "say": "If you'd rather not keep the dates yourself, a flashcard app like Anki will keep them for you."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"tomorrow\": Step stamp 3 · Spaced return. The same folded notes in three passes, dated +1 day, +3 days, +1 week; the misses go 2 → 1 → 0, and the thread in the corner thickens.",
+        "10.4s On \"Anki\": One question becomes an Anki review card, drawn as it looks: the question (3 s), then the answer with Again / Hard / Good / Easy and their next dates (3 s).",
+        "12.9s On \"them\": The lesson map ticks its third box."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"tomorrow\": Step stamp 3 · Spaced return. The same folded notes in three passes, dated +1 day, +3 days, +1 week; the misses go 2 → 1 → 0, and the thread in the corner thickens.",
+          {
+            "part": "p1501"
+          }
+        ],
+        [
+          10.408,
+          "On \"Anki\": One question becomes an Anki review card, drawn as it looks: the question (3 s), then the answer with Again / Hard / Good / Easy and their next dates (3 s).",
+          {
+            "part": "p1502"
+          }
+        ],
+        [
+          12.935,
+          "On \"them\": The lesson map ticks its third box.",
+          {
+            "part": "p1502"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "3 · Spaced return",
+        "+1 day",
+        "+3 days",
+        "+1 week",
+        "Anki: Again / Hard / Good / Easy"
+      ],
+      "composition": "",
+      "purpose": "Step 3: spaced returns, and a real tool that keeps the dates.",
+      "assumes": [
+        "The folded question notes"
+      ],
+      "establishes": [],
+      "link": "Your turn.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1501\",\"say\":\"And the third step is to come back to those questions tomorrow, again in three days and again in a week, and each time you miss fewer and it takes less effort.\"},{\"id\":\"p1502\",\"say\":\"If you'd rather not keep the dates yourself, a flashcard app like Anki will keep them for you.\"}]",
+        "duration": 15.812,
+        "parts": [
+          {
+            "id": "p1501",
+            "start": 0,
+            "end": 10.228
+          },
+          {
+            "id": "p1502",
+            "start": 10.408,
+            "end": 15.462
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "your-turn",
+      "title": "On this video",
+      "short": "The exercise",
+      "start": 205.706,
+      "end": 226.626,
+      "category": "turn",
+      "chapter": "turn",
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p1601",
+          "say": "Now it's your turn, and the topic is this video."
+        },
+        {
+          "id": "p1602",
+          "say": "Pause it here with a blank page and give yourself two minutes to write down what you remember, starting with why re-reading fools you, then the study's two groups and their numbers, and last the three steps you'd use on your own notes."
+        },
+        {
+          "id": "p1603",
+          "pause": "the countdown ring counts 5 to 1",
+          "seconds": 6
+        }
+      ],
+      "visuals": [
+        "0.0s On \"video\": The desk clears to one blank sheet and a pencil, with a two-minute timer.",
+        "3.1s On \"starting\": Three numbered lines etch down the margin as each part is named, marked with a lesson-map icon: 1 a thread, 2 a tray, 3 a notebook.",
+        "14.9s Each line writes its prompt (Why does re-reading feel like learning? · What did each group keep after a week? · What are the three steps?), then the countdown ring \"Pause here · answers in 5…\" drains with a soft tick each second."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"video\": The desk clears to one blank sheet and a pencil, with a two-minute timer.",
+          {
+            "part": "p1601"
+          }
+        ],
+        [
+          3.056,
+          "On \"starting\": Three numbered lines etch down the margin as each part is named, marked with a lesson-map icon: 1 a thread, 2 a tray, 3 a notebook.",
+          {
+            "part": "p1602"
+          }
+        ],
+        [
+          14.92,
+          "Each line writes its prompt (Why does re-reading feel like learning? · What did each group keep after a week? · What are the three steps?), then the countdown ring \"Pause here · answers in 5…\" drains with a soft tick each second.",
+          {
+            "part": "p1603"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "2:00",
+        "Why does re-reading feel like learning?",
+        "What did each group keep after a week?",
+        "What are the three steps?",
+        "Pause here · answers in 5…"
+      ],
+      "composition": "",
+      "purpose": "The exercise: recall this lesson (decision 4, the one wait in the video).",
+      "assumes": [],
+      "establishes": [],
+      "link": "Check it.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1601\",\"say\":\"Now it's your turn, and the topic is this video.\"},{\"id\":\"p1602\",\"say\":\"Pause it here with a blank page and give yourself two minutes to write down what you remember, starting with why re-reading fools you, then the study's two groups and their numbers, and last the three steps you'd use on your own notes.\"},{\"id\":\"p1603\",\"pause\":\"the countdown ring counts 5 to 1\",\"seconds\":6}]",
+        "duration": 20.92,
+        "parts": [
+          {
+            "id": "p1601",
+            "start": 0,
+            "end": 2.876
+          },
+          {
+            "id": "p1602",
+            "start": 3.056,
+            "end": 14.92
+          },
+          {
+            "id": "p1603",
+            "start": 14.92,
+            "end": 20.92
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "check-it",
+      "title": "Check it",
+      "short": "The answer page",
+      "start": 226.626,
+      "end": 237.626,
+      "category": "turn",
+      "chapter": "turn",
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p1701",
+          "say": "Now check your sheet against this page. Writing it from memory has already done the work, and the check just shows you which gaps to turn into questions."
+        },
+        {
+          "id": "p1702",
+          "pause": "the answer page holds while the red pen works down it",
+          "seconds": 3
+        }
+      ],
+      "visuals": [
+        "0.0s On \"check\": The answer page builds on the same three lines: the highlighter beside the thread, \"Recognition, not recall\"; the trays, Re-read 83% → 40% and Recall 71% → 61%; the three step icons, Blank page · Q&A notes · Spaced return.",
+        "4.0s On \"gaps\": A red pen works down the page, ticking lines 1 and 3 and circling a sample gap on line 2."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"check\": The answer page builds on the same three lines: the highlighter beside the thread, \"Recognition, not recall\"; the trays, Re-read 83% → 40% and Recall 71% → 61%; the three step icons, Blank page · Q&A notes · Spaced return.",
+          {
+            "part": "p1701"
+          }
+        ],
+        [
+          4,
+          "On \"gaps\": A red pen works down the page, ticking lines 1 and 3 and circling a sample gap on line 2.",
+          {
+            "part": "p1701"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "Recognition, not recall",
+        "Re-read 83% → 40%",
+        "Recall 71% → 61%",
+        "Blank page · Q&A notes · Spaced return"
+      ],
+      "composition": "",
+      "purpose": "The check, as the method itself prescribes.",
+      "assumes": [],
+      "establishes": [],
+      "link": "Tonight.",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1701\",\"say\":\"Now check your sheet against this page. Writing it from memory has already done the work, and the check just shows you which gaps to turn into questions.\"},{\"id\":\"p1702\",\"pause\":\"the answer page holds while the red pen works down it\",\"seconds\":3}]",
+        "duration": 11,
+        "parts": [
+          {
+            "id": "p1701",
+            "start": 0,
+            "end": 8
+          },
+          {
+            "id": "p1702",
+            "start": 8,
+            "end": 11
+          }
+        ]
+      },
+      "visualClocks": []
+    },
+    {
+      "id": "tonight",
+      "title": "Tonight",
+      "short": "Do it tonight",
+      "start": 237.626,
+      "end": 252.102,
+      "category": "turn",
+      "chapter": "turn",
+      "hero": true,
+      "camera": {
+        "shot": "The desk, from above",
+        "angle": "Top-down",
+        "move": "Slow drift",
+        "transition": "Continues"
+      },
+      "narration": [
+        {
+          "id": "p1801",
+          "say": "Tonight, take one page of your own notes, turn it face down and write what you remember."
+        },
+        {
+          "id": "p1802",
+          "say": "Then check it and turn the gaps into questions for tomorrow, and that's how you study less and remember more."
+        },
+        {
+          "id": "p1803",
+          "pause": "the title card holds",
+          "seconds": 3
+        }
+      ],
+      "visuals": [
+        "0.0s On \"face\": A page of notes flips face down beside a blank sheet; the blank sheet fills.",
+        "5.2s On \"tomorrow\": A red pen marks two gaps; they become two questions on a folded notes page; a calendar circles \"tomorrow\".",
+        "11.5s The lesson map ticks its fourth box; the title card comes up after the last word."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"face\": A page of notes flips face down beside a blank sheet; the blank sheet fills.",
+          {
+            "part": "p1801"
+          }
+        ],
+        [
+          5.211,
+          "On \"tomorrow\": A red pen marks two gaps; they become two questions on a folded notes page; a calendar circles \"tomorrow\".",
+          {
+            "part": "p1802"
+          }
+        ],
+        [
+          11.476,
+          "The lesson map ticks its fourth box; the title card comes up after the last word.",
+          {
+            "part": "p1803"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [
+        "tomorrow",
+        "Active Recall: Study Less, Remember More"
+      ],
+      "composition": "",
+      "purpose": "Transfer: the loop on the learner's own notes tonight.",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p1801\",\"say\":\"Tonight, take one page of your own notes, turn it face down and write what you remember.\"},{\"id\":\"p1802\",\"say\":\"Then check it and turn the gaps into questions for tomorrow, and that's how you study less and remember more.\"},{\"id\":\"p1803\",\"pause\":\"the title card holds\",\"seconds\":3}]",
+        "duration": 14.476,
+        "parts": [
+          {
+            "id": "p1801",
+            "start": 0,
+            "end": 5.031
+          },
+          {
+            "id": "p1802",
+            "start": 5.211,
+            "end": 11.476
+          },
+          {
+            "id": "p1803",
+            "start": 11.476,
+            "end": 14.476
+          }
+        ]
+      },
+      "visualClocks": []
+    }
+  ],
+  "voice": {
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "voice": "26df0f64",
+    "speed": 1,
+    "numbers": true,
+    "source": "narration",
+    "script": ""
+  },
+  "stage": {
+    "scenes": [
+      "fourteen-vs-three",
+      "what-they-did",
+      "re-reading-feels",
+      "what-a-test-asks",
+      "pulling-builds",
+      "the-study",
+      "five-minutes-later",
+      "a-week-later",
+      "less-reading",
+      "same-time",
+      "rated-by-the-field",
+      "close-the-book",
+      "blank-page",
+      "gaps-become-questions",
+      "come-back",
+      "your-turn",
+      "check-it",
+      "tonight"
+    ],
+    "takes": [
+      {
+        "id": "flat",
+        "label": "Flat",
+        "src": "/showcases/videos/active-recall/stage-flat/index.html"
+      },
+      {
+        "id": "pencil",
+        "label": "Pencil (scenes 1–5)",
+        "src": "/showcases/videos/active-recall/stage/index.html"
+      }
+    ]
+  }
+}

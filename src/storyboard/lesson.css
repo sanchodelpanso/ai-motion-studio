@@ -11,6 +11,15 @@
 .sb .lesson-stage:fullscreen .lesson-fit { width: min(100cqw, calc(100cqh * var(--aspect, 1.6))); }
 .sb .lesson-stage:fullscreen .lesson-fit.fills { width: 100cqw; height: 100cqh; }
 .sb .lesson-stage:fullscreen .lesson-fit.fills .lesson-host, .sb .lesson-stage:fullscreen .lesson-fit.fills lesson-player { height: 100%; }
+/* the lesson's time under it: pause, a frame back or on, the step's moment, its speed */
+.sb .lesson-transport { flex: none; display: flex; align-items: center; gap: 8px; height: 36px; }
+/* The bar is the window's last row, so its tips open upward; the first one opens rightwards, off the pane's edge. */
+.sb .lesson-transport .head-icon[data-tooltip]::after { top: auto; bottom: calc(100% + 7px); }
+.sb .lesson-transport .head-icon[data-tooltip]:first-child::after { left: 0; transform: translateY(2px); }
+.sb .lesson-transport .head-icon[data-tooltip]:first-child:hover::after, .sb .lesson-transport .head-icon[data-tooltip]:first-child:focus-visible::after { transform: none; }
+.sb .lesson-transport input[type="range"] { flex: 1; min-width: 0; }
+.sb .lesson-transport .tc { min-width: 12ch; font: var(--text-caption) var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.sb .lesson-transport select { width: auto; font-size: var(--text-caption); }
 .sb .lesson-lead { font-size: var(--text-caption); color: var(--muted); }
 
 /* comments left on this step, where they were made */
@@ -21,7 +30,12 @@
 .sb .lesson-mark { position: absolute; pointer-events: auto; transform: translate(-50%, -50%); width: 24px; height: 24px; padding: 0; border-radius: 50%; border: 2px solid #fff;
   background: var(--accent); color: var(--accent-ink); font: 700 var(--text-label)/20px var(--display, system-ui); text-align: center; box-shadow: 0 2px 8px rgb(0 0 0 / .45); cursor: pointer; }
 .sb .lesson-mark.picked { box-shadow: 0 0 0 3px rgb(232 96 60 / .45), 0 2px 8px rgb(0 0 0 / .45); }
-.sb .lesson-catch { position: absolute; inset: 0; z-index: 3; cursor: crosshair; }
+.sb .lesson-catch { position: absolute; inset: 0; z-index: 3; cursor: crosshair; touch-action: none; }
+/* an area: the one being dragged (over the catch layer), and those comments are on */
+.sb .lesson-dragging { position: absolute; z-index: 4; pointer-events: none; border: 2px dashed var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.sb .lesson-area { position: absolute; border: 2px dashed var(--accent); border-radius: 4px; }
+.sb .lesson-area.reviewer { border-width: 1px; }
+.sb .lesson-area.picked { border-style: solid; background: color-mix(in srgb, var(--accent) 10%, transparent); }
 .sb .lesson-commenting { position: absolute; left: 50%; top: 10px; transform: translateX(-50%); z-index: 4; padding: 5px 12px; border-radius: 999px; background: rgb(0 0 0 / .72); color: #fff; font-size: var(--text-caption); white-space: nowrap; pointer-events: none; }
 .sb .lesson-dialog { z-index: 5; width: 380px; }
 .sb .lesson-dialog .hint { overflow-wrap: anywhere; }

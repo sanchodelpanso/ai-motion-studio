@@ -9,7 +9,7 @@ export function build() {
   X.node({ id: 'bell', type: 'bell', about: 'The cobalt bell over the pile.', means: 'the model', at: { x: 0, y: 0 } });
   X.node({ id: 'coin', type: 'coindays', about: 'SC 06\'s small coin ghost, leaving.', params: { ts: 2, demoY: 530, tubes: true }, at: { x: -20, y: 190, sc: .3, a: .3 } });
   X.node({ id: 'model', type: 'note', about: 'THE STANDARD MODEL from SC 06, leaving.', params: { serif: 'The standard model', align: 'center', tone: 'cobalt', size: 1, vsize: 46 }, at: { x: 800, y: 180 } });
-  X.node({ id: 'tails', type: 'tails', about: 'The edges as dots; sigma ticks ±3σ/±4σ/±5σ; the bell\'s 7 outlines; big numerals at the top right, THE BELL over THE MARKET HAD: ~7 / 20, 0 / 8 (1 in 63 years), 0 / 3 (1 in 7,000 years); the Friday ringed: LAST DAY OF OUR DATA, then FRI 16 OCT 1987 · −4.6%; an empty dashed ring for MON 19 OCT.', means: 'the test of the model', params: { top: 160, rx: 1360 }, at: { x: 0, y: 0 } });
+  X.node({ id: 'tails', type: 'tails', about: 'The edges as dots; sigma ticks ±3σ/±4σ/±5σ; the bell\'s 7 outlines; big numerals at the top right, THE BELL over THE MARKET HAD: ~7 / 20, 0 / 8 (1 in 63 years), 0 / 3 (1 in 7,000 years); the Friday ringed: LAST DAY OF OUR DATA, then FRI 16 OCT 1987 · −4.6%; an empty dashed ring for MON 19 OCT.', means: 'the test of the model', params: { top: 160, rx: 1335 }, at: { x: 0, y: 0 } });
 
   // SC 06's end
   for (const [ch, v] of [['axis', 1], ['titles', 0], ['sides', 0], ['yaxis', 0], ['mu', 1], ['drop', 2678], ['flight', 150], ['ymax', 650]]) k('hist', ch, 0, v);
@@ -18,21 +18,21 @@ export function build() {
   k('model', 'in', 0, 1);
   go('model', 'in', .1, .6, 1, 0); go('coin', 'at.a', .1, .6, .3, 0); go('bell', 'ticks', .3, .9, 1, 0); go('bell', 'chip', .3, .9, 1, 0);
   // 1: look at the edges: the tail days slide down as dots
-  const ed = T('edges');
+  const ed = T('tails', 0, 'p0701');
   go('hist', 'tailOut', ed - .1, ed + .9, 0, 1); go('tails', 'dots', ed - .1, ed + 1.1, 0, 1, 'linear');
-  X.beat(S('p0701').t, ['tails', 'hist'], 'if the model is right, the edges should match the bell');
+  X.beat(S('p0701').t, ['tails', 'hist'], 'the outer tails, where the bell says extreme days almost vanish');
   // 2: beyond 3σ the bell expects about 7; how many were there?
   const b3 = T('three', 0, 'p0702');
   go('tails', 't3', b3 - .1, b3 + .5, 0, 1);
   go('tails', 'ghost', T('expects', 0, 'p0702') - .1, T('expects', 0, 'p0702') + .9, 0, 1, 'linear');
-  go('tails', 'ro', T('7', 0, 'p0702') - .3, T('7', 0, 'p0702') + .1, .5, 1);
-  go('tails', 'ask', T('how', 0, 'p0702') - .1, T('how', 0, 'p0702') + .3, 0, 1);
-  X.beat(S('p0702').t, ['tails'], 'beyond 3σ the bell expects about 7; so how many did the Dow have?');
+  go('tails', 'ro', T('seven', 0, 'p0702') - .3, T('seven', 0, 'p0702') + .1, .5, 1);
+  go('tails', 'ask', E('decade', 0, 'p0702') - .1, E('decade', 0, 'p0702') + .3, 0, 1);
+  X.beat(S('p0702').t, ['tails'], 'beyond 3σ the bell expects about 7 in a decade');
   // 3: the count, at once: twenty
-  const tw = T('twenty');
-  k('tails', 'mk', tw - .8, 0); k('tails', 'mk', tw - .75, 1);
-  go('tails', 'crim', tw - .8, tw, 0, 1, 'linear');
-  X.beat(tw - .8, ['tails'], 'the market had 20');
+  const tw = T('twenty', 0, 'p0702'), c0 = T('had', 0, 'p0702') - .25;
+  k('tails', 'mk', c0, 0); k('tails', 'mk', c0 + .05, 1);
+  go('tails', 'crim', c0, tw + .25, 0, 1, 'linear');
+  X.beat(c0, ['tails'], 'the Dow had 20');
   // 4: beyond 4σ the bell expects one day in 63 years; these ten years had eight
   const f4 = T('four', 0, 'p0705'), h8 = T('had', 0, 'p0705'), e8 = T('eight');
   go('tails', 'ghost', f4 - .3, f4 + .2, 1, 0); go('tails', 't4', f4 - .1, f4 + .5, 0, 1);
@@ -44,10 +44,9 @@ export function build() {
   go('tails', 't5', f5 - .1, f5 + .5, 0, 1); go('tails', 'mk', f5 - .2, f5 + .1, 1, 0);
   go('tails', 'ro', f5, f5 + .5, 2, 3, 'linear');
   go('tails', 'mk', th - .2, th + .2, 0, 1); go('tails', 'n5', th - .3, th + .4, 0, 1);
-  go('tails', 'fri', T('last', 0, 'p0706') - .1, T('last', 0, 'p0706') + .5, 0, 1);
-  go('tails', 'last', T('very') - .1, T('very') + .4, 0, 1);
-  const fr = T('friday', 0, 'p0706');
-  go('tails', 'date', fr - .1, fr + .4, 0, 1);
+  go('tails', 'fri', T('third', 0, 'p0706') - .1, T('third', 0, 'p0706') + .5, 0, 1);
+  const fr = T('friday', 0, 'p0706'), fn = T('final');
+  go('tails', 'date', fn - .1, fn + .4, 0, 1);   // the date itself on "the final day": no LAST DAY OF OUR DATA caption before it
   go('tails', 'ro', fr + .2, fr + .7, 3, 3.5);
   X.beat(S('p0706').t, ['tails'], 'beyond 5σ: 3; the last of them Friday 16 Oct 1987, the last day of our data');
   // 6: the next trading day was Monday

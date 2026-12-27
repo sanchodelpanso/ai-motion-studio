@@ -1,0 +1,21 @@
+{
+ "$name": "layers@mat",
+ "scene": "layers",
+ "length": 39.259,
+ "transition": {"kind":"dissolve","length":0.4},
+ "instances": [
+  {"params":{"orbit":[-20,0,40,0,90,2055.4,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"m14","about":"The card of 10s zips again to 4 KB; sixteen copies, five layers; inside ×16, outside a little; 4.5 PB inside 42 KB.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,7.4],"ids":["it"],"why":"one tiny code, repeated"},
+  {"at":[7.4,14],"ids":["it"],"why":"it zips again: 4 KB"},
+  {"at":[14,23.5],"ids":["it"],"why":"sixteen copies, five layers"},
+  {"at":[23.5,29.1],"ids":["it"],"why":"×16 inside, a little outside"},
+  {"at":[29.1,39.259],"ids":["it"],"why":"4.5 PB inside 42 KB"}
+ ],
+ "dim": "3d",
+ "made": {"by":"hand","at":1796772325968}
+}

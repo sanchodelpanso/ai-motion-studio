@@ -1,0 +1,20 @@
+/* a scene's revisions: in the Lesson tab's panel, and in a menu over a video player's controls */
+.sb .rev-menu.take-pick-menu { left: auto; right: 0; width: 340px; max-height: min(60vh, 520px); overflow-y: auto; }
+.sb .revisions { display: grid; gap: 16px; }
+.sb .revisions section { display: grid; gap: 6px; margin: 0; }
+.sb .revisions .rev-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sb .revisions h4 { margin: 0; font-size: var(--text-caption); font-weight: 600; }
+.sb .revisions .hint { margin: 0; font-size: var(--text-label); }
+.sb .revisions ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.sb .revisions li { display: flex; align-items: center; gap: 4px; }
+.sb .revisions li .rev-pick, .sb .controls .revisions li .rev-pick { flex: 1; min-width: 0; display: grid; gap: 2px; height: auto; padding: 8px 10px; text-align: left; justify-content: stretch; background: var(--ground); border: 1px solid var(--line); border-radius: 7px; color: var(--text); font: inherit; cursor: pointer; }
+.sb .revisions li .rev-pick:hover:not(:disabled) { border-color: var(--cyan); }
+.sb .revisions li .rev-pick:disabled { cursor: default; opacity: 1; }
+.sb .revisions li.current .rev-pick { border-color: var(--accent); }
+.sb .revisions .rev-pick b { font-size: var(--text-caption); font-weight: 600; display: flex; justify-content: space-between; gap: 8px; }
+.sb .revisions .rev-pick em { font-style: normal; font-weight: 400; color: var(--accent); }
+.sb .revisions .rev-pick span { font-size: var(--text-label); line-height: 1.35; color: var(--soft); overflow-wrap: anywhere; }
+.sb .revisions .rev-rename { flex: none; width: 30px; height: 30px; padding: 0; display: grid; place-items: center; background: none; border: 0; color: var(--muted); cursor: pointer; }
+.sb .revisions .rev-rename svg { width: 14px; height: 14px; }
+.sb .revisions .rev-name { flex: 1; display: flex; gap: 6px; }
+.sb .revisions .rev-name input { flex: 1; min-width: 0; }

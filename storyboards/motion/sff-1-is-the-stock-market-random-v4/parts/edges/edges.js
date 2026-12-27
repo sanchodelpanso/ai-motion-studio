@@ -29,7 +29,7 @@ function draw(c, p, ch, x) {
   const n3 = e(rows - 2), n5 = e(rows - 4), sh3 = 222 + 118 * (n3 + n5) + 128 * e(fri * 3);
   if (sl > 0) sheet(c, 800, 30 + sh3 / 2 - 40 - 720 * (1 - e(sl)), 1120, sh3 + 80, { col: DESK.sheet, lift: 16 + 30 * (1 - e(sl)), kx: { stack: 1 } }, (g) => {   // (it runs up off the frame's top: no sliver of the bars above it)
     g.translate(0, -sh3 / 2 - 40 + 80);
-    caps2(g, 'The bell expects', 34, 50, { size: 30, w: 600, align: 'center', col: DESK.cobalt, track: .8 }); caps2(g, 'The Dow had', 402, 50, { size: 30, w: 600, align: 'center', col: DESK.crimson, track: .8 });
+    caps2(g, 'The bell expects', 34, 48, { size: 38, w: 700, align: 'center', col: DESK.cobalt, track: .8 }); caps2(g, 'The Dow had', 402, 48, { size: 38, w: 700, align: 'center', col: DESK.crimson, track: .8 });
     g.fillStyle = 'rgba(40,34,26,.75)'; g.fillRect(-510, 82, 1020, 2.5);
     _ED_ROWS.forEach((r, i) => {
       const y = 150 + i * 118, k1 = clamp(rows - i * 2), k2 = clamp(rows - i * 2 - 1), kl = i === 0 ? 1 : k1;

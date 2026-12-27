@@ -1,0 +1,7 @@
+{
+ "$about": "What was copied from what (tools/motion/lineage.ts): studio deps lists what changed since.",
+ "links": [
+  {"id":"take-copy-b2b5cab7","kind":"take-copy","source":"storyboards/motion/roman-telescope/takes/the-spy-mirror@hud","copy":"storyboards/motion/roman-telescope/takes/the-spy-mirror@v2","by":"motion/copy","at":1796812883621,"note":"the-spy-mirror@hud copied as the-spy-mirror@v2","base":"efb8a8072dd3","mine":"cf87ebbbdf74"},
+  {"id":"take-copy-14d3aabd","kind":"take-copy","source":"storyboards/motion/roman-telescope/takes/the-spy-mirror@hud/overlay.js","copy":"storyboards/motion/roman-telescope/takes/the-spy-mirror@v2/overlay.js","by":"motion/copy","at":1796812883622,"base":"0974b1e2d607","mine":"0974b1e2d607"}
+ ]
+}

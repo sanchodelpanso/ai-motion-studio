@@ -4,12 +4,13 @@
 import { loadAssetImages } from './asset-images.ts';
 import { videoApi, type VideoFile, type VideoRequest } from '../voice/api.ts';
 import { loadMotionPlayback, setBlenderPictures, type MotionScene } from '../mg/playback.ts';
-import { QUALITY } from '../mg/render3d.ts';
+import { QUALITY, modelsLoading, modelsReady } from '../mg/render3d.ts';
 import { SKETCH_FONTS, drawSketch } from './sketches/index.ts';
 import { subtitleCues, type Cue as Line } from '../voice/subtitles.ts';
 import { activeTake, durationOf, frameOf, isPause, pad2, sceneAt, shotName, takeFrame, takeFrameUrl, timecode, type BlenderTake, type StoryboardDoc } from './types.ts';
 import { shortDuration, stageSize, windowAt, type CameraKey, type ShortSegment } from './shorts.ts';
 import { LoopSeam, ShortFrames, drawShortFrame } from './shorts-render.ts';
+import { StageFrames } from './stage-frames.ts';
 
 export type VideoQuality = 'low' | 'draft' | 'standard' | 'high';
 /** Bits per pixel per frame: flat animatic colours need little, 3D finish and grain more. 'low' is the least that keeps text readable. */
@@ -258,6 +259,8 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
   const takeCanvas = Object.assign(document.createElement('canvas'), { width: sw, height: sh });
   const takePainter = takeCanvas.getContext('2d')!;
   const takeFrames = new TakeFrames();
+  // the scenes a board's HTML stage draws (doc.stage), photographed by the API, as the player lays the stage over them
+  const stageFrames = !settings.short && doc.stage?.takes.length ? new StageFrames(doc, Math.min(3840, Math.max(640, sw)), fps) : null;
   // 3D scenes drawn at the export's own size, not the players': a 4K export at 3840 × 2160, a 1080p one at twice its
   // size and laid in smaller (QUALITY); put back as it was when the export ends
   const quality3d = { ...QUALITY };
@@ -278,7 +281,20 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
       takePainter.drawImage(image, 0, 0, sw, sh);
       return takeCanvas;
     }
+    if (stageFrames?.has(scene.id)) {
+      const picture = await stageFrames.get(scene.start + local);
+      sketch.save();
+      sketch.setTransform(1, 0, 0, 1, 0, 0);
+      Object.assign(sketch, { globalAlpha: 1, globalCompositeOperation: 'source-over', filter: 'none', imageSmoothingQuality: 'high' });
+      sketch.drawImage(picture, 0, 0, sw, sh);
+      sketch.restore();
+      return sketchCanvas;
+    }
     drawSketch(sketch, doc, i, local / durationOf(scene), false, undefined, held === i ? heldCanvas : false);
+    if (modelsLoading()) {
+      await modelsReady();
+      drawSketch(sketch, doc, i, local / durationOf(scene), false, undefined, held === i ? heldCanvas : false);
+    }
     return sketchCanvas;
   };
 
@@ -332,7 +348,8 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
         const i = sceneAt(doc, t), scene = doc.scenes[i], local = t - scene.start;
         if (last && last.scene !== i) { heldPainter.drawImage(last.source, 0, 0, sw, sh); held = i; }
         const rendered = await fromBlender(i, local);
-        if (settings.motionBlur && !rendered && !(shots3d && activeTake(scene.shot))) {
+        // a stage scene is photographed once a frame: the stage page moves as it was drawn to
+        if (settings.motionBlur && !rendered && !(shots3d && activeTake(scene.shot)) && !stageFrames?.has(scene.id)) {
           // A running mean: each sample over the ones before at 1/(k+1). Samples stay inside the scene.
           blurPainter.clearRect(0, 0, sw, sh);
           for (let k = 0; k < BLUR_SAMPLES; k++) {
@@ -371,6 +388,7 @@ export async function exportVideo(doc: StoryboardDoc, settings: ExportSettings, 
   } finally {
     if (encoder.state !== 'closed') encoder.close();
     takeFrames.dispose();
+    stageFrames?.dispose();
     if (blender) { setBlenderPictures(null); blender.dispose(); }
     Object.assign(QUALITY, quality3d);
   }

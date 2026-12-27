@@ -1,0 +1,11 @@
+{
+  "title": "Under the Hood",
+  "boards": [
+    "uth-1-backend",
+    "uth-2-frontend",
+    "uth-3-cloud",
+    "uth-4-devops",
+    "uth-5-fullstack"
+  ],
+  "plan": "docs/under-the-hood/series-plan.md"
+}

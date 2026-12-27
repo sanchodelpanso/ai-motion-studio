@@ -1,0 +1,20 @@
+{
+ "$name": "the-scanner@mat",
+ "scene": "the-scanner",
+ "length": 20.397,
+ "transition": {"kind":"dissolve","length":0.4},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2205.3,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"m15","about":"The early scanner opens every layer and runs out of memory; today’s counts three and blocks it.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.2],"ids":["it"],"why":"a small file"},
+  {"at":[3.2,6.4],"ids":["it"],"why":"whatever opens it"},
+  {"at":[6.4,15.4],"ids":["it"],"why":"early scanners: out of memory"},
+  {"at":[15.4,20.397],"ids":["it"],"why":"today's count and stop"}
+ ],
+ "dim": "3d",
+ "made": {"by":"hand","at":1796772329143}
+}

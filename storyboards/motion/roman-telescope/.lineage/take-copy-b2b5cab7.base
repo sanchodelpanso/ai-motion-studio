@@ -1,0 +1,49 @@
+{
+ "scene": "the-spy-mirror",
+ "length": 24.393,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[2621.2,1617.3,-47.1,0,10,8494,26,0]},"about":"Opens on 01's last frame, pulls back to a three-quarter view of the two telescopes on the floor, pushes in on one, tilts down onto the polishing machine, then pulls back to Roman and orbits it slowly.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{},"about":"The studio: the floor, its grid, the vignette.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/roman-mirror-202612090157.glb","hud":"roman-m","own":"1"},"about":"Roman's main mirror, as 01 left it: the one mirror of 01–02.","id":"roman-m","type":"prop","at":{"x":1700,"y":1350,"z":0,"a":1,"rot":0.4363323129985824,"rx":-0.1658062789394613,"rz":0,"sc":1}},
+  {"params":{"src":"models/roman-ota-202612082355.glb","hud":"ota-a","hide":"ota.primary"},"about":"The cell, struts and secondary round Roman's mirror: one of the NRO's two spare telescopes.","id":"ota-a","type":"prop","at":{"x":1700,"y":1350,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/roman-ota-202612082355.glb","hud":"ota-b"},"about":"The NRO's other spare telescope, identical.","id":"ota-b","type":"prop","at":{"x":-1600,"y":1350,"z":-900,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/roman-polish-202612082355.glb","hud":"pol-base","hide":"polish.arm,polish.spindle,polish.head"},"about":"The polishing machine's turntable and pillar.","id":"pol-base","type":"prop","at":{"x":5500,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/roman-polish-202612082355.glb","hud":"pol-arm","hide":"polish.table,polish.pillar"},"about":"The polishing machine's arm, spindle and brass head, raised.","id":"pol-arm","type":"prop","at":{"x":5500,"y":250,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/roman-roman-202612090009.glb","hud":"roman"},"about":"NASA's model of the Roman Space Telescope, its aperture toward the camera.","id":"roman","type":"prop","at":{"x":6300,"y":2270,"z":100,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}}
+ ],
+ "span": ["the-spy-mirror"],
+ "made": {
+  "by": "hand",
+  "at": 1796811475116,
+  "notes": "Scene 02: from 01's mirror and NRO stamp, the camera pulls back as 2012 stamps down: the mirror in a bare telescope beside an identical twin over an NRO box; both glide to a NASA box; the twin slides away; the mirror tips face up onto a polishing machine (POLISHING TABLE · L3HARRIS), the head sweeps and the face brightens; it stands up and NASA's Roman settles round it see-through, the mirror inside (MIRROR · 2.4 m, ROMAN SPACE TELESCOPE), then goes solid; ×200 SKY (VS HUBBLE IR CAMERA) rolls up; brackets close round the instrument end, then the antenna dish; slots 18 CHIPS · 300 MP and 1.4 TB / DAY."
+ },
+ "overlay": {"file":"takes/the-spy-mirror@hud/overlay.js"}
+}
+//# clips
+{"id":"camera-orbit-k1","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[2621.2,1617.3,-47.1,0,10,8494,26,0]],[0.012299,[2621.2,1617.3,-47.1,0,10,8476,26,0],"linear"],[0.098389,[2556,1281.3,94.5,25,14,14337,26,0],"eio"],[0.324724,[2556,1281.3,94.5,25,14,13783,26,0],"linear"],[0.38716,[5578.7,1650.1,621.8,30,16,8089,26,0],"eio"],[0.396261,[5578.7,1650.1,621.8,30,16,8089,26,0],"linear"],[0.437257,[5721.6,597.8,-210.4,30,35,7901,26,0],"eio"],[0.486205,[5721.6,597.8,-210.4,30,35,7835,26,0],"linear"],[0.545894,[6750.2,2515.4,-220.2,30,12,20455,26,0],"eio"],[0.774771,[6875,2482.1,-406.4,38,12,21018,26,0],"linear"],[0.774771,[6875,2482.1,-406.4,38,12,21018,26,0],"linear"],[0.832206,[6678.8,2562,-352.1,44,12,19563,26,0],"eio"],[1,[6713.3,2547.9,-484.4,50,12,19784,26,0],"linear"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"ota-a-at.a-k7","target":"ota-a","verb":"keys","channel":"at.a","keys":[[0,0],[0.040995,0],[0.055344,1,"eout"],[0.396261,1],[0.412659,0,"ein"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"ota-a-at.x-k14","target":"ota-a","verb":"keys","channel":"at.x","keys":[[0,1700],[0.229369,1700],[0.282663,5500,"eio"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"ota-a-at.y-k15","target":"ota-a","verb":"keys","channel":"at.y","keys":[[0,1350],[0.229369,1350],[0.282663,1350,"eio"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"ota-a-at.z-k8","target":"ota-a","verb":"keys","channel":"at.z","keys":[[0,1800],[0.040995,1800],[0.073792,0,"eout"],[0.229369,0],[0.282663,0,"eio"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"ota-b-at.a-k9","target":"ota-b","verb":"keys","channel":"at.a","keys":[[0,0],[0.081991,0],[0.102488,1,"eout"],[0.359611,1],[0.384209,0,"ein"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"ota-b-at.x-k16","target":"ota-b","verb":"keys","channel":"at.x","keys":[[0,-1600],[0.229369,-1600],[0.282663,2200,"eio"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"ota-b-at.y-k17","target":"ota-b","verb":"keys","channel":"at.y","keys":[[0,1350],[0.229369,1350],[0.282663,1350,"eio"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"ota-b-at.z-k10","target":"ota-b","verb":"keys","channel":"at.z","keys":[[0,-3900],[0.081991,-3900],[0.118887,-900,"eout"],[0.229369,-900],[0.282663,-900,"eio"],[0.345263,-900],[0.386258,-5900,"ein"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"pol-arm-at.a-k21","target":"pol-arm","verb":"keys","channel":"at.a","keys":[[0,0],[0.402411,0],[0.40897,1,"eout"],[0.495306,1],[0.509654,0,"ein"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"pol-arm-at.x-k23","target":"pol-arm","verb":"keys","channel":"at.x","keys":[[0,5500],[0.432009,5500],[0.444308,5200,"eio"],[0.444308,5200],[0.456606,5830,"eio"],[0.456606,5830],[0.468905,5250,"eio"],[0.468905,5250],[0.481204,5820,"eio"],[0.481204,5820],[0.493502,5300,"eio"],[0.493502,5300],[0.505801,5800,"eio"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"pol-arm-at.y-k22","target":"pol-arm","verb":"keys","channel":"at.y","keys":[[0,-250],[0.402411,-250],[0.42094,249.05014165291766],[0.422908,250,"expo"],[0.431189,-120,"eio"],[0.485057,-120],[0.497356,450,"ein"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"pol-base-at.a-k19","target":"pol-base","verb":"keys","channel":"at.a","keys":[[0,0],[0.402411,0],[0.40897,1,"eout"],[0.497356,1],[0.513754,0,"ein"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"pol-base-at.y-k20","target":"pol-base","verb":"keys","channel":"at.y","keys":[[0,-500],[0.402411,-500],[0.422908,0,"expo"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"roman-at.a-k24","target":"roman","verb":"keys","channel":"at.a","keys":[[0,0],[0.515476,0],[0.535973,0.28,"eout"],[0.564752,0.28],[0.601648,1,"eio"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"roman-at.y-k25","target":"roman","verb":"keys","channel":"at.y","keys":[[0,2870],[0.515476,2870],[0.548272,2270,"eout"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"roman-m-at.rot-k5","target":"roman-m","verb":"keys","channel":"at.rot","keys":[[0,0.4363323129985824],[0.012299,0.4363323129985824],[0.053294,0,"eio"],[0.497356,0],[0.526053,1.5707963267948966,"eio"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"roman-m-at.rx-k6","target":"roman-m","verb":"keys","channel":"at.rx","keys":[[0,-0.1658062789394613],[0.012299,-0.1658062789394613],[0.053294,0,"eio"],[0.396261,0],[0.422908,-1.5707963267948966,"eio"],[0.497356,-1.5707963267948966],[0.526053,0,"eio"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"roman-m-at.x-k11","target":"roman-m","verb":"keys","channel":"at.x","keys":[[0,1700],[0.229369,1700],[0.282663,5500,"eio"],[0.497356,5500],[0.526053,5500,"eio"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"roman-m-at.y-k12","target":"roman-m","verb":"keys","channel":"at.y","keys":[[0,1350],[0.229369,1350],[0.282663,1350,"eio"],[0.396261,1350],[0.422908,530,"eio"],[0.497356,530],[0.526053,1870,"eio"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"roman-m-at.z-k13","target":"roman-m","verb":"keys","channel":"at.z","keys":[[0,0],[0.229369,0],[0.282663,0,"eio"],[0.497356,0],[0.526053,0,"eio"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"roman-m-shine-k18","target":"roman-m","verb":"keys","channel":"shine","keys":[[0,1],[0.396261,1],[0.420858,0.4,"eio"],[0.455459,0.4],[0.492354,1.35,"eio"],[0.531095,1.35],[0.551593,1,"eio"]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"studio-cell-k3","target":"studio","verb":"keys","channel":"cell","keys":[[0,1200]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"studio-floor-k2","target":"studio","verb":"keys","channel":"floor","keys":[[0,1]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}
+{"id":"studio-lift-k4","target":"studio","verb":"keys","channel":"lift","keys":[[0,1]],"start":{"at":0},"length":24.393,"by":"hand","moment":"at-0"}

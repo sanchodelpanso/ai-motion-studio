@@ -1,0 +1,3 @@
+{"id":"pile-i-k1","target":"pile","verb":"keys","channel":"i","keys":[[0,0],[0.08263,0],[0.356166,1,"linear"]],"start":{"at":0},"length":8.774,"by":"hand","moment":"at-0"}
+{"id":"today-up-k2","target":"today","verb":"keys","channel":"up","keys":[[0,0],[0.669136,0],[0.754616,1,"eout"]],"start":{"at":0},"length":8.774,"by":"hand","moment":"at-0"}
+{"id":"camera-orbit-k3","target":"camera","verb":"keys","channel":"orbit","keys":[[0,[1218,300,2600,0,15,2450,30]],[1,[1400,300,2680,0,15,2300,30],"eio"]],"start":{"at":0},"length":8.774,"by":"hand","moment":"at-0"}

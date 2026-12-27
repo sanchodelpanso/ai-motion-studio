@@ -1,0 +1,1724 @@
+{
+  "version": 1,
+  "id": "every-data-structure-pilot",
+  "title": "Every Data Structure · one app, breaking",
+  "kicker": "Every X, simulated",
+  "lede": "The restaged opening: a real attack on a hash table, then one app grown from ten users to ten thousand, where its waiting line breaks.",
+  "source": "Script v4 pilot, 2026-12-12 (docs/data-structures/script-v4-pilot.md). Source: scripts/datastructures/pilot-board.mjs.",
+  "duration": 848.056,
+  "legend": [],
+  "categories": {
+    "open": {
+      "label": "The flood",
+      "color": "#E06A3E"
+    },
+    "small": {
+      "label": "Ten to ten thousand",
+      "color": "#E06A3E"
+    },
+    "million": {
+      "label": "A million",
+      "color": "#E06A3E"
+    },
+    "country": {
+      "label": "A hundred million",
+      "color": "#E06A3E"
+    },
+    "billion": {
+      "label": "A billion",
+      "color": "#E06A3E"
+    },
+    "ten-billion": {
+      "label": "Ten billion",
+      "color": "#E06A3E"
+    },
+    "close": {
+      "label": "Back to ten",
+      "color": "#E06A3E"
+    }
+  },
+  "chapters": [
+    {
+      "id": "open",
+      "name": "The flood",
+      "title": "The flood"
+    },
+    {
+      "id": "small",
+      "name": "Ten to ten thousand",
+      "title": "Ten to ten thousand"
+    },
+    {
+      "id": "million",
+      "name": "A million",
+      "title": "A million"
+    },
+    {
+      "id": "country",
+      "name": "A hundred million",
+      "title": "A hundred million"
+    },
+    {
+      "id": "billion",
+      "name": "A billion",
+      "title": "A billion"
+    },
+    {
+      "id": "ten-billion",
+      "name": "Ten billion",
+      "title": "Ten billion"
+    },
+    {
+      "id": "close",
+      "name": "Back to ten",
+      "title": "Back to ten"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "the-flood",
+      "title": "The flood",
+      "short": "The flood",
+      "start": 0,
+      "end": 48.77,
+      "category": "open",
+      "chapter": "open",
+      "camera": {
+        "shot": "Flat, front-on: the phone on the left, the machine filling the frame",
+        "angle": "From the front",
+        "move": "Pulls back to hold every item; never a cut inside a scene",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0101",
+          "say": "In December twenty eleven, someone sent a web server one request. No malware. No stolen password. Just sixty-five thousand short, harmless words."
+        },
+        {
+          "id": "p0102",
+          "say": "A server files each word it receives in a numbered slot. Normally, they scatter."
+        },
+        {
+          "id": "p0103",
+          "say": "These all landed in slot seven. And the server froze solid, for minutes. Why? Because whoever built it picked a data structure that looks instant, until you know its one blind spot."
+        },
+        {
+          "id": "p0104",
+          "say": "Every data structure in computer science has a blind spot like that."
+        },
+        {
+          "id": "p0105",
+          "say": "And the weirdest part? None of the trees, rings or webs in the textbooks exist inside your computer. Memory is one flat line of numbered cells."
+        },
+        {
+          "id": "p0106",
+          "say": "So let's drop ten names into that line, crank this dial to ten billion, and watch every structure break. You'll invent each fix yourself."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"In\": Close on one POST /login card, nothing else; the frame creeps in while its words roll by, 65,536 words.",
+        "9.8s On \"A\": The frame eases out to the table of slots under the card. A grey everyday request beside it: one of its words goes through H(x) into slot 3, another into slot 10. CPU 3 %.",
+        "14.7s On \"These\": The rolling words all hit slot 7. The pile becomes a tower and the frame races up it, faster and faster, a height scale flying past; checks runs past two billion, CPU 100 %, the stopwatch runs. The frame stops at the top.",
+        "26.1s On \"Every\": The frame pulls all the way back: the tower shrinks to one tick on a huge dial, the tick of the hash table.",
+        "30.4s On \"And\": A tree, a ring and a web stand over the dial; each is pressed flat into the same single line of numbered cells.",
+        "39.8s On \"So\": Ten names drop into the first ten cells. The needle sweeps from 10 to 10,000,000,000, each structure struck out as it passes."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"In\": Close on one POST /login card, nothing else; the frame creeps in while its words roll by, 65,536 words.",
+          {
+            "part": "p0101"
+          }
+        ],
+        [
+          9.772,
+          "On \"A\": The frame eases out to the table of slots under the card. A grey everyday request beside it: one of its words goes through H(x) into slot 3, another into slot 10. CPU 3 %.",
+          {
+            "part": "p0102"
+          }
+        ],
+        [
+          14.7,
+          "On \"These\": The rolling words all hit slot 7. The pile becomes a tower and the frame races up it, faster and faster, a height scale flying past; checks runs past two billion, CPU 100 %, the stopwatch runs. The frame stops at the top.",
+          {
+            "part": "p0103"
+          }
+        ],
+        [
+          26.112,
+          "On \"Every\": The frame pulls all the way back: the tower shrinks to one tick on a huge dial, the tick of the hash table.",
+          {
+            "part": "p0104"
+          }
+        ],
+        [
+          30.363,
+          "On \"And\": A tree, a ring and a web stand over the dial; each is pressed flat into the same single line of numbered cells.",
+          {
+            "part": "p0105"
+          }
+        ],
+        [
+          39.762,
+          "On \"So\": Ten names drop into the first ten cells. The needle sweeps from 10 to 10,000,000,000, each structure struck out as it passes.",
+          {
+            "part": "p0106"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The event fills the centre; the phone, the dial and the counters keep their places at the edges.",
+      "purpose": "The flood",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0101\",\"say\":\"In December twenty eleven, someone sent a web server one request. No malware. No stolen password. Just sixty-five thousand short, harmless words.\"},{\"id\":\"p0102\",\"say\":\"A server files each word it receives in a numbered slot. Normally, they scatter.\"},{\"id\":\"p0103\",\"say\":\"These all landed in slot seven. And the server froze solid, for minutes. Why? Because whoever built it picked a data structure that looks instant, until you know its one blind spot.\"},{\"id\":\"p0104\",\"say\":\"Every data structure in computer science has a blind spot like that.\"},{\"id\":\"p0105\",\"say\":\"And the weirdest part? None of the trees, rings or webs in the textbooks exist inside your computer. Memory is one flat line of numbered cells.\"},{\"id\":\"p0106\",\"say\":\"So let's drop ten names into that line, crank this dial to ten billion, and watch every structure break. You'll invent each fix yourself.\"}]",
+        "duration": 48.77,
+        "parts": [
+          {
+            "id": "p0101",
+            "start": 0,
+            "end": 9.592
+          },
+          {
+            "id": "p0102",
+            "start": 9.772,
+            "end": 14.52
+          },
+          {
+            "id": "p0103",
+            "start": 14.7,
+            "end": 25.932
+          },
+          {
+            "id": "p0104",
+            "start": 26.112,
+            "end": 30.183
+          },
+          {
+            "id": "p0105",
+            "start": 30.363,
+            "end": 39.582
+          },
+          {
+            "id": "p0106",
+            "start": 39.762,
+            "end": 48.42
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          11.92,
+          "a word is filed"
+        ],
+        [
+          13.89,
+          "a word is filed"
+        ],
+        [
+          15.42,
+          "a chosen word lands on slot 7"
+        ],
+        [
+          17.84,
+          "the processor climbs"
+        ],
+        [
+          22.67,
+          "the tower races up"
+        ],
+        [
+          26.23,
+          "the frame pulls all the way back"
+        ],
+        [
+          43.47,
+          "the dial is cranked"
+        ]
+      ]
+    },
+    {
+      "id": "ten",
+      "title": "Ten",
+      "short": "Ten",
+      "start": 48.77,
+      "end": 67.323,
+      "category": "small",
+      "chapter": "small",
+      "camera": {
+        "shot": "Flat, front-on: the phone on the left, the machine filling the frame",
+        "angle": "From the front",
+        "move": "Pulls back to hold every item; never a cut inside a scene",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0201",
+          "say": "Ten short usernames. A family group chat. They sit side by side in that line, so close that the processor grabs all ten in one gulp of sixty-four bytes."
+        },
+        {
+          "id": "p0202",
+          "say": "Is a name taken? One gulp, ten looks, done."
+        },
+        {
+          "id": "p0203",
+          "say": "Hold on to that sixty-four-byte gulp. It's going to ruin everything later."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Ten\": The dial is gone. The frame dives into the first ten cells; the phone (the app, 10 users) slides in beside them. Everything else dims and the frame pushes in: one bracket over the ten, 64 B.",
+        "10.4s On \"Is\": mia is typed on the phone; an orange mark runs along the ten to mia; the phone stamps taken.",
+        "14.4s On \"Hold\": The bracket alone stays lit, the rest dimmed."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Ten\": The dial is gone. The frame dives into the first ten cells; the phone (the app, 10 users) slides in beside them. Everything else dims and the frame pushes in: one bracket over the ten, 64 B.",
+          {
+            "part": "p0201"
+          }
+        ],
+        [
+          10.424,
+          "On \"Is\": mia is typed on the phone; an orange mark runs along the ten to mia; the phone stamps taken.",
+          {
+            "part": "p0202"
+          }
+        ],
+        [
+          14.391,
+          "On \"Hold\": The bracket alone stays lit, the rest dimmed.",
+          {
+            "part": "p0203"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The event fills the centre; the phone, the dial and the counters keep their places at the edges.",
+      "purpose": "Ten",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0201\",\"say\":\"Ten short usernames. A family group chat. They sit side by side in that line, so close that the processor grabs all ten in one gulp of sixty-four bytes.\"},{\"id\":\"p0202\",\"say\":\"Is a name taken? One gulp, ten looks, done.\"},{\"id\":\"p0203\",\"say\":\"Hold on to that sixty-four-byte gulp. It's going to ruin everything later.\"}]",
+        "duration": 18.553,
+        "parts": [
+          {
+            "id": "p0201",
+            "start": 0,
+            "end": 10.244
+          },
+          {
+            "id": "p0202",
+            "start": 10.424,
+            "end": 14.211
+          },
+          {
+            "id": "p0203",
+            "start": 14.391,
+            "end": 18.203
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          10.72,
+          "a name is typed"
+        ],
+        [
+          12.43,
+          "taken"
+        ]
+      ]
+    },
+    {
+      "id": "the-line",
+      "title": "Ten thousand: the line",
+      "short": "Ten thousand: the line",
+      "start": 67.323,
+      "end": 128.888,
+      "category": "small",
+      "chapter": "small",
+      "camera": {
+        "shot": "Flat, front-on: the phone on the left, the machine filling the frame",
+        "angle": "From the front",
+        "move": "Pulls back to hold every item; never a cut inside a scene",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0301",
+          "say": "Now crank the dial. Ten thousand: a small town signs up in one evening, faster than the app can let them in. So they wait in line."
+        },
+        {
+          "id": "p0302",
+          "say": "Put them in the same neat row, oldest first. The first one goes in, and everyone behind steps one slot forward. Simple, right?"
+        },
+        {
+          "id": "p0303",
+          "say": "Wait. Everyone? Nine thousand, nine hundred and ninety-nine moves. Just to let one person in."
+        },
+        {
+          "id": "p0304",
+          "say": "Clearing the whole line takes fifty million. Just to open a door."
+        },
+        {
+          "id": "p0305",
+          "say": "So why are we moving ten thousand people at all?"
+        },
+        {
+          "id": "p0306",
+          "pause": "Nothing moves. The music is out.",
+          "seconds": 1.5
+        },
+        {
+          "id": "p0307",
+          "say": "Just move the sign that says: front."
+        },
+        {
+          "id": "p0308",
+          "say": "Keep two signs: front, and back. Someone goes in, and front steps forward. Someone joins, and back steps forward."
+        },
+        {
+          "id": "p0309",
+          "say": "And when back runs off the last slot? It wraps around to slot zero, which front left behind long ago."
+        },
+        {
+          "id": "p0310",
+          "say": "Nobody moves. Ever. Bend the row into a circle, and you've just invented the ring buffer: the classic way to build a queue."
+        },
+        {
+          "id": "p0311",
+          "say": "The line clears in a blink. Everyone is inside. And the next thing breaks."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Now\": The dial fills the frame, clicks from 10 to 10,000 and leaves. The phone's screen becomes a waiting room: waiting climbs to 10,000 and sticks.",
+        "8.6s On \"Put\": The row, ten names. ora hops into the phone; the nine behind hop one slot forward, one after another. moves 9.",
+        "17.2s On \"Wait\": The frame pulls back without a cut: the ten names are the first of ten thousand cells that fill the whole frame. An orange ripple races through them row by row. moves 9,999.",
+        "22.0s On \"Clearing\": Ripple after ripple, the wall emptying from its tail; moves runs to 49,995,000.",
+        "26.6s On \"So\": The wall refills to seven thousand waiting; everything still, and dimmed but cell 0.",
+        "29.4s Nothing moves. The music is out.",
+        "30.9s On \"Just\": One sign, front, lands on cell 0 and slides forward. Nothing else moves; moves 0.",
+        "33.5s On \"Keep\": back lands at the end of the line. front runs down the wall; new cells fill behind back as it runs to the last cell.",
+        "41.5s On \"And\": back leaps over the wall from the last cell to cell 0; new cells fill the freed rows at the top.",
+        "48.6s On \"Nobody\": The wall folds into a ring of slots, front and back chasing the filled arc round it; chip QUEUE.",
+        "56.4s On \"The\": The ring drains. The phone comes forward on its sign-up screen: a new name is typed, and behind it an orange mark crawls through ten thousand names, one by one."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Now\": The dial fills the frame, clicks from 10 to 10,000 and leaves. The phone's screen becomes a waiting room: waiting climbs to 10,000 and sticks.",
+          {
+            "part": "p0301"
+          }
+        ],
+        [
+          8.575,
+          "On \"Put\": The row, ten names. ora hops into the phone; the nine behind hop one slot forward, one after another. moves 9.",
+          {
+            "part": "p0302"
+          }
+        ],
+        [
+          17.195,
+          "On \"Wait\": The frame pulls back without a cut: the ten names are the first of ten thousand cells that fill the whole frame. An orange ripple races through them row by row. moves 9,999.",
+          {
+            "part": "p0303"
+          }
+        ],
+        [
+          22.006,
+          "On \"Clearing\": Ripple after ripple, the wall emptying from its tail; moves runs to 49,995,000.",
+          {
+            "part": "p0304"
+          }
+        ],
+        [
+          26.64,
+          "On \"So\": The wall refills to seven thousand waiting; everything still, and dimmed but cell 0.",
+          {
+            "part": "p0305"
+          }
+        ],
+        [
+          29.371,
+          "Nothing moves. The music is out.",
+          {
+            "part": "p0306"
+          }
+        ],
+        [
+          30.871,
+          "On \"Just\": One sign, front, lands on cell 0 and slides forward. Nothing else moves; moves 0.",
+          {
+            "part": "p0307"
+          }
+        ],
+        [
+          33.461,
+          "On \"Keep\": back lands at the end of the line. front runs down the wall; new cells fill behind back as it runs to the last cell.",
+          {
+            "part": "p0308"
+          }
+        ],
+        [
+          41.513,
+          "On \"And\": back leaps over the wall from the last cell to cell 0; new cells fill the freed rows at the top.",
+          {
+            "part": "p0309"
+          }
+        ],
+        [
+          48.599,
+          "On \"Nobody\": The wall folds into a ring of slots, front and back chasing the filled arc round it; chip QUEUE.",
+          {
+            "part": "p0310"
+          }
+        ],
+        [
+          56.445,
+          "On \"The\": The ring drains. The phone comes forward on its sign-up screen: a new name is typed, and behind it an orange mark crawls through ten thousand names, one by one.",
+          {
+            "part": "p0311"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The event fills the centre; the phone, the dial and the counters keep their places at the edges.",
+      "purpose": "Ten thousand: the line",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5,
+      "voiceTiming": {
+        "signature": "[{\"id\":\"p0301\",\"say\":\"Now crank the dial. Ten thousand: a small town signs up in one evening, faster than the app can let them in. So they wait in line.\"},{\"id\":\"p0302\",\"say\":\"Put them in the same neat row, oldest first. The first one goes in, and everyone behind steps one slot forward. Simple, right?\"},{\"id\":\"p0303\",\"say\":\"Wait. Everyone? Nine thousand, nine hundred and ninety-nine moves. Just to let one person in.\"},{\"id\":\"p0304\",\"say\":\"Clearing the whole line takes fifty million. Just to open a door.\"},{\"id\":\"p0305\",\"say\":\"So why are we moving ten thousand people at all?\"},{\"id\":\"p0306\",\"pause\":\"Nothing moves. The music is out.\",\"seconds\":1.5},{\"id\":\"p0307\",\"say\":\"Just move the sign that says: front.\"},{\"id\":\"p0308\",\"say\":\"Keep two signs: front, and back. Someone goes in, and front steps forward. Someone joins, and back steps forward.\"},{\"id\":\"p0309\",\"say\":\"And when back runs off the last slot? It wraps around to slot zero, which front left behind long ago.\"},{\"id\":\"p0310\",\"say\":\"Nobody moves. Ever. Bend the row into a circle, and you've just invented the ring buffer: the classic way to build a queue.\"},{\"id\":\"p0311\",\"say\":\"The line clears in a blink. Everyone is inside. And the next thing breaks.\"}]",
+        "duration": 61.565,
+        "parts": [
+          {
+            "id": "p0301",
+            "start": 0,
+            "end": 8.395
+          },
+          {
+            "id": "p0302",
+            "start": 8.575,
+            "end": 17.015
+          },
+          {
+            "id": "p0303",
+            "start": 17.195,
+            "end": 21.826
+          },
+          {
+            "id": "p0304",
+            "start": 22.006,
+            "end": 26.46
+          },
+          {
+            "id": "p0305",
+            "start": 26.64,
+            "end": 29.371
+          },
+          {
+            "id": "p0306",
+            "start": 29.371,
+            "end": 30.871
+          },
+          {
+            "id": "p0307",
+            "start": 30.871,
+            "end": 33.281
+          },
+          {
+            "id": "p0308",
+            "start": 33.461,
+            "end": 41.333
+          },
+          {
+            "id": "p0309",
+            "start": 41.513,
+            "end": 48.419
+          },
+          {
+            "id": "p0310",
+            "start": 48.599,
+            "end": 56.265
+          },
+          {
+            "id": "p0311",
+            "start": 56.445,
+            "end": 61.215
+          }
+        ]
+      },
+      "visualClocks": [],
+      "sfx": [
+        [
+          1.56,
+          "the dial clicks to ten thousand"
+        ],
+        [
+          18.52,
+          "the wall shifts"
+        ],
+        [
+          22.11,
+          "ripple after ripple"
+        ],
+        [
+          30.9,
+          "the sign lands"
+        ],
+        [
+          45.36,
+          "back wraps to slot zero"
+        ]
+      ]
+    },
+    {
+      "id": "find-a-name",
+      "title": "Find a name",
+      "short": "Find a name",
+      "start": 128.888,
+      "end": 208.774,
+      "category": "million",
+      "chapter": "million",
+      "camera": {
+        "shot": "Flat, front-on: the phone on the left, the machine filling the frame",
+        "angle": "From the front",
+        "move": "Pulls back to hold every item; never a cut inside a scene",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0401",
+          "say": "One name, crawling through ten thousand others. Now crank the dial to a million, a whole city, and every single sign-up waits for a million looks."
+        },
+        {
+          "id": "p0402",
+          "say": "First bet: sort them. Open the list in the middle. Is kim before, or after? Throw away the wrong half, and again. Twenty cuts, and a million names are down to one. Simple, right?"
+        },
+        {
+          "id": "p0403",
+          "say": "Then one new person signs up. Their name belongs in the middle, so half the city shuffles over to make room. Five hundred thousand moves. For one sign-up."
+        },
+        {
+          "id": "p0404",
+          "say": "So why search at all?"
+        },
+        {
+          "id": "p0405",
+          "pause": "Nothing moves. The music is out.",
+          "seconds": 1.2
+        },
+        {
+          "id": "p0406",
+          "say": "Let the name say where it lives. Scramble its letters into a number, and that number is its slot. Kim always lands in the same one. One scramble, one jump. A hash map."
+        },
+        {
+          "id": "p0407",
+          "say": "You've met it before: it's the table from the opening. Two names can land on the same slot, and then they line up there. Choose thousands that all land on one, and the jump turns back into a crawl. The fix, since twenty eleven: scramble with a secret number that nobody outside can guess."
+        },
+        {
+          "id": "p0408",
+          "say": "But it has a second blind spot. Scrambling throws the alphabet away. Ask it for the names next to yours, and it has no idea where to look."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"One\": The dial fills the frame, clicks to 1,000,000, leaves. The frame pulls back: the wall of ten thousand is one tile among a hundred. The orange mark keeps crawling; looks runs; the phone still says checking….",
+        "9.8s On \"First\": The wall shades from A to Z. A cut in the middle: one half greys out; again, again; the lit part shrinks to one cell. cuts 20. The phone: taken.",
+        "22.5s On \"Then\": noa arrives at the middle of the wall; everything after it ripples one cell over, orange. moves 500,000.",
+        "33.0s On \"So\": The ripple dies. The frame pushes in on the phone's one typed name.",
+        "35.2s Nothing moves. The music is out.",
+        "36.8s On \"Let\": kim drops into the scrambler H(x); out comes 417,203; one arc leaps across the wall to that cell: kim. looks 1. The sorted wall scatters: every name flies to its own computed slot.",
+        "49.1s On \"You've\": The tower from the opening, small, on one slot of this wall. A key drops into the scrambler; the tower's words scatter across the wall.",
+        "69.1s On \"But\": The phone asks for kia … kip; the matching names light up scattered all over the wall; the phone's list stays empty."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"One\": The dial fills the frame, clicks to 1,000,000, leaves. The frame pulls back: the wall of ten thousand is one tile among a hundred. The orange mark keeps crawling; looks runs; the phone still says checking….",
+          {
+            "part": "p0401"
+          }
+        ],
+        [
+          9.8,
+          "On \"First\": The wall shades from A to Z. A cut in the middle: one half greys out; again, again; the lit part shrinks to one cell. cuts 20. The phone: taken.",
+          {
+            "part": "p0402"
+          }
+        ],
+        [
+          22.52,
+          "On \"Then\": noa arrives at the middle of the wall; everything after it ripples one cell over, orange. moves 500,000.",
+          {
+            "part": "p0403"
+          }
+        ],
+        [
+          33.05,
+          "On \"So\": The ripple dies. The frame pushes in on the phone's one typed name.",
+          {
+            "part": "p0404"
+          }
+        ],
+        [
+          35.22,
+          "Nothing moves. The music is out.",
+          {
+            "part": "p0405"
+          }
+        ],
+        [
+          36.77,
+          "On \"Let\": kim drops into the scrambler H(x); out comes 417,203; one arc leaps across the wall to that cell: kim. looks 1. The sorted wall scatters: every name flies to its own computed slot.",
+          {
+            "part": "p0406"
+          }
+        ],
+        [
+          49.12,
+          "On \"You've\": The tower from the opening, small, on one slot of this wall. A key drops into the scrambler; the tower's words scatter across the wall.",
+          {
+            "part": "p0407"
+          }
+        ],
+        [
+          69.1,
+          "On \"But\": The phone asks for kia … kip; the matching names light up scattered all over the wall; the phone's list stays empty.",
+          {
+            "part": "p0408"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The machine fills the frame; the phone keeps its place on the left.",
+      "purpose": "Find a name",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "in-order",
+      "title": "In order",
+      "short": "In order",
+      "start": 208.774,
+      "end": 284.592,
+      "category": "million",
+      "chapter": "million",
+      "camera": {
+        "shot": "Flat, front-on: the phone on the left, the machine filling the frame",
+        "angle": "From the front",
+        "move": "Pulls back to hold every item; never a cut inside a scene",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0501",
+          "say": "The app's member list has to stay in alphabetical order while a million people keep joining. The sorted row shuffles half a city for every one of them. The hash map can't sort at all."
+        },
+        {
+          "id": "p0502",
+          "say": "So here's a second trick: arrows. Every name points to a smaller name on its left and a bigger one on its right. A new name walks down from the top and hangs where it belongs. Nothing shuffles. A search tree. Until someone imports a contact list."
+        },
+        {
+          "id": "p0503",
+          "say": "The list is already sorted. Every name is bigger than the last, so every name hangs on the right. The tree becomes one long chain: a million hops to reach the end."
+        },
+        {
+          "id": "p0504",
+          "say": "So the tree repairs itself. When one side grows too deep, it swings a branch up and stands roughly level again, still in alphabetical order. Under thirty hops, guaranteed. A balanced tree."
+        },
+        {
+          "id": "p0505",
+          "say": "And this is where the sixty-four-byte gulp comes back. Neighbours in a row arrive together. An arrow can point anywhere in memory, and it does. Twenty-odd hops are twenty-odd separate trips, each a hundred times slower than a step to a neighbour. At a million names, you barely feel it. Wait until those hops hit a disk."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"The\": The phone: a list kia · kim · kip, new names squeezing in. Behind it the sorted wall rippling, and the scattered table, both struck out.",
+        "13.1s On \"So\": A tree of name tags grows from one root, filling the frame; noa walks down, left, right, and hangs. moves 0.",
+        "30.5s On \"The\": Names arrive A, B, C…: each hangs to the right of the last. The frame races down a single diagonal chain; hops runs to 1,000,000.",
+        "42.5s On \"So\": The chain swings up, branch by branch, into a level tree. hops ≤ 29.",
+        "54.5s On \"And\": Under the tree, the flat line of memory: the path's hops are long orange arcs landing far apart, each outside the small 64 B bracket. Two bars: neighbour short, hop a hundred times longer."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"The\": The phone: a list kia · kim · kip, new names squeezing in. Behind it the sorted wall rippling, and the scattered table, both struck out.",
+          {
+            "part": "p0501"
+          }
+        ],
+        [
+          13.08,
+          "On \"So\": A tree of name tags grows from one root, filling the frame; noa walks down, left, right, and hangs. moves 0.",
+          {
+            "part": "p0502"
+          }
+        ],
+        [
+          30.52,
+          "On \"The\": Names arrive A, B, C…: each hangs to the right of the last. The frame races down a single diagonal chain; hops runs to 1,000,000.",
+          {
+            "part": "p0503"
+          }
+        ],
+        [
+          42.5,
+          "On \"So\": The chain swings up, branch by branch, into a level tree. hops ≤ 29.",
+          {
+            "part": "p0504"
+          }
+        ],
+        [
+          54.49,
+          "On \"And\": Under the tree, the flat line of memory: the path's hops are long orange arcs landing far apart, each outside the small 64 B bracket. Two bars: neighbour short, hop a hundred times longer.",
+          {
+            "part": "p0505"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The machine fills the frame; the phone keeps its place on the left.",
+      "purpose": "In order",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-timer",
+      "title": "The timer",
+      "short": "The timer",
+      "start": 284.592,
+      "end": 345.761,
+      "category": "million",
+      "chapter": "million",
+      "camera": {
+        "shot": "Flat, front-on: the phone on the left, the machine filling the frame",
+        "angle": "From the front",
+        "move": "Pulls back to hold every item; never a cut inside a scene",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0601",
+          "say": "Every one of those accounts has something on a timer. A login code that dies in ten minutes. A trial that ends in a month. And the app has one question, all day long: which one runs out next?"
+        },
+        {
+          "id": "p0602",
+          "say": "The balanced tree can answer. But it keeps a million timers in perfect order, rotating branches all day, twenty slow hops for every code the app sends. And nobody asked for perfect order."
+        },
+        {
+          "id": "p0603",
+          "say": "We only need the earliest. So make one rule: every parent runs out before its children. The earliest is always on top: one look. Take it, and the last one climbs up and sinks back into place. A heap."
+        },
+        {
+          "id": "p0604",
+          "say": "And look closer. Where are the arrows?"
+        },
+        {
+          "id": "p0605",
+          "pause": "Nothing moves.",
+          "seconds": 1
+        },
+        {
+          "id": "p0606",
+          "say": "There aren't any. Slot zero's children are slots one and two. Slot one's are three and four. The whole tree folds flat into one plain row, and its hops become steps between neighbours. It was only ever a way of counting."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Every\": The phone: a login code and 9:59 counting down. The frame pulls back: every name has a small clock, each at a different time.",
+        "14.5s On \"The\": The tree from the last scene, far back and small, a clock on every name, branches rotating without rest; hops runs. It dims.",
+        "26.9s On \"We\": The clocks rearrange into a pyramid, the earliest at the top, orange: looks 1. It leaves; the last clock jumps to the top and trades places downward.",
+        "41.4s On \"And\": The pyramid's lines fade; only the clocks hang there.",
+        "44.3s Nothing moves.",
+        "45.7s On \"There\": The pyramid folds down, level by level, into one row of numbered cells; arcs leap from 0 to 1 and 2, from 1 to 3 and 4."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Every\": The phone: a login code and 9:59 counting down. The frame pulls back: every name has a small clock, each at a different time.",
+          {
+            "part": "p0601"
+          }
+        ],
+        [
+          14.53,
+          "On \"The\": The tree from the last scene, far back and small, a clock on every name, branches rotating without rest; hops runs. It dims.",
+          {
+            "part": "p0602"
+          }
+        ],
+        [
+          26.88,
+          "On \"We\": The clocks rearrange into a pyramid, the earliest at the top, orange: looks 1. It leaves; the last clock jumps to the top and trades places downward.",
+          {
+            "part": "p0603"
+          }
+        ],
+        [
+          41.41,
+          "On \"And\": The pyramid's lines fade; only the clocks hang there.",
+          {
+            "part": "p0604"
+          }
+        ],
+        [
+          44.31,
+          "Nothing moves.",
+          {
+            "part": "p0605"
+          }
+        ],
+        [
+          45.66,
+          "On \"There\": The pyramid folds down, level by level, into one row of numbered cells; arcs leap from 0 to 1 and 2, from 1 to 3 and 4.",
+          {
+            "part": "p0606"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The machine fills the frame; the phone keeps its place on the left.",
+      "purpose": "The timer",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "as-you-type",
+      "title": "As you type",
+      "short": "As you type",
+      "start": 345.761,
+      "end": 396.138,
+      "category": "country",
+      "chapter": "country",
+      "camera": {
+        "shot": "Flat, front-on: the phone on the left, the machine filling the frame",
+        "angle": "From the front",
+        "move": "Pulls back to hold every item; never a cut inside a scene",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0701",
+          "say": "Crank it again. A hundred million: a country. People search for each other now, and the app suggests names while they type. One letter in: m. Eight million names match."
+        },
+        {
+          "id": "p0702",
+          "say": "The tree hands them over in alphabetical order. But nobody wants the first five in the alphabet. They want the five most followed, and finding those means walking all eight million. On every keystroke."
+        },
+        {
+          "id": "p0703",
+          "say": "Eight million names start with m, and they all repeat the same first letters. So merge the letters. From the start, follow m, then i, then a. Three hops, and you're standing on everything that starts with mia. Let each stop keep its five best names, and the answer is already waiting there."
+        },
+        {
+          "id": "p0704",
+          "say": "The cost is the length of what you typed. Not the size of the country. A trie."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Crank\": The dial clicks to 100,000,000, leaves. The phone at centre: a search box, m; 8,000,000 match; the suggestions are grey bars, loading.",
+        "11.3s On \"The\": Behind the phone a river of names starting with m streams past, an orange mark hunting through it; five follower counts flicker and change. walked runs to 8,000,000.",
+        "24.0s On \"Eight\": A pile of names melts into a rail map running left to right: shared letters merge into one stop. The line m, i, a lights; at a a small board of five names. The phone's suggestions fill in. hops 3.",
+        "43.6s On \"The\": The dial flicks to a billion and back: still three hops. Chip trie."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Crank\": The dial clicks to 100,000,000, leaves. The phone at centre: a search box, m; 8,000,000 match; the suggestions are grey bars, loading.",
+          {
+            "part": "p0701"
+          }
+        ],
+        [
+          11.26,
+          "On \"The\": Behind the phone a river of names starting with m streams past, an orange mark hunting through it; five follower counts flicker and change. walked runs to 8,000,000.",
+          {
+            "part": "p0702"
+          }
+        ],
+        [
+          23.97,
+          "On \"Eight\": A pile of names melts into a rail map running left to right: shared letters merge into one stop. The line m, i, a lights; at a a small board of five names. The phone's suggestions fill in. hops 3.",
+          {
+            "part": "p0703"
+          }
+        ],
+        [
+          43.6,
+          "On \"The\": The dial flicks to a billion and back: still three hops. Chip trie.",
+          {
+            "part": "p0704"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The machine fills the frame; the phone keeps its place on the left.",
+      "purpose": "As you type",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "who-follows-whom",
+      "title": "Who follows whom",
+      "short": "Who follows whom",
+      "start": 396.138,
+      "end": 451.324,
+      "category": "country",
+      "chapter": "country",
+      "camera": {
+        "shot": "Flat, front-on: the phone on the left, the machine filling the frame",
+        "angle": "From the front",
+        "move": "Pulls back to hold every item; never a cut inside a scene",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0801",
+          "say": "People follow each other. That is not a row, and it is not a tree: anyone can point at anyone. Two hundred follows each makes twenty billion arrows. A graph."
+        },
+        {
+          "id": "p0802",
+          "say": "Store it the way it's drawn, every follow its own small box holding an arrow, and it weighs almost five hundred gigabytes. This machine has two hundred and fifty-six. It doesn't fit."
+        },
+        {
+          "id": "p0803",
+          "say": "So what if we delete every arrow?"
+        },
+        {
+          "id": "p0804",
+          "pause": "Nothing moves. The music is out.",
+          "seconds": 1.2
+        },
+        {
+          "id": "p0805",
+          "say": "Give every person a number. Lay everyone's follows end to end in one giant row of numbers, rebuilt now and then in the background, and keep a second, short row that says where each person's part begins. Who does person five follow? Start at fourteen. Stop where person six begins, at seventeen. Neighbours, read together."
+        },
+        {
+          "id": "p0806",
+          "say": "A sixth of the size. The web is what it means. Two flat rows are what it is."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"People\": The phone: a profile, following 200. The frame pulls back from one dot to a web of dots and arrows that fills the frame. 20,000,000,000.",
+        "11.3s On \"Store\": A memory bar fills, passes its 256 GB line and breaks out of its frame, orange: 480 GB.",
+        "23.3s On \"So\": The web freezes.",
+        "26.1s Nothing moves. The music is out.",
+        "27.7s On \"Give\": Every arrow falls out of the web and lies down in one long row of numbers; a short row of offsets above it. Offset 5 holds 14, offset 6 holds 17; cells 14 to 16 light together.",
+        "48.0s On \"A\": The bar drops to 80 GB, under the line. The web stays faint above the two rows."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"People\": The phone: a profile, following 200. The frame pulls back from one dot to a web of dots and arrows that fills the frame. 20,000,000,000.",
+          {
+            "part": "p0801"
+          }
+        ],
+        [
+          11.26,
+          "On \"Store\": A memory bar fills, passes its 256 GB line and breaks out of its frame, orange: 480 GB.",
+          {
+            "part": "p0802"
+          }
+        ],
+        [
+          23.25,
+          "On \"So\": The web freezes.",
+          {
+            "part": "p0803"
+          }
+        ],
+        [
+          26.14,
+          "Nothing moves. The music is out.",
+          {
+            "part": "p0804"
+          }
+        ],
+        [
+          27.69,
+          "On \"Give\": Every arrow falls out of the web and lies down in one long row of numbers; a short row of offsets above it. Offset 5 holds 14, offset 6 holds 17; cells 14 to 16 light together.",
+          {
+            "part": "p0805"
+          }
+        ],
+        [
+          48.04,
+          "On \"A\": The bar drops to 80 GB, under the line. The web stays faint above the two rows.",
+          {
+            "part": "p0806"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The machine fills the frame; the phone keeps its place on the left.",
+      "purpose": "Who follows whom",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-busy-million",
+      "title": "The busy million",
+      "short": "The busy million",
+      "start": 451.324,
+      "end": 526.779,
+      "category": "country",
+      "chapter": "country",
+      "camera": {
+        "shot": "Flat, front-on: the phone on the left, the machine filling the frame",
+        "angle": "From the front",
+        "move": "Pulls back to hold every item; never a cut inside a scene",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p0901",
+          "say": "Now the home screen suggests people you may know: everyone followed by the people you follow. Two hundred times two hundred. Forty thousand profiles to rank, every time anyone opens the app."
+        },
+        {
+          "id": "p0902",
+          "say": "But the same million people open it all day. So keep their answers ready, on a shelf with a million places. A hash map finds any answer in one jump, and the home screen is instant. Until the shelf fills up."
+        },
+        {
+          "id": "p0903",
+          "say": "Now when someone new opens the app, one card has to go: whoever hasn't been back the longest. And finding that card means checking a million timestamps."
+        },
+        {
+          "id": "p0904",
+          "say": "So thread a chain through the shelf, most recent first. Every answer holds two arrows: one to the answer ahead, one to the answer behind. Programmers call it a linked list, and on its own it's the slowest thing in this video. To find anything, you walk it, one slow hop at a time."
+        },
+        {
+          "id": "p0905",
+          "say": "But we never walk it. The hash map jumps straight to the card. Unclip it from the chain, clip it on at the front, and the card at the back drops off. One structure blind to order, one blind to search. Together: a least-recently-used cache. An LRU cache."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Now\": The phone: a row people you may know, grey cards loading. Behind it a fan of 200 opening into 200 each; 40,000.",
+        "12.0s On \"But\": A long shelf of answer cards fills the frame; a name asks, one arc lands on its card; the phone's cards fill in at once.",
+        "27.3s On \"Now\": The shelf is full; a new card waits outside. An orange mark crawls along every card's small clock. checked runs to 1,000,000.",
+        "37.4s On \"So\": A line threads through all the cards in order of use; each card shows two small arrows. A walk along it, hop by hop, each hop an orange wait.",
+        "57.4s On \"But\": One arc lands on a card in the middle of the chain; it is unclipped, its neighbours join hands, and it lands at the front. The new card joins; the last card falls off the shelf."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Now\": The phone: a row people you may know, grey cards loading. Behind it a fan of 200 opening into 200 each; 40,000.",
+          {
+            "part": "p0901"
+          }
+        ],
+        [
+          11.99,
+          "On \"But\": A long shelf of answer cards fills the frame; a name asks, one arc lands on its card; the phone's cards fill in at once.",
+          {
+            "part": "p0902"
+          }
+        ],
+        [
+          27.25,
+          "On \"Now\": The shelf is full; a new card waits outside. An orange mark crawls along every card's small clock. checked runs to 1,000,000.",
+          {
+            "part": "p0903"
+          }
+        ],
+        [
+          37.41,
+          "On \"So\": A line threads through all the cards in order of use; each card shows two small arrows. A walk along it, hop by hop, each hop an orange wait.",
+          {
+            "part": "p0904"
+          }
+        ],
+        [
+          57.4,
+          "On \"But\": One arc lands on a card in the middle of the chain; it is unclipped, its neighbours join hands, and it lands at the front. The new card joins; the last card falls off the shelf.",
+          {
+            "part": "p0905"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The machine fills the frame; the phone keeps its place on the left.",
+      "purpose": "The busy million",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "the-wall",
+      "title": "The wall",
+      "short": "The wall",
+      "start": 526.779,
+      "end": 605.224,
+      "category": "billion",
+      "chapter": "billion",
+      "camera": {
+        "shot": "Flat, front-on: the phone on the left, the machine filling the frame",
+        "angle": "From the front",
+        "move": "Pulls back to hold every item; never a cut inside a scene",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p1001",
+          "say": "A billion. The biggest apps on Earth. Every account together is about a terabyte, and memory that size costs a fortune and forgets everything when the power blinks. So the accounts move to disk."
+        },
+        {
+          "id": "p1002",
+          "say": "And a disk is slow. It never hands you one name: it reads a whole page at a time, thousands of bytes, like a much bigger gulp. If a step to a neighbour took one second, a trip into memory would take two minutes. One page from a fast disk: more than a day."
+        },
+        {
+          "id": "p1003",
+          "say": "Now run our balanced tree down there. Every hop was a trip. Now every trip is a page. A billion names is thirty of them: a month, on that clock, to check one name."
+        },
+        {
+          "id": "p1004",
+          "say": "So what if one hop could do more?"
+        },
+        {
+          "id": "p1005",
+          "pause": "Nothing moves.",
+          "seconds": 1.2
+        },
+        {
+          "id": "p1006",
+          "say": "Fill a whole page with sorted names, hundreds of them, and beside every gap, the number of the page to read next. One read cuts a billion names down to two million. A second, to four thousand."
+        },
+        {
+          "id": "p1007",
+          "say": "Four pages deep is all it takes, and the top two fit in memory. One read, maybe two. At three billion, the same. A B plus tree: nearly every database you've ever used finds its rows this way."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"A\": The dial clicks to 1,000,000,000, leaves. The line of memory overflows its frame: 1 TB. The frame sinks below it to long shelves of pages: disk. The accounts pour down onto them.",
+        "12.7s On \"And\": One page lifts off the shelf, large: 16 KB, one small name in its corner, the rest empty. Three bars grow in turn: neighbour 1 s, memory 2 min, disk page 1 day, the last running off the frame.",
+        "32.7s On \"Now\": The tall thin tree stands over the shelves; each hop lifts one page, one after another; a calendar counts 30 days. The phone: checking….",
+        "45.4s On \"So\": The walk stops on one small page holding one name.",
+        "48.7s Nothing moves.",
+        "50.2s On \"Fill\": The page grows large and fills with a row of names, page numbers between them. 1,000,000,000 → 2,000,000 → 4,000.",
+        "64.0s On \"Four\": The tall tree squashes into a wide, shallow one of four levels; its top two levels rise into memory. Two pages lift; the phone: taken. The dial flicks to 3,000,000,000: still four levels."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"A\": The dial clicks to 1,000,000,000, leaves. The line of memory overflows its frame: 1 TB. The frame sinks below it to long shelves of pages: disk. The accounts pour down onto them.",
+          {
+            "part": "p1001"
+          }
+        ],
+        [
+          12.71,
+          "On \"And\": One page lifts off the shelf, large: 16 KB, one small name in its corner, the rest empty. Three bars grow in turn: neighbour 1 s, memory 2 min, disk page 1 day, the last running off the frame.",
+          {
+            "part": "p1002"
+          }
+        ],
+        [
+          32.7,
+          "On \"Now\": The tall thin tree stands over the shelves; each hop lifts one page, one after another; a calendar counts 30 days. The phone: checking….",
+          {
+            "part": "p1003"
+          }
+        ],
+        [
+          45.41,
+          "On \"So\": The walk stops on one small page holding one name.",
+          {
+            "part": "p1004"
+          }
+        ],
+        [
+          48.67,
+          "Nothing moves.",
+          {
+            "part": "p1005"
+          }
+        ],
+        [
+          50.22,
+          "On \"Fill\": The page grows large and fills with a row of names, page numbers between them. 1,000,000,000 → 2,000,000 → 4,000.",
+          {
+            "part": "p1006"
+          }
+        ],
+        [
+          64.03,
+          "On \"Four\": The tall tree squashes into a wide, shallow one of four levels; its top two levels rise into memory. Two pages lift; the phone: taken. The dial flicks to 3,000,000,000: still four levels.",
+          {
+            "part": "p1007"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The machine fills the frame; the phone keeps its place on the left.",
+      "purpose": "The wall",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "writes",
+      "title": "Writes",
+      "short": "Writes",
+      "start": 605.224,
+      "end": 666.147,
+      "category": "billion",
+      "chapter": "billion",
+      "camera": {
+        "shot": "Flat, front-on: the phone on the left, the machine filling the frame",
+        "angle": "From the front",
+        "move": "Pulls back to hold every item; never a cut inside a scene",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p1101",
+          "say": "Reading is solved. Writing isn't. A billion people open the app, and each time one tiny fact changes: last seen, now. A hundred thousand changes a second, each on a different page. Read the page, change one line, write it back."
+        },
+        {
+          "id": "p1102",
+          "say": "So stop editing pages. Collect thousands of tiny changes in memory, kept in order, and jot each one at the end of a log, so a power cut loses nothing. When memory fills up, pour the whole batch onto the disk as one sorted file. One write, instead of thousands."
+        },
+        {
+          "id": "p1103",
+          "say": "Behind the scenes, small files zip together into bigger ones, so they never pile up. Nothing is ever changed where it lies. A log-structured merge tree. The apps that keep trillions of messages run on it."
+        },
+        {
+          "id": "p1104",
+          "say": "Move the accounts onto it, and writes fly. But reads pay the bill. A name could be in any of those files. And a name that nobody has? You open every single one to be sure."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Reading\": The phone: a chat list, last seen just now flicking from row to row. On the shelves, pages lift and drop at random, orange. 100,000 a second.",
+        "15.3s On \"So\": The pages fall still. Each change lands at the end of one long log, and in a small sorted block above it. The block fills and pours onto the disk as one file. Nothing earlier is touched. writes: thousands → 1.",
+        "33.8s On \"Behind\": Files stack in levels, newest on top; two of them zip together into one larger file a level down.",
+        "47.2s On \"Move\": The phone: mia: the search stops at the second file, taken. Then mia_x9: file after file opens, down to the last."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Reading\": The phone: a chat list, last seen just now flicking from row to row. On the shelves, pages lift and drop at random, orange. 100,000 a second.",
+          {
+            "part": "p1101"
+          }
+        ],
+        [
+          15.26,
+          "On \"So\": The pages fall still. Each change lands at the end of one long log, and in a small sorted block above it. The block fills and pours onto the disk as one file. Nothing earlier is touched. writes: thousands → 1.",
+          {
+            "part": "p1102"
+          }
+        ],
+        [
+          33.79,
+          "On \"Behind\": Files stack in levels, newest on top; two of them zip together into one larger file a level down.",
+          {
+            "part": "p1103"
+          }
+        ],
+        [
+          47.23,
+          "On \"Move\": The phone: mia: the search stops at the second file, taken. Then mia_x9: file after file opens, down to the last.",
+          {
+            "part": "p1104"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The machine fills the frame; the phone keeps its place on the left.",
+      "purpose": "Writes",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "free",
+      "title": "Free",
+      "short": "Free",
+      "start": 666.147,
+      "end": 736.874,
+      "category": "ten-billion",
+      "chapter": "ten-billion",
+      "camera": {
+        "shot": "Flat, front-on: the phone on the left, the machine filling the frame",
+        "angle": "From the front",
+        "move": "Pulls back to hold every item; never a cut inside a scene",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p1201",
+          "say": "Ten billion. More accounts than there are people. And now the slowest answer the app can give is the simplest one: free. Twelve files, twelve reads, almost two weeks on our clock, for a name that isn't anywhere."
+        },
+        {
+          "id": "p1202",
+          "say": "The way out is the strangest trick in this video. Be wrong. On purpose. A little."
+        },
+        {
+          "id": "p1203",
+          "say": "Give every file a strip of bits in memory, all zeros. For each name in the file, scramble it seven different ways, and flip those seven bits to one."
+        },
+        {
+          "id": "p1204",
+          "say": "Now someone types a new name. Scramble it the same seven ways, and look. If even one of those bits is zero, that name was never in the file. Certain. Twelve strips say no: free. The disk never moved."
+        },
+        {
+          "id": "p1205",
+          "say": "And if all seven are one? Other names may have flipped those same bits. So a strip can say maybe when the truth is no: about once in a hundred, for each file, and then that file is read for nothing. It can never say no when the truth is yes. Ten bits a name: twelve gigabytes of memory guarding ten terabytes of disk. A Bloom filter."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Ten\": The dial clicks to 10,000,000,000, leaves. The phone: mia_x9, checking…. Twelve drawers of pages slide open one by one; a calendar flips to 14 days.",
+        "14.2s On \"The\": Everything dims but the phone's spinner.",
+        "20.3s On \"Give\": The frame pushes in until each cell is one 0: twelve strips. A name passes seven small scramblers; seven bits flip to 1. More names; the strips speckle.",
+        "31.2s On \"Now\": mia_x9: seven arcs to seven bits; one is 0, orange; no. Twelve strips stamp no in a row. The phone: free. The shelves below stay still.",
+        "45.8s On \"And\": Another name, all seven bits 1, each tinted by the earlier name that set it; one page lifts: not here. 1 in 100. Two bars: 12 GB over 10 TB."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Ten\": The dial clicks to 10,000,000,000, leaves. The phone: mia_x9, checking…. Twelve drawers of pages slide open one by one; a calendar flips to 14 days.",
+          {
+            "part": "p1201"
+          }
+        ],
+        [
+          14.17,
+          "On \"The\": Everything dims but the phone's spinner.",
+          {
+            "part": "p1202"
+          }
+        ],
+        [
+          20.34,
+          "On \"Give\": The frame pushes in until each cell is one 0: twelve strips. A name passes seven small scramblers; seven bits flip to 1. More names; the strips speckle.",
+          {
+            "part": "p1203"
+          }
+        ],
+        [
+          31.23,
+          "On \"Now\": mia_x9: seven arcs to seven bits; one is 0, orange; no. Twelve strips stamp no in a row. The phone: free. The shelves below stay still.",
+          {
+            "part": "p1204"
+          }
+        ],
+        [
+          45.76,
+          "On \"And\": Another name, all seven bits 1, each tinted by the earlier name that set it; one page lifts: not here. 1 in 100. Two bars: 12 GB over 10 TB.",
+          {
+            "part": "p1205"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The machine fills the frame; the phone keeps its place on the left.",
+      "purpose": "Free",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "how-many",
+      "title": "How many",
+      "short": "How many",
+      "start": 736.874,
+      "end": 791.861,
+      "category": "ten-billion",
+      "chapter": "ten-billion",
+      "camera": {
+        "shot": "Flat, front-on: the phone on the left, the machine filling the frame",
+        "angle": "From the front",
+        "move": "Pulls back to hold every item; never a cut inside a scene",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p1301",
+          "say": "One last screen. How many different people showed up today? Counting exactly means remembering every account you have already seen. Sixteen gigabytes of memory. For one number on a dashboard."
+        },
+        {
+          "id": "p1302",
+          "say": "So throw every account number away."
+        },
+        {
+          "id": "p1303",
+          "pause": "Nothing moves.",
+          "seconds": 1
+        },
+        {
+          "id": "p1304",
+          "say": "Turn each account into a fixed row of coin flips. Scramble its number into bits, always the same bits for the same person, and count the zeros it starts with. Twenty zeros in a row is as rare as twenty heads in a row: about one in a million. So if twenty is the longest run you've seen, roughly a million different people came by."
+        },
+        {
+          "id": "p1305",
+          "say": "One guess like that is shaky. So keep sixteen thousand tiny counters. Let the first bits pick a counter, and average them all."
+        },
+        {
+          "id": "p1306",
+          "say": "Twelve kilobytes. It counts billions, to within one percent, and seeing the same person twice changes nothing. HyperLogLog."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"One\": The phone: a tile here today, loading. Account numbers stream in, some repeating; a pile of them swells past its frame, orange: 16 GB.",
+        "11.3s On \"So\": The pile stops growing. Everything dims but the phone's loading tile.",
+        "13.8s Nothing moves.",
+        "15.1s On \"Turn\": A row of coins across the frame, heads one after another, to twenty. Each number passes the scrambler into a row of bits; its leading zeros are bracketed and counted. One cell keeps the longest run: 7, 12, 20; beside it ≈ 1,000,000.",
+        "39.1s On \"One\": The one cell becomes a grid of small counters; each arriving number lights one of them. 16,384.",
+        "47.8s On \"Twelve\": The swollen pile shrinks into the small grid: 12 KB beside the struck 16 GB. A repeated number arrives: nothing changes. The phone's tile: 2,013,000,000 ± 1 %."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"One\": The phone: a tile here today, loading. Account numbers stream in, some repeating; a pile of them swells past its frame, orange: 16 GB.",
+          {
+            "part": "p1301"
+          }
+        ],
+        [
+          11.26,
+          "On \"So\": The pile stops growing. Everything dims but the phone's loading tile.",
+          {
+            "part": "p1302"
+          }
+        ],
+        [
+          13.79,
+          "Nothing moves.",
+          {
+            "part": "p1303"
+          }
+        ],
+        [
+          15.14,
+          "On \"Turn\": A row of coins across the frame, heads one after another, to twenty. Each number passes the scrambler into a row of bits; its leading zeros are bracketed and counted. One cell keeps the longest run: 7, 12, 20; beside it ≈ 1,000,000.",
+          {
+            "part": "p1304"
+          }
+        ],
+        [
+          39.13,
+          "On \"One\": The one cell becomes a grid of small counters; each arriving number lights one of them. 16,384.",
+          {
+            "part": "p1305"
+          }
+        ],
+        [
+          47.84,
+          "On \"Twelve\": The swollen pile shrinks into the small grid: 12 KB beside the struck 16 GB. A repeated number arrives: nothing changes. The phone's tile: 2,013,000,000 ± 1 %.",
+          {
+            "part": "p1306"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The machine fills the frame; the phone keeps its place on the left.",
+      "purpose": "How many",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5
+    },
+    {
+      "id": "back-to-ten",
+      "title": "Back to ten",
+      "short": "Back to ten",
+      "start": 791.861,
+      "end": 848.056,
+      "category": "close",
+      "chapter": "close",
+      "camera": {
+        "shot": "Flat, front-on: the phone on the left, the machine filling the frame",
+        "angle": "From the front",
+        "move": "Pulls back to hold every item; never a cut inside a scene",
+        "transition": "Dissolve"
+      },
+      "narration": [
+        {
+          "id": "p1401",
+          "say": "Now pull all the way back, and look what happened to the arrows."
+        },
+        {
+          "id": "p1402",
+          "say": "The heap never had any. The graph became two flat rows. The B plus tree packed hundreds of names into every page. The merge tree pours out sorted files. The Bloom filter is strips of bits. HyperLogLog, a small grid of counters. Even the hash maps in today's languages were rebuilt to check a whole group of neighbouring slots at once."
+        },
+        {
+          "id": "p1403",
+          "say": "The reason is that sixty-four-byte gulp, and the disk page below it. Neighbours travel together. Everything else waits. So whatever is used together gets packed together."
+        },
+        {
+          "id": "p1404",
+          "say": "The trees, the rings, the webs: that is how we think. One flat line of numbered cells is what is there. And the plain row from the family chat, the oldest structure of them all, is what every other one keeps turning back into. All the way to ten billion."
+        }
+      ],
+      "visuals": [
+        "0.0s On \"Now\": The frame pulls back: every machine of the video stands in one wide picture, small.",
+        "5.1s On \"The\": Machine by machine, the picture presses flat into a row: the pyramid, the web, the pages, the files, the strips, the grid. On the table a group of slots lights at once: Go · Rust · C++.",
+        "27.6s On \"The\": The 64 B bracket over a run of cells, all lighting at once; beside it one long hop, waiting.",
+        "37.4s On \"The\": The dial runs back from 10,000,000,000 to 10. The frame dives to the first ten cells: the ten names. Above them the pictures of every structure, faint; below, the line."
+      ],
+      "beats": [
+        [
+          0,
+          "On \"Now\": The frame pulls back: every machine of the video stands in one wide picture, small.",
+          {
+            "part": "p1401"
+          }
+        ],
+        [
+          5.08,
+          "On \"The\": Machine by machine, the picture presses flat into a row: the pyramid, the web, the pages, the files, the strips, the grid. On the table a group of slots lights at once: Go · Rust · C++.",
+          {
+            "part": "p1402"
+          }
+        ],
+        [
+          27.61,
+          "On \"The\": The 64 B bracket over a run of cells, all lighting at once; beside it one long hop, waiting.",
+          {
+            "part": "p1403"
+          }
+        ],
+        [
+          37.41,
+          "On \"The\": The dial runs back from 10,000,000,000 to 10. The frame dives to the first ten cells: the ten names. Above them the pictures of every structure, faint; below, the line.",
+          {
+            "part": "p1404"
+          }
+        ]
+      ],
+      "motion": [],
+      "onScreen": [],
+      "composition": "The machine fills the frame; the phone keeps its place on the left.",
+      "purpose": "Back to ten",
+      "assumes": [],
+      "establishes": [],
+      "link": "",
+      "keep": [],
+      "thumb": 0.5
+    }
+  ],
+  "entities": [],
+  "production": {
+    "heroShots": [],
+    "continuity": [
+      "Each chapter starts on a feature of the app on the phone, failing at this size; then the machine behind it fills the frame, every item drawn.",
+      "Pencil design system, lane C: orange is the active thing.",
+      "No caption repeats the narrator; numbers, labels and term names stay."
+    ]
+  },
+  "brief": {
+    "topic": "Every data structure, on one app growing from ten users to ten billion: each one shown breaking.",
+    "hook": {
+      "mode": "supplied",
+      "text": "In December twenty eleven, someone sent a web server one request. No malware. No stolen password. Just sixty-five thousand short, harmless words."
+    },
+    "minutes": 12,
+    "notes": [
+      "Pilot of the restaging the creator picked on 2026-12-12 (\"One app, breaking\"): the first 100 seconds only."
+    ]
+  },
+  "voice": {
+    "engine": "voicestudio",
+    "model": "voxcpm2",
+    "voice": "26df0f64",
+    "speed": 1,
+    "numbers": true,
+    "source": "narration",
+    "script": ""
+  },
+  "assets": [],
+  "edit": {
+    "version": 1,
+    "duck": {
+      "on": true,
+      "amount": -4.5,
+      "attack": 0.15,
+      "lookahead": 0.05,
+      "release": 0.35
+    },
+    "buses": {
+      "music": 0,
+      "effects": -7
+    },
+    "music": [
+      {
+        "id": "mu-tension",
+        "asset": "music/mxkk7hbhexj.wav",
+        "start": 0,
+        "end": 26.01,
+        "gain": -3.2,
+        "duck": true,
+        "fadeIn": 0.6,
+        "fadeOut": 0.5
+      },
+      {
+        "id": "mu-warm",
+        "asset": "music/mxkk7k1yqhq.wav",
+        "start": 26.23,
+        "end": 94.363,
+        "gain": -4.4,
+        "duck": true,
+        "fadeIn": 1.2,
+        "fadeOut": 1.6
+      },
+      {
+        "id": "mu-click",
+        "asset": "music/mxkk7o0lhko.wav",
+        "start": 98.373,
+        "end": 124.003,
+        "gain": -6.1,
+        "duck": true,
+        "fadeIn": 0.25,
+        "fadeOut": 2.2
+      }
+    ]
+  }
+}

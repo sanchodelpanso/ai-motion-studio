@@ -1,0 +1,16 @@
+{
+ "about": "The pencil system's type: Pencil drawing v2's own faces (JetBrains Mono for chips, captions and code; Roboto Condensed bold for titles and big figures), baked by ../../studio/fonts/bake.py (FONTS_HOME=<this folder>) into ../glyphs/<font>.json. The files are the app's @fontsource packages (node_modules/@fontsource/<family>/files, latin, .woff), open (OFL / Apache).",
+ "fonts": {
+  "pencil": {
+   "name": "JetBrains Mono + Roboto Condensed",
+   "about": "v2's type: cream mono on near-black chips, spaced mono caps for captions, heavy condensed caps for a title.",
+   "license": "OFL (JetBrains Mono), Apache 2.0 (Roboto Condensed)",
+   "faces": {
+    "label": { "file": "jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff" },
+    "strong": { "file": "jetbrains-mono/files/jetbrains-mono-latin-700-normal.woff" },
+    "numeral": { "file": "roboto-condensed/files/roboto-condensed-latin-700-normal.woff" },
+    "code": { "file": "jetbrains-mono/files/jetbrains-mono-latin-500-normal.woff" }
+   }
+  }
+ }
+}

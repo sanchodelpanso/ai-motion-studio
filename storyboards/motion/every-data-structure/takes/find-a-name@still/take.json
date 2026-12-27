@@ -1,0 +1,15 @@
+{
+ "$name": "find-a-name@still",
+ "scene": "find-a-name",
+ "length": 94.817,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"id":"camera","type":"camera","params":{"orbit":[0,240,0,0,0,3000,20,900]},"ch":{},"about":"the flat front view of the whole stage","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"hud","type":"hud","params":{"spec":"{\"box\":{\"name\":\"mia\",\"stamp\":\"taken\"},\"dial\":{\"i\":2,\"n\":\"1,000,000\",\"place\":\"a city\"},\"meter\":{\"v\":1e-7,\"t\":\"0.1 µs\"},\"board\":{\"marks\":2,\"chips\":[[\"array\",\"j\"],[\"queue\",\"j\"],[\"stack\",\"j\"],[\"linked list\",\"a\"],[\"sorted array\",\"j\"],[\"hash map\",\"j\"]]}}"},"ch":{},"about":"the box, the dial, the meter, the board","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"pic","type":"picture","params":{"spec":"{\"kind\":\"table\",\"name\":\"mia\",\"slot\":\"417,203\",\"note\":\"about a third of the slots stay empty\",\"slots\":[\"ria\",\"\",\"sam\",\"lou\",\"\",\"mia\",\"mio\",\"ava\",\"\",\"tom\",\"ned\",\"ivy\",\"\",\"gus\",\"uma\",\"\",\"rex\",\"amy\",\"\",\"jon\"]}"},"ch":{},"about":"the textbook picture: table","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"strip","type":"strip","params":{"spec":"{\"label\":\"memory\",\"cw\":112,\"cells\":[{\"t\":\"lou\",\"f\":\"rest\",\"n\":\"417,199\"},{\"t\":\"\",\"f\":\"cream\",\"n\":\"417,200\"},{\"t\":\"ria\",\"f\":\"rest\",\"n\":\"417,201\"},{\"t\":\"\",\"f\":\"cream\",\"n\":\"417,202\"},{\"t\":\"mia\",\"f\":\"chip\",\"n\":\"417,203\"},{\"t\":\"mio\",\"f\":\"rest\",\"n\":\"417,204\"},{\"t\":\"\",\"f\":\"cream\",\"n\":\"417,205\"},{\"t\":\"tom\",\"f\":\"rest\",\"n\":\"417,206\"},{\"t\":\"ava\",\"f\":\"rest\",\"n\":\"417,207\"}],\"arcs\":[{\"a\":-1.2,\"b\":4,\"t\":\"417,203\",\"lift\":46},{\"a\":4,\"b\":5,\"lift\":12,\"dash\":[5,5],\"lw\":2}]}"},"ch":{},"about":"the strip: memory","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1797034600398,"notes":"still of find-a-name"}
+}

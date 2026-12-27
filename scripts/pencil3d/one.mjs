@@ -1,0 +1,10 @@
+import { chromium } from 'playwright-core';
+const [q, out] = process.argv.slice(2);
+const browser = await chromium.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', args: ['--enable-gpu', '--ignore-gpu-blocklist', '--use-angle=metal'] });
+const page = await browser.newPage({ viewport: { width: 1600, height: 900 }, deviceScaleFactor: 2 });
+page.on('pageerror', e => console.log('[page error]', e.message));
+page.on('console', m => { if (m.type() === 'error') console.log('[page]', m.text().slice(0, 800)); });
+await page.goto(`http://127.0.0.1:5173/scripts/pencil3d/index.html?${q}`);
+await page.waitForFunction(() => window.__ready === true, null, { timeout: 120000 });
+await page.screenshot({ path: out, clip: { x: 0, y: 0, width: 1600, height: 900 } });
+await browser.close();

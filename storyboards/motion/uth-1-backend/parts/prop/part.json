@@ -1,0 +1,13 @@
+{
+ "$name": "prop",
+ "about": "A model standing as it is: src the file in the mesh library (models/….glb), built in Blender or generated; skin a JSON map {Blender material name: look material name} over the look's own.",
+ "size": [300,300],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/<name>.glb"},
+  "skin": {"kind":"text","default":"","about":"{\"ceramic\": \"stone\"}"},
+  "shadow": {"kind":"text","default":"yes","about":"yes | no: thin glass throws none"}
+ },
+ "channels": {},
+ "code": {"file":"parts/prop/prop.js"},
+ "made": {"by":"hand","at":1796259158619}
+}

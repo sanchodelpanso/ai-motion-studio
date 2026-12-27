@@ -1,0 +1,7 @@
+# The slab that carries Moscow: porcelain on oak, with the screw that lifts it. z 0 = the sea, its top at 40 when it is home.
+top = extrude2d([(144.5,0.0),(72.3,125.1),(-72.2,125.1),(-144.5,0.0),(-72.3,-125.1),(72.3,-125.1)], 31, 40) | bevel(top_rim, 1.6, segs=3) | mat("porcelain", color=(0.93,0.91,0.86), roughness=0.75)
+wood = extrude2d([(144.5,0.0),(72.3,125.1),(-72.2,125.1),(-144.5,0.0),(-72.3,-125.1),(72.3,-125.1)], 7, 31) | bevel(bottom_rim, 1.4, segs=2) | mat("oak", color=(0.76,0.62,0.45), roughness=0.62)
+_cuff = revolve([(0,-1),(13,-1),(13,7.5),(0,7.5)], segs=32)
+cuffs = union([_cuff | move(x, y, 0) for (x,y) in [(-112, -34), (112, -34), (-62, 92), (62, 92)]]) | mat("brass", color=(0.74,0.58,0.33), metallic=0.85, roughness=0.38)
+screw = thread(8.6, 10.2, 5.5, 46) | move(0, 62, -246) | mat("iron", color=(0.30,0.31,0.33), metallic=0.5, roughness=0.5)
+screwcore = cyl(8.8, 256, at=(0, 62, -120)) | mat("iron", color=(0.30,0.31,0.33), metallic=0.5, roughness=0.5)

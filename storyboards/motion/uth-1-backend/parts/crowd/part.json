@@ -1,0 +1,31 @@
+{
+ "$name": "crowd",
+ "about": "Many of one small thing (a Blender model drawn many times), each with the look's print: request cards or job slips. mode wall (rows standing, landing in one wave), river (lying, running along +x in lanes), radial (coming in round a place and leaving), hall (standing on a floor, crossing it), queue (one behind another, marching to the head).",
+ "size": [600,300],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/….glb"},
+  "n": {"kind":"number","default":60,"about":"how many"},
+  "mode": {"kind":"text","default":"river","about":"wall | river | radial | hall | queue"},
+  "print": {"kind":"text","default":"request","about":"request | slip | none"},
+  "w": {"kind":"number","default":600,"about":"length, mm"},
+  "d": {"kind":"number","default":300,"about":"width, mm"},
+  "sc": {"kind":"number","default":1,"about":"each one's size"},
+  "cols": {"kind":"number","default":10,"about":"wall: cards a row"},
+  "gap": {"kind":"number","default":34,"about":"wall: rows apart; queue: slips apart"},
+  "lanes": {"kind":"number","default":3,"about":"river: lanes"},
+  "r0": {"kind":"number","default":200,"about":"radial: how near they come"},
+  "r1": {"kind":"number","default":620,"about":"radial: where they come from"},
+  "band": {"kind":"number","default":120,"about":"radial: how deep they stand"},
+  "y": {"kind":"number","default":12,"about":"hall, queue: the floor's height"},
+  "face": {"kind":"text","default":"","about":"hall, queue: which way they face, radians"},
+  "seed": {"kind":"number","default":1,"about":"layout"}
+ },
+ "channels": {
+  "in": {"kind":"number","default":1,"about":"landed / how many, 0 → 1"},
+  "flow": {"kind":"number","default":0,"about":"moved, mm"},
+  "fill": {"kind":"number","default":0,"about":"hall: how full, 0 → 1"},
+  "out": {"kind":"number","default":0,"about":"radial: gone again, 0 → 1"}
+ },
+ "code": {"file":"parts/crowd/crowd.js"},
+ "made": {"by":"hand","at":1796289992942}
+}

@@ -57,6 +57,7 @@ export function at(x, y, s, fn) { g.save(); g.translate(x, y); g.scale(s, s); tr
  * (ox, oy) slides the grid and dots with the camera, so a pan reads as travel over one surface.
  */
 export function ground(dark = 0, ox = 0, oy = 0) {
+  if (globalThis.__theme) return globalThis.__theme.ground(g, dark);   // a light version (theme.js, ?theme=)
   if (dark < 1) {
     g.fillStyle = C.GROUND; g.fillRect(0, 0, W, H);
     g.fillStyle = C.DOT;

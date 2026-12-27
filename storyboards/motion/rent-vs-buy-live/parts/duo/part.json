@@ -1,0 +1,23 @@
+{
+ "$name": "duo",
+ "about": "A hero pair run live (pack/heroes.json): renter left, buyer right, cards of the month's numbers, a coin tube of savings beside each; repairs fall as bricks, UNDERWATER, JOB LOSS, missed payments and the forced sale happen as m passes them.",
+ "size": [500,300],
+ "params": {
+  "hero": {"kind":"text","default":"detroit-2006"},
+  "house": {"kind":"text","default":""},
+  "unit": {"kind":"number","default":2000,"about":"dollars a coin"},
+  "gap": {"kind":"number","default":125}
+ },
+ "channels": {
+  "m": {"kind":"number","default":0},
+  "dropBuy": {"kind":"number","default":1},
+  "dropRent": {"kind":"number","default":1},
+  "litBuy": {"kind":"number","default":1},
+  "litRent": {"kind":"number","default":1},
+  "cards": {"kind":"number","default":1},
+  "tilt": {"kind":"number","default":0},
+  "on": {"kind":"number","default":1}
+ },
+ "code": {"file":"parts/duo/duo.js"},
+ "made": {"by":"hand","at":1797206937691}
+}

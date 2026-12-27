@@ -1,0 +1,15 @@
+{
+ "$name": "in-order@still",
+ "scene": "in-order",
+ "length": 86.35,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"id":"camera","type":"camera","params":{"orbit":[0,240,0,0,0,3000,20,900]},"ch":{},"about":"the flat front view of the whole stage","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"hud","type":"hud","params":{"spec":"{\"box\":{\"label\":\"next to run out\",\"name\":\"0:10\"},\"dial\":{\"i\":2,\"n\":\"1,000,000\",\"place\":\"a city\"},\"board\":{\"marks\":2,\"chips\":[[\"array\",\"j\"],[\"queue\",\"j\"],[\"stack\",\"j\"],[\"linked list\",\"a\"],[\"sorted array\",\"j\"],[\"hash map\",\"j\"],[\"balanced tree\",\"a\"],[\"heap\",\"j\"]]}}"},"ch":{},"about":"the box, the dial, the meter, the board","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"pic","type":"picture","params":{"spec":"{\"kind\":\"tree\",\"nodes\":[\"0:10\",\"0:25\",\"1:40\",\"2:00\",\"0:50\",\"9:15\",\"4:30\"],\"slots\":true,\"on\":[0],\"r\":40,\"s\":19,\"gap\":150}"},"ch":{},"about":"the textbook picture: tree","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"id":"strip","type":"strip","params":{"spec":"{\"label\":\"memory\",\"cw\":104,\"cells\":[{\"t\":\"0:10\",\"f\":\"chip\"},{\"t\":\"0:25\",\"f\":\"rest\"},{\"t\":\"1:40\",\"f\":\"rest\"},{\"t\":\"2:00\",\"f\":\"rest\"},{\"t\":\"0:50\",\"f\":\"rest\"},{\"t\":\"9:15\",\"f\":\"rest\"},{\"t\":\"4:30\",\"f\":\"rest\"},{\"f\":\"gap\",\"n\":\"\"},{\"t\":\"3:20\",\"f\":\"rest\",\"n\":\"999,999\"}],\"arcs\":[{\"a\":0,\"b\":1,\"lift\":14},{\"a\":0,\"b\":2,\"lift\":30},{\"a\":1,\"b\":3,\"lift\":30,\"dash\":[6,5]},{\"a\":1,\"b\":4,\"lift\":46,\"dash\":[6,5]}]}"},"ch":{},"about":"the strip: memory","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1797034600404,"notes":"still of in-order"}
+}

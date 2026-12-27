@@ -11,7 +11,7 @@ import { useMotionPlayback } from '../mg/playback.ts';
 import { useAssetImages } from '../storyboard/asset-images.ts';
 import type { ShareView } from '../storyboard/share.ts';
 import { drawSketch, drawnInLook, SKETCH_FONTS } from '../storyboard/sketches/index.ts';
-import { chapterEnd, chapterStart, durationOf, frameOf, pad2, sceneAt, timecode, type FrameArea } from '../storyboard/types.ts';
+import { chapterEnd, chapterStart, durationOf, fpsOf, frameOf, pad2, sceneAt, timecode, type FrameArea } from '../storyboard/types.ts';
 
 /** A part of the picture to comment on: its scene, the seconds into it, and the part of the frame. */
 export interface FrameMark { scene: string; at: number; area: FrameArea }
@@ -95,10 +95,10 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene,
 
   // Frames are drawn on demand, and every frame while it plays; the picture follows the sound's clock.
   useEffect(() => {
-    let raf = 0, last = 0, disposed = false;
+    let raf = 0, last = 0, drawnAt = -1e9, disposed = false;
     const fit = () => {
       const c = canvas.current!, dpr = Math.min(2, devicePixelRatio || 1), w = Math.max(320, Math.round(frame.current!.clientWidth * dpr)), [fw, fh] = frameOf(view.doc);
-      if (c.width !== w || c.height !== Math.round(w * fh / fw)) { c.width = w; c.height = Math.round(w * fh / fw); }
+      if (c.width !== w || c.height !== Math.round(w * fh / fw)) { c.width = w; c.height = Math.round(w * fh / fw); drawnAt = -1e9; }
       invalidate();
     };
     const ro = new ResizeObserver(fit);
@@ -115,6 +115,9 @@ export default function ReviewPlayer({ view, counts, seekTo, pauseWhen, onScene,
         if (T.current >= d.duration) { T.current = d.duration - 0.001; setPlaying(false); }
       }
       audio.current!.sync(T.current, L.playing, 1);
+      // the picture as often as the video has frames, whatever the display's rate (as the board's player, Board.tsx)
+      if (now - drawnAt < 1000 / Math.max(30, fpsOf(d)) - 2) { head.current!.style.left = `${T.current / d.duration * 100}%`; wake.current(); return; }
+      drawnAt = now;
       const i = sceneAt(d, T.current), s = d.scenes[i];
       drawSketch(canvas.current!.getContext('2d')!, d, i, (T.current - s.start) / durationOf(s), false, undefined, true);
       head.current!.style.left = `${T.current / d.duration * 100}%`;

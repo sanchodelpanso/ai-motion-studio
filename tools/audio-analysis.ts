@@ -8,6 +8,7 @@ import { mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/p
 import path from 'node:path';
 import type { AnalysedWord, AudioAnalysis, BoardAnalysis, PeakLevel, Silence, SilenceKind } from '../src/editor/analysis.ts';
 import { alignmentWords, type CharacterAlignment } from '../src/voice/alignment.ts';
+import { rawFile } from '../src/voice/noise.ts';
 import { boardSoundDir, readSoundManifest } from './sound.ts';
 import { readStoryboard } from './storyboard-store.ts';
 import { boardVoiceDir, readVoiceManifest } from './voice.ts';
@@ -257,6 +258,8 @@ interface Item {
   align?: string;
   /** A voice clip's spoken text. */
   text?: string;
+  /** A cleaned clip's audio as it came (tools/voice-noise.ts): its pauses are found in that, so cleaning moves no pause a cut is made at. */
+  raw?: string;
   cacheDir: string;
   cacheName: string;
 }
@@ -265,10 +268,10 @@ const hashes = new Map<string, string>();
 /** What the analysis is worked out from: the audio, its timings and its text. Read again only when the files change. */
 async function itemHash(item: Item): Promise<string> {
   const audio = await stat(item.file), timings = item.align && existsSync(item.align) ? await stat(item.align) : null;
-  const known = JSON.stringify([item.file, audio.size, audio.mtimeMs, timings?.size, timings?.mtimeMs, item.text]);
+  const known = JSON.stringify([item.file, audio.size, audio.mtimeMs, timings?.size, timings?.mtimeMs, item.text, !!item.raw]);
   const hit = hashes.get(known);
   if (hit) return hit;
-  const h = createHash('sha256').update(JSON.stringify([ANALYSIS_VERSION, item.group, item.text ?? null])).update(await readFile(item.file));
+  const h = createHash('sha256').update(JSON.stringify([ANALYSIS_VERSION, item.group, item.text ?? null, ...(item.raw ? ['raw'] : [])])).update(await readFile(item.file));
   if (timings) h.update(await readFile(item.align!));
   const hash = h.digest('hex').slice(0, 16);
   hashes.set(known, hash);
@@ -295,7 +298,9 @@ async function cachedAnalysis(item: Item, hash: string): Promise<AudioAnalysis |
 async function analyseItem(item: Item, hash: string): Promise<AudioAnalysis> {
   const pcm = await decodeFile(item.file);
   const timings = item.align && existsSync(item.align) ? JSON.parse(await readFile(item.align, 'utf8')) as CharacterAlignment : null;
-  const analysis = analysePcm(pcm, { ...(item.text !== undefined && { text: item.text }), alignment: timings });
+  const options = { ...(item.text !== undefined && { text: item.text }), alignment: timings };
+  const analysis = analysePcm(pcm, options);
+  if (item.raw) { const { silences, words } = analysePcm(await decodeFile(item.raw), { ...options, levels: [] }); Object.assign(analysis, { silences, ...(words && { words }) }); }
   const file = cachePath(item, hash);
   await mkdir(item.cacheDir, { recursive: true });
   // Only the newest analysis of a file is kept.
@@ -315,7 +320,8 @@ async function boardItems(board: string): Promise<Item[]> {
   const items: Item[] = [];
   for (const c of voice?.clips ?? []) {
     const file = inside(voiceDir, c.file);
-    if (file) items.push({ group: 'clips', key: c.id, file, align: path.join(voiceDir, `clip-${c.id}.align.json`), text: c.text, cacheDir: path.join(voiceDir, 'analysis'), cacheName: c.id });
+    const raw = c.cleaned && inside(voiceDir, rawFile(c.file));
+    if (file) items.push({ group: 'clips', key: c.id, file, ...(raw && existsSync(raw) && { raw }), align: path.join(voiceDir, `clip-${c.id}.align.json`), text: c.text, cacheDir: path.join(voiceDir, 'analysis'), cacheName: c.id });
   }
   const sounds: [Item['group'], string | undefined][] = [
     ['music', sound?.music?.file], ...(doc?.edit?.music ?? []).map(m => ['music', m.asset] as [Item['group'], string]),

@@ -1,0 +1,124 @@
+{
+ "$name": "three-thousand-worlds@rev-df7e7e",
+ "scene": "three-thousand-worlds",
+ "length": 48.453,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"ch":{"light":1,"season":0,"cool":0},"id":"stage","type":"stage","about":"Bright tabletop warming smoothly into the dark walnut tray room.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{"wk":200,"plants":0,"berlin":0,"since":12,"train":0,"rails":0.28,"pieces":0,"names":0,"sign":1.75,"big":1.4,"focus":0.18},"id":"map","type":"theatre","about":"The framed war board shrinking cleanly into one porcelain tile of 3,000.","params":{"cut":0,"board":1},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"date2","type":"datecard","about":"Fades cleanly out from Scene 2.","params":{"w":520,"h":140},"at":{"x":-1330,"y":110,"z":-640}},
+  {"ch":{"cord":0,"cordAlpha":0,"pins":1,"lit":1,"war":200,"panel":1},"id":"check","type":"check","about":"The 76 brass sliders along the front oak edge.","params":{"truckAt":6.45,"breakAt":8.633},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{"wipe":1},"id":"wars","type":"wars","about":"3,000 real Monte Carlo runs in a walnut tray; 1,321 drop out, 1,679 remain.","at":{"x":0,"y":0,"z":0}},
+  {"ch":{},"id":"camera","type":"camera","about":"Front-on from above.","params":{"orbit":[-560,0,10,0,52,3720,24]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "components": {
+  "check": {
+   "about": "The test on the map: the real front as a gold cord, 66 pins, and 76 brass sliders on the board's front edge.",
+   "size": [3000,2200],
+   "params": {"truckAt":{"kind":"number","default":0},"breakAt":{"kind":"number","default":0}},
+   "channels": {
+    "time": {"kind":"number","default":0},
+    "zoom": {"kind":"number","default":1},
+    "cord": {"kind":"number","default":0},
+    "cordAlpha": {"kind":"number","default":1},
+    "pins": {"kind":"number","default":0},
+    "lit": {"kind":"number","default":0},
+    "war": {
+     "kind": "number",
+     "default": 0,
+     "about": "weeks since 22 June 1941 from 24 on: the places wrong that month ring red"
+    },
+    "miss": {"kind":"number","default":0,"about":"Tikhvin rings red"},
+    "hide": {"kind":"number","default":0},
+    "off": {"kind":"number","default":0,"about":"pins gone"},
+    "name": {"kind":"number","default":0,"about":"TIKHVIN"},
+    "tally": {"kind":"number","default":0,"about":"how many of 66 are right"},
+    "panel": {"kind":"number","default":0},
+    "truck": {"kind":"number","default":0},
+    "breaks": {"kind":"number","default":0},
+    "roll": {"kind":"number","default":0,"about":"which run's numbers the sliders show"}
+   },
+   "code": {"file":"takes/three-thousand-worlds@rev-df7e7e/check.js"}
+  },
+  "stage": {
+   "about": "The room's light: soft key from the upper left, pale room or the dark room of the walnut tray.",
+   "size": [3000,3000],
+   "params": {"bg":{"kind":"text","default":"#dcd8cd"}},
+   "channels": {
+    "light": {"kind":"number","default":1},
+    "cool": {"kind":"number","default":0},
+    "dark": {"kind":"number","default":0,"about":"0 pale room → 1 dark room"},
+    "ao": {"kind":"number","default":1,"about":"contact shade"},
+    "season": {"kind":"number","default":1,"about":"0 autumn → 1 winter"},
+    "lens": {"kind":"number","default":1,"about":"tilt-shift softness"},
+    "near": {"kind":"number","default":1}
+   },
+   "code": {"file":"takes/three-thousand-worlds@rev-df7e7e/stage.js"}
+  },
+  "theatre": {
+   "about": "The eastern front as a porcelain map run from one recorded war (M41): the German wash and the red dashed front, armies, four panzer groups, railways with trains, workshops, and Moscow on a platform that rises out of it.",
+   "size": [4200,3200],
+   "params": {
+    "board": {"kind":"number","default":0,"about":"1 = can be cut to a board and shrunk (zoom)"},
+    "cut": {"kind":"number","default":0,"about":"the value of train at which the lines into Moscow are cut"}
+   },
+   "channels": {
+    "wk": {"kind":"number","default":0,"about":"weeks since 22 June 1941"},
+    "time": {"kind":"number","default":0,"about":"seconds, for smoke, turrets, snowfall"},
+    "since": {"kind":"number","default":0,"about":"seconds since Moscow began to lift"},
+    "back": {"kind":"number","default":0,"about":"1 while the war runs backwards"},
+    "hop": {"kind":"number","default":0,"about":"the counters jump, a wave from west to east"},
+    "plants": {"kind":"number","default":0},
+    "rails": {"kind":"number","default":0},
+    "train": {"kind":"number","default":0,"about":"how far the trains have run, hundreds of km"},
+    "lift": {"kind":"number","default":0,"about":"Moscow out of the map, 0 → 1"},
+    "away": {"kind":"number","default":0,"about":"Moscow glides clear above frame so the open pit is unobstructed"},
+    "dark": {"kind":"number","default":0,"about":"Moscow falls still and grey"},
+    "names": {"kind":"number","default":1},
+    "hub": {"kind":"number","default":0,"about":"the lines into Moscow brighten"},
+    "berlin": {"kind":"number","default":0,"about":"the lights of Berlin"},
+    "jam": {"kind":"number","default":0,"about":"cut lines redden outwards, signals fall to stop"},
+    "race": {"kind":"number","default":0,"about":"two fronts run at Berlin, neither arrives"},
+    "focus": {"kind":"number","default":0,"about":"all but the trains and Moscow dims"},
+    "big": {"kind":"number","default":1,"about":"the size of the name plates"},
+    "land": {"kind":"number","default":0,"about":"seconds since Moscow dropped back"},
+    "pieces": {"kind":"number","default":1,"about":"armies and tanks, 0 gone"},
+    "zoom": {"kind":"number","default":1,"about":"the map's size"},
+    "cutout": {"kind":"number","default":0,"about":"1 = cut to the board, 2 = gone"},
+    "sign": {"kind":"number","default":1,"about":"the size of Moscow's sign"},
+    "front": {"kind":"number","default":1,"about":"the red dashed line, drawn from the middle outwards"}
+   },
+   "code": {"file":"takes/three-thousand-worlds@rev-df7e7e/theatre.js"}
+  },
+  "wars": {
+   "about": "3,000 cards, each one real run of the Monte Carlo playing its own war.",
+   "size": [5400,4400],
+   "params": {},
+   "channels": {
+    "time": {"kind":"number","default":0},
+    "zoom": {"kind":"number","default":1},
+    "show": {"kind":"number","default":0},
+    "wk": {"kind":"number","default":0},
+    "count": {"kind":"number","default":3000},
+    "counter": {"kind":"number","default":1},
+    "h1": {"kind":"number","default":0,"about":"the USSR broke"},
+    "h2": {"kind":"number","default":0,"about":"Japan attacked"},
+    "h3": {"kind":"number","default":0,"about":"over too early"},
+    "go": {"kind":"number","default":0,"about":"seconds since the failed cards fell"},
+    "close": {"kind":"number","default":0},
+    "dots": {"kind":"number","default":0,"about":"Moscow held"},
+    "untag": {"kind":"number","default":0},
+    "pass": {"kind":"number","default":0,"about":"the kept cards' edges light, west to east"},
+    "pick": {"kind":"number","default":0},
+    "grow": {"kind":"number","default":1,"about":"one card becomes 3,000"},
+    "home": {"kind":"number","default":0},
+    "wipe": {"kind":"number","default":1,"about":"the big map becomes a card"},
+    "fade": {"kind":"number","default":0,"about":"the others sink into shadow"},
+    "rimlit": {"kind":"number","default":0}
+   },
+   "code": {"file":"takes/three-thousand-worlds@rev-df7e7e/wars.js"}
+  }
+ }
+}

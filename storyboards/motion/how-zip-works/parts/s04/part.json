@@ -1,0 +1,30 @@
+{
+ "$name": "s04",
+ "about": "SC 04 the-note, on the bench: steel tweezers pinch the second to_be and carry it off; they bring back a blank slip and lay it in the gap; it is written as said, ← 13 (an amber arc back over thirteen tiles, a dot on each) and |— 5 —| (the same mark lights under the five letters copied), captioned back and copy; big strips of tape; the note shrinks into two dashed tile places (it costs two letters), a tag under it: back 13 · copy 5; the byte ruler loses its last three marks (−3), 18 → 15 bytes; the row and the ruler close up.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "grab": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the tweezers come in, pinch the second to_be, lift it and carry it off"
+  },
+  "bring": {"kind":"progress","default":0,"about":"the tweezers bring the blank slip into the gap"},
+  "release": {"kind":"progress","default":0,"about":"the tweezers let go and leave down to the right"},
+  "dist": {"kind":"progress","default":0,"about":"← 13 is written"},
+  "arc": {"kind":"progress","default":0,"about":"the arc runs back over thirteen tiles (a dot on each)"},
+  "len": {"kind":"progress","default":0,"about":"|— 5 —| is written"},
+  "span": {"kind":"progress","default":0,"about":"the amber dimension line under the five letters copied"},
+  "tape": {"kind":"progress","default":0,"about":"two strips of tape on the slip's corners"},
+  "clean": {"kind":"progress","default":0,"about":"the highlighter and the dimension line under the first five fade"},
+  "two": {"kind":"progress","default":0,"about":"two dashed tile places show; the slip shrinks into them"},
+  "recentre": {"kind":"progress","default":0,"about":"the row and the ruler close up and re-centre"},
+  "ruler": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the byte ruler: its last three marks go (dashed amber, −3) and its reading ticks 18 → 15 bytes"
+  }
+ },
+ "code": {"file":"parts/s04/s04.js"},
+ "made": {"by":"hand","at":1796677719231}
+}

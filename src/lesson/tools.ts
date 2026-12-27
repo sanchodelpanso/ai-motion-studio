@@ -3,6 +3,7 @@
 // itself, a viewfinder (corner marks, thirds, the stop as a badge, reticles sharp or soft), buttons to other views, a
 // Capture button and its flash, answer cards, and the ending's ribbon and progress. HTML over the canvas, in the lesson's
 // shadow root, on the 960 × 600 card's own pixels (ui.ts STAGE); built for one step and dropped with it.
+import { performance, requestAnimationFrame } from './clock.ts';
 import type { Lesson, Reticle, Step } from './types.ts';
 import { STAGE } from './size.ts';
 

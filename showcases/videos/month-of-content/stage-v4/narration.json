@@ -1,0 +1,121 @@
+{
+ "board": "month-of-content",
+ "scenes": [
+  {
+   "id": "an-hour",
+   "title": "An hour, then nothing",
+   "parts": [
+    {
+     "id": "p0101",
+     "say": "If you run a small business, social media gets whatever time is left. You spend an hour on one post, and then nothing goes out for weeks."
+    }
+   ]
+  },
+  {
+   "id": "a-month",
+   "title": "A whole month in 30 minutes",
+   "parts": [
+    {
+     "id": "p0201",
+     "say": "Here's the other way. In one sitting, you plan a whole month of posts, all 24 of them, and you schedule them, in under 30 minutes."
+    }
+   ]
+  },
+  {
+   "id": "the-steps",
+   "title": "The firm and the four steps",
+   "parts": [
+    {
+     "id": "p0301",
+     "say": "We'll follow a small accounting firm as it plans its February, and it takes 4 steps: finding ideas, putting them on a calendar, writing the posts and scheduling them."
+    }
+   ]
+  },
+  {
+   "id": "ideas",
+   "title": "Your clients already wrote them",
+   "parts": [
+    {
+     "id": "p0401",
+     "say": "Start with the ideas, and don't try to invent them. Open your sent emails and look for the questions clients asked you this month, because every answer you wrote back is already a post."
+    }
+   ]
+  },
+  {
+   "id": "twelve",
+   "title": "Twelve ideas",
+   "parts": [
+    {
+     "id": "p0501",
+     "say": "Then add 2 other kinds of post: a client story, like the café owner who had missed 9,000 dollars in deductions, and a reminder that a deadline is coming up."
+    },
+    {
+     "id": "p0502",
+     "say": "Take 4 of each, and you have 12 ideas."
+    }
+   ]
+  },
+  {
+   "id": "calendar",
+   "title": "One kind per day",
+   "parts": [
+    {
+     "id": "p0601",
+     "say": "Next comes the calendar, where each kind gets its own day: tips go out on Tuesdays, stories on Wednesdays and reminders on Thursdays."
+    },
+    {
+     "id": "p0602",
+     "say": "That puts 12 ideas on 12 days, and February is planned."
+    }
+   ]
+  },
+  {
+   "id": "writing",
+   "title": "Twenty-four drafts",
+   "parts": [
+    {
+     "id": "p0701",
+     "say": "Then comes the writing, and ChatGPT does the first draft: paste in all 12 ideas with one saved prompt that asks for each idea twice, once as a LinkedIn post and once as a shorter Facebook post, and you get 24 drafts back in about a minute."
+    }
+   ]
+  },
+  {
+   "id": "fixes",
+   "title": "Three fixes",
+   "parts": [
+    {
+     "id": "p0801",
+     "say": "Each draft still needs you, but only for about 30 seconds: cut the hype it opens with, swap the vague claim for your real number, and add one detail that only you would know."
+    }
+   ]
+  },
+  {
+   "id": "scheduling",
+   "title": "Buffer fills the month",
+   "parts": [
+    {
+     "id": "p0901",
+     "say": "The last step is scheduling, and in Buffer you set your posting times only once: Tuesday, Wednesday and Thursday at 9."
+    },
+    {
+     "id": "p0902",
+     "say": "After that, you add each post to the queue in calendar order, and Buffer drops it into the next free slot."
+    }
+   ]
+  },
+  {
+   "id": "next-month",
+   "title": "Only the ideas are new",
+   "parts": [
+    {
+     "id": "p1001",
+     "say": "That's 28 minutes, and February is done, with 24 posts that go out on their own."
+    },
+    {
+     "id": "p1002",
+     "say": "Next month, the days, the prompt and the posting times are already set, so all you bring is new questions."
+    }
+   ]
+  }
+ ]
+}

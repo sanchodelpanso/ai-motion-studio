@@ -1595,5 +1595,138 @@
         "fadeOut": 1.8
       }
     ]
+  },
+  "sequence": {
+    "notes": [
+      {
+        "id": "mx7lx3ut2ihu",
+        "n": 1,
+        "start": 5.417,
+        "end": 5.458,
+        "text": "Match style and fonts\n\n[Reference: @board:sff-1-is-the-stock-market-random-v4/the-blind-spot \"Is the Stock Market Random?\", SC 08 The blind spot at 9:56:05 (62.0 s into the scene), area x 30–90%, y 28–84% of the frame; picture attached]\n[Area: x 8–80%, y 21–88% of the frame; frame 130 at 24 fps; covers blocks2 \"blocks\"; take down-a-quarter@collage]",
+        "image": "refs/sff-1-is-the-stock-market-random-v4-the--1796305492336.png",
+        "images": [
+          "refs/sff-1-is-the-stock-market-random-v4-the--1796305492336.png"
+        ],
+        "at": 1796305507013
+      },
+      {
+        "id": "mx7m087187os",
+        "n": 2,
+        "start": 62.625,
+        "end": 62.667,
+        "text": "fix shadows, why its v liek shape\n[Area: x 79–84%, y 37–72% of the frame; frame 1503 at 24 fps; covers wayback \"way\"; take percent-of-what@collage]",
+        "at": 1796305652605
+      },
+      {
+        "id": "mx7m2kokg0dr",
+        "n": 3,
+        "start": 78.583,
+        "end": 78.625,
+        "text": "make sure we are using same ruller as in ep 1\n[Reference: @board:sff-1-is-the-stock-market-random-v4/the-shape \"Is the Stock Market Random?\", SC 03 The shape at 2:04:22 (45.6 s into the scene), area x 1–98%, y 81–100% of the frame; picture attached]\n[Area: x 4–97%, y 65–89% of the frame; frame 1886 at 24 fps; covers fiveyears \"years\"; take percent-of-what@collage]",
+        "image": "refs/sff-1-is-the-stock-market-random-v4-the--1796305756580.png",
+        "images": [
+          "refs/sff-1-is-the-stock-market-random-v4-the--1796305756580.png"
+        ],
+        "at": 1796305762100
+      },
+      {
+        "id": "mx7m3psz5bg2",
+        "n": 4,
+        "start": 81.292,
+        "end": 81.333,
+        "text": "revise the scene not really clear and connected to narration\n[Area: x 3–98%, y 1–95% of the frame; frame 1951 at 24 fps; covers fiveyears \"years\"; take percent-of-what@collage]",
+        "at": 1796305815395
+      },
+      {
+        "id": "mx7m4lnv3pim",
+        "n": 5,
+        "start": 95.042,
+        "end": 95.083,
+        "text": "why coin is here?\n[Area: x 72–83%, y 15–45% of the frame; frame 2281 at 24 fps; covers square \"square\"; take the-missing-square@collage]",
+        "at": 1796305856683
+      },
+      {
+        "id": "mx7m933uysjq",
+        "n": 6,
+        "start": 144.917,
+        "end": 144.958,
+        "text": "remove this color we shgoulod not intro new color in ep 2 in com to ep 1\n[Area: x 53–58%, y 24–57% of the frame; frame 3478 at 24 fps; covers swing2 \"swing\"; take the-missing-square@collage]",
+        "at": 1796306065915
+      },
+      {
+        "id": "mx7n809l1hif",
+        "n": 7,
+        "start": 147.875,
+        "end": 147.917,
+        "text": "this =0 looks out of context or just generally visually bad\n[Area: x 52–65%, y 36–73% of the frame; frame 3549 at 24 fps; covers swing2 \"swing\"; take the-missing-square@collage]",
+        "at": 1796307695193
+      },
+      {
+        "id": "mx7nb8sgotj7",
+        "n": 9,
+        "start": 198,
+        "end": 198.042,
+        "text": "fix\n[Area: x 51–64%, y 25–47% of the frame; frame 4752 at 24 fps; covers flips \"flips\"; take the-tilted-coin@collage]",
+        "at": 1796307846208
+      },
+      {
+        "id": "mx7ncixtv5z1",
+        "n": 10,
+        "start": 186.75,
+        "end": 186.792,
+        "text": "when order changed update chart so it folloow order\n[Area: x 11–92%, y 67–90% of the frame; frame 4482 at 24 fps; covers flips \"flips\"; take the-tilted-coin@collage]",
+        "at": 1796307906017
+      },
+      {
+        "id": "mx7ncqxafjdv",
+        "n": 11,
+        "start": 186.75,
+        "end": 186.792,
+        "text": "improve typography hierarchy\n[Area: x 7–19%, y 63–75% of the frame; frame 4482 at 24 fps; covers flips \"flips\"; take the-tilted-coin@collage]",
+        "at": 1796307916366
+      },
+      {
+        "id": "mx7ndy1n65uj",
+        "n": 12,
+        "start": 180.042,
+        "end": 180.083,
+        "text": "and lets show bars like +50% for each up and -40% for each down so viewer could connect heads and tails flip\n[Area: x 16–41%, y 14–65% of the frame; frame 4321 at 24 fps; covers flips \"flips\"; take the-tilted-coin@collage]",
+        "at": 1796307972252
+      },
+      {
+        "id": "mx7nfgq0kpx8",
+        "n": 13,
+        "start": 194.208,
+        "end": 194.25,
+        "text": "at this point we explain fair coin but on screen we dont show explanation except this  chart\n[Area: x 1–97%, y 2–98% of the frame; frame 4661 at 24 fps; covers flips \"flips\"; take the-tilted-coin@collage]",
+        "at": 1796308043112
+      },
+      {
+        "id": "mx7nh02p095k",
+        "n": 14,
+        "start": 205.667,
+        "end": 205.708,
+        "text": "not clear why 5% a flip bec9oes 0.52$ connect it better naratioj and visuals\n[Area: x 11–84%, y 3–80% of the frame; frame 4936 at 24 fps; covers flips \"flips\"; take the-tilted-coin@collage]",
+        "at": 1796308114849
+      },
+      {
+        "id": "mx7nhkzfqllq",
+        "n": 15,
+        "start": 213.083,
+        "end": 213.125,
+        "text": "fix typography hierarchy\n[Area: x 22–78%, y 7–21% of the frame; frame 5114 at 24 fps; take a-thousand-players@collage]",
+        "at": 1796308141947
+      },
+      {
+        "id": "mx7ni04t92jz",
+        "n": 16,
+        "start": 216.792,
+        "end": 216.833,
+        "text": "fix it with color highlighgt\n[Area: x 33–42%, y 43–57% of the frame; frame 5203 at 24 fps; covers room \"room\"; take a-thousand-players@collage]",
+        "at": 1796308161581
+      }
+    ],
+    "lastNote": 16
   }
 }

@@ -1,0 +1,29 @@
+{
+ "$name": "the-curves@pencil",
+ "scene": "the-curves",
+ "length": 33.425,
+ "transition": {"kind":"dissolve","length":0.8},
+ "instances": [
+  {"params":{"orbit":[0,225,0,0,0,2400,24,560]},"id":"camera","type":"camera","about":"Flat front view of the chart; then the flight list and its stopwatches.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"chart","type":"chart","about":"Comparisons against the number of values: n² and n log n, race 1's results at n = 32, then out to 1,000.","means":"slow sorts grow like n², fast ones like n log n","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"fl","type":"flights","about":"Scene 1's flight list, frozen under its spinner.","means":"a million flights: the wrong sort is an eight-minute spinner","at":{"x":200,"y":172,"z":0,"a":1,"rot":0,"sc":0.42}},
+  {"params":{"fmt":"mmss","hero":1},"id":"sw2","type":"stopwatch","about":"Bubble sort on a million flights: 8:00.","means":"bubble sort: eight minutes","at":{"x":98,"y":-192,"z":0,"a":1,"rot":0,"sc":0.95}},
+  {"params":{"fmt":"s2"},"id":"sw1","type":"stopwatch","about":"Merge sort on a million flights: 0.02 s.","means":"merge sort: two hundredths of a second","at":{"x":302,"y":-192,"z":0,"a":1,"rot":0,"sc":0.95}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,4.386],"ids":["chart"],"why":"race 1's eight results at n = 32"},
+  {"at":[4.386,10.708],"ids":["chart"],"why":"bubble, selection, insertion: n²"},
+  {"at":[10.708,18.137],"ids":["chart"],"why":"merge, heap, Timsort, quick: n log n; shell between"},
+  {"at":[18.137,23.7],"ids":["chart"],"why":"at 1,000: 499,500 against 9,966; fifty times more"},
+  {"at":[23.7,27.447],"ids":["fl"],"why":"a million flights"},
+  {"at":[27.447,30.081],"ids":["sw2"],"why":"bubble sort: an eight-minute spinner"},
+  {"at":[30.081,33.425],"ids":["sw1"],"why":"merge sort: 0.02 s"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1797023652446,
+  "notes": "Scene 12 staged by hand from the creator's script v4 (scripts/sorting/takes/12-the-curves.mjs)."
+ },
+ "dim": "3d"
+}

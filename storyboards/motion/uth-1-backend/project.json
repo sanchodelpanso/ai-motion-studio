@@ -1,0 +1,40 @@
+{
+ "$format": 2,
+ "version": 1,
+ "look": {
+  "library": "ceramic-drafting",
+  "version": "v1",
+  "dim": "3d",
+  "system": {"id":"studio","theme":"vibelens","fonts":["mona"]}
+ },
+ "components": {
+  "$files": "parts/*/part.json",
+  "order": ["studio","ink","prop","corner","marker","phone","taxi","route","stamp","swarm","bots","card","barrier","pgrow","lockbar","rail","slate","crowd","cluster","rain","coins","gauge","ring","shutter","server","ghost","under","city","quadmap","swatch"]
+ },
+ "sequences": {
+  "$files": "takes/*/take.json",
+  "order": ["sc17@sheet","sc01@sheet","sc05@sheet","sc02@sheet","sc04@sheet","sc06@sheet","sc07@sheet","sc03@sheet","sc08@sheet","sc09@sheet","sc10@sheet","sc11@sheet","sc12@sheet","sc13@sheet","sc14@sheet","sc15@sheet","sc16@sheet","sc18@sheet","sc19@sheet","sc20@sheet"]
+ },
+ "play": {
+  "one-row": "sc17@sheet",
+  "two-taps": "sc01@sheet",
+  "one-door": "sc05@sheet",
+  "flexcoin": "sc02@sheet",
+  "the-request": "sc04@sheet",
+  "who-are-you": "sc06@sheet",
+  "the-code": "sc07@sheet",
+  "the-question": "sc03@sheet",
+  "seventeen-thousand": "sc08@sheet",
+  "three-seconds": "sc09@sheet",
+  "quarters": "sc10@sheet",
+  "everyone-reads": "sc11@sheet",
+  "four-errands": "sc12@sheet",
+  "the-line": "sc13@sheet",
+  "double-tap": "sc14@sheet",
+  "both-free": "sc15@sheet",
+  "smaller-gap": "sc16@sheet",
+  "who-tapped-first": "sc18@sheet",
+  "pull-back": "sc19@sheet",
+  "final-answer": "sc20@sheet"
+ }
+}

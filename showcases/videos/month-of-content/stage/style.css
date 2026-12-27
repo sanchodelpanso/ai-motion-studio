@@ -1,0 +1,139 @@
+/* The workbench look. Colours come from brand.json as CSS variables (set by app.js); nothing here animates:
+   every moving value is written by seek(t). No transitions, no animations, no will-change. */
+@font-face { font-family: 'Inter'; src: url('fonts/inter-var.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jbmono-400.woff2') format('woff2'); font-weight: 400; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jbmono-500.woff2') format('woff2'); font-weight: 500; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jbmono-600.woff2') format('woff2'); font-weight: 600; font-display: block; }
+@font-face { font-family: 'JetBrains Mono'; src: url('fonts/jbmono-700.woff2') format('woff2'); font-weight: 700; font-display: block; }
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground, #F7F6F2); }
+body { font-family: 'Inter', sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; font-feature-settings: 'cv11', 'ss01'; }
+
+#stage {
+  position: relative; width: 1920px; height: 1080px; overflow: hidden; background-color: var(--ground);
+  /* The architectural grid lives in screen space and follows the camera (app.js sets --gx/--gy/--g1/--g2/--a1/--a2),
+     so its hairlines stay 1 px at every zoom. */
+  background-image:
+    linear-gradient(to right, rgba(20, 20, 19, var(--a2)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, var(--a2)) 1px, transparent 1px),
+    linear-gradient(to right, rgba(20, 20, 19, var(--a1)) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 20, 19, var(--a1)) 1px, transparent 1px);
+  background-size: var(--g2) var(--g2), var(--g2) var(--g2), var(--g1) var(--g1), var(--g1) var(--g1);
+  background-position: var(--gx) var(--gy), var(--gx) var(--gy), var(--gx) var(--gy), var(--gx) var(--gy);
+}
+#world { position: absolute; left: 0; top: 0; width: 1px; height: 1px; transform-origin: 0 0; }
+#hud { position: absolute; inset: 0; pointer-events: none; }
+.abs { position: absolute; }
+.mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; letter-spacing: 0.06em; text-transform: uppercase; }
+.num { font-variant-numeric: tabular-nums; }
+
+/* ── surfaces ── */
+.card {
+  position: absolute; background: var(--card); border: 1px solid var(--hairline); border-radius: 14px;
+  box-shadow: 0 1px 2px rgba(20, 20, 19, .06), 0 12px 32px -8px rgba(20, 20, 19, .10);
+}
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex: none; }
+svg.icon { fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ── S01: the founder's month ── */
+.timechip { display: flex; align-items: center; gap: 28px; padding: 30px 44px 30px 36px; border-radius: 28px; white-space: nowrap; transform-origin: 50% 50%; }
+.timechip .clock { width: 88px; height: 88px; color: var(--slate); stroke-width: 1.5; }
+.timechip .spent { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 124px; line-height: 1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.timechip .result { display: flex; align-items: center; gap: 22px; }
+.timechip .result .arrow { width: 84px; height: 84px; color: var(--slate); stroke-width: 1.5; }
+.timechip .result .dot { width: 22px; height: 22px; margin-right: -6px; }
+.timechip .result b { font-weight: 600; font-size: 84px; letter-spacing: -0.02em; line-height: 1; }
+.timechip .caption { position: absolute; left: 40px; top: -40px; font-size: 20px; color: var(--slate); }
+
+.tab { height: 58px; width: 440px; border-radius: 12px; display: flex; align-items: center; gap: 14px; padding: 0 18px; font-size: 22px; white-space: nowrap; transform-origin: 0 50%; }
+.tab .globe { width: 22px; height: 22px; color: var(--slate); }
+.tab .t { flex: 1; overflow: hidden; text-overflow: ellipsis; color: var(--ink); }
+.tab .x { width: 18px; height: 18px; color: var(--slate); }
+.tabcount { font-size: 20px; color: var(--slate); white-space: nowrap; }
+
+.draft { width: 540px; height: 400px; padding: 28px 32px; display: flex; flex-direction: column; overflow: hidden; }
+.draft .head { display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.draft .pill { margin-left: auto; font-size: 18px; color: var(--slate); border: 1px solid var(--hairline); border-radius: 999px; padding: 6px 14px; }
+.draft .rule { height: 1px; background: var(--hairline); margin: 24px 0; }
+.draft .body { position: relative; font-size: 28px; color: var(--slate); height: 40px; display: flex; align-items: center; }
+.draft .caret { width: 3px; height: 38px; background: var(--ink); border-radius: 2px; margin-right: 4px; }
+.draft .foot { margin-top: auto; font-size: 18px; color: var(--slate); }
+.draft > *, .cal > * { transform-origin: 0 0; }
+
+.cal { width: 568px; height: 480px; padding: 26px 30px; }
+.cal .head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; }
+.cal .head b { font-size: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.cal .head span { font-size: 18px; color: var(--slate); }
+.cal .grid { display: grid; grid-template-columns: repeat(7, 56px) 1fr; row-gap: 6px; align-items: center; }
+.cal .wd { font-size: 18px; color: var(--slate); text-align: center; height: 30px; }
+.cal .d { position: relative; height: 56px; display: flex; align-items: center; justify-content: center; font-size: 22px; border-radius: 10px; font-variant-numeric: tabular-nums; }
+.cal .d .pdot { position: absolute; bottom: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--ink); }
+.cal .wk { font-size: 18px; color: var(--slate); text-align: right; white-space: nowrap; }
+.cal .dead { position: absolute; border-radius: 10px; }
+
+/* ── stations ── */
+.frame { position: absolute; width: 1440px; height: 810px; border-radius: 28px; overflow: hidden; }
+.frame .bar { position: absolute; left: 0; right: 0; top: 0; height: 64px; border-bottom: 1px solid var(--hairline); display: flex; align-items: center; justify-content: space-between; padding: 0 32px; font-size: 18px; color: var(--slate); }
+.frame .bar b { color: var(--ink); font-weight: 600; }
+.slot { position: absolute; border: var(--bw, 2px) dashed var(--muted); border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: var(--slate); font-size: 18px; }
+.slot svg { width: 36px; height: 36px; }
+.shead { position: absolute; display: flex; align-items: baseline; gap: 36px; white-space: nowrap; }
+.shead .n { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 96px; letter-spacing: 0; }
+.shead .nm { font-weight: 600; font-size: 104px; letter-spacing: -0.02em; }
+.sfoot { position: absolute; font-size: 76px; white-space: nowrap; color: var(--slate); display: flex; justify-content: space-between; }
+.sfoot .out { color: var(--ink); }
+.sfoot .out b { font-weight: 600; }
+.shead .mins { margin-left: auto; font-size: 76px; color: var(--slate); }
+.colh { position: absolute; font-weight: 600; font-size: 30px; letter-spacing: -0.01em; display: flex; align-items: center; gap: 12px; }
+.cell { position: absolute; border: var(--bw, 2px) dashed #D6D3CA; border-radius: 14px; }
+/* skeleton lines: what a station will hold, readable as texture on the map */
+.sk { position: absolute; height: 20px; border-radius: 10px; background: #E4E2DA; }
+.sk.lite { height: 16px; background: #ECEAE4; }
+.sk.pic { border-radius: 12px; background: #ECEAE4; height: auto; }
+.frame .bar.fbar { top: auto; bottom: 0; border-bottom: 0; border-top: 1px solid var(--hairline); font-size: 19px; }
+.fbar .count { display: flex; align-items: center; gap: 10px; }
+.fbar .count .lab { margin-left: 8px; }
+.fbar .count b { font-weight: 600; color: inherit; }
+.fbar .pip { width: 12px; height: 12px; border-radius: 50%; }
+.chipkick { position: absolute; left: 50%; top: -58px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; font-size: 22px; color: var(--slate); white-space: nowrap; }
+.chipkick .dot { width: 9px; height: 9px; }
+.ghost { position: absolute; border: var(--bw, 2px) dashed var(--muted); border-radius: 14px; background: rgba(255, 255, 255, .5); }
+
+/* ── S03/S04: the inputs ── */
+.prompt { width: 1040px; height: 132px; border-radius: 22px; display: flex; align-items: center; gap: 22px; padding: 0 36px; }
+.prompt .spark { width: 40px; height: 40px; color: var(--slate); }
+.prompt .ptext { position: relative; font-size: 32px; color: var(--slate); white-space: nowrap; }
+.prompt .strike { position: absolute; left: -6px; top: 52%; height: 3px; border-radius: 2px; background: var(--slate); }
+.prompt .label { position: absolute; left: 36px; top: -36px; font-size: 18px; color: var(--slate); }
+.input { width: 312px; height: 452px; padding: 14px; display: flex; flex-direction: column; transform-origin: 50% 50%; }
+.input img { width: 284px; height: 213px; object-fit: cover; border-radius: 10px; display: block; background: var(--grid); }
+.input .meta { display: flex; justify-content: space-between; margin: 18px 4px 10px; font-size: 18px; }
+.input .meta b { font-weight: 600; color: var(--ink); }
+.input .meta span { color: var(--slate); }
+.input .note { font-size: 24px; line-height: 1.38; color: var(--ink); padding: 0 4px; letter-spacing: -0.005em; }
+.input .note .hl { background-repeat: no-repeat; background-image: linear-gradient(rgba(31, 111, 84, .22), rgba(31, 111, 84, .22)); border-radius: 3px; }
+.chip { position: absolute; top: -26px; height: 44px; padding: 0 16px; border-radius: 999px; background: var(--accent); color: #fff; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 20px; display: flex; align-items: center; white-space: nowrap; box-shadow: 0 6px 16px -6px rgba(31, 111, 84, .5); transform-origin: 50% 100%; font-variant-numeric: tabular-nums; }
+.rowslot { position: absolute; display: flex; align-items: center; gap: 18px; padding: 10px; border-radius: 14px; }
+.rowslot img { width: 140px; height: 105px; object-fit: cover; border-radius: 8px; }
+.rowslot span { font-size: 22px; font-weight: 600; }
+.done { position: absolute; display: flex; align-items: center; gap: 32px; font-weight: 600; font-size: 96px; letter-spacing: -0.02em; color: var(--accent); white-space: nowrap; }
+.done svg { width: 110px; height: 110px; stroke-width: 2.25; }
+
+/* ── HUD: title, promise, the 30:00 track ── */
+.title { position: absolute; left: 0; top: 0; font-weight: 600; font-size: 64px; letter-spacing: -0.025em; white-space: nowrap; transform-origin: 0 0; }
+.kicker { position: absolute; font-size: 20px; color: var(--slate); white-space: nowrap; }
+.promise { position: absolute; display: flex; align-items: center; gap: 28px; padding: 22px 36px; border-radius: 999px; font-size: 40px; font-weight: 600; letter-spacing: -0.015em; white-space: nowrap; }
+.promise svg { width: 44px; height: 44px; color: var(--accent); stroke-width: 2; }
+.promise .sep { width: 1px; height: 40px; background: var(--hairline); }
+.promise .soft { color: var(--slate); font-weight: 500; }
+.readout { position: absolute; right: 64px; top: 26px; font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 30px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.readout .of { color: var(--slate); font-weight: 500; }
+.track { position: absolute; left: 64px; top: 96px; width: 1792px; height: 40px; }
+.seg { position: absolute; top: 0; height: 8px; border-radius: 4px; background: var(--grid); overflow: hidden; }
+.seg i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); border-radius: 4px; }
+.seglab { position: absolute; top: 20px; font-size: 18px; white-space: nowrap; }
+.segmark { position: absolute; top: -28px; font-size: 18px; color: var(--slate); white-space: nowrap; text-align: right; }
+.rails path { fill: none; stroke-linecap: round; }
+/* text inside a station: readable when the camera is in it, faded out on the map */
+.ftxt { opacity: var(--ftxt, 1); }

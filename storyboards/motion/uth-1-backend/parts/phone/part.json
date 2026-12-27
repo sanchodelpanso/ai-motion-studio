@@ -1,0 +1,20 @@
+{
+ "$name": "phone",
+ "about": "A phone standing on the pavement, its screen printed by the look: the rider's shape and id at its head (kind, id), a request button of the same shape. press (0 → 1) the button sinks; card (0 → 1) the offer slides up: the car (car) and the wait (eta).",
+ "size": [90,170],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/….glb"},
+  "kind": {"kind":"text","default":"square","about":"square | round | plain"},
+  "id": {"kind":"text","default":"7103","about":"the rider"},
+  "car": {"kind":"text","default":"714","about":"the car offered"},
+  "eta": {"kind":"text","default":"3 MIN","about":"the wait"}
+ },
+ "channels": {
+  "press": {"kind":"number","default":0,"about":"the tap, 0 → 1"},
+  "card": {"kind":"number","default":0,"about":"the offer, 0 → 1"},
+  "spin": {"kind":"number","default":0,"about":"waiting: a ring turns, 0 → 1"},
+  "job": {"kind":"number","default":0,"about":"answered: 202 · MATCHING, 0 → 1"}
+ },
+ "code": {"file":"parts/phone/phone.js"},
+ "made": {"by":"hand","at":1796259796533}
+}

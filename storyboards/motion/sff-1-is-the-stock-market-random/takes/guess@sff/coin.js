@@ -20,6 +20,11 @@ function draw(c, p, ch, x) {
     }
     caps(c, 'No memory', 0, cy + 62, { size: 22, col: P.ink, align: 'center', track: 4, w: 700, a: eout(clamp(ch.mem || 0)) });
   }
+  // what a flip does to the price, without words: a green arrow up (heads), a red arrow down (tails), each sliding its own way in
+  const up = eout(clamp(ch.up || 0)), dn = eout(clamp(ch.down || 0));
+  // (the kit's sea-green card arrow turned to a plain green: the creator asked for green and red)
+  if (up > 0) { c.save(); c.filter = 'hue-rotate(-38deg) saturate(1.25)'; arrow3(c, 136, 4 + (1 - up) * 24, 'teal', true, 1.05, { a: up }); c.restore(); }
+  if (dn > 0) arrow3(c, 214, -4 - (1 - dn) * 24, 'crimson', false, 1.05, { a: dn });
   const rl = clamp(ch.rule || 0);
   if (rl > 0) { slip(c, 0, 150, 300, 64, { a: rl }); num(c, 'H +½    T −½', 0, 151, { size: 26, col: P.ink, align: 'center', a: rl }); }
   c.restore();

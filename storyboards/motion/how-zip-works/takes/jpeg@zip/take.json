@@ -1,0 +1,25 @@
+{
+ "$name": "jpeg@zip",
+ "scene": "jpeg",
+ "length": 47.2,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,2,0,90,2075.6,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"s16","about":"Lights on; every bit given back; the lighthouse print, 36 MB, zip barely dents it; JPEG cuts it into 8 × 8 blocks and keeps only their broad tones; the QUALITY knob sets how much is dropped (the ruler follows); up close the blocks show; from here, beside the original, they don't.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,3.685],"ids":["it"],"why":"lights on; every bit given back"},
+  {"at":[3.685,11.257],"ids":["it"],"why":"a photo: 12 MP, 36 MB; zip barely dents it"},
+  {"at":[11.257,13.482],"ids":["it"],"why":"camera noise: close to random"},
+  {"at":[13.482,18.287],"ids":["it"],"why":"JPEG throws information away"},
+  {"at":[18.287,28.1],"ids":["it"],"why":"8 × 8 blocks; one lifted out: overall colour, broad shading, the fine detail dropped"},
+  {"at":[28.1,32],"ids":["it"],"why":"block after block goes soft (amber = detail dropped); the QUALITY slider comes in; the size steps down to 2 MB"},
+  {"at":[32,38.6],"ids":["it"],"why":"JPEG · 1992; the knob down (blockier, 0.6 MB) and up (sharper, 5 MB), settling at 2 MB"},
+  {"at":[38.6,41.5],"ids":["it"],"why":"up close the blocks show"},
+  {"at":[41.5,45.919],"ids":["it"],"why":"from here they don't: the original beside the JPEG; 36 MB → 2 MB"}
+ ],
+ "made": {"by":"hand","at":1796601632699,"notes":"SC 16 staged by hand (scripts/zip/takes/16-jpeg.mjs)."},
+ "dim": "3d"
+}

@@ -1,0 +1,23 @@
+{
+ "$name": "radix",
+ "about": "Radix sort, facing the viewer: the race's 32 values as thin bars over ten buckets 0 to 9; pass one drops each into the bucket of its last digit and collects them back, pass two by the tens digit, and the row is sorted; the digit in use orange on each value's number; a counter at 0 comparisons and a name chip.",
+ "size": [700,520],
+ "params": {
+  "n": {"kind":"number","default":32,"about":"how many values"},
+  "seed": {"kind":"number","default":5,"about":"the shuffle's seed"},
+  "w": {"kind":"number","default":640,"about":"the row's width"},
+  "name": {"kind":"text","default":"radix","about":"the name chip"}
+ },
+ "channels": {
+  "in": {"about":"the row and the buckets show","min":0,"max":1,"default":1},
+  "pass": {
+   "about": "0 to 1 drop by ones, 1 to 2 collect, 2 to 3 drop by tens, 3 to 4 collect",
+   "min": 0,
+   "max": 4,
+   "default": 0
+  },
+  "meter": {"about":"the counter at 0 comparisons","min":0,"max":1,"default":1}
+ },
+ "code": {"file":"parts/radix/radix.js"},
+ "made": {"by":"hand","at":1797012417653}
+}

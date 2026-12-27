@@ -1,0 +1,22 @@
+{
+  "id": "pencil",
+  "name": "Pencil",
+  "version": 1,
+  "notes": "The channel's design system (docs/channel-design-system-plan.md, 2026-12-11): Pencil drawing v2 as 3D things, drawn by the 3D look pencil. One set of tokens (tokens.json), one theme per lane (themes/: ai sage green, systems cobalt blue, every-x orange; a theme changes the hero colour only), one code for the things every video builds (src/: forms, prints, type, graphite marks, states), type as baked outlines (glyphs/pencil.json: v2's JetBrains Mono and Roboto Condensed, fonts/fonts.json). The core (tokens by name, a cache, seeded random, easing) and the baked type are the Studio system's own files (src: ../../studio/src/…), one owner for both systems. Everything is under one name, DS.",
+  "src": [
+    "../../studio/src/00-core.js",
+    "../../studio/src/30-print.js",
+    "10-lane.js",
+    "20-forms.js",
+    "25-model.js",
+    "30-prints.js",
+    "40-type.js",
+    "50-marks.js",
+    "60-states.js"
+  ],
+  "themes": [
+    "every-x",
+    "ai",
+    "systems"
+  ]
+}

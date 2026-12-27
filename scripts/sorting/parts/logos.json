@@ -1,0 +1,12 @@
+{
+ "about": "A row of logo cards facing the viewer: cream cards, each with one of the board's accepted logo files; they hop in one after another.",
+ "size": [600, 160],
+ "params": {
+  "ids": { "kind": "text", "default": "", "about": "the board's logo asset ids, comma-separated, in order" },
+  "size": { "kind": "number", "default": 150, "about": "a card's side" },
+  "gap": { "kind": "number", "default": 30, "about": "the space between cards" }
+ },
+ "channels": {
+  "in": { "about": "how many cards show (2.5: two, the third half in)", "min": 0, "max": 8, "default": 1 }
+ }
+}

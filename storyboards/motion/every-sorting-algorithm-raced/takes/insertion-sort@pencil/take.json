@@ -1,0 +1,32 @@
+{
+ "$name": "insertion-sort@pencil",
+ "scene": "insertion-sort",
+ "length": 33.611,
+ "transition": {"kind":"dissolve","length":0.8},
+ "instances": [
+  {"params":{"orbit":[10,150,0,0,0,2400,24,650]},"id":"camera","type":"camera","about":"Flat front view: the row; close on its left end for the slow ticks; out; lower for the slide arcs.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"algo":"insertion","kind":"shuffled","n":32,"seed":5,"tall":8,"plane":"front","verdictAs":"word","memo":"race 1: 278 · 6th|race 2: 69 · 1st","tally":"slides","tally2":"stops"},"id":"row","type":"stage","about":"The race's 32 shuffled values, sorted by insertion sort.","means":"insertion sort, step by step","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"take next item · slide left until it fits","size":20,"dark":0},"id":"rule","type":"pill","about":"The rule tag above the row.","means":"the algorithm in one line","at":{"x":-215,"y":392,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"250 places travelled","size":22,"dark":0},"id":"sum","type":"pill","about":"The slides added up, under the arcs.","means":"its cost is how far the numbers travel","at":{"x":0,"y":-205,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"?","size":26,"dark":1},"id":"qm","type":"pill","about":"The ? lane's chip beside insertion's name.","means":"the ? lane is built on insertion sort","at":{"x":-178,"y":302,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{},"id":"hand","type":"cards","about":"A hand of playing cards: the 5 slides left into place between 4 and 7.","means":"insertion sort is how you sort a hand of cards","at":{"x":-612,"y":6,"z":0,"a":1,"rot":0,"sc":0.62}},
+  {"id":"chase","type":"chase","about":"The chase tracker: race 1's counts so far under the ? lane's 114, in the frame's lower right corner.","means":"which textbook sort comes closest to the ? lane","params":{"rows":"bubble:496,selection:496","add":"insertion:278","q":114},"at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,6.35],"ids":["row"],"why":"insertion sort: sixth in race one, the rematch's winner"},
+  {"at":[6.35,7.143],"ids":["row"],"why":"take the next number, slide it left until the one before it is smaller"},
+  {"at":[7.143,12.726],"ids":["hand"],"why":"a hand of cards: the 5 slides left until the card before it is smaller"},
+  {"at":[12.726,17.339],"ids":["row"],"why":"the left part is always sorted; it grows a number at a time"},
+  {"at":[17.339,21.976],"ids":["row"],"why":"a comparison slides a number one place, or ends its slide"},
+  {"at":[21.976,25.571],"ids":["row"],"why":"278: 250 slides, 28 stops"},
+  {"at":[25.571,31.964],"ids":["row","sum"],"why":"its cost is how far the numbers travel: 250 places"},
+  {"at":[31.964,33.611],"ids":["row","qm"],"why":"the ? lane is built on insertion sort"}
+ ],
+ "made": {
+  "by": "hand",
+  "at": 1797018895422,
+  "notes": "Scene 5 staged by hand from the creator's script v4 (scripts/sorting/takes/05-insertion-sort.mjs)."
+ },
+ "dim": "3d"
+}

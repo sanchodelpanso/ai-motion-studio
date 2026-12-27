@@ -1,0 +1,14 @@
+{
+ "$name": "ref-title@ledger",
+ "scene": "ref-title",
+ "length": 6,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"id":"camera","type":"camera","about":"Straight on the page, holding.","params":{"view":[800,450,1]},"at":{"x":0,"y":0}},
+  {"id":"paper","type":"paper","about":"Cream graph paper.","params":{},"space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"id":"title","type":"headline","about":"The question.","params":{"text":"Is the Stock\nMarket Random?","size":170,"w":1340,"bar":"crimson"},"space":"screen","at":{"x":800,"y":310,"a":1,"rot":0,"sc":1}},
+  {"id":"line","type":"linechart","about":"A walk under the title.","params":{"kind":"walk","seed":4,"n":70,"w":1340,"h":230,"tone":"cobalt","rules":4,"axis":"no"},"space":"screen","at":{"x":800,"y":700,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1796739397142}
+}

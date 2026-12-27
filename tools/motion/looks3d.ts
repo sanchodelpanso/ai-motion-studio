@@ -5,20 +5,39 @@
 import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import type { MotionDoc } from '../../src/mg/types.ts';
+import { ANIMATIC_KIT } from '../../src/storyboard/animatic.ts';
+import { readLibraryLook, versionOf } from '../look-library-store.ts';
 import { ROOT } from '../paths.ts';
 
 export interface Look3D { id: string; name: string; notes: string; style: string; labels?: string; examples: { type: string; code: string }[] }
 const dir = (id: string) => path.join(ROOT, 'library', 'looks3d', id);
 
+/**
+ * A 3D look that draws with a 2D look's own canvas code (look.json "kit2d": {look, version, names}; the pencil look,
+ * 2026-12-11): the motion kit and that version's style in a scope of their own, before the look's code, as KIT2D with
+ * the names asked for (its palette, its helpers). The 2D look stays the one owner of that drawing; with "labels" true
+ * its style is also the look's labels, the 2D style the kit's types draw in over the picture (labels.js after it).
+ */
+interface Kit2D { look: string; version: string; names: string[]; labels?: boolean }
+async function kit2dStyle(k: Kit2D): Promise<string> {
+  const style = versionOf(await readLibraryLook(k.look), k.version).sketch?.style;
+  if (!style) throw new Error(`The library look ${k.look} ${k.version} has no style drawn, which the 3D look draws with.`);
+  return style;
+}
+const kit2dSource = (k: Kit2D, style: string) => `const KIT2D = (function () {\n${ANIMATIC_KIT}\n${style}\n;return { ${k.names.join(', ')} };\n})();\n`;
+
 export async function readLook3d(id: string): Promise<Look3D> {
-  const meta = JSON.parse(await readFile(path.join(dir(id), 'look.json'), 'utf8').catch(() => { throw new Error(`No 3D look "${id}" in library/looks3d.`); })) as { name: string; notes: string; examples?: string[] };
+  const meta = JSON.parse(await readFile(path.join(dir(id), 'look.json'), 'utf8').catch(() => { throw new Error(`No 3D look "${id}" in library/looks3d.`); })) as { name: string; notes: string; examples?: string[]; kit2d?: Kit2D };
   const ex = path.join(dir(id), 'examples');
   const examples = await Promise.all((await readdir(ex).catch(() => [] as string[])).filter(f => f.endsWith('.js')).map(async f => ({ type: f.slice(0, -3), code: await readFile(path.join(ex, f), 'utf8') })));
-  const labels = await readFile(path.join(dir(id), 'labels.js'), 'utf8').catch(() => undefined);
+  const own = await readFile(path.join(dir(id), 'labels.js'), 'utf8').catch(() => undefined);
+  const kit = meta.kit2d ? await kit2dStyle(meta.kit2d) : '';
+  const labels = meta.kit2d?.labels ? `${kit}\n${own ?? ''}` : own;
   // the look's own order first (look.json "examples": the ones that show its form best), then the rest by name
   const rank = (t: string) => { const i = (meta.examples ?? []).indexOf(t); return i < 0 ? Infinity : i; };
   examples.sort((a, b) => rank(a.type) - rank(b.type) || a.type.localeCompare(b.type));
-  return { id, name: meta.name, notes: meta.notes, style: await readFile(path.join(dir(id), 'look.js'), 'utf8'), ...(labels && { labels }), examples };
+  const style = (meta.kit2d ? kit2dSource(meta.kit2d, kit) : '') + await readFile(path.join(dir(id), 'look.js'), 'utf8');
+  return { id, name: meta.name, notes: meta.notes, style, ...(labels && { labels }), examples };
 }
 
 /**

@@ -1,12 +1,12 @@
 {
  "$name": "off-the-ruler@sff",
  "scene": "off-the-ruler",
- "length": 45.356,
+ "length": 44.797,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the obsidian ground, creeping in slowly.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"ground","type":"ground","about":"The ground completing its dissolve to matte obsidian.","space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
-  {"params":{"top":160,"rx":1360},"id":"tails","type":"tails","about":"SC 07's edges, the Friday tag and Monday's empty ring, leaving.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"top":160,"rx":1335},"id":"tails","type":"tails","about":"SC 07's edges, the Friday tag and Monday's empty ring, leaving.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"day","type":"intraday","about":"Monday 19 Oct 1987, 9:30 AM to 4:00 PM: a pale band A NORMAL DAY ±1%, the crimson line of the day falling from the open, steadying late in the morning, then collapsing, a live readout, the ring at 4 PM and −22.6% large (levels a placeholder of the confirmed shape).","means":"the day itself","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
   {"params":{"handY":360,"countAt":[1430,92],"tubes":true},"id":"hist","type":"histogram","about":"The Dow's pile, small at the right on the long ruler's scale.","means":"the ordinary decade","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
   {"params":{},"id":"bell","type":"bell","about":"The bell over the small pile.","means":"the model","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
@@ -19,17 +19,17 @@
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
-  {"at":[0.14,9.229],"ids":["day"],"why":"Monday 19 Oct 1987: falling from the open, steady late in the morning, then a collapse"},
-  {"at":[9.229,14.84],"ids":["day"],"why":"by the close the Dow had lost 22.6%, in a single day"},
-  {"at":[14.84,19.433],"ids":["axis"],"why":"on our ruler: not five sigma, more than twenty-four"},
-  {"at":[19.433,26.751],"ids":["ladder"],"why":"at 7σ: once in a billion and a half years"},
-  {"at":[26.751,35.855],"ids":["digits"],"why":"20σ: a wait of 89 digits of days; the universe: 13"},
-  {"at":[35.855,41.728],"ids":["axis"],"why":"the model doesn't call it unlikely: it calls it impossible"},
-  {"at":[41.728,45.356],"ids":["worst"],"why":"nearly forty years later, no day has come close"}
+  {"at":[0.1,8.834],"ids":["day"],"why":"Monday 19 Oct 1987: falling from the open, steady late in the morning, then a collapse"},
+  {"at":[8.834,14.068],"ids":["day"],"why":"by the close the Dow had lost 22.6%, in a single day"},
+  {"at":[14.068,19.151],"ids":["axis"],"why":"on our ruler: not five sigma, more than twenty-four"},
+  {"at":[19.151,24.343],"ids":["ladder"],"why":"at 7σ: once in a billion and a half years"},
+  {"at":[24.343,34.098],"ids":["digits"],"why":"20σ: a wait of 89 digits of days; the universe: 13"},
+  {"at":[34.098,40.97],"ids":["axis"],"why":"the model doesn't call it unlikely: it calls it impossible"},
+  {"at":[40.97,44.797],"ids":["worst"],"why":"nearly forty years later, no day has come close"}
  ],
  "made": {
   "by": "hand",
-  "at": 1795953126274,
+  "at": 1796080340107,
   "notes": "v3 SC 08 staged by hand from v3/plans/08-off-the-ruler.md with its plan review folded (scripts/sff1/takes/v3-08-off-the-ruler.mjs)."
  }
 }

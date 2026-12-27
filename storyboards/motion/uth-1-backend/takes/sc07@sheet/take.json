@@ -1,0 +1,29 @@
+{
+ "$name": "sc07@sheet",
+ "scene": "the-code",
+ "length": 24.39,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[-268.8,100,48.1,40,34,1987,27,0]},"about":"Rig 01, the hero 3/4 (50 mm): the box, its four lamps facing the viewer.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"rain":false},"about":"The studio: its lights, lens and weather.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-cube-mx7chmov.glb","name":"API_SERVER","sub":"/ RIDE CODE"},"about":"The code that knows what a ride is.","id":"code","type":"server","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.5}},
+  {"params":{"pts":"[[-640,60],[-231,60]]","col":"inkFaint","lw":2.4,"dash":12,"gap":11,"head":false},"about":"The way in from the gate.","id":"way","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-token-round-mx6ui2yk.glb"},"about":"Rider 4821's request.","id":"round","type":"prop","at":{"x":-640,"y":0,"z":60,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.6}},
+  {"params":{"src":"models/uth-token-square-mx6ui2by.glb"},"about":"Rider 7103's request.","id":"square","type":"prop","at":{"x":-640,"y":0,"z":60,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.6}},
+  {"params":{"pts":"[[233,-40],[345,-82],[465,-124]]","col":"teal","lw":3.6,"dash":16,"gap":12,"head":false},"about":"A question to another system.","id":"probe","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Spring Boot","px":44,"col":"ink","face":"code","align":"left"},"about":"spring","id":"spring","type":"ink","at":{"x":-760,"y":0,"z":40,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"FastAPI","px":44,"col":"ink","face":"code","align":"left"},"about":"fast","id":"fast","type":"ink","at":{"x":-760,"y":0,"z":140,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"ASP.NET","px":44,"col":"ink","face":"code","align":"left"},"about":"net","id":"net","type":"ink","at":{"x":-760,"y":0,"z":240,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"text":"Go","px":44,"col":"ink","face":"code","align":"left"},"about":"go","id":"go","type":"ink","at":{"x":-760,"y":0,"z":340,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"pts":"[[233,-40],[330,-95],[450,-158]]","col":"teal","lw":3.6,"dash":16,"gap":12,"glow":1.5},"about":"What it asks other systems.","id":"ask","type":"route","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-taxi-mx6uwhml.glb"},"about":"A free car near this corner: not found yet.","id":"car","type":"ghost","at":{"x":690,"y":0,"z":-270,"a":1,"rot":-1.9,"rx":0,"rz":0,"sc":1.7}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["the-code"],
+ "made": {
+  "by": "hand",
+  "at": 1796304908766,
+  "notes": "Scene 7 as the creator's reference (sheet 3 panel 3): the box, its lamps, the list of what it could be written in, the outline of a car."
+ }
+}

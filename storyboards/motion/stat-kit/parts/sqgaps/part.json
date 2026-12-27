@@ -1,0 +1,64 @@
+{
+ "$name": "sqgaps",
+ "about": "Sigma, built by hand: a few days stand on a baseline as bars, each as tall as that day’s gap from the average (slate; a wild day crimson). sq opens every bar into a square of its own side, so the wild day’s square dwarfs the rest, and the label under each turns from the gap to its square. root sets a cobalt square after a √ sign: the average square, whose side (the thick cobalt foot) is sigma.",
+ "size": [
+  1000,
+  330
+ ],
+ "params": {
+  "gaps": {
+   "kind": "list",
+   "default": [
+    0.3,
+    -0.5,
+    0.8,
+    -0.2,
+    2.4,
+    -1.1
+   ],
+   "about": "each day’s gap from the average, in percent"
+  },
+  "unit": {
+   "kind": "number",
+   "default": 90,
+   "about": "px per percent"
+  },
+  "gap": {
+   "kind": "number",
+   "default": 40
+  },
+  "h": {
+   "kind": "number",
+   "default": 330
+  }
+ },
+ "channels": {
+  "in": {
+   "kind": "progress",
+   "default": 1,
+   "about": "0: not drawn; 1: whole"
+  },
+  "bar": {
+   "kind": "progress",
+   "default": 1,
+   "about": "the gap bars risen"
+  },
+  "sq": {
+   "kind": "progress",
+   "default": 0,
+   "about": "each bar opened into its square"
+  },
+  "root": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the average square, whose side is sigma"
+  }
+ },
+ "code": {
+  "file": "parts/sqgaps/sqgaps.js"
+ },
+ "made": {
+  "by": "hand",
+  "at": 1796751220700
+ }
+}

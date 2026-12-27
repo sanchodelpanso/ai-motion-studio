@@ -1,0 +1,106 @@
+{
+ "about": "SC 08 short-codes: S7's tags go; the e byte's digits fade; scissors (no hand) cut the e, t, o and a strips short as each new code is written (010, 011, 100, 1011), the cut pieces slide away; z's strip swapped for a new ten-square one (1101001111), taped; dashed outlines of the old eight squares; '8 \u2192 4.5 bits' on a stroke of highlighter, captioned 'average bits per letter, all of Hamlet'; each strip's weight under it (8 \u00d7 3 bits \u2026 1 \u00d7 10 bits).",
+ "size": [
+  1600,
+  900
+ ],
+ "params": {
+  "style": {
+   "kind": "text",
+   "default": "zip",
+   "about": "the look of the compression video"
+  }
+ },
+ "channels": {
+  "tagsOut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "S7's tags (12.7% of English letters, 0.07%, \u2248 180\u00d7) fade"
+  },
+  "warmOut": {
+   "kind": "progress",
+   "default": 0,
+   "about": "S7's warm e and z strips cool"
+  },
+  "fade": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the digits of e's byte fade"
+  },
+  "cutE": {
+   "kind": "progress",
+   "default": 0,
+   "about": "e: the new code 010 is written as the blades close (0\u2013.3), the cut piece slides away, the kept squares centre"
+  },
+  "cutT": {
+   "kind": "progress",
+   "default": 0,
+   "about": "t: 011, the same way"
+  },
+  "cutO": {
+   "kind": "progress",
+   "default": 0,
+   "about": "o: 100, the same way"
+  },
+  "cutA": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a: 1011, the same way"
+  },
+  "zOld": {
+   "kind": "progress",
+   "default": 0,
+   "about": "z's byte lifts away"
+  },
+  "zNew": {
+   "kind": "progress",
+   "default": 0,
+   "about": "a new strip of ten lays down: 1101001111"
+  },
+  "zTape": {
+   "kind": "progress",
+   "default": 0,
+   "about": "tape at both ends of the new z strip"
+  },
+  "ghost": {
+   "kind": "progress",
+   "default": 0,
+   "about": "dashed outlines of the old eight squares under every stack"
+  },
+  "tag": {
+   "kind": "number",
+   "default": 0,
+   "about": "the average: 0\u20131 a stroke of highlighter top right, 1\u20132 '8', 2\u20133 '\u2192 4.5 bits' typed"
+  },
+  "scA": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the scissors are there"
+  },
+  "scPos": {
+   "kind": "number",
+   "default": 0,
+   "about": "the scissors: 0 below the e strip, 1\u20134 at the e, t, o, a cuts, 5 below to the right"
+  },
+  "scOpen": {
+   "kind": "number",
+   "default": 0.6,
+   "about": "the scissors' blades open (radians)"
+  },
+  "ripple": {
+   "kind": "progress",
+   "default": 0,
+   "about": "across all of Hamlet: an amber ripple runs through every letter of the stacks"
+  },
+  "cap": {
+   "kind": "progress",
+   "default": 0,
+   "about": "under the tape: \"average bits per letter, all of Hamlet\", then \"common letters count for more\""
+  },
+  "weigh": {
+   "kind": "progress",
+   "default": 0,
+   "about": "under every strip its weight, written left to right: 8 \u00d7 3 bits, 6 \u00d7 3, 6 \u00d7 3, 5 \u00d7 4, 1 \u00d7 10"
+  }
+ }
+}

@@ -1,7 +1,7 @@
 // Chapter 6 · Where it learned: S15 never-heard, S16 all-the-music, S17 the-labels
 // (spec: docs/ai-music-explained/drafts/ch6-fable-review.md §3). One picture carries the chapter: a wall of recordings.
 //   never-heard     dark. The nine prompt words are searched on the wall: grunge cards, lullaby cards, none is both, a
-//                   red 0, the search struck out. The camera goes down to one guess: the lullaby's token columns, the
+//                   red 0, the search struck out. The wall goes out, and the camera goes down to one guess: the lullaby's token columns, the
 //                   next one empty, the odds bars over 24 of table 1's shapes. "lullaby" pulls some bars up, "grunge"
 //                   others, both together the bars that both pull; right of the empty column the sound they lean toward
 //                   (slow and hushed, loud and beaten, then both at once). One is picked, its number drops into the column.
@@ -14,7 +14,8 @@
 //                   and the camera backs out of the card: every recording runs the same loop, billions of guesses. It
 //                   tilts down onto Suno's filing, which fills the frame; the two passages are marked as they are read.
 //   the-labels      cream paper. The filing shrinks to a sheet on the desk over the recordings, now discs; the three
-//                   labels take their stacks, sue Suno and Udio; the map splits: Warner settles and feeds v6 with BMG and
+//                   labels take their stacks, sue Suno, then Udio; the map splits: the discs nobody holds and
+//                   Udio leave, Warner settles and feeds v6 with BMG and
 //                   Believe, the older versions go grey, Universal's and Sony's red lines stay.
 // Hand-overs: never-heard is panned to; the other two are 'match': all-the-music draws neverPic(t, END) and moves on,
 // the-labels draws the filing where all-the-music leaves it. Idle motion runs on t.
@@ -202,11 +203,11 @@ function neverPic(t, K, o = {}) {
     if (cam.cy - 540 / cam.z < 1000) {
       const found = win(t, K.tNo - .1, .3), dimmed = lerp(1, .5, win(t, K.tNo - .05, .5)) + .5 * win(t, K.tTheir + .3, .6), scanX = lerp(-20, 1960, win(t, K.tNoRec - .15, 1.25));
       const hitG = win(t, K.tGr + .02, .25) * (1 - found), hitL = win(t, K.tLu + .02, .25) * (1 - found), lack = pop(t, K.tGr + .2, .4), lackL = pop(t, K.tLu + .2, .4), gone = 1 - win(t, K.tCopy + .2, .6);
-      const toChips = win(t, K.tTheir + .35, .5);
+      const toChips = win(t, K.tTheir + .35, .5), cards = 1 - win(t, K.tCopy - .68, .5) * (1 - win(t, K.tTheir - .3, .15));   // nothing was looked up: the cards go out before the words leave the field, and are back for the last comparison
       for (let i = 0; i < 12; i++) {
         if (o.skip === i) continue;
         const c = i % 4, r = Math.floor(i / 4), G = is(i, 'grunge'), LL = is(i, 'lullaby'), lit = G ? hitG : LL ? hitL : 0, pass = E.back(win(scanX, WX(c), 130));
-        alpha(dimmed * (o.wallA ?? 1), () => at(WX(c) - CW / 2, WY(r) - CH / 2, 1, () => recCard(i, t, {
+        alpha(dimmed * cards * (o.wallA ?? 1), () => at(WX(c) - CW / 2, WY(r) - CH / 2, 1, () => recCard(i, t, {
           words: CORE[i], lit, hotWord: lit > .5 ? (G ? 'grunge' : 'lullaby') : null, chips: toChips,
           lack: G ? 'lullaby' : 'grunge', lackA: gone * (G ? lack : LL ? lackL : 0), differ: toChips * pass * (o.differA ?? 1),
         })));
@@ -226,7 +227,7 @@ function neverPic(t, K, o = {}) {
     }
     // ── one guess ──
     if (cam.cy + 540 / cam.z > BOFF + 40 && !o.cam) at(0, BOFF, 1, () => {
-      const inn = win(t, K.tLearned - .55, .6), grow = settle(t, K.tLearned + .15, .7), bench = 1 - win(t, K.tTheir + .3, .5);
+      const inn = win(t, K.tCopy + .05, .6), grow = settle(t, K.tLearned + .15, .7), bench = 1 - win(t, K.tTheir - .1, .35);
       const vL = E.io(win(t, K.tLu2 - .02, .9)), vG = E.io(win(t, K.tGr2 - .02, .9)), vB = E.io(win(t, K.tEvery - .35, 1.3));
       let v = mixv(mixv(mixv(V0, VL, vL), VG, vG), VB, vB); if (j >= 1) v = mixv(oddsAt(j - 1), oddsAt(j), E.io(clamp(fr / .3)));
       v = v.map((h, i) => h * grow * (1 + .025 * Math.sin(t * 2.6 + i * 1.7)));
@@ -250,14 +251,14 @@ function neverPic(t, K, o = {}) {
       });
     });
     // ── the lullaby's own columns: they ride from the bench up to the wall ──
-    const shown = win(t, K.tLearned - .55, .6) * (o.tapeA ?? 1);
+    const shown = win(t, K.tCopy + .05, .6) * (o.tapeA ?? 1);
     if (shown > 0) alpha(shown, () => tape(t, K, { D, j, fr, rise, brA: o.brA ?? 1 }));
     // ── the nine words: in the field, then above the bars (they keep their place in the frame while the wall leaves) ──
     if (rise < 1 && !o.cam) {
       const wy = down <= 0 ? FY : down >= 1 ? BOFF + 112 : cam.cy - 540 + lerp(FY, 112, down), x0 = lerp(FX, 960 - L.w / 2, down);
       PROMPT.forEach((w, i) => {
         const k = pop(t, TY(i), .35), b = L.b[i]; if (k <= 0) return;
-        at(x0 + b.x + b.w / 2, wy, k, () => pill(w, -b.w / 2, 0, b.w, WS, { hot: (i === 2 && (t < K.tNo - .1 || onG)) || (i === 3 && (t < K.tNo - .1 || onL)) }));
+        at(x0 + b.x + b.w / 2, wy, k, () => pill(w, -b.w / 2, 0, b.w, WS, { a: 1 - win(t, K.tTheir - .1, .3), hot: (i === 2 && (t < K.tNo - .1 || onG)) || (i === 3 && (t < K.tNo - .1 || onL)) }));
       });
     }
     if (down <= 0) strike();
@@ -501,17 +502,19 @@ function tie(a, b, col, p, t, o = {}) {
   });
 }
 const labelsK = s => { const { T } = s; return { t0: s.start, tUni: T('catalog—Universal') + .8, tSony: T('Sony'), tWar: T('Warner—sued'), tSued: T('Warner—sued') + .76, tSuno: T('Suno'), tUdio: T('Oodio'), tJune: T('June'), tMap: T('map'), tSet: T('settled'), tSep: T('September'), tVer: T('version'), tLic: T('licensed'), tWar3: T('Warner', 2), tBMG: T('B-M-G'), tBel: T('Believe—and'), tRet: T('retired'), tUni2: T('Universal') }; };
-const ND = 126, GX = d => 960 + (d % 14 - 6.5) * 106, GY = d => 596 + (Math.floor(d / 14) - 4) * 92, KEYS = ['universal', 'sony', 'warner'];
-const V6 = [1610, 508], SLOT = [1610, 598], BM = [952, 852], BE = [1400, 852];   // the new version, where lines enter it, BMG, Believe
+const ND = 126, GX = d => 840 + (d % 14 - 6.5) * 106, GY = d => 596 + (Math.floor(d / 14) - 4) * 92, KEYS = ['universal', 'sony', 'warner'];
+const V6 = [1560, 508], SLOT = [1545, 598], BM = [930, 852], BE = [1400, 852];   // the new version, where lines enter it, BMG, Believe
+const COL = 330, LK = .9;                                                       // after the split: the labels' column, their cards' size
 function theLabels(s) {
   const { t } = s, K = labelsK(s);
   const back = E.io(win(t, K.t0 + .12, 1.35)), split = E.io(win(t, K.tMap - .75, 1.45)), slide = E.io(win(t, K.tSet - .2, 1.15));
+  const lx = lerp(285, COL, split), lk = lerp(1, LK, split), lw2 = CWD / 2 * lk + 6, lh2 = CHT / 2 * lk + 6;
   const P = {
-    universal: [285, lerp(176, 152, split)], sony: [285, lerp(504, 432, split)], warner: [lerp(285, 470, slide), lerp(832, 846, slide)],
-    suno: [lerp(1592, 1330, split), lerp(312, 152, split)], udio: [1592 + 760 * split, 800],
+    universal: [lx, lerp(176, 152, split)], sony: [lx, lerp(504, 432, split)], warner: [lx + 45 * slide, lerp(832, 846, split)],
+    suno: [lerp(1592, 1330, split), lerp(312, 152, split)], udio: [1592, 800],
   };
-  // ── the recordings: one field; each label, as it is named, takes its stack; the rest stays unclaimed ──
-  const claim = { universal: K.tUni, sony: K.tSony, warner: K.tWar }, room = E.io(win(t, K.tUni - .15, 1.2)), taken = [t > K.tBMG + .1, t > K.tBel + .1, false];
+  // ── the recordings: one field; each label, as it is named, takes its stack; what nobody claims leaves with the split ──
+  const claim = { universal: K.tUni, sony: K.tSony, warner: K.tWar }, room = E.io(win(t, K.tUni - .15, 1.2)), left = 1 - win(split, 0, .4);
   if (back > .02) at(960, 560, lerp(1.3, 1, back), () => {
     g.translate(-960, -560);
     for (let d = 0; d < ND; d++) {
@@ -520,58 +523,61 @@ function theLabels(s) {
         const i = j % 30, f = E.io(win(t, claim[key] - .25 + .45 * rnd(d * 3 + 1), .75)), [cx, cy] = P[key];
         ink(lerp(x0, cx - 171 + (i % 10) * 38, f), lerp(y0, cy + 97 + Math.floor(i / 10) * 35, f) - 60 * Math.sin(Math.PI * f) * (rnd(d) - .3), lerp(38, 14.5, f) * wob, INKB[d % 4], t, d);
       } else {
-        // the 36 nobody has claimed: in the middle, then three piles along the foot of the map
-        const e = j - 90, pile = Math.floor(e / 12), i = e % 12, cx = [BM[0], BE[0], 1756][pile], cols = pile < 2 ? 6 : 4;
-        const mx = lerp(x0, 950 + (e % 6 - 2.5) * 96, room), my = lerp(y0, 520 + (Math.floor(e / 6) - 2.5) * 100, room);
-        ink(lerp(mx, cx + (i % cols - (cols - 1) / 2) * 38, split), lerp(my, (pile < 2 ? 943 : 908) + Math.floor(i / cols) * 35, split), lerp(lerp(38, 32, room), 14.5, split) * wob, taken[pile] ? INKB[d % 4] : mix(INKB[d % 4], PALEB, room), t, d);
+        // the 36 the three do not hold: in the middle, until the map splits; two dozen are back once BMG and Believe are named
+        const e = j - 90, pile = Math.floor(e / 12), i = e % 12, mx = lerp(x0, 950 + (e % 6 - 2.5) * 96, room), my = lerp(y0, 520 + (Math.floor(e / 6) - 2.5) * 100, room);
+        if (left > 0) alpha(left, () => ink(mx, my, lerp(38, 32, room) * wob, mix(INKB[d % 4], PALEB, room), t, d));
+        const own = pile < 2 ? E.out(win(t, (pile ? K.tBel : K.tBMG) + .1 + i * .025, .3)) : 0, c = pile ? BE : BM;
+        if (own > 0) ink(c[0] + (i % 6 - 2.5) * 38, 943 + Math.floor(i / 6) * 35, 14.5 * own * wob, INKB[d % 4], t, d);
       }
     }
   });
   // ── who sued whom ──
   const cut = t > K.tSet - .05, fight = win(t, K.tUni2 - .1, .4);
   KEYS.forEach((key, i) => {
-    const p = E.out(win(t, K.tSued - .05 + i * .1, .75)), c = P[key];
-    if (key !== 'warner') tie(edgeOf(c, P.suno), edgeOf(P.suno, c), C.RED, p, t + i * .3, { lw: 5 + 2.5 * fight * (.6 + .4 * Math.sin(t * 6)), n: 2 + (fight > 0 ? 1 : 0) });
+    const p = E.out(win(t, K.tSued + .3 + i * .08, .65)), c = P[key], from = o => edgeOf(c, o, lw2, lh2);
+    if (key !== 'warner') tie(from(P.suno), edgeOf(P.suno, c), C.RED, p, t + i * .3, { lw: 5 + 2.5 * fight * (.6 + .4 * Math.sin(t * 6)), n: 2 + (fight > 0 ? 1 : 0) });
     else {
       // Warner's line: red to Suno, blue once it settles; then it feeds the new version
-      const sw = E.io(win(t, K.tSep - .1, .8)), e = edgeOf(P.suno, c), b = [lerp(e[0], SLOT[0] - 90, sw), lerp(e[1], SLOT[1], sw)], lic = t > K.tWar3 - .1;
-      tie(edgeOf(c, b), b, cut ? C.BLUE : C.RED, p, t + i * .3, { n: lic ? 4 : cut ? 0 : 2, discs: lic, speed: lic ? .3 : .55 });
+      const sw = E.io(win(t, K.tSep - .1, .8)), e = edgeOf(P.suno, c), b = [lerp(e[0], SLOT[0] - 75, sw), lerp(e[1], SLOT[1], sw)], lic = t > K.tWar3 - .1;
+      tie(from(b), b, cut ? C.BLUE : C.RED, p, t + i * .3, { n: lic ? 4 : cut ? 0 : 2, discs: lic, speed: lic ? .3 : .55 });
     }
-    const u0 = edgeOf(c, P.udio); tie(u0[1] > c[1] + CHT / 2 ? [c[0] + CWD / 2 + 6, c[1] + 46] : u0, edgeOf(P.udio, c), C.RED, E.out(win(t, K.tUdio - .6 + i * .08, .7)), t + i * .3 + .5, { a: 1 - win(split, .15, .6) });
+    // Udio's three: drawn once its card is there; at the split it leaves with them (what became of its cases is not said, so nothing is claimed)
+    const u0 = edgeOf(c, P.udio); tie(u0[1] > c[1] + CHT / 2 ? [c[0] + CWD / 2 + 6, c[1] + 46] : u0, edgeOf(P.udio, c), C.RED, E.out(win(t, K.tUdio - .08 + i * .08, .6)), t + i * .3 + .5, { a: 1 - win(split, 0, .22) });
   });
   // ── Suno's versions ──
-  const VX = i => 752 + i * 184, ver = win(t, K.tSep - .1, .6), ret = win(t, K.tRet - .08, .7);
+  const VX = i => 850 + i * 152, ver = win(t, K.tSep - .1, .6), ret = win(t, K.tRet - .08, .7);
   if (ver > 0) {
     const p = E.out(ver), by = 372, c0 = P.suno[0], wire = { color: C.LINE, lw: 4 };
     line(c0, P.suno[1] + 72, c0, lerp(P.suno[1] + 72, by, p), wire); line(c0, by, lerp(c0, VX(0), p), by, wire); line(c0, by, lerp(c0, V6[0], p), by, wire);
     ['v3.5', 'v4', 'v4.5', 'v5'].forEach((v, i) => {
       const k = pop(t, K.tSep + .1 + (3 - i) * .1, .45), q = clamp(ret * 4 - i), off = q > .5; if (k <= 0) return;
       line(VX(i), by, VX(i), V6[1] - 58, wire);
-      at(VX(i), V6[1], k, () => { rr(-78, -56, 156, 112, 14); g.fillStyle = off ? '#D9D8D2' : C.BLUE; g.fill(); if (off) { g.lineWidth = 2; g.strokeStyle = '#B9B8B1'; g.stroke(); } text(v, 0, 16, { size: 46, weight: 800, align: 'center', color: off ? '#6F747D' : '#FFFFFF' }); if (off) line(-52, 0, 52, 0, { color: '#8C8F95', lw: 4, p: E.out(q) }); });
+      at(VX(i), V6[1], k, () => { rr(-68, -56, 136, 112, 14); g.fillStyle = off ? '#D9D8D2' : C.BLUE; g.fill(); if (off) { g.lineWidth = 2; g.strokeStyle = '#B9B8B1'; g.stroke(); } text(v, 0, 16, { size: 46, weight: 800, align: 'center', color: off ? '#6F747D' : '#FFFFFF' }); if (off) line(-48, 0, 48, 0, { color: '#8C8F95', lw: 4, p: E.out(q) }); });
     });
     line(V6[0], by, V6[0], V6[1] - 92, { ...wire, p: win(t, K.tSep + .35, .3) });
     const sl = pop(t, K.tSep + .3, .45), v6 = pop(t, K.tVer - .02, .5);
     if (sl > 0 && v6 < 1) at(...V6, sl, () => { rr(-150, -88, 300, 176, 20); g.fillStyle = 'rgba(255,255,255,.55)'; g.fill(); g.setLineDash([13, 11]); g.lineDashOffset = -t * 26; g.lineWidth = 4; g.strokeStyle = C.INK2; g.stroke(); g.setLineDash([]); g.lineDashOffset = 0; });
     if (v6 > 0) at(V6[0], V6[1], v6 * (1 + .012 * Math.sin(t * 3.4)), () => { card(-150, -88, 300, 176, { r: 20, fill: C.YEL, edge: '#C99A00', lw: 3 }); text('v6', 0, 32, { size: 96, weight: 800, align: 'center', track: -1 }); });
     const tg = (x, y, a0, str, fill) => { const k = pop(t, a0, .45); if (k > 0) at(x, y, k, () => tag(str, 0, 0, { size: 36, fill })); };
-    tg(V6[0] + 128, V6[1] - 127, K.tSep + .75, 'Sep 2026'); tg(VX(1.5), V6[1] + 96, K.tRet - .02, 'retired', '#7D828B');
+    tg(V6[0] + 118, V6[1] - 127, K.tSep + .75, 'Sep 2026'); tg(VX(1.5), V6[1] + 96, K.tRet - .02, 'retired', '#7D828B');
   }
   // ── licensed: BMG and Believe feed it too ──
-  [['BMG', BM, K.tBMG, SLOT[0] - 10], ['Believe', BE, K.tBel, SLOT[0] + 70]].forEach(([name, c, t0, sx], i) => {
+  [['BMG', BM, K.tBMG, SLOT[0]], ['Believe', BE, K.tBel, SLOT[0] + 75]].forEach(([name, c, t0, sx], i) => {
     tie([lerp(c[0], sx, .04), c[1] - 66], [sx, SLOT[1]], C.BLUE, E.out(win(t, t0 + .12, .6)), t + i * .37, { n: 3, discs: 1, speed: .4 });
     const k = pop(t, t0 - .06, .45); if (k > 0) at(c[0], c[1], k, () => { card(-140, -60, 280, 120, { r: 14 }); text(name, 0, 18, { size: 52, weight: 800, align: 'center' }); });
   });
-  const stamp = (x, y, a0, str, fill, size = 36) => { const k = pop(t, a0, .45); if (k > 0) at(x, y, k, () => tag(str, 0, 0, { size, fill, color: '#FFFFFF', weight: size > 40 ? 700 : 500 })); };
-  stamp(1776, 660, K.tLic - .05, 'licensed', C.BLUE);
+  const stamp = (x, y, a0, str, fill, size = 36, z = 1) => { const k = pop(t, a0, .45) * z; if (k > 0) at(x, y, k, () => tag(str, 0, 0, { size, fill, color: '#FFFFFF', weight: size > 40 ? 700 : 500 })); };
+  stamp(1718, 664, K.tLic - .05, 'licensed', C.BLUE);
   // ── the filing, small on the desk behind Suno's card ──
   { const px = lerp(1726, 1572, split), py = lerp(200, 188, split), z = .118, B = { cx: PAGE.w / 2 - (px - 960) / z, cy: PAGE.h / 2 - (py - 540) / z, z }, cm = back >= 1 ? B : camMix(P_TWO, B, back);
     g.save(); g.translate(px, py); g.rotate(.07 * back); g.translate(-px, -py); camera(cm.cx, cm.cy, cm.z, () => filing({ near: win(cm.z, .3, .2), sheet: win(back, 0, .25) })); g.restore(); if (back > .9) alpha(win(back, .9, .1), () => pin(px + 8, py - 132)); }
   // ── the companies ──
-  KEYS.forEach(key => company(key, ...P[key], pop(t, claim[key] - .06, .45)));
-  company('suno', ...P.suno, pop(t, K.tSuno - .08, .45)); if (split < 1) company('udio', ...P.udio, pop(t, K.tUdio - .08, .45));
+  alpha(1 - win(split, 0, .3), () => company('udio', ...P.udio, pop(t, K.tUdio - .5, .45)));   // … and leaves at the split
+  KEYS.forEach(key => company(key, ...P[key], pop(t, claim[key] - .06, .45) * lk));
+  company('suno', ...P.suno, pop(t, K.tSued - .1, .45));
   // ── the states ──
-  if (t < K.tUni2 - .05) { stamp(lerp(1592, 632, split), lerp(520, 224, split), K.tSued - .02, 'sued', C.RED, 42); stamp(lerp(1592, 806, split), lerp(598, 224, split), K.tJune - .02, 'Jun 2024', C.TAG); }
-  else stamp(728, 226, K.tUni2 - .05, 'in court', C.RED, 44);
+  if (t < K.tUni2 - .05) { const z = lerp(1, .9, split); stamp(lerp(1592, 840, split), lerp(520, 198, split), K.tSued + .3, 'sued', C.RED, 42, z); stamp(lerp(1592, 840, split), lerp(598, 259, split), K.tJune - .02, 'Jun 2024', C.TAG, 36, z); }
+  else stamp(862, 226, K.tUni2 - .05, 'in court', C.RED, 44);
   stamp(P.warner[0] - 132, P.warner[1] - 82, K.tSet + .02, 'settled', C.BLUE);
 }
 theLabels.enter = 'match';

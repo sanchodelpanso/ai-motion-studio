@@ -1,7 +1,7 @@
 {
  "$name": "the-answer@sff",
  "scene": "the-answer",
- "length": 44.061,
+ "length": 43.386,
  "transition": {"kind":"cut","length":0},
  "instances": [
   {"params":{"view":[800,450,1]},"id":"camera","type":"camera","about":"Straight on the ground, creeping in slowly to the end.","at":{"x":0,"y":0,"a":1,"rot":0,"sc":1}},
@@ -14,16 +14,16 @@
  ],
  "clips": {"$lines":"clips.jsonl"},
  "focus": [
-  {"at":[0.12,8.338],"ids":["charts"],"why":"is the stock market random? day to day, a coin can pass for it"},
-  {"at":[8.338,17.835],"ids":["charts"],"why":"pulled back to ten years: the coin's worst day −3.2%, the market's −22.6%"},
-  {"at":[17.835,22.192],"ids":["charts"],"why":"the market is random, just not the coin's kind of random"},
-  {"at":[22.192,31.651],"ids":["sheet"],"why":"volatility on a fund's fact sheet is sigma: 15.8% a year, about 1% a day"},
-  {"at":[31.651,38.696],"ids":["sheet"],"why":"it says how rough an ordinary day is, nothing about how bad the worst day can get"},
-  {"at":[38.696,44.061],"ids":["close"],"why":"a coin has no October 1987 in it; a market does"}
+  {"at":[0.18,10.242],"ids":["charts"],"why":"is the stock market random? day to day, a coin can impersonate a chart"},
+  {"at":[10.242,19.058],"ids":["charts"],"why":"pulled back to ten years: the coin's worst day −3.2%, the market's −22.6%"},
+  {"at":[19.058,22.963],"ids":["charts"],"why":"the market is random, just not the coin's kind of random"},
+  {"at":[22.963,32.196],"ids":["sheet"],"why":"volatility on a fund's fact sheet is sigma: 15.8% a year, about 1% a day"},
+  {"at":[32.196,38.576],"ids":["sheet"],"why":"it says how rough an ordinary day is, nothing about how bad the worst day can get"},
+  {"at":[38.576,43.386],"ids":["close"],"why":"a coin has no October 1987 in it; a market does"}
  ],
  "made": {
   "by": "hand",
-  "at": 1796031225370,
+  "at": 1796078000134,
   "notes": "v3 SC 10 staged by hand from v3/plans/10-the-answer.md with its plan review folded (scripts/sff1/takes/v3-10-the-answer.mjs)."
  }
 }

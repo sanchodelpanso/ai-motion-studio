@@ -1,0 +1,27 @@
+{
+ "$name": "sc11@sheet",
+ "scene": "everyone-reads",
+ "length": 28.213,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[82.1,45,141.9,30,34,3065,16.1,0]},"about":"Rig 02, the macro (85 mm): one slot, close; out for the crowd; in again for the two that stay.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"rain":false},"about":"The studio: its lights, lens and weather.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-rslab-mx7chn3c.glb","w":300,"d":40,"y":100.3,"dz":118,"text":"REDIS / VALKEY","px":15,"font":"strong","col":"inkSoft","lamp":"tealGlow","lampK":0.2,"glassK":1},"about":"Memory: a slab of frosted glass.","id":"slab","type":"slate","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.5}},
+  {"params":{"src":"models/uth-chip-mx7chn84.glb","w":240,"d":84,"y":22.3,"text":"714 · FREE","px":23,"col":"ink","lamp":"tealGlow","lampK":0.7,"glassK":1},"about":"One slot: car 714 is free.","id":"chip","type":"slate","at":{"x":0,"y":150,"z":-18,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.5}},
+  {"params":{"text":"3 s","r":92,"px":34,"col":"teal"},"about":"Three seconds.","id":"ring","type":"ring","at":{"x":250,"y":0,"z":433,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"n":150,"w":500,"d":400,"h":520,"top":156,"size":6,"col":"tealGlow","glow":1.7,"seed":5},"about":"Every car reports again: points of light.","id":"rain","type":"rain","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-card-mx6ui4fv.glb","n":54,"mode":"radial","print":"request","r0":640,"r1":1750,"band":520,"sc":1.25,"seed":6},"about":"A thousand requests, from every side at once.","id":"crowd","type":"crowd","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-token-round-mx6ui2yk.glb"},"about":"Rider 4821's request.","id":"round","type":"prop","at":{"x":-632.5,"y":0,"z":1404.4,"a":1,"rot":0,"rx":0,"rz":0,"sc":2.5}},
+  {"params":{"src":"models/uth-token-square-mx6ui2by.glb"},"about":"Rider 7103's request.","id":"square","type":"prop","at":{"x":1532.5,"y":0,"z":154.39999999999998,"a":1,"rot":0,"rx":0,"rz":0,"sc":2.5}},
+  {"params":{"src":"models/uth-chip-mx7chn84.glb","w":240,"d":84,"y":22.3,"text":"714 · FREE","px":23,"col":"ink","lamp":"tealGlow","lampK":0.7,"glassK":1},"about":"A copy of what the slot says.","id":"c1","type":"slate","at":{"x":0,"y":150,"z":-18,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.5}},
+  {"params":{"src":"models/uth-chip-mx7chn84.glb","w":240,"d":84,"y":22.3,"text":"714 · FREE","px":23,"col":"ink","lamp":"tealGlow","lampK":0.7,"glassK":1},"about":"A copy of what the slot says.","id":"c2","type":"slate","at":{"x":0,"y":150,"z":-18,"a":1,"rot":0,"rx":0,"rz":0,"sc":1.5}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["everyone-reads"],
+ "made": {
+  "by": "hand",
+  "at": 1796304384388,
+  "notes": "Scene 11 as the creator's reference (sheet 4 panel 3): one slot, the blackout and the three seconds, the crowd from every side, two copies left."
+ }
+}

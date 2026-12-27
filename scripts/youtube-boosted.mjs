@@ -1,5 +1,7 @@
 // Last-48h uploads YouTube is pushing: views vs channel size and the channel's own median. Uses the app's YouTube sign-in (read-only calls; ~100 quota units a phrase).
 // node scripts/youtube-boosted.mjs [phrase …] → renders/youtube-research/boosted-<date>.json
+// DAYS=7 widens the window (default 2); CAND=120 reads more channel baselines (default 60).
+const DAYS = +process.env.DAYS || 2, CAND = +process.env.CAND || 60;
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 const AUTH = `${os.homedir()}/Library/Application Support/Explanation Motion Studio/auth/youtube`;
@@ -29,7 +31,7 @@ const PHRASES = process.argv.slice(2).length ? process.argv.slice(2) : [
   'finance explained', 'stock market explained', 'investing math', 'quant finance', 'statistics explained', 'probability explained', 'economics explained',
   'math explained', 'physics explained', 'science explained', 'engineering explained', 'history of technology', 'cybersecurity explained', 'video game technology',
 ];
-const after = new Date(Date.now() - 48 * 3600e3).toISOString();
+const after = new Date(Date.now() - DAYS * 24 * 3600e3).toISOString();
 const ids = new Map();
 for (const q of PHRASES) {
   try {
@@ -51,7 +53,7 @@ for (let i = 0; i < chIds.length; i += 50) {
 }
 for (const v of vids) { Object.assign(v, { subs: ch[v.channelId]?.subs ?? 0, chVideos: ch[v.channelId]?.videos ?? 0, chCreated: ch[v.channelId]?.created, country: ch[v.channelId]?.country }); v.hours = (Date.now() - Date.parse(v.published)) / 3600e3; v.perSub = v.views / Math.max(v.subs, 100); }
 // Long-form, not live, small/mid channel, and at least 3x its subscriber count or 50k views: then read the channel's baseline.
-const cand = vids.filter(v => v.sec >= 180 && v.live === 'none' && v.subs <= 1_000_000 && (v.perSub >= 1 || v.views >= 50_000)).sort((a, b) => b.perSub - a.perSub).slice(0, 60);
+const cand = vids.filter(v => v.sec >= 180 && v.live === 'none' && v.subs <= 1_000_000 && (v.perSub >= 1 || v.views >= 50_000)).sort((a, b) => b.perSub - a.perSub).slice(0, CAND);
 for (const v of cand) {
   try {
     const p = await api('playlistItems', { part: 'contentDetails', playlistId: ch[v.channelId].uploads, maxResults: '25' });
@@ -63,7 +65,7 @@ for (const v of cand) {
     v.outlier = v.median ? v.views / v.median : null;
   } catch (e) { v.err = e.message; }
 }
-writeFileSync((mkdirSync('renders/youtube-research', { recursive: true }), `renders/youtube-research/boosted-${new Date().toISOString().slice(0, 10)}.json`), JSON.stringify({ at: new Date().toISOString(), after, units, phrases: PHRASES, all: vids, cand }, null, 1));
+writeFileSync((mkdirSync('renders/youtube-research', { recursive: true }), `renders/youtube-research/boosted-${new Date().toISOString().slice(0, 10)}${DAYS === 2 ? '' : `-${DAYS}d`}.json`), JSON.stringify({ at: new Date().toISOString(), after, units, phrases: PHRASES, all: vids, cand }, null, 1));
 console.log('units', units, 'videos', vids.length, 'candidates', cand.length);
 for (const v of cand.sort((a, b) => (b.outlier ?? b.perSub) - (a.outlier ?? a.perSub)))
   console.log([v.views, `${v.hours.toFixed(0)}h`, `${Math.round(v.sec / 60)}m`, `subs ${v.subs}`, `x${v.outlier?.toFixed(1) ?? '?'} (n${v.baselineN ?? 0})`, v.lang, v.country, v.channel, '|', v.title, '|', v.id, '|', v.phrases.slice(0, 2).join(',')].join('  '));

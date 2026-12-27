@@ -1,0 +1,23 @@
+{
+ "$name": "deflate@zip",
+ "scene": "deflate",
+ "length": 18.251,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[-40,0,30,0,90,2055.4,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"s10","about":"The Deflate machine: the Hamlet tape through two stations; DEFLATE · 1993; 190 → 100 → 70 KB.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,0.7],"ids":["it"],"why":"that's all zip is"},
+  {"at":[0.7,1.657],"ids":["it"],"why":"the machine: tape, two stations"},
+  {"at":[1.657,4.059],"ids":["it"],"why":"station 1: repeats become notes"},
+  {"at":[4.059,6.336],"ids":["it"],"why":"station 2: short codes"},
+  {"at":[6.336,10.856],"ids":["it"],"why":"DEFLATE · 1993"},
+  {"at":[10.856,14.1],"ids":["it"],"why":"190 KB → 100 → 70 KB"},
+  {"at":[14.1,18.251],"ids":["it"],"why":"2.7× against 100,000,000,000×"}
+ ],
+ "made": {"by":"hand","at":1796597128054,"notes":"SC 10 staged by hand (scripts/zip/takes/10-deflate.mjs)."},
+ "dim": "3d"
+}

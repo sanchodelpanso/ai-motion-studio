@@ -1,0 +1,15 @@
+{
+ "about": "SC 15 the-scanner on the mat: the envelope 42.zip alone, 42 KB; it lifts to the top and two scanner cards come in under it, EARLY SCANNER and TODAY'S SCANNER, a dashed line from the envelope into each; the early one opens every layer, its five rows lighting orange with their file counts while its memory bar fills and turns red: a red stamp OUT OF MEMORY; today's ticks layers 1, 2, 3, a bar across, the rest greyed: a teal stamp BLOCKED.",
+ "size": [1600, 900],
+ "params": {"style": {"kind": "text", "default": "zip", "about": "the look of the compression video"}},
+ "channels": {
+  "env": {"kind": "progress", "default": 0, "about": "the envelope 42.zip and its slip, 42 KB"},
+  "split": {"kind": "progress", "default": 0, "about": "the envelope lifts to the top, small"},
+  "scan": {"kind": "progress", "default": 0, "about": "the two scanner cards come in; dashed lines into each"},
+  "unpack": {"kind": "number", "default": 0, "about": "the early scanner's rows light with file counts (0…5)"},
+  "mem": {"kind": "progress", "default": 0, "about": "its memory bar fills and turns red"},
+  "crash": {"kind": "progress", "default": 0, "about": "the red stamp OUT OF MEMORY"},
+  "count": {"kind": "number", "default": 0, "about": "today's scanner ticks layers (0…3)"},
+  "stop": {"kind": "progress", "default": 0, "about": "a bar across after layer 3; the teal stamp BLOCKED"}
+ }
+}

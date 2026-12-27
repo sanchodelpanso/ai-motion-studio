@@ -1,0 +1,104 @@
+// SC 02 · inside it (machine). The flood runs back into the open envelope, which stays at the top; sixteen zip
+// envelopes come out of it into a 4 × 4 grid (layer 1 · 16 files); the frame dives into one of them, which opens into
+// sixteen more, five layers down (256, 4,096, 65,536, 1,048,576 files); one bottom zip opens and a single file card
+// comes out, 4.3 GB. Then the dive runs backward, everything folds into the envelope, shut at centre: the sum
+// 1,048,576 × 4.3 GB = 4.5 PB over it, 42 KB large under it. Last the envelope goes into the goal note (2 ideas, build it).
+const ZP02 = { C: [800, 476], px: 185, py: 116, ew: 132, Z: 5.8, pick: [6, 9, 10, 5, 5], top: [800, 126, 190], home: [800, 436, 380], goal: [800, 310, 2.5], hero: [800, 748, 120] };
+const zp02Cell = (i) => [((i % 4) - 1.5) * ZP02.px, ((i >> 2) - 1.5) * ZP02.py];
+// a phone as storage (as SC 01 draws it): outline, its screen filled with small files from the top
+function zp02Store(c, x, y, s, k, a = 1) {
+  zpPhone(c, x, y, s, 0, a); if (k <= 0) return;
+  const sw = 15.6 * s, sh = 31.6 * s, x0 = x - sw / 2, y0 = y - 19 * s + 6.2 * s, g = 1.4 * s, tw = (sw - g * 3) / 2, th = (sh - 3 * s - g * 5) / 4;
+  c.save(); c.globalAlpha *= a; c.fillStyle = 'rgba(255,160,50,.9)';
+  for (let t = 0; t < 8; t++) { const kt = clamp(k * 8 - t); if (kt <= 0) break; c.fillRect(x0 + g + (t % 2) * (tw + g), y0 + g + Math.floor(t / 2) * (th + g), tw, th); }
+  c.restore();
+}
+// one small zip of a layer, in its grid's own coordinates; sc: how large the grid is drawn (small ones carry no name)
+function zp02Zip(c, x, y, a, sc, o = {}) {
+  if (a <= .01) return;
+  zpEnvelope(c, x, y, ZP02.ew, { label: sc > .42 ? '.zip' : '', size: 27, tape: 0, lift: 4, a, flap: o.flap || 0, glow: o.glow || 0 });
+}
+// a layer's sixteen zips; o.pick the one dived into (drawn by the caller), o.others their strength, o.from they fly out of there (o.out 0…1)
+function zp02Grid(c, sc, o = {}) {
+  const { a = 1, pick = -1, others = 1, out = 1, from = null } = o;
+  for (let i = 0; i < 16; i++) {
+    if (i === pick) continue;
+    const [gx, gy] = zp02Cell(i); let x = gx, y = gy, s = 1, ka = 1;
+    if (from) { const k = clamp(out * 1.9 - (i / 15) * .9), e = eout(k); x = lerp(from[0], gx, e); y = lerp(from[1], gy, e); s = lerp(.45, 1, e); ka = clamp(k * 5); }
+    if (ka * a * others <= .01) continue;
+    if (s !== 1) { c.save(); c.translate(x, y); c.scale(s, s); zp02Zip(c, 0, 0, a * others * ka, sc * s); c.restore(); } else zp02Zip(c, x, y, a * others * ka, sc);
+  }
+}
+function draw(c, p, ch, x) {
+  const back = clamp(ch.back ?? 1), out = clamp(ch.out || 0), pick = clamp(ch.pick || 0), d = Math.max(0, Math.min(4, ch.d || 0)), file = clamp(ch.file || 0);
+  const home = clamp(ch.home || 0), shut = clamp(ch.shut || 0), sum = clamp(ch.sum || 0), hr = clamp(ch.hero || 0), hero = eio(hr), goal = clamp(ch.goal || 0), caps = clamp(ch.caps || 0);
+  const Z = ZP02.Z, C = ZP02.C;
+  c.save(); c.translate(-W / 2, -H / 2);
+  // the phones break back into grains, and the grains run home
+  if (back < 1) {
+    const ph = 1 - clamp(back * 3);
+    if (ph > 0) {
+      const cols = 17, rows = 8; for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) zp02Store(c, 800 + (i - (cols - 1) / 2) * 82, 515 + (j - (rows - 1) / 2) * 66, 1.1, 1, .9 * ph);
+      zpTag(c, 560, 818, 'each icon = 125 phones', { size: 26, a: ph, rot: -.02 }); zpTag(c, 1050, 818, '1 phone = 256 GB', { size: 26, a: ph, rot: .02 });
+    }
+    const hb = eio(back); zpFlood(c, lerp(1150, ZP02.top[0], hb), lerp(142, ZP02.top[1], hb), 1 - hb, { a: lerp(.1, 1, clamp(back * 4)), clear: [[ZP_CX - 70, ZP_CY + 30, 190, 75, 1 - hb]] });
+  }
+  // the dive: layer k fills the frame; f of the way into its picked zip, whose own sixteen are layer k + 1
+  const k = Math.min(3, Math.floor(d)), f = d - k, z = Math.pow(Z, f), t = (1 - 1 / z) / (1 - 1 / Z), pk = ZP02.pick[k], pc = zp02Cell(pk);
+  const eh = eio(home), eb = eio(back), fly = eio(clamp(goal / .8)), fa = 1 - clamp((goal - .7) / .25);
+  // the file's own envelope: at the top while its layers are out, home to the centre and shut for the question, then into the goal note
+  let ex = lerp(lerp(1150, ZP02.top[0], eb), ZP02.home[0], eh), ey = lerp(lerp(152, ZP02.top[1], eb), ZP02.home[1], eh), ew = lerp(ZP02.top[2], ZP02.home[2], eh);
+  ex = lerp(ex, ZP02.goal[0] + 112 * ZP02.goal[2], fly); ey = lerp(ey, ZP02.goal[1] - 16 * ZP02.goal[2], fly); ew = lerp(ew, 52 * ZP02.goal[2], fly);
+  const envelope = () => { if (fa > 0) zpEnvelope(c, ex, ey, ew, { flap: 1 - eio(shut), tape: clamp(shut * 2 - 1), lift: 7, glow: .25 * (1 - back), a: fa, size: lerp(20, ew * .072, eh), dashed: goal > .35 ? 1 : 0, fill: 1 - eio(clamp((goal - .35) / .4)) }); };
+  if (out > 0) {
+    c.save(); c.translate(C[0] - z * pc[0] * t, C[1] - z * pc[1] * t); c.scale(z, z);
+    const others = 1 - clamp((f - .35) / .4), fz = lerp(1, 2.4, eio(file)), last = d >= 4 - 1e-6;
+    if (k === 0) {
+      // layer 1 and the envelope it came out of, which leaves the frame with the first dive
+      c.save(); c.translate(-C[0], -C[1]); c.globalAlpha *= others; envelope(); c.restore();
+      zp02Grid(c, z, { pick: pk, others, out, from: [ex - C[0], ey - C[1]] });
+    } else if (!last) zp02Grid(c, z, { pick: pk, others });
+    if (!last) {
+      // the picked zip: ringed, then open, its paper giving way to the sixteen inside it
+      const pa = (k === 0 ? clamp(out * 1.9 - (pk / 15) * .9 - .2) : 1), paper = 1 - clamp((f - .2) / .35), ring = Math.max(pick, clamp(f * 5)) * (1 - clamp((f - .75) / .25));
+      c.save(); c.translate(pc[0], pc[1]);
+      if (f > .12) { c.save(); c.scale(1 / Z, 1 / Z); zp02Grid(c, z / Z, { a: clamp((f - .15) / .35), pick: f > .999 ? ZP02.pick[k + 1] : -1 }); if (f > .999) zp02Zip(c, ...zp02Cell(ZP02.pick[k + 1]), 1, 1); c.restore(); }
+      if (paper > 0 && pa > 0) zp02Zip(c, 0, 0, paper * pa, z, { flap: clamp(f * 4), glow: ring * .5 });
+      if (ring > 0) { const w = ZP02.ew / 2 + 9, h = ZP02.ew * .4 + 9; zpGlowLine(c, [[-w, -h], [w, -h], [w, h], [-w, h], [-w, -h]], { lw: 3 / z, a: ring, glow: .8 }); }
+      c.restore();
+    } else {
+      // the bottom layer: one zip comes forward and opens; the one file inside it
+      const q = zp02Cell(ZP02.pick[4]), e = eio(file);
+      c.save(); c.translate(-q[0] * e * fz, -q[1] * e * fz); c.scale(fz, fz);
+      zp02Grid(c, fz, { pick: ZP02.pick[4], others: 1 - .82 * e });
+      c.restore();
+      const kc = clamp((file - .35) / .65);
+      if (kc > 0) zpCard(c, C[0] - C[0] + lerp(q[0], 0, e), lerp(q[1], 0, e) - lerp(40, 262, eout(kc)), 300, 132, '4.3 GB', { size: 62, w8: 500, a: clamp(kc * 4), lift: 9, rot: -.02 });
+      c.save(); c.translate(lerp(q[0], 0, e), lerp(q[1], 0, e)); c.scale(fz, fz); zp02Zip(c, 0, 0, 1, fz, { flap: file, glow: .4 * e }); c.restore();
+    }
+    c.restore();
+    // the readout under the grid: which layer, and how many files it holds
+    const ra = clamp((out - .45) * 4) * (1 - clamp(home * 4));
+    if (ra > 0) {
+      const n = Math.round(Math.pow(16, 1 + d)), layer = Math.min(5, Math.floor(d + .5) + 1);
+      zpText(c, 'layer ' + layer + ' of 5', 800, 772, { size: 30, w: 500, col: ZP.paper, a: ra * .85, pin: 1 });
+      zpCounter(c, n.toLocaleString('en-US') + ' files' + (file > .5 ? ' × 4.3 GB' : ''), { x: 800, y: 830, size: 66, align: 'center', pin: 1, a: ra });
+    }
+  } else envelope();
+  // the question: all of that, in this
+  if (sum > 0) zpCounter(c, '1,048,576 × 4.3 GB = 4.5 PB', { x: 800, y: 150, size: 54, align: 'center', pin: 1, a: sum });
+  // the goal note
+  if (goal > .45) zpGoal(c, { x: ZP02.goal[0], y: ZP02.goal[1], a: clamp((goal - .45) / .35), sc: ZP02.goal[2] * lerp(1.06, 1, eio(clamp((goal - .45) / .5))), caps });
+  // the counter: falling back to 42 KB in its corner; for the question it stands large under the envelope
+  const bytes = Math.pow(10, lerp(Math.log10(4.5e15), Math.log10(42000), eio(back))), txt = zpSize(bytes);
+  if (hero <= 0) zpCounter(c, txt);
+  else {
+    const sz = lerp(44, ZP02.hero[2], hero), tw = zpTextW(c, txt, sz, 500), cx = lerp(ZP_CX - tw / 2, ZP02.hero[0], eio(hr)), cy = lerp(ZP_CY, ZP02.hero[1], eio(hr));
+    zpCounter(c, txt, { x: cx + tw / 2, y: cy, size: sz, pin: 1 });
+  }
+  if (back < .3) { const na = 1 - clamp(back * 4); zpOnScreen(c, (g) => zp02Store(g, ZP_CX - zpTextW(g, '17,000', 40, 500) - 26, ZP_CY + 60, .85, 1, na)); zpCounter(c, '17,000', { y: ZP_CY + 60, size: 40, a: na }); }
+  c.restore();
+}
+
+function build(p, x) { return pdStage(draw, typeof STAGE !== 'undefined' ? STAGE : {}); }
+function update(o, p, ch, x) { pdPlay(o, p, ch, x); }

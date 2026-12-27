@@ -1,0 +1,17 @@
+{
+ "about": "SC 13 zeros on the mat: scene 12's row of zeros lifts to the top and a roll comes in at its left (the row is its tape); a slip 4.3 GB of zeros; the first 0 turns orange; a large slip in corner marks under the tape: ← 1 | copy 258, a ribbon back one place, a brace along the tape: 258; a stamp MAX; the same slip again and again in a grid, × 16.6 million; every slip shrinks to an orange tile 10; a card: 4.3 GB → 4.2 MB.",
+ "size": [1600, 900],
+ "params": {"style": {"kind": "text", "default": "zip", "about": "the look of the compression video"}},
+ "channels": {
+  "rise": {"kind": "progress", "default": 0, "about": "the row lifts to the top, the roll comes in at its left, the stamp ZIP BOMB leaves"},
+  "size": {"kind": "progress", "default": 0, "about": "the slip 4.3 GB of zeros"},
+  "one": {"kind": "progress", "default": 0, "about": "the first 0 turns orange"},
+  "note": {"kind": "progress", "default": 0, "about": "the large slip: ← 1 | copy 258"},
+  "back": {"kind": "progress", "default": 0, "about": "a ribbon from the second place back to the first"},
+  "span": {"kind": "progress", "default": 0, "about": "a brace along the rest of the tape: 258"},
+  "max": {"kind": "progress", "default": 0, "about": "a red stamp MAX by the slip"},
+  "many": {"kind": "progress", "default": 0, "about": "the slip shrinks into a grid of the same slip; × 16.6 million"},
+  "code": {"kind": "progress", "default": 0, "about": "every slip becomes an orange tile 10"},
+  "result": {"kind": "progress", "default": 0, "about": "the card 4.3 GB → 4.2 MB"}
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "$name": "quadmap",
+ "about": "Scene 10, the city from straight above in flush floor ink (size mm square): the cars as points, the two riders' marks. cut (0 → 4) cuts it into four again and again, the pieces numbered; a column beside it (col) stacks the digits (stack 0 → 4), then holds the sorted list (list; run lights one square's rows, sq its cars on the map); nine: the marker's square, then the eight round it; rule: ruler lines to the cars inside; dark: the rest steps back; two: the two nearest stay, labelled (lab1, lab2); ms: the timer; count types \"50,000 CARS\".",
+ "size": [1500,1500],
+ "params": {
+  "size": {"kind":"number","default":1500,"about":"mm"},
+  "n": {"kind":"number","default":2600,"about":"points drawn"},
+  "seed": {"kind":"number","default":7,"about":"the layout"}
+ },
+ "channels": {
+  "dots": {"kind":"number","default":0,"about":"the cars shown"},
+  "count": {"kind":"number","default":0,"about":"the count typed"},
+  "cut": {"kind":"number","default":0,"about":"cuts, 0 → 4"},
+  "col": {"kind":"number","default":0,"about":"the column shown"},
+  "stack": {"kind":"number","default":0,"about":"digits stacked, 0 → 4"},
+  "list": {"kind":"number","default":0,"about":"the list typed"},
+  "run": {"kind":"number","default":0,"about":"one square's rows lit"},
+  "sq": {"kind":"number","default":0,"about":"one square's cars lit"},
+  "nine": {"kind":"number","default":0,"about":"the nine squares"},
+  "rule": {"kind":"number","default":0,"about":"ruler lines"},
+  "dark": {"kind":"number","default":0,"about":"the rest steps back"},
+  "two": {"kind":"number","default":0,"about":"the two nearest"},
+  "lab1": {"kind":"number","default":0,"about":"714's label typed"},
+  "lab2": {"kind":"number","default":0,"about":"809's label typed"},
+  "ms": {"kind":"number","default":0,"about":"the timer"}
+ },
+ "code": {"file":"parts/quadmap/quadmap.js"},
+ "made": {"by":"hand","at":1796292259474}
+}

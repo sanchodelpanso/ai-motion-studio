@@ -118,6 +118,7 @@ void (async () => {
     // heard through the recording's own track, never the page's: muted, a line runs on its clock and says its words
     try { localStorage.clear(); localStorage.setItem('lesson-player:muted', '1'); } catch { /* storage off */ }
     const el = document.createElement('lesson-player') as LessonPlayer;
+    el.everyFrame = true;
     el.setAttribute('fresh', '');
     el.given = { lesson: lesson as Lesson, base: location.href };
     document.getElementById('fit')!.append(el);

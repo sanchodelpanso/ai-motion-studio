@@ -1,0 +1,342 @@
+{
+  "about": "The stage: one row of the race's 32 values as putty columns on the ground line, sorted by one algorithm a comparison a tick, with its name chip on the left and a counter card (comparisons) on the right. On channels: the compared pair in orange, each value's number on its column, the places printed on the paper, pointers under the row (i, j and the held one: min, key, pivot, parent), a compare bracket over the pair, swap arcs over what moves, a frame round the part being worked on, a slow lift, an orange wave across a finished row, a loop round the counter; memo lines and a moves tally beside the counter, insertion slide arcs under the row, marked values, shell gap links, a name chip that flips to a second name, the floor mark with a number.",
+  "size": [
+    1100,
+    420
+  ],
+  "params": {
+    "algo": {
+      "kind": "text",
+      "default": "bubble",
+      "about": "the algorithm: bubble, selection, insertion, shell, heap, quick, merge, tim"
+    },
+    "kind": {
+      "kind": "text",
+      "default": "shuffled",
+      "about": "the input: shuffled, almost, nearly, reversed"
+    },
+    "n": {
+      "kind": "number",
+      "default": 32,
+      "about": "how many values"
+    },
+    "seed": {
+      "kind": "number",
+      "default": 5,
+      "about": "the shuffle's seed (5: the race's)"
+    },
+    "name": {
+      "kind": "text",
+      "default": "",
+      "about": "the name chip's text (the algorithm's name if empty)"
+    },
+    "held": {
+      "kind": "text",
+      "default": "",
+      "about": "the held pointer's word (the algorithm's own if empty: min, key, pivot, parent)"
+    },
+    "tall": {
+      "kind": "number",
+      "default": 3.2,
+      "about": "units a value adds to its column's height (3.2 as in the race; 8 for a flat close view)"
+    },
+    "chips": {
+      "kind": "number",
+      "default": 1,
+      "about": "the name chip's and counter card's size (2 on a row at half scale keeps them the size of the others)"
+    },
+    "plane": {
+      "kind": "text",
+      "default": "front",
+      "about": "front: places, pointers and frame stand in the picture plane under the ground line (a flat front view); paper: they lie on the paper in front of the row (a view from above)"
+    },
+    "verdictAs": {
+      "kind": "text",
+      "default": "word",
+      "about": "what the bracket says: word (swap, keep…), cmp (21 > 17), both"
+    },
+    "dropH": {
+      "kind": "number",
+      "default": 260,
+      "about": "how far the columns drop in from on `in` (0: they appear in place, left to right)"
+    },
+    "memo": {
+      "kind": "text",
+      "default": "",
+      "about": "lines pencilled left of the counter card, split by |; a leading * prints the line orange"
+    },
+    "tally": {
+      "kind": "text",
+      "default": "",
+      "about": "the tally under the memo counts ticks that moved values, with this word (swaps, slides)"
+    },
+    "tally2": {
+      "kind": "text",
+      "default": "",
+      "about": "and the ticks that moved nothing, with this word (stops)"
+    },
+    "travelOnly": {
+      "kind": "text",
+      "default": "",
+      "about": "the slide arcs of only these values (comma list; empty: all)"
+    },
+    "mark": {
+      "kind": "text",
+      "default": "",
+      "about": "values washed orange on marked (comma list, e.g. 31,23)"
+    },
+    "name2": {
+      "kind": "text",
+      "default": "",
+      "about": "the name the chip flips over to on rename"
+    }
+  },
+  "channels": {
+    "in": {
+      "about": "the columns dropped in, left to right",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    "name": {
+      "about": "the name chip, over the row's left end",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    "meter": {
+      "about": "the counter card, over the row's right end",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    "tick": {
+      "about": "the clock, in comparisons",
+      "min": 0,
+      "max": 4000,
+      "default": 0
+    },
+    "hot": {
+      "about": "the compared pair in orange",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "values": {
+      "about": "each value's number on its column",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "index": {
+      "about": "the places 0 to n-1 printed in front of the row",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "ptr": {
+      "about": "the pointers under the row",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "bracket": {
+      "about": "the compare bracket over the pair",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "arcs": {
+      "about": "the swap arcs over what moves",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "frame": {
+      "about": "the frame round the part being worked on",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "lift": {
+      "about": "slow moves: how high a moving value lifts",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "pause": {
+      "about": "slow ticks: the share of each tick spent comparing before the values move (up to 60%)",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "wave": {
+      "about": "an orange wave crossing the finished row, gone at both ends",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "loop": {
+      "about": "the pencil loop round the counter card",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "follow": {
+      "about": "the counter card slides over the place followAt",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "followAt": {
+      "about": "the place the counter card slides over on follow",
+      "min": -8,
+      "max": 127,
+      "default": 0
+    },
+    "verdict": {
+      "about": "the compare's outcome written on the bracket (swap, shift, take, keep, new min)",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "sides": {
+      "about": "quick sort's partition: the places smaller than the pivot and the larger ones, bracketed under the row",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "carry": {
+      "about": "the compared pair's orange only on its larger value (bubble's carried number)",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "flag": {
+      "about": "the swapped flag beside the counter card: down at a pass's start, up at its first move",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "floor": {
+      "about": "the floor mark under the counter card: `floor`, a dashed rule, `?`",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "flagUp": {
+      "about": "holds the swapped flag up (a fast run where it would flicker)",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "floorHot": {
+      "about": "the floor mark in orange (above 0.5)",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "floorA": {
+      "about": "the floor mark's strength: 0.35 pencilled faintly, 1 sharp",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    },
+    "nlabel": {
+      "about": "the chip `n = 32` left of the row",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "frameTo": {
+      "about": "the frame's right edge at this many places (0: the part being worked on)",
+      "min": 0,
+      "max": 128,
+      "default": 0
+    },
+    "followY": {
+      "about": "the height the counter card glides to on follow (0: a little over its own)",
+      "min": 0,
+      "max": 1000,
+      "default": 0
+    },
+    "followSc": {
+      "about": "the counter card's size when it follows (1: its own)",
+      "min": 0.3,
+      "max": 2,
+      "default": 0.78
+    },
+    "m1": {
+      "about": "memo line 1: 0.35 pencilled faintly, 1 dark",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "m2": {
+      "about": "memo line 2",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "m3": {
+      "about": "memo line 3",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "tally": {
+      "about": "the tally of moves (and stops) under the memo",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "travel": {
+      "about": "each value slide as an arc under the row, one after another",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "marked": {
+      "about": "the values in params.mark washed orange",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "links": {
+      "about": "shell gap group: arcs over columns gap places apart",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "gap": {
+      "about": "the gap of the linked group",
+      "min": 0,
+      "max": 32,
+      "default": 0
+    },
+    "gapAt": {
+      "about": "the first place of the linked group",
+      "min": 0,
+      "max": 32,
+      "default": 0
+    },
+    "rename": {
+      "about": "the name chip flips over to params.name2",
+      "min": 0,
+      "max": 1,
+      "default": 0
+    },
+    "floorN": {
+      "about": "the number the floor mark shows instead of ? (0: ?)",
+      "min": 0,
+      "max": 1000,
+      "default": 0
+    },
+    "trA": {
+      "about": "the slide arcs' opacity (to fade them)",
+      "min": 0,
+      "max": 1,
+      "default": 1
+    }
+  }
+}

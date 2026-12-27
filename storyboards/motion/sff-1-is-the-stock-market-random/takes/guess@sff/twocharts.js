@@ -14,9 +14,8 @@ function draw(c, p, ch, x) {
   const out = 1 - eio(clamp(ch.out || 0)); if (out <= 0) return;
   c.save(); c.globalAlpha *= out;
   const a = eout(clamp(ch.in || 0)), dr = clamp(ch.draw || 0), nm = eout(clamp(ch.names || 0)), pn = eio(clamp(ch.tint || 0)), ak = eout(clamp(ch.ask || 0));
-  // the question, and the line under it that sets the game
+  // the question (the voice sets the game: no caption under it)
   serif(c, 'Which one is the market?', 100, 112, { size: 56, col: P.ink, w: 700, a: ak });
-  _tcText(c, 'Two charts, a hundred days each. One of them is a coin.', 100, 160, 19, 400, P.inkSoft, 'left', a);
   // the answer: the market's chart lifted onto a card
   if (pn > 0) card(c, _TCPAN[0] + _TCPAN[2] / 2, _TCPAN[1] + _TCPAN[3] / 2, _TCPAN[2], _TCPAN[3], { a: pn, lift: 1.7 });
   const Y = v => _TCT + _TCH - (v - _tcLo) / (_tcHi - _tcLo) * _TCH;
@@ -28,9 +27,8 @@ function draw(c, p, ch, x) {
     const sb = k === 0 ? (p.subLate ? eout(clamp(ch.sub || 0)) : nm) : nm;
     _tcText(c, k ? 'Market' : 'Coin', NX, 232, 28, 600, ink, 'left', nm);
     _tcText(c, k ? (p.subR || 'The Dow · 100 ordinary days') : '20 flips a day · heads up, tails down', NX, 266, 19, 400, P.inkSoft, 'left', sb);
-    if (k === 1 && nm > 0) { c.save(); c.globalAlpha *= nm; c.fillStyle = P.ink; c.beginPath(); c.arc(1352, 232, 5, 0, Math.PI * 2); c.fill(); c.restore(); caps(c, 'The answer', 1368, 232, { size: 15, col: P.ink, track: 3, w: 700, a: nm }); }
-    // the guess: a large pale question mark over each chart until the names come
-    const q = ak * (1 - nm); if (q > 0) serif(c, '?', (L + R) / 2, _TCT + _TCH / 2 + 10, { size: 170, col: P.muted, align: 'center', w: 700, a: q * .2 });
+    // the guess: a large question mark under each chart, clear of its line, until the names come
+    const q = ak * (1 - nm); if (q > 0) serif(c, '?', (L + R) / 2, _TCT + _TCH + 118 + (1 - ak) * 14, { size: 132, col: P.stoneDark, align: 'center', w: 700, a: q * .8 });
     // percent-from-day-1 gridlines
     for (let v = Math.ceil((_tcLo - 100) / 5) * 5; v <= _tcHi - 100; v += 5) {
       const y = Y(100 + v); rule(c, L, y, R, y, { col: line, lw: 1 });

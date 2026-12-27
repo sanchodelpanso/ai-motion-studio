@@ -18,5 +18,5 @@
   "out": {"kind":"progress","default":0,"about":"the whole chart fades away"}
  },
  "code": {"file":"parts/coinchart/coinchart.js"},
- "made": {"by":"hand","at":1795927646142}
+ "made": {"by":"hand","at":1796080122571}
 }

@@ -1,0 +1,18 @@
+{
+ "$name": "one-line@mat",
+ "scene": "one-line",
+ "length": 4.992,
+ "transition": {"kind":"dissolve","length":0.5},
+ "instances": [
+  {"params":{"orbit":[0,0,2,0,90,2096.1,24]},"id":"camera","type":"camera","about":"Straight down on the paper.","at":{"x":0,"y":0,"z":0}},
+  {"params":{"style":"zip"},"id":"ground","type":"ground","about":"The ground: graph paper (the bench) or the charcoal grid (the machine); dark turns the lights off.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"style":"zip"},"id":"it","type":"m03","about":"The line as one row of eighteen large tiles; 18 bytes; to_be twice.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,2.8],"ids":["it"],"why":"one line, 18 bytes"},
+  {"at":[2.8,4.992],"ids":["it"],"why":"to_be is in there twice"}
+ ],
+ "dim": "3d",
+ "made": {"by":"hand","at":1796771257988}
+}

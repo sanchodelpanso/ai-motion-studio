@@ -1,0 +1,34 @@
+{
+ "$name": "m04",
+ "about": "SC 04 the-note on the mat: the one-row line; the second to_be lifts out, five dashed places left; a small orange note lands in two of them; under it, large, in orange corner marks: ← 13 | copy 5; an orange paper ribbon arches from the note back to the first t (13); a brace under the first to_be (5); the note = 2 bytes; a card bottom left: 18 → 15 bytes, stamped −3 BYTES.",
+ "size": [1600,900],
+ "params": {"style":{"kind":"text","default":"zip","about":"the look of the compression video"}},
+ "channels": {
+  "tidy": {
+   "kind": "progress",
+   "default": 0,
+   "about": "scene 3's brace goes and its byte slip moves to the bottom left as a card"
+  },
+  "out": {"kind":"progress","default":0,"about":"the second to_be lifts out and is gone; dashed places stay"},
+  "note": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the small orange note lands in the first two places; −3 in the other three"
+  },
+  "call": {"kind":"progress","default":0,"about":"a brace under the note and, large, what it says: ← 13 | copy 5"},
+  "back": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the orange ribbon arches from the note back to the first t, a 13 on it"
+  },
+  "copy": {"kind":"progress","default":0,"about":"a brace under the first to_be: 5"},
+  "cost": {"kind":"progress","default":0,"about":"under the callout: = 2 bytes"},
+  "sum": {
+   "kind": "progress",
+   "default": 0,
+   "about": "the card counts 18 → 15 bytes, three cells turn orange, the stamp −3 BYTES"
+  }
+ },
+ "code": {"file":"parts/m04/m04.js"},
+ "made": {"by":"hand","at":1796778201696}
+}

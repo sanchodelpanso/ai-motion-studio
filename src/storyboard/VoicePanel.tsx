@@ -7,6 +7,7 @@ import VoiceSection from './VoiceSection.tsx';
 import RecordStudio, { SpeakAs, type StudioLine, type VoiceTargetGroup } from './RecordStudio.tsx';
 import { convertKey, takeInUse, type ConvertTo, type Recordings } from '../voice/recording.ts';
 import { clipMatches, voiceTrackMatches } from './voice-timing.ts';
+import { LEVEL_TITLE, NoiseSection, VERDICT_NAMES, noiseLevel, useNoise } from '../editor/NoiseSection.tsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { trackVersion, voiceApi, voiceUrl, type ElevenVoice, type SpokenClip, type StudioCatalog, type VoiceStatus } from '../voice/api.ts';
 import { formatClips, formatTimecode, parseVoiceScript, speakable, wordsPerMinute, type VoiceClip, type VoiceScript } from '../voice/script.ts';
@@ -91,6 +92,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
   }, [source, doc, script]);
 
   const manifest = status?.manifest ?? null;
+  const noise = useNoise(doc.id, manifest);
   const job = status?.job?.board === doc.id ? status.job : null;
   const last = status?.last?.board === doc.id ? status.last : null;
   const rows: Row[] = useMemo(() => (parsed.script?.clips ?? []).map(clip => {
@@ -486,6 +488,10 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
             <input type="checkbox" checked={saved.numbers ?? true} disabled={busy} onChange={e => save({ numbers: e.target.checked })} />
             {tr('Read 1016 as “one thousand sixteen”, not as a year')}
           </label>}
+          {!mic && <label className="check" title={tr('Noise heard in the pauses is taken out of each clip as soon as it is spoken; the clip is kept as it was spoken')}>
+            <input type="checkbox" checked={saved.clean ?? false} disabled={busy} onChange={e => save({ clean: e.target.checked || undefined })} />
+            {tr('Clean the noise out of new audio')}
+          </label>}
 
           <div className="actions">
             {job
@@ -505,7 +511,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
           {job && (
             <div className="progress" role="status">
               <div className="bar"><i style={{ width: `${job.done.length / job.total * 100}%` }} /></div>
-              <span className="hint">{mic ? tr('Placing line') : tr('Speaking clip')} {Math.min(job.total, job.done.length + 1)} {tr('of')} {job.total}{job.done.length === job.total ? tr(' · building the track') : ''}</span>
+              <span className="hint">{job.kind === 'noise' ? tr('Cleaning clip') : mic ? tr('Placing line') : tr('Speaking clip')} {Math.min(job.total, job.done.length + 1)} {tr('of')} {job.total}{job.done.length === job.total ? tr(' · building the track') : ''}</span>
             </div>
           )}
           {status?.job && !job && <p className="hint">{status.job.kind === 'preview' ? tr('A voice preview is being generated.') : `The voice-over for “${status.job.board}” is being spoken.`}</p>}
@@ -521,6 +527,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
               <a href={voiceUrl(doc.id, manifest.track, trackVersion(manifest))} download={`${doc.id}-voice-over.wav`}>{tr('Download WAV')}</a>
             </div>
           )}
+          <NoiseSection board={doc.id} voice={manifest} noise={noise} list={false} disabled={!!job} />
           {manifest?.track && !job && !voiceTrackMatches(doc, manifest) && <p className="hint">{tr('The full track is out of date or incomplete. Generate the changed sections before previewing or exporting with narration.')}</p>}
           {!!overCount && <p className="warn-text">{overCount} {tr('clip')}{overCount === 1 ? tr(' runs') : tr('s run')} {tr('into the next one. Regenerate the narration to update its timing, or adjust the script slots.')}</p>}
         </div>
@@ -528,7 +535,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
 
       {!!rows.length && (
         <table className="clips">
-          <thead><tr><th></th><th>{tr('Clip')}</th><th>{tr('Starts')}</th><th>{tr('Scene')}</th><th className="fitcol">{tr('Spoken / slot')}</th><th>{tr('Pace')}</th><th></th></tr></thead>
+          <thead><tr><th></th><th>{tr('Clip')}</th><th>{tr('Starts')}</th><th>{tr('Scene')}</th><th className="fitcol">{tr('Spoken / slot')}</th><th>{tr('Pace')}</th><th>{tr('Noise')}</th><th></th></tr></thead>
           <tbody>
             {rows.map(({ clip, spoken, stale, over, recorded }) => {
               const slot = clip.slot ?? spoken?.seconds ?? 1;
@@ -543,6 +550,7 @@ export default function VoicePanel({ doc, status, statusError, onPatch, onRefres
                     <span className="mono">{spoken ? `${spoken.seconds.toFixed(1)}` : '—'} / {clip.slot?.toFixed(1) ?? '?'} s</span>
                   </td>
                   <td className="mono">{spoken ? `${wordsPerMinute(clip.text, spoken.seconds)} wpm${spoken.speed !== saved.speed ? ` · ${spoken.speed}×` : ''}` : ''}</td>
+                  <td className={`mono noise-${noise.byId.get(clip.id)?.verdict ?? 'clean'}`} title={LEVEL_TITLE()}>{(n => !n || !spoken ? '' : n.cleaned ? `${noiseLevel(n.level)} · ${tr('cleaned')}` : n.verdict === 'clean' ? tr(VERDICT_NAMES.clean) : noiseLevel(n.level))(noise.byId.get(clip.id))}</td>
                   <td className="state">{stale ? (mic ? (recorded ? tr('to place') : spoken?.engine === 'mic' ? tr('changed') : spoken ? tr('generated voice') : tr('not recorded')) : spoken ? tr('changed') : tr('not spoken')) : over ? `+${(spoken!.seconds - clip.slot!).toFixed(1)} s` : ''}
                     {!job && !mic && spoken && <button className="icon-btn" aria-label={`Speak clip ${clip.id} again`} title={engine === 'elevenlabs' ? tr('Speak again as a new take; earlier takes are kept') : tr('Speak again')} disabled={busy || !engineStatus?.ready} onClick={() => engine === 'elevenlabs' ? generate([clip.id], [clip.id]) : generate([clip.id])}><RefreshCw className="glyph" /></button>}
                   </td>

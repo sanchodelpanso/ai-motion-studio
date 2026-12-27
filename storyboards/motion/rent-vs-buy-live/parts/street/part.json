@@ -1,0 +1,13 @@
+{
+ "$name": "street",
+ "about": "Staying put: a street of buyers' houses; as move counts up a house lifts off and lands on a lot further along, a toll plate at each end (6% selling, 3% buying).",
+ "size": [1700,300],
+ "params": {
+  "n": {"kind":"number","default":11},
+  "k": {"kind":"number","default":7},
+  "moves": {"kind":"list","default":[[1,7],[4,8],[5,9]],"about":"[from lot, to lot] each"}
+ },
+ "channels": {"move":{"kind":"number","default":0,"about":"moves done, 0 → moves.length"}},
+ "code": {"file":"parts/street/street.js"},
+ "made": {"by":"hand","at":1797206937690}
+}

@@ -1,0 +1,24 @@
+{
+ "$name": "sc02@sheet",
+ "scene": "flexcoin",
+ "length": 20.249,
+ "dim": "3d",
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[31.9,17.5,36.5,28,34,1768,16.1,0]},"about":"Rig 02, the macro (85 mm), at the reference panel's angle.","id":"camera","type":"camera","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"rain":false},"about":"The studio: its lights, lens and weather.","id":"studio","type":"studio","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-tray-mx7chlug.glb","w":170,"d":60,"y":20.3,"dx":-185,"dz":44,"text":"BALANCE","px":19,"font":"strong","lamp":"tealGlow","lampK":0.3},"about":"The ledger row: BALANCE, on a tray of glass.","id":"tray","type":"slate","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-coin-mx7chlzc.glb","stacks":"3|4|5|6","gap":108,"y":20,"n":90,"dx":292,"dz":44,"len":420},"about":"The coins on the row, and the same coins leaving.","id":"coins","type":"coins","at":{"x":75,"y":0,"z":-8,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-paper-mx7chm9k.glb","w":304,"d":216,"y":1.9,"text":"FLEXCOIN · 2 MARCH 2014","px":12.6,"kind":"chart","valign":"top","align":"left","pad":17,"seed":5,"skin":"{\"screen\":\"paper\"}"},"about":"A plain slip: the bank and the day.","id":"slip","type":"slate","at":{"x":440,"y":0,"z":240,"a":1,"rot":-0.2,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-card-mx6ui4fv.glb","n":56,"mode":"wall","cols":7,"w":910,"gap":88,"sc":1.9,"print":"request","seed":4},"about":"A wall of identical requests.","id":"wall","type":"crowd","at":{"x":-130,"y":0,"z":-205,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}},
+  {"params":{"src":"models/uth-barrier-mx6ui5ce.glb","w":372,"d":142,"y":80.3,"text":"# BTC","px":52,"col":"#FFE9E4","emit":1.25},"about":"What left: 896 BTC.","id":"btc","type":"slate","at":{"x":485,"y":0,"z":30,"a":1,"rot":0,"rx":0,"rz":0,"sc":0.66}},
+  {"params":{"src":"models/uth-shutter-mx7chm4r.glb"},"about":"The shutter that closes the bank.","id":"shutter","type":"shutter","at":{"x":0,"y":0,"z":-122,"a":1,"rot":0,"rx":0,"rz":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "span": ["flexcoin"],
+ "made": {
+  "by": "hand",
+  "at": 1796304972749,
+  "notes": "Scene 2 as the creator's reference (sheet 2 panel 2, sheet 7 panel 1): the row, the wall of requests, 896 BTC, the shutter."
+ }
+}

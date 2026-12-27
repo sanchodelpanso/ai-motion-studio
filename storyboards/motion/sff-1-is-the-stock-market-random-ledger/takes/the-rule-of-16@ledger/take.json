@@ -1,0 +1,35 @@
+{
+ "$name": "the-rule-of-16@ledger",
+ "scene": "the-rule-of-16",
+ "length": 67.68,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"params":{"orbit":[0,0,0,0,90,2117.1,24]},"id":"camera","type":"camera","about":"Straight on the page.","at":{"x":0,"y":0,"z":0}},
+  {"params":{},"id":"paper","type":"paper","about":"Cream graph paper.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1}},
+  {"params":{"rows":[["Volatility","cobalt","15.8%","none"],["Average return","ink","9.4%","none"],["Compound return","ink","8.2%","none"],["Beta","ink","0.92","none"],["Sharpe ratio","ink","0.54","none"],["Max drawdown","crimson","−34.2%","none"],["Value at risk","crimson","−2.3%","none"]],"w":1040,"rowH":88,"size":46,"title":"Global Equity Fund · fact sheet","pick":0},"id":"sheet","type":"table","about":"The fund’s fact sheet from the opening; its volatility row picked.","at":{"x":0,"y":0,"z":20,"a":1,"rot":0,"sc":1},"means":"a fact sheet gives a yearly volatility"},
+  {"params":{"text":"15.8% A YEAR → ? A DAY","mark":"15.8% A YEAR","size":88,"tone":"cobalt"},"id":"ask","type":"equation","about":"The question: a year’s figure into a day’s.","at":{"x":0,"y":0,"z":0,"a":1,"rot":0,"sc":1},"means":"how does a yearly number become a daily swing?"},
+  {"params":{"text":"Swings grow with √time","size":38,"bar":"cobalt"},"id":"rootName","type":"label","about":"The law.","at":{"x":-670,"y":0,"z":-354,"a":1,"rot":0,"sc":1}},
+  {"params":{"side":540,"size":150},"id":"sq","type":"daysquare","about":"Days stacked into a square; the swing is its side.","at":{"x":-330,"y":0,"z":90,"a":1,"rot":0,"sc":1},"means":"the swing grows as the side of a square of days"},
+  {"params":{"rows":[["1 day","ink","×1","none"],["4 days","ink","×2","none"],["16 days","ink","×4","none"],["252 days","cobalt","×16","none"]],"w":560,"rowH":96,"size":42,"title":"The typical swing","figTones":["cobalt"]},"id":"steps","type":"table","about":"The steps so far.","at":{"x":400,"y":0,"z":90,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"√252 ≈ 16","mark":"","size":100},"id":"root","type":"equation","about":"The year’s root.","at":{"x":400,"y":0,"z":-260,"a":1,"rot":0,"sc":1},"means":"a year’s swing is about sixteen days’ worth"},
+  {"params":{"text":"The Rule of 16","size":150,"w":1340,"bar":"cobalt"},"id":"rule","type":"headline","about":"The rule’s name.","at":{"x":0,"y":0,"z":-220,"a":1,"rot":0,"sc":1},"means":"the Rule of 16"},
+  {"params":{"text":"Annual volatility ÷ 16 = a typical day","size":36,"weight":500},"id":"form","type":"label","about":"The rule in general.","at":{"x":-670,"y":0,"z":-20,"a":1,"rot":0,"sc":1}},
+  {"params":{"text":"15.8% ÷ 16 ≈ 1.0% / DAY","mark":"15.8% ÷ 16","size":104},"id":"work","type":"equation","about":"The fund’s own figure worked.","at":{"x":0,"y":0,"z":170,"a":1,"rot":0,"sc":1},"means":"15.8% a year is about 1% a day"},
+  {"params":{"text":"Condition: independent days","size":40,"bar":"crimson","tone":"crimson"},"id":"catch","type":"label","about":"The condition it rests on.","at":{"x":-670,"y":0,"z":350,"a":1,"rot":0,"sc":1},"means":"it only works if days are independent"},
+  {"params":{"glyph":"H","back":"T","r":44},"id":"c0","type":"coin","about":"A coin that knows nothing of the others.","at":{"x":290,"y":0,"z":350,"a":1,"rot":0,"sc":1}},
+  {"params":{"glyph":"H","back":"T","r":44},"id":"c1","type":"coin","about":"A coin that knows nothing of the others.","at":{"x":400,"y":0,"z":350,"a":1,"rot":0,"sc":1}},
+  {"params":{"glyph":"H","back":"T","r":44},"id":"c2","type":"coin","about":"A coin that knows nothing of the others.","at":{"x":510,"y":0,"z":350,"a":1,"rot":0,"sc":1}},
+  {"params":{"glyph":"H","back":"T","r":44},"id":"c3","type":"coin","about":"A coin that knows nothing of the others.","at":{"x":620,"y":0,"z":350,"a":1,"rot":0,"sc":1}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "focus": [
+  {"at":[0,8.509],"ids":["sheet"],"why":"a fact sheet shows a yearly volatility, like 15.8%"},
+  {"at":[8.509,16.05],"ids":["ask"],"why":"how do you turn a year’s figure into a day’s?"},
+  {"at":[16.05,36.127],"ids":["sq","steps"],"why":"stack days into a square: the swing is its side"},
+  {"at":[36.127,43.027],"ids":["root","sq"],"why":"a year’s swing is about 16 times a day’s, not 252 times"},
+  {"at":[43.027,57.754],"ids":["rule","work"],"why":"the Rule of 16: annual volatility ÷ 16 is a typical day"},
+  {"at":[57.754,67.68],"ids":["catch"],"why":"the catch: it only works if every day is independent"}
+ ],
+ "made": {"by":"hand","at":1796756906514,"notes":"Episode 1 in Ledger: the Rule of 16, from a square of days."},
+ "dim": "3d"
+}

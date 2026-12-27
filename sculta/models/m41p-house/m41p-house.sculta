@@ -1,0 +1,5 @@
+# A house with a pitched roof. Front = -y, base at z 0.
+house = box(20, 14, 17, z0=0) | mat("wall", color=(0.83,0.79,0.72), roughness=0.85)
+roof = extrude2d([(-8.6,0),(8.6,0),(0,7.5)], -11, 11) | rot(90,0,90) | move(0,0,16.4) | mat("tile", color=(0.69,0.46,0.39), roughness=0.85)
+_w = [box(2.6, 1.0, 3.4, at=(-6.6+4.4*(i % 4), -7, 5+6.4*(i // 4))) for i in range(8)]
+windows = union(_w) | mat("glass", color=(0.40,0.42,0.43), roughness=0.6)

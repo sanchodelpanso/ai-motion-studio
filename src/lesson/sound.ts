@@ -2,6 +2,7 @@
 // soft two-note chime when a task is passed. Nothing plays before the learner's first press or key (the browser's rule
 // too), and a mute is kept for the next visit. A recording of the lesson (lesson-record-page.ts) hears of each sound
 // asked for (`tap`, muted or not) and makes them again offline, on its own clock, with `Sound.schedule`.
+import { performance, requestAnimationFrame, lessonClock } from './clock.ts';
 const MUTE_KEY = 'lesson-player:muted';
 
 export type SoundKind = 'clicks' | 'chime' | 'shutter' | 'beep' | 'toggle' | 'tick' | 'thud' | 'print' | 'flap' | 'stamp' | 'zip';
@@ -138,7 +139,10 @@ export class Sound {
     let m = false;
     try { m = localStorage.getItem(MUTE_KEY) === '1'; } catch { /* storage off */ }
     this.muted = m;
+    // the studio's clock held: the room's tone stops with it
+    this.unheard = lessonClock.listen(() => { if (!lessonClock.running) this.bed?.el.pause(); else if (this.bed?.el.paused) this.bedPlay(); });
   }
+  private readonly unheard: () => void;
 
   /** Called on a press or key inside the lesson: the first one makes the audio context. */
   unlock() {
@@ -162,7 +166,7 @@ export class Sound {
   clicks(count: number) {
     if (count > 0) this.tap?.('clicks', count);
     const c = this.ctx;
-    if (!c || this.muted || c.state !== 'running' || !this.noise || count <= 0) return;
+    if (!c || this.muted || c.state !== 'running' || !lessonClock.running || !this.noise || count <= 0) return;
     const now = c.currentTime;
     if (this.nextClick < now) this.nextClick = now;
     // a drag far ahead of the sound drops what is behind, rather than ticking on after the hand stopped
@@ -178,7 +182,7 @@ export class Sound {
   chime() {
     this.tap?.('chime');
     const c = this.ctx;
-    if (!c || this.muted || c.state !== 'running') return;
+    if (!c || this.muted || c.state !== 'running' || !lessonClock.running) return;
     chimeAt(c, c.currentTime + .02);
     this.played.chimes++;
   }
@@ -187,7 +191,7 @@ export class Sound {
   shutter() {
     this.tap?.('shutter');
     const c = this.ctx;
-    if (!c || this.muted || c.state !== 'running' || !this.noise) return;
+    if (!c || this.muted || c.state !== 'running' || !lessonClock.running || !this.noise) return;
     shutterAt(c, this.noise, c.currentTime + .01);
     this.played.shutters = (this.played.shutters ?? 0) + 1;
   }
@@ -196,7 +200,7 @@ export class Sound {
   beep() {
     this.tap?.('beep');
     const c = this.ctx;
-    if (!c || this.muted || c.state !== 'running') return;
+    if (!c || this.muted || c.state !== 'running' || !lessonClock.running) return;
     beepAt(c, c.currentTime + .01);
     this.played.beeps = (this.played.beeps ?? 0) + 1;
   }
@@ -205,7 +209,7 @@ export class Sound {
   toggle() {
     this.tap?.('toggle');
     const c = this.ctx;
-    if (!c || this.muted || c.state !== 'running' || !this.noise) return;
+    if (!c || this.muted || c.state !== 'running' || !lessonClock.running || !this.noise) return;
     toggleAt(c, this.noise, c.currentTime + .005);
   }
 
@@ -213,7 +217,7 @@ export class Sound {
   ticks(count: number) {
     if (count > 0) this.tap?.('tick', count);
     const c = this.ctx;
-    if (!c || this.muted || c.state !== 'running' || !this.noise || count <= 0) return;
+    if (!c || this.muted || c.state !== 'running' || !lessonClock.running || !this.noise || count <= 0) return;
     const now = c.currentTime;
     if (this.nextClick < now) this.nextClick = now;
     if (this.nextClick > now + .12) this.nextClick = now + .12;
@@ -224,7 +228,7 @@ export class Sound {
   thud() {
     this.tap?.('thud');
     const c = this.ctx;
-    if (!c || this.muted || c.state !== 'running' || !this.noise) return;
+    if (!c || this.muted || c.state !== 'running' || !lessonClock.running || !this.noise) return;
     thudAt(c, this.noise, c.currentTime + .01);
   }
 
@@ -234,7 +238,7 @@ export class Sound {
     if (kind === 'toggle') { this.toggle(); return; }
     this.tap?.(kind);
     const c = this.ctx;
-    if (!c || this.muted || c.state !== 'running' || !this.noise) return;
+    if (!c || this.muted || c.state !== 'running' || !lessonClock.running || !this.noise) return;
     const t = c.currentTime + .01;
     if (kind === 'print') printAt(c, t); else if (kind === 'flap') flapAt(c, this.noise, t); else if (kind === 'stamp') stampAt(c, this.noise, t); else zipAt(c, t);
   }
@@ -255,7 +259,7 @@ export class Sound {
   private bedPlay() {
     const b = this.bed;
     if (!b) return;
-    if (this.muted) { b.el.pause(); return; }
+    if (this.muted || !lessonClock.running) { b.el.pause(); return; }
     void b.el.play().then(() => { const t0 = performance.now(), up = () => { if (this.bed !== b || this.muted) return; const k = Math.min(1, (performance.now() - t0) / 1800); b.el.volume = b.volume * k; if (k < 1) requestAnimationFrame(up); }; up(); }).catch(() => { /* not before a press: unlock() tries again */ });
   }
 
@@ -285,5 +289,5 @@ export class Sound {
     }
   }
 
-  dispose() { void this.ctx?.close(); this.ctx = null; this.bed?.el.pause(); this.bed = null; }
+  dispose() { this.unheard(); void this.ctx?.close(); this.ctx = null; this.bed?.el.pause(); this.bed = null; }
 }

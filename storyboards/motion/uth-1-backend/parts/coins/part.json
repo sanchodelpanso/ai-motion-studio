@@ -1,0 +1,22 @@
+{
+ "$name": "coins",
+ "about": "Coins (a Blender model drawn many times): stacks in a row, and a stream of the same coins leaving in an arc to dx, dz. stacks (1 → 0) the standing coins go; rate how many are in the stream; pour (mm) how far they have gone.",
+ "size": [420,120],
+ "params": {
+  "src": {"kind":"text","default":"","about":"models/….glb"},
+  "stacks": {"kind":"text","default":"3|4|5|6","about":"coins a stack"},
+  "gap": {"kind":"number","default":105,"about":"stacks apart, mm"},
+  "n": {"kind":"number","default":80,"about":"coins in the stream"},
+  "len": {"kind":"number","default":520,"about":"the stream's length"},
+  "dx": {"kind":"number","default":420,"about":"where it lands"},
+  "dz": {"kind":"number","default":40,"about":"where it lands"},
+  "y": {"kind":"number","default":0,"about":"the stacks' foot, mm up"}
+ },
+ "channels": {
+  "stacks": {"kind":"number","default":1,"about":"standing, 1 → 0"},
+  "rate": {"kind":"number","default":0,"about":"in the stream, 0 → 1"},
+  "pour": {"kind":"number","default":0,"about":"gone, mm"}
+ },
+ "code": {"file":"parts/coins/coins.js"},
+ "made": {"by":"hand","at":1796289992942}
+}

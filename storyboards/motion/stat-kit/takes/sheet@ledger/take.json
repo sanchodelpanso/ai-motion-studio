@@ -1,0 +1,28 @@
+{
+ "$name": "sheet@ledger",
+ "scene": "sheet",
+ "length": 8,
+ "transition": {"kind":"cut","length":0},
+ "instances": [
+  {"id":"camera","type":"camera","about":"Straight on the page, holding.","params":{"view":[800,450,1]},"at":{"x":0,"y":0}},
+  {"id":"paper","type":"paper","about":"Cream graph paper.","params":{},"space":"screen","at":{"x":800,"y":450,"a":1,"rot":0,"sc":1}},
+  {"id":"panel0","type":"panel","about":"The panel at rest.","params":{},"space":"screen","at":{"x":200,"y":120,"a":1,"rot":0,"sc":0.45}},
+  {"id":"headline1","type":"headline","about":"The headline at rest.","params":{"size":118},"space":"screen","at":{"x":600,"y":120,"a":1,"rot":0,"sc":0.3}},
+  {"id":"bignum2","type":"bignum","about":"The bignum at rest.","params":{},"space":"screen","at":{"x":1000,"y":120,"a":1,"rot":0,"sc":0.55}},
+  {"id":"callout3","type":"callout","about":"The callout at rest.","params":{},"space":"screen","at":{"x":1400,"y":120,"a":1,"rot":0,"sc":1.2}},
+  {"id":"linechart4","type":"linechart","about":"The linechart at rest.","params":{},"space":"screen","at":{"x":200,"y":340,"a":1,"rot":0,"sc":0.5}},
+  {"id":"histogram5","type":"histogram","about":"The histogram at rest.","params":{},"space":"screen","at":{"x":600,"y":340,"a":1,"rot":0,"sc":0.52}},
+  {"id":"bell6","type":"bell","about":"The bell at rest.","params":{},"space":"screen","at":{"x":1000,"y":340,"a":1,"rot":0,"sc":0.52}},
+  {"id":"spikes7","type":"spikes","about":"The spikes at rest.","params":{},"space":"screen","at":{"x":1400,"y":340,"a":1,"rot":0,"sc":0.5}},
+  {"id":"coin8","type":"coin","about":"The coin at rest.","params":{"tilt":0.3},"space":"screen","at":{"x":200,"y":560,"a":1,"rot":0,"sc":1.1}},
+  {"id":"coinstack9","type":"coinstack","about":"The coinstack at rest.","params":{"max":5},"space":"screen","at":{"x":600,"y":560,"a":1,"rot":0,"sc":0.55}},
+  {"id":"magnifier10","type":"magnifier","about":"The magnifier at rest.","params":{},"space":"screen","at":{"x":1000,"y":560,"a":1,"rot":0,"sc":0.42}},
+  {"id":"dotgrid11","type":"dotgrid","about":"The dotgrid at rest.","params":{},"space":"screen","at":{"x":1400,"y":560,"a":1,"rot":0,"sc":0.32}},
+  {"id":"table12","type":"table","about":"The table at rest.","params":{},"space":"screen","at":{"x":200,"y":780,"a":1,"rot":0,"sc":0.44}},
+  {"id":"equation13","type":"equation","about":"The equation at rest.","params":{},"space":"screen","at":{"x":600,"y":780,"a":1,"rot":0,"sc":0.34}},
+  {"id":"wedge14","type":"wedge","about":"The wedge at rest.","params":{"w":720,"h":400},"space":"screen","at":{"x":1000,"y":780,"a":1,"rot":0,"sc":0.45}},
+  {"id":"linechart15","type":"linechart","about":"The linechart at rest.","params":{"kind":"calmstorm"},"space":"screen","at":{"x":1400,"y":780,"a":1,"rot":0,"sc":0.5}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {"by":"hand","at":1796739397149}
+}

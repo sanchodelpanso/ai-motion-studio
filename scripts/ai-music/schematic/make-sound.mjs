@@ -74,6 +74,9 @@ const timesOf = id => (x, n = 1, k = 0) => { const t = word(id, x, n); return t 
 const p1 = gapAfter('our-song', 'this', 1, 2), p2 = (() => { const S = scene('back-to-sound'); return [S.words.at(-1)[2], S.end]; })();
 if (!p1) throw new Error('our-song: no pause of 2 s after "this" for the lullaby excerpt');
 const CUE1 = r3(p1[0] + .12), CUE2 = r3(p2[0] + .15);
+// chapter 2's two excerpts, each in a pause of its own (too-far-back draws its playheads from the same times)
+const HOOK_LEN = 2.4, gNote = gapAfter('too-far-back', 'second', 1, 1.2), gHook = [1, 2, 3, 4, 5].map(n => gapAfter('too-far-back', 'it', n, 1.5)).find(Boolean);
+const NOTE_AT = gNote && r3(gNote[0] + .35), HOOK_AT = gHook && r3(gHook[0] + .2);
 
 // How each scene is entered, read from the scene code: fn.enter in scenes/chN.js ('match', 'cross', or a pan when a
 // scene sets none or a direction). Only a pan is a camera move between scenes, so only a pan gets the scene whoosh.
@@ -139,14 +142,15 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
   if (tWait != null) { whoosh(tWait - .2, CUE1 - .1 - (tWait - .2), SOFT); ripple(tWait, 24, CUE1 - .3 - tWait, 500, 1400, SOFT); }
 }
 // the-promise (a match: it starts inside the playing song): the pull back out of the waterfall onto the paper, the
-// hundred listeners arriving, the paper parting for the 97 and the number landing, 97 of them turning to "?", the two
+// crowd of 9,000 gathering and the camera in on a hundred of them, the paper parting for the 97 and the number landing, 97 of them turning to "?", the two
 // boxes named, the camera back into song A, the 3-minute measure, the push into the waterfall, 9,000 landing and the
 // slots guessed back faster and faster, the spectrogram's wipe, the fingerprint (the watermark's shimmer, which
 // chapter 8 brings back) and the pull out to the whole song
 {
   const d = timesOf('the-promise'), S = scene('the-promise');
   whoosh(S.start + .05, 1.5);
-  ripple(S.start + 1.45, 20, .9, 700, 1000, SOFT);
+  ripple(d('right', 1, .28), 30, 1.2, 600, 1100, SOFT); click(d('of', 1, -.01), SOFT);   // the crowd gathers, 9,000 of them
+  whoosh(d('thousand', 1, .14), .68, SOFT);                                 // in on a hundred
   whoosh(d('97', 1, -.42), .5, SOFT); click(d('97', 1, -.05), STRONG);
   ripple(d("couldn't", 1, .42), 26, .55, 620, 1250);
   click(d('AI-made', 1, 0), SOFT); click(d('human', 1, 0), SOFT);
@@ -223,10 +227,11 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
   whoosh(d('Suno', 1, .7), 1.6, SOFT); thud(d('lock', 1, -.15));            // the shutter, the padlock
   for (const x of ['Jukebox', 'L-M', 'Music-Gen']) click(d(x, 1, -.4));     // the three cards
   click(d('open', 1, -.05), STRONG); whoosh(d('open', 1, .1), .8, FAINT);   // unlocked, the shutter lifts
-  whoosh(d('pop', 1, -.15), 1.9);                                           // into the box: one second
+  whoosh(d('pop', 1, -.15), 1.2); whoosh(d('pop', 1, .95), .5, FAINT);      // up to the open box, our lullaby slides in …
+  whoosh(d('pop', 1, 1.67), .72, SOFT); thud(d('pop', 1, 2.37), SOFT); whoosh(d('pop', 1, 2.42), 1.12);   // … lands, and down into one second of it
   tap(d('forty-four', 1, -.15));
   whoosh(d('hundred', 1, .1), 1.25);                                        // into 1 ms
-  ripple(d('thirty-two', 1, .1), 12, .9, 1100, 1100); tap(d('thirty-two', 1, -.05)); // 44 respaced to 32
+  ripple(d('thirty-two', 1, .1), 12, .9, 1100, 1100); tap(d('thirty-two', 1, -.05)); click(d('numbers', 1, .06), SOFT); // 44 respaced to 32
   whoosh(d('numbers', 1, .6), 1.0);                                         // back out to the second
   { const t0 = d('chops', 1, .1), t1 = d('50', 1, .3); if (t0 != null && t1 != null) for (let k = 0; k <= 50; k += 2) tap(t0 + k / 50 * (t1 - t0), FAINT); }
   blip(d('slices', 1, .05), 880, FULL, .18);                                // the slice taken
@@ -241,7 +246,9 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
   { const t0 = d('squeezes', 1, -.25), t1 = d('summary—a', 1, .25); if (t0 != null && t1 != null) [.33, .45, .57, .68].forEach((u, k) => blip(t0 + u * (t1 - t0), [880, 740, 620, 520][k], FULL, .12)); }
   click(d('summary—a', 1, -.2));
   whoosh(d('summary—a', 1, .7), 1.4, SOFT); whoosh(d('Then', 1, -.15), 1.2, SOFT); // onto the summary, onto the table
-  whoosh(d('shapes', 1, -.4), 1.5);                                         // into the tiles
+  whoosh(d('along', 1, -.05), 2.0);                                         // the summary flies in, the table opens into shapes
+  for (let k = 0; k < 5; k++) tap(d('ready-made', 1, .36 + k * .615), SOFT); // it is held against one shape after another
+  whoosh(d('shapes', 1, -.4), 1.4, SOFT);                                   // close on one
   blip(d('measures', 1, .1), 220, FULL, .28); blip(d('measures', 1, 1.05), 260, FULL, .22); // 312, 904
   { const t0 = d('Most', 1, .55), t1 = d('almost', 1, -.05); if (t0 != null && t1 != null) ripple(t0, 30, t1 - t0, 300, 600); }
   blip(d('almost', 1, -.05), 990, FULL, .25);                               // closest
@@ -256,8 +263,9 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
   const d = timesOf('leftovers');
   whoosh(scene('leftovers').start, 1.2, SOFT);
   ripple(d('subtracts', 1, -.1), 20, 2.4, 1200, 700); tap(d('leftover', 1, -.15));
-  whoosh(d('second', 1, -.3), 1.3); click(d('smaller', 1, .3), STRONG); whoosh(d('adds', 1, 0), 1.2, SOFT);
-  blip(d('adds', 1, .9), 740, FULL, .2); blip(d('third', 1, .75), 830, FULL, .2); blip(d('fourth', 1, .55), 930, FULL, .2);
+  whoosh(d('second', 1, -.44), 1.15); tap(d('whose', 1, -.08), SOFT); tap(d('shapes', 1, .08), SOFT); click(d('smaller', 1, -.03), STRONG);
+  click(d('adds', 1, -.2), SOFT); whoosh(d('adds', 1, .02), 1.0, SOFT);
+  blip(d('adds', 1, 1.0), 740, FULL, .2); blip(d('third', 1, .75), 830, FULL, .2); blip(d('fourth', 1, .55), 930, FULL, .2);
   tap(d('broad', 1, -.15)); for (let k = 0; k < 3; k++) tap(d('corrections', 1, -.1 + k * .2), SOFT);
   click(d('Four', 2, -.3));                                                 // the chips line up as a lock
   { const t0 = d('stacked', 1, -.2), t1 = d('trillion', 1, .3); if (t0 != null && t1 != null) ripple(t0, 40, t1 - t0, 600, 1500); }
@@ -272,10 +280,13 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
   thud(d('hand', 1, .1)); whoosh(d('At', 1, -.05), 1.5, SOFT); whoosh(d('takes', 1, -.3), 1.3, SOFT);
   tap(d('clip', 1, -.1)); blip(d('rebuilds', 1, -.05), 520, FULL, .15); thud(d('mess', 1, -.3), SOFT);
   { const t0 = d('So', 1, .1), t1 = d('nudges', 1, .3); if (t0 != null && t1 != null) ripple(t0, 12, t1 - t0, 1300, 500); }
-  whoosh(d('each', 1, -.35), 1.4); blip(d('moves', 1, -.2), 660, FULL, .2); whoosh(d('One', 1, -.35), 1.2, SOFT);
+  whoosh(d('each', 1, -.35), 1.4); blip(d('moves', 1, -.05), 660, FULL, .2); ripple(d('moves', 1, .1), 12, .95, 600, 1000, SOFT);
+  tap(d('shift', 1, -1.46), SOFT); tap(d('shift', 1, -.81), SOFT); ripple(d('shift', 1, -.1), 16, .7, 700, 1000, SOFT);   // the encoder, the decoder, their bars
+  whoosh(d('One', 1, -.35), 1.2, SOFT);
   tap(d('nudge', 1, -.1));
   ripple(d('Millions', 1, -.1), 60, 4.6, 500, 1500, SOFT);
-  whoosh(d('Keep', 1, -.2), 1.8, SOFT); click(d('decoder', 3, -.15), STRONG); tap(d('mind', 1, -.1));
+  whoosh(d('Keep', 1, -.2), 1.6, SOFT); click(d('decoder', 3, -.15), STRONG); tap(d('mind', 1, -.1));
+  whoosh(d('hidden', 1, -.25), .6, FAINT); shimmer(d('fingerprint', 1, -.1), 1.2);   // a song slides out of it, signed
 }
 // a-book-of-sound: the dive out of the decoder into one second, fifty stamps of four tokens, the 200, the pull out to
 // the whole song, the count running down to 36,000, the book filling
@@ -286,7 +297,8 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
   tap(d('thirty-two', 1, -.05)); click(d('200', 1, -.1), STRONG); blip(d('hundred', 1, -.1), 990, FULL, .2);
   whoosh(d('And', 2, -.2), 2.2);                                            // out to the whole song
   tap(d('stays', 1, -.15));
-  { const t0 = d('list', 1, -.1), t1 = d('thirty-six', 1, .3); if (t0 != null && t1 != null) ripple(t0, 40, t1 - t0, 1500, 600); }
+  click(d('list', 1, .08), SOFT);                                           // the brackets close on the numbers
+  { const t0 = d('list', 1, .34), t1 = d('thirty-six', 1, .3); if (t0 != null && t1 != null) ripple(t0, 40, t1 - t0, 1500, 600); }
   blip(d('thirty-six', 1, .25), 990, FULL, .25);
   whoosh(d('Roughly', 1, -.2), 1.4, SOFT); ripple(d('Roughly', 1, .3), 30, 1.6, 900, 1300, SOFT);
   blip(d('alphabet', 1, -.4), 880, FULL, .16);
@@ -302,8 +314,8 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
   ripple(d('music', 1, -.05), 16, .8, 700, 1200, SOFT);                      // the shapes get their numbers
   for (let i = 0; i < 5; i++) key(d('machine', 1, .14 + i * .28));           // "The robot drifts off to"
   click(d('ChatGPT', 1, -.1)); key(d('writes', 1, .1), STRONG);             // its card, its next word
-  ripple(d('sentence', 1, .1), 6, .6, 900, 1200);                           // six words turn into six numbers
-  click(d('transformer', 1, -.05)); ripple(d('reads', 1, -.05), 19, 1.5, 500, 1000, SOFT); // the model, a wire from every token
+  ripple(d('sentence', 1, .1), 6, .7, 900, 1200); whoosh(d('sentence', 1, .86), .75, FAINT); // six words turn into six numbers and leave
+  click(d('transformer', 1, .12)); ripple(d('reads', 1, -.05), 19, 1.5, 500, 1000, SOFT); // the model, a wire from every token
   whoosh(d('calculates', 1, -.5), .95); ripple(d('calculates', 1, .3), 24, .8, 600, 1200, FAINT); // the table opens
   tap(d('next')); thud(d('rigid', 1, -.25));                                // one answer, struck out
   whoosh(d('but', 1, -.5), 1.15); ripple(d('score', 1, -.5), 24, .8, 500, 1100, SOFT); // into the tiles, a score on each
@@ -333,11 +345,11 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
   click(d('once', 1, .06), STRONG);                                         // all four at once
   for (let q = 0; q < 3; q++) tap(d('trailing', 1, .05 + q * .35), SOFT); click(d('trailing', 1, .1), SOFT); tap(d('step', 1, -.1));
   whoosh(d('behind', 1, -.2), 1.2); click(d('step', 1, .35), SOFT); click(d('In', 3, .72), STRONG);   // close: one step lands
-  [3, 4, 5, 6].forEach((n, i) => blip(d('layer', n, .1), 660 + i * 90, FULL, .2)); tap(d('new', 1, -.4));
+  [3, 4, 5, 6].forEach((n, i) => blip(d('table', n, .1), 660 + i * 90, FULL, .2)); tap(d('new', 1, -.4));
   click(d('oldest', 1, -.05)); ripple(d('Each', 3, -.05), 6, .5, 700, 900);  // the slice complete, the three it reads (once—each is the 2nd)
   whoosh(d('place', 2, .1), .85, SOFT); for (const k of [.1, .72, 1.34]) click(d('every', 1, k));
   whoosh(d('That', 2, -.1), 1.25);
-  { const a = d('full', 1, -.1), b = d('50', 1, -.15); if (a != null && b != null) ripple(a, 50, b - a, 800, 1400, SOFT); } click(d('50', 1, -.1), STRONG);
+  { const a = d('full', 1, .33), b = d('50', 1, -.05); if (a != null && b != null) ripple(a, 50, b - a, 800, 1400, SOFT); } click(d('50', 1, -.1), STRONG);
   whoosh(d('our', 1, -.15), 1.5);
   { const a = d('our', 1, .2), b = d('nine', 1, -.05); if (a != null && b != null) ripple(a, 70, b - a, 600, 1500, SOFT); } blip(d('nine'), 990, FULL, .25);
   tap(d('thousand', 1, .15));                                               // 36,000 struck out
@@ -347,11 +359,11 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
 // one after another, the odds jump, the chorus lands chip by chip
 {
   const d = timesOf('close-enough');
-  whoosh(scene('close-enough').start + .1, 1.0, SOFT); ripple(d('Even', 1, .05), 40, 1.0, 1500, 600, SOFT); click(d('50', 1, -.1));
+  whoosh(scene('close-enough').start + .1, 1.0, SOFT); click(d('50', 1, -.1));
   click(d('whole', 1, -.3)); ripple(d('whole', 1, -.05), 27, 1.2, 500, 1000, SOFT); ripple(d('every', 1, -.1), 12, .8, 900, 900, FAINT);
   click(d('chorus', 1, -.05)); tap(d('minute', 1, -.2));
-  whoosh(d("It's", 1, -.1), .9); ripple(d("It's"), 60, .8, 600, 1800, SOFT); thud(d('two', 1, -.1)); ripple(d('two', 1, .4), 40, 1.6, 1300, 1300, FAINT); // 2,646,000
-  whoosh(d("It's", 2, -.1), .9); blip(d('three', 1, -.05), 990, FULL, .25); // 3,000 steps
+  ripple(d("It's", 1, -.1), 60, .8, 600, 1800, SOFT); thud(d('two', 1, -.15)); tap(d('away', 1, -.05)); // the row turns into raw numbers, 2,646,000, struck
+  whoosh(d("It's", 2, -.1), .7, FAINT); blip(d('three', 1, -.1), 990, FULL, .25); // 3,000 steps
   blip(d('spot', 1, -.15), 880, FULL, .2); whoosh(d('bring', 1, -.1), 1.35);
   ripple(d('back', 2, .4), 9, .8, 500, 900, SOFT); tap(d('back', 2, .6));   // "back." (back—close is the 1st)
   tap(d('writing', 1, -.3)); [0, 1, 2, 3, 5].forEach((k, i) => blip(d('matches', 1, .1 + k * .2), 660 + i * 80, FULL, .14)); tap(d('led', 1, -.3), SOFT);
@@ -391,8 +403,8 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
     for (let i = 0; i < 9; i++) pip(d('It', 1, 1.1 + i * .16), 620 + i * 60);
     whoosh(d('and', 2, 0), .93, SOFT); click(d('and', 2, .93));
     ripple(d('tilts', 1, -.1), 12, .7, 650, 1050); click(d('token', 1, .03), STRONG);
-    ripple(d('When', 1, .1), 26, 1.0, 700, 1300, SOFT); blip(d('leans', 1, .3), 660, FULL, .22);
-    ripple(d('When', 2, .05), 26, 1.0, 700, 1300, SOFT); blip(d('lullaby', 1, .15), 880, FULL, .22);
+    ripple(d('When', 1, -.31), 30, 1.35, 700, 1300, SOFT); tap(d('distorted', 1, .58), SOFT); blip(d('leans', 1, -.3), 660, FULL, .22);
+    ripple(d('When', 2, -.5), 22, .84, 700, 1300, SOFT); blip(d('lullaby', 1, 0), 880, FULL, .22);
     whoosh(d('Researchers', 1, .3), 3.2, SOFT); click(d('cross-attention', 1, -.05));
     ripple(d('thirty-six', 1, -1.7), 34, 1.65, 700, 1400, SOFT); click(d('thirty-six', 1, 0), STRONG); }
   // the-voice: the ribbon opens into the spectrogram, every sung line lights, into one of them, its slices drop into
@@ -407,7 +419,13 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
     [['typed', 1, 5], ['lyrics', 1, 4], ['go', 1, 3]].forEach(([w, n, k]) => { for (let i = 0; i < k; i++) key(d(w, n, -.05 + i * .32 / k)); });
     for (const [w, f] of [['tokens', 700], ['human', 800], ['saying', 900]]) ripple(d(w, 1, 0), 14, .55, f, f + 250);
     whoosh(d('singing', 1, -.15), 1.2); for (let i = 0; i < 3; i++) tap(d('singing', 1, 1.05 + i * .22), SOFT);
-    whoosh(d('steered', 1, -.1), 1.15, SOFT); ripple(d('steered', 1, .85), 9, .5, 800, 1250, SOFT); blip(d('same', 1, -.1), 990, FULL, .2);
+    whoosh(d('steered', 1, -.1), .9, SOFT); ripple(d('steered', 1, .6), 9, .5, 800, 1250, SOFT);
+    // the lyrics the app writes from the nine words: down to them, lights up into the app twice, three words typed, "Power"
+    // lighting its slices, back up. Times are the drawing's own (ch5.js), from the scene's end of "steered"
+    { const t = d('steered', 1, 0); if (t != null) { const at = x => t + (x - 508.85);
+      whoosh(at(510.08), .95, SOFT); ripple(at(510.98), 9, .78, 700, 1100, SOFT); ripple(at(511.57), 9, .78, 760, 1200, FAINT);
+      for (const [w, k] of [[511.34, 5], [511.74, 4], [512.14, 3]]) for (let i = 0; i < k; i++) key(at(w + i * .3 / k));
+      blip(at(512.97), 990, FULL, .2); whoosh(at(513.49), 1.0, SOFT); } }
     blip(d('style', 1, 0), 660, SOFT, .2);
     blip(d('lyrics', 3, .08), 880, FULL, .2); blip(d('held', 1, 0), 1180, FULL, .3);
     ripple(d('held', 1, .1), 30, 1.8, 900, 1200, SOFT); }
@@ -466,8 +484,8 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
   const d = timesOf('the-labels');
   whoosh(scene('the-labels').start + .12, 1.35);
   for (const [w, k] of [['catalog—Universal', .8], ['Sony', 0], ['Warner—sued', 0]]) { click(d(w, 1, k - .06)); ripple(d(w, 1, k - .1), 14, .8, 1000, 620, SOFT); } // the card, its stack
-  thud(d('Warner—sued', 1, .74), STRONG);                                   // sued
-  click(d('Suno', 1, -.08)); ripple(d('Oodio', 1, -.6), 6, .5, 420, 360); click(d('Oodio', 1, -.08)); tap(d('June', 1, -.02));
+  thud(d('Warner—sued', 1, 1.06), STRONG);                                  // sued
+  click(d('Warner—sued', 1, .66)); click(d('Oodio', 1, -.5)); ripple(d('Oodio', 1, -.08), 6, .5, 420, 360); tap(d('June', 1, -.02));
   whoosh(d('map', 1, -.75), 1.45);                                          // the map splits
   whoosh(d('settled', 1, -.2), 1.15, SOFT); click(d('settled'), STRONG);
   for (let k = 0; k < 4; k++) tap(d('September', 1, .1 + k * .1)); tap(d('September', 1, .75)); // the versions, the date
@@ -491,7 +509,7 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
   whoosh(d('decoder', 1, -.3), 1.55); blip(d('decoder', 1, -.05), 660, SOFT, .16);
   tap(d('First', 1, .1)); tap(d('column'), SOFT);
   for (let q = 0; q < 4; q++) blip(d('pulls', 1, -.05 + q * .16), [620, 700, 790, 880][q], SOFT, .14);   // each token's tile
-  for (let q = 0; q < 4; q++) blip(d('Added', 1, .4 + q * .27), [520, 620, 740, 880][q], SOFT, .16);     // shape on shape
+  for (let q = 0; q < 3; q++) blip(d('up', 1, q * .4), [620, 740, 880][q], SOFT, .16);     // shape on shape, the sum growing
   click(d('summary', 1, -.02));
   whoosh(d('fifty', 1, -.95), 1.0); click(d('fifty', 1, -.08), STRONG);
   for (let j = 1; j < 6; j++) tap(d('fifty', 1, -.1 + j * .2), SOFT);       // five more stems
@@ -517,7 +535,7 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
   const d = timesOf('the-other-way');
   whoosh(scene('the-other-way').start + .12, 1.6); tap(d('confession', 1, -.4), SOFT);
   ripple(d('writes', 1, -.1), 36, 2.4, 700, 1200, SOFT); click(d('one', 2, -.1));
-  thud(d("doesn't", 1, -.05));
+  thud(d("doesn't", 1, -.05)); tap(d("doesn't", 1, .51), SOFT);          // the link breaks; the song and its Gemini card light
   whoosh(d('rival', 1, -.2), 1.5); click(d('diffusion', 1, -.05)); click(d('Lyria', 1, -.1)); blip(d('inside', 1, -.1), 740, SOFT, .16);
   ripple(d('full', 1, -.35), 22, .7, 1500, 1500); tap(d('three-minute', 1, -.1)); tap(d('static', 1, 0), SOFT);
   [['cleans', -.02], ['out', -.05], ['once', -.05], ['image', -.1]].forEach(([w, k], i) => blip(d(w, 1, k), [520, 600, 690, 790][i], FULL, .2));
@@ -533,12 +551,14 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
 // ── chapter 8 · the-mark, the-check, the-close ──────────────────────────────────────────────────────────────────────
 {
   { const d = timesOf('the-mark'), s0 = scene('the-mark').start;   // a match: its opening dive is its own camera move
-    whoosh(s0 + .25, 2.6);
+    whoosh(s0 + .2, .9); whoosh(d('step', 1, .1), 1.0, SOFT);     // into the stretch, and on into its slots
+    ripple(d('whole', 1, -.1), 7, .7, 500, 900, SOFT); tap(d('game', 1, 0), SOFT);   // seven numbers fan out, ×4
     ripple(d('fills', 1, -.1), 7, .5, 760, 520, SOFT);             // seven numbers drop to every fourth slot
     { const a = d('new', 1, .34), b = d('step', 2, -.06); for (let k = 0; k < 7; k++) click(a + (b - a) * k / 6, SOFT); }   // the stamp, seven even landings
-    whoosh(d('So', 1, -.15), 1.0, SOFT);
-    ripple(d('So', 1, .4), 8, 1.1, 520, 520, SOFT); ripple(d('steady'), 18, 1.0, 520, 520, FAINT);   // the same bump at a steady rate
-    whoosh(d('note', 1, -.42), .85); blip(d('note', 1, .74), 880);   // the plate, and the ripple folding into one line
+    whoosh(d('So', 1, -.02), .6, SOFT);                            // the curve it should be
+    for (let k = 0; k < 7; k++) pip(d('leaves', 1, .44 + k * .035), 620 + k * 40); blip(d('at', 2, .04), 740, SOFT, .16);   // the excess lifts off and joins up
+    ripple(d('steady'), 18, 1.0, 520, 520, FAINT);   // the same bump at a steady rate
+    whoosh(d('note', 1, -.51), .65); blip(d('note', 1, .62), 880, STRONG); blip(d('note', 1, .98), 880, SOFT); blip(d('note', 1, 1.32), 880, SOFT);   // the plate, the ripple folding into the first spike, then its next two
     whoosh(d('in', 2, -.15), 1.05); tap(d('twenty-five')); tap(d('Deezer'));
     [392, 494, 587, 740].forEach((f, q) => blip(d('every', 1, .12 + q * .62), f));   // each layer lights and sends its set
     { const a = d('evenly'), b = d('like', 1, -.1); ripple(a, 11, b - a, 940, 940, SOFT); }   // the caliper, the same gap every step
@@ -549,8 +569,8 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
     { const a = d('average', 1, .25), b = d('slope', 1, -.55); ripple(a, 40, b - a, 300, 840, SOFT); }   // the song piles up
     shimmer(d('comb', 1, -.15), 1.8); click(d('stands'));
     whoosh(d('recorded', 1, -.12), 1.0); tap(d('never')); ripple(d('decoder', 1, -.3), 24, 1.4, 300, 640, FAINT);
-    whoosh(d('simple', 1, -.3), .6, SOFT); blip(d('simple', 1, .45), 880);   // the mask: red in every slit …
-    click(d('only', 1, .45), SOFT); blip(d('only', 1, .75), 240);            // … and in none
+    whoosh(d('simple', 1, -.3), .6, SOFT); for (let k = 0; k < 12; k++) pip(d('simple', 1, .32 + k * .042), 900); blip(d('simple', 1, .82), 880);   // the mask: red in every slit …
+    whoosh(d('only', 1, -.16), .55, SOFT); for (let k = 0; k < 12; k++) pip(d('only', 1, .42 + k * .042), 420); blip(d('only', 1, .92), 240);   // … and, down on the recorded song, in none
     whoosh(d('catches', 1, -.12), .95); { const a = d('catches', 1, .95), b = d('99', 1, .2); ripple(a, 30, b - a, 700, 1300, SOFT); }
     click(d('99'), STRONG); tap(d('99', 1, 1.4), SOFT); tap(d('99', 1, 2.3), SOFT); click(d('Suno')); click(d('Oodio'));
     whoosh(d('platforms', 1, -.2), 1.1, SOFT); whoosh(d('June', 1, -.4), .95); tap(d('twenty-five')); tap(d('Velvet'));
@@ -559,14 +579,14 @@ const shimmer = (t, d = 1.6, k = FULL) => { if (t != null) _shimmer(t, d, lv('sh
     thud(d('admitted')); tap(d('came')); click(d('Suno', 2));
     whoosh(d('busiest', 1, .3), .8); ripple(d('half', 1, -.75), 14, .7, 300, 720, SOFT); click(d('half'), STRONG); click(d('Deezer')); tap(d('made'));
     ripple(d('tags', 1, -.1), 9, .6, 720, 720);
-    whoosh(d('Velvet', 2, -.4), 1.25); shimmer(d('included', 1, -.7), 1.3); thud(d('AI-generated'), STRONG); }
+    whoosh(d('Velvet', 2, -.08), 1.05); shimmer(d('included', 1, -.08), 1.1); thud(d('AI-generated'), STRONG); }
   { const d = timesOf('the-close'), s0 = scene('the-close').start;
-    whoosh(s0 + .04, 1.0); click(d('97'), STRONG);
-    { const a = d('97', 1, .15), b = d('sharper', 1, .1); ripple(a, 60, b - a, 640, 300, SOFT); }   // ninety-seven listeners, one by one
+    whoosh(s0 + .04, 1.0); click(d('97', 1, -.05), STRONG); ripple(d('97', 1, .12), 40, .65, 640, 300, SOFT); tap(d('97', 1, .44), SOFT);   // the opening's hundred, each to a "?"
+    blip(d('us', 1, .13), 440, FULL, .2); tap(d("can't", 1, .28), SOFT);
+    whoosh(d('technology', 1, -.1), .6, SOFT); ripple(d('technology', 1, .42), 20, .76, 700, 1300, SOFT); click(d('getting', 1, .02), STRONG); tap(d('sharper', 1, .13), SOFT);   // the detector's hundred: 99 caught
     whoosh(d('Yet', 1, -.1), 1.0); { const a = d('Yet', 1, 1.0), b = d('recipe', 1, -.1); ripple(a, 28, b - a, 420, 760, FAINT); }   // tokens written, the song filling
     click(d('nine')); click(d('nine', 2)); click(d('thirty-six')); ripple(d('thirty-six', 1, .1), 20, .9, 620, 980, SOFT);
-    blip(d('decoder')); shimmer(d('quietly', 1, -.35), 2.6); tap(d('signing'));
-    whoosh(word('the-close', 'it', 1, true) + .05, 1.05, SOFT); }  // into the song, and the end card
+    blip(d('decoder')); whoosh(d('decoder', 1, -.2), .5, SOFT); shimmer(d('quietly', 1, -.05), 1.5); tap(d('signing')); ripple(d('signing', 1, -.02), 14, .86, 900, 1200, SOFT); }  // its spikes come out, turn upright, and the song is signed
 }
 
 // ── scene starts (rule 3): a whoosh under every pan between scenes, none where a scene enters on a match or a
@@ -740,10 +760,11 @@ const music = [
   cue('s19-chorus', SONG, CUE2, scene('back-to-sound').end, { srcIn: CHORUS2, gain: 8, fadeIn: .08, fadeOut: .45 }),
   cue('foley', 'music/schematic-foley.mp3', 0, TL.duration, { gain: FOLEY_GAIN, fadeIn: 0, fadeOut: 0 }),
 ];
-// chapter 2: the chorus heard quietly as its box lights, and one half-second note under "half a second"
-const tHook = word('too-far-back', 'chorus'), tNote = word('too-far-back', 'half');
-if (tHook != null) music.push(cue('ch2-chorus-hook', SONG, tHook - .1, tHook + 2.5, { srcIn: CHORUS1, gain: -6, fadeIn: .08, fadeOut: .6 }));
-if (tNote != null) music.push(cue('ch2-note', SONG, tNote - .1, tNote + .4, { srcIn: 124.124, gain: -4, fadeIn: .02, fadeOut: .08 }));
+// chapter 2: one half-second note alone in the pause after "half a second", and the chorus alone in the pause after
+// "…we first hear it." Both used to play under the words, where nobody could hear them (the creator's comment 13): an
+// excerpt plays only in a pause of its own, at the excerpts' level, with the bed out and 0.3 s of quiet before it.
+if (NOTE_AT != null) { music.push(cue('ch2-note', SONG, NOTE_AT, NOTE_AT + .5, { srcIn: 124.124, gain: 9, fadeIn: .02, fadeOut: .08 })); solo(NOTE_AT - .5, NOTE_AT + .9); }
+if (HOOK_AT != null) { music.push(cue('ch2-chorus-hook', SONG, HOOK_AT, HOOK_AT + HOOK_LEN, { srcIn: CHORUS1, gain: 8, fadeIn: .08, fadeOut: .5 })); solo(HOOK_AT - .7, HOOK_AT + HOOK_LEN - .3); }
 // chapter 5: the lullaby heard alone in two pauses, each starting 0.12 s after the last word before the pause (the
 // scenes draw from the same moment). cross-attention's pause after "…wheel." plays song 142.90–145.90, a passage 4 dB
 // quieter than the choruses with peaks as high, so it gets 2 dB more than they do and sits 2 LU under them;
@@ -796,7 +817,7 @@ const BED_SRC = 'music/mxwlwl0tt04.wav', BED = 'music/bed-level.wav', BED_LEN = 
   }
 }
 const endWord = scene('the-close').words.at(-1)[2];
-const gaps = [[CUE1 - .7, scene('our-song').end - .3], [CUE2 - .7, scene('back-to-sound').end - .3], tHook != null && [tHook - .4, tHook + 2.6],
+const gaps = [[CUE1 - .7, scene('our-song').end - .3], [CUE2 - .7, scene('back-to-sound').end - .3], 
   g1 && [g1[0] - .1, g1[0] + D1 + .3], G2 && [G2[0] - .1, G2[0] + D2 + .3], g3 && [g3[0] - .1, g3[0] + DD + .3], ...(learn ? learn.spans : []), ...SOLO].filter(Boolean).sort((a, b) => a[0] - b[0]);
 { let from = 0, n = 0; const lapEnd = x => (Math.floor((x + BED_XF + 1e-6) / BED_LEN) + 1) * BED_LEN - BED_XF;
   const lay = (a, b) => {   // the loop carries on where it was, so a gap sounds like the bed dipping out
@@ -833,7 +854,7 @@ writeFileSync(bp, JSON.stringify(board, null, 1));
 console.log(`foley peak ${peak.toFixed(2)} · ${music.length} cues: ${music.map(m => m.id).join(', ')}`);
 // the cue times the scenes draw from (a demo whose pause is not in the narration keeps its old time, with a warning)
 { const cf = path.join(HERE, 'scenes/common.js'); let c = readFileSync(cf, 'utf8');
-  const set = { CUE1, CUE2, DEMO_ROUGH: g1 && r3(g1[0] + .1), DEMO_FULL: G2 && r3(G2[0] + .1), DEMO_NOISE: g3 && r3(g3[0] + .1) };
+  const set = { CUE1, CUE2, DEMO_ROUGH: g1 && r3(g1[0] + .1), DEMO_FULL: G2 && r3(G2[0] + .1), DEMO_NOISE: g3 && r3(g3[0] + .1), NOTE_AT, HOOK_AT };
   for (const [k, v] of Object.entries(set)) { if (v == null) { console.warn(`  (no pause in the narration for ${k}: its demo is not placed, scenes/common.js keeps the old time)`); continue; } c = c.replace(new RegExp(`\\b${k} = [\\d.]+`), `${k} = ${v}`); }
   writeFileSync(cf, c);
   console.log('common.js: ' + Object.entries(set).map(([k, v]) => `${k} = ${v}`).join(', ')); }

@@ -1,0 +1,24 @@
+{
+ "$name": "other-money@cb",
+ "scene": "other-money",
+ "length": 36.843,
+ "dim": "3d",
+ "transition": {"kind":"dissolve","length":0.7},
+ "instances": [
+  {"ch":{},"id":"set","type":"set","about":"The table.","params":{"cx":-1782},"at":{"x":0,"y":0,"z":0}},
+  {"ch":{"ym":2026.5},"id":"city-sf","type":"city","about":"sf's start districts.","at":{"x":-6000,"y":0,"z":0},"params":{"metro":"sf","built":true,"skip":""}},
+  {"ch":{"flow":0,"empty":0,"dark":0},"id":"jars","type":"jars","about":"Savers and spenders.","at":{"x":-4782,"y":0,"z":1300}},
+  {"ch":{"up":0},"id":"none","type":"plate","about":"44 IN 100 · SAVE NONE OF IT","at":{"x":-4782,"y":0,"z":1620},"params":{"lines":["44 IN 100","SAVE NONE OF IT"],"w":300,"h":110}},
+  {"ch":{"up":0},"id":"habits","type":"plate","about":"4 → 5 IN 10 · BUYER AHEAD AT YEAR 10","at":{"x":-4782,"y":0,"z":1620},"params":{"lines":["4 → 5 IN 10","BUYER AHEAD AT YEAR 10"],"w":300,"h":110}},
+  {"ch":{"up":0},"id":"forced","type":"plate","about":"10% vs 2.5% · FORCED TO SELL","at":{"x":-4782,"y":0,"z":1620},"params":{"lines":["10% vs 2.5%","FORCED TO SELL"],"w":300,"h":110}},
+  {"ch":{"up":0},"id":"seven","type":"plate","about":"7 IN 10 · NOBODY INVESTS · YEAR 30","at":{"x":-5022,"y":0,"z":1620},"params":{"lines":["7 IN 10","NOBODY INVESTS · YEAR 30"],"w":300,"h":110}},
+  {"ch":{"up":0,"face":0},"id":"third","type":"plate","about":"THE DOWN PAYMENT","at":{"x":-4542,"y":0,"z":1620},"params":{"lines":["THE DOWN PAYMENT"],"w":300,"h":90}},
+  {"ch":{},"id":"camera","type":"camera","about":"The camera.","params":{"orbit":[-4782,110,1240,0,12,1950,30]},"at":{"x":0,"y":0,"z":0}}
+ ],
+ "clips": {"$lines":"clips.jsonl"},
+ "made": {
+  "by": "hand",
+  "at": 1797204946068,
+  "notes": "stage4.groups.boot (invests none 0.437; distress 0.102 vs 0.025), sweep.textbook.today[10] 0.402 vs 0.509, stress invest0 year 30."
+ }
+}

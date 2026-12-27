@@ -1,0 +1,26 @@
+{
+ "$name": "panel",
+ "about": "A hairline ink frame round a picture, drawn on clockwise from its top-left corner; it may carry a flat block of ground (a pale wash of a role, or charcoal) over its left share, and a small mono label above its top-left corner.",
+ "size": [760,420],
+ "params": {
+  "w": {"kind":"number","default":760},
+  "h": {"kind":"number","default":420},
+  "fill": {"kind":"choice","default":"none","about":"none, paper, cobalt, crimson, slate or night"},
+  "share": {"kind":"number","default":1,"about":"how much of its width the fill covers, from the left"},
+  "label": {"kind":"text","default":""},
+  "name": {
+   "kind": "text",
+   "default": "",
+   "about": "what the picture is, revealed under its lower-left corner in bold mono capitals beside a short bar"
+  },
+  "nameTone": {"kind":"choice","default":"ink"},
+  "nameSize": {"kind":"number","default":40}
+ },
+ "channels": {
+  "in": {"kind":"progress","default":1,"about":"0: not drawn; 1: whole"},
+  "draw": {"kind":"progress","default":1,"about":"the frame drawn on"},
+  "name": {"kind":"progress","default":0,"about":"the name risen"}
+ },
+ "code": {"file":"parts/panel/panel.js"},
+ "made": {"by":"hand","at":1796739934676}
+}

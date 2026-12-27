@@ -16,9 +16,8 @@ export function build() {
   X.node({ id: 'counts', type: 'note', about: 'WITHIN ±1σ: THE MARKET 1,846 · THE BELL 1,726 under the pile.', params: { value: '1,846 market · 1,726 bell', text: 'Days within ±1 sigma', align: 'left', tone: 'ink', size: 16, vsize: 30 }, at: { x: 915, y: 392 } });
   X.node({ id: 'chain', type: 'chain', about: 'Our reasoning as four slips: THE PUSHES ARE INDEPENDENT → THEY ADD UP → A BELL → σ = 0.92%; the arithmetic ticks in cobalt, the assumption turns crimson.', means: 'where the reasoning went wrong', at: { x: 0, y: 0 } });
   X.node({ id: 'indep', type: 'note', about: 'INDEPENDENT, the assumption from SC 04, lifted out of the chain; struck through when the pushes stop being independent.', means: 'the assumption that broke', params: { serif: 'Independent', align: 'center', vsize: 90, size: 1 }, at: { x: 270, y: 384, sc: .3 } });
-  X.node({ id: 'coin', type: 'coin', about: 'A coin dropped onto the page and tossed three times, each face it lands on left behind as a chip (H T T), then a blank chip: NO MEMORY.', means: 'no memory', params: { seq: 'HTT' }, at: { x: 800, y: 372, sc: 1.42 } });
+  X.node({ id: 'coin', type: 'coin', about: 'A coin dropped onto the page and tossed three times, each face it lands on left behind as a chip (H T T), then a blank chip with a question mark: nothing carries over (no words).', means: 'no memory', params: { seq: 'HTT' }, at: { x: 800, y: 372, sc: 1.42 } });
   X.node({ id: 'board', type: 'tipboard', about: 'The Galton board on its card at the right, the pile of ordinary days in its bins, every nail with a paddle swinging left or right on its own clock; three balls zigzag down into the middle. Then row after row the paddles lock to the left and turn crimson, each as the one above; one crimson ball bounces down the left nails, leaves the card and rolls out across the bare page to −22.6% past the break in the ruler: 19 OCT 1987.', means: 'the pushes stop being independent: every nail sends the ball the same way', params: { tag: '19 Oct 1987' }, at: { x: 800, y: 450 } });
-  X.node({ id: 'herdnote', type: 'note', about: 'SELLING BECAUSE OTHERS SELL, in crimson caps under INDEPENDENT at the left.', means: 'why the nails copy', params: { text: 'Selling because others sell', align: 'left', tone: 'crimson', size: 24 }, at: { x: 84, y: 336 } });
   X.node({ id: 'wild', type: 'rollsig', about: 'The Dow\'s ten years of daily returns and, under it, how wild the last 60 days were: calm 0.51%, wild 1.67%, against one fixed σ = 0.92%.', means: 'wild days come in bunches', params: { caption: 'How wild the last 60 days were', bandY: 300, sigY: 740, sh: 300, fixX: 1020 }, at: { x: 0, y: 0 } });
   X.node({ id: 'falls', type: 'falls', about: 'The Dow\'s one-day falls of 7% or more on one scale: 19 Oct 1987 −22.6% heading the slip; the bell\'s 7% as a dashed bar, 7% = 7.65σ, then the dashed line all nine dated bars since that Monday cross; at the right THE BELL: ONCE IN 1,500,000,000 YEARS over THE DOW SINCE THAT MONDAY: 9.', means: 'nine more', params: { crash: true }, at: { x: 0, y: 0 } });
 
@@ -30,7 +29,7 @@ export function build() {
   // 1: the model is broken; the pile was warning us
   const fk = T('freak');
   go('axis', 'out', fk - .6, fk - .2, 0, 1); go('worst', 'in', fk - .6, fk - .25, 1, 0); go('dowl', 'at.a', fk - .6, fk - .25, .25, 0); go('bell', 'at.a', fk - .6, fk - .25, .25, 0);
-  const g0 = fk - .2, g1 = T('pile', 0, 'p0901') + .3, br = fk - .4;
+  const g0 = fk - .2, g1 = T('histogram', 0, 'p0901') + .3, br = fk - .4;
   for (const [id, ch] of [['ground', 'dark'], ['hist', 'k'], ['bell', 'k']]) go(id, ch, g0, g0 + 1.1, 1, 0);
   move('hist', g0, g1, RULER, [0, 0, 1]); go('hist', 'at.a', g0, g0 + 1, .25, 1); go('hist', 'axis', g1 - .6, g1, 0, 1);
   [['at.x', RULER[0], 0], ['at.y', RULER[1], 0], ['at.sc', RULER[2], 1]].forEach(([ch, a0, v]) => { k('bell', ch, 0, a0); k('bell', ch, br + .45, a0); k('bell', ch, br + .5, v); });
@@ -38,11 +37,11 @@ export function build() {
   k('bell', 'draw', br + .5, 0); k('bell', 'draw', lk - .1, 0); k('bell', 'draw', T('closely') + .7, 1, 'eio'); k('bell', 'at.a', lk - .15, 0); k('bell', 'at.a', lk - .1, 1);
   X.beat(S('p0901').t, ['hist', 'bell'], 'the model is broken; the pile was warning us all along');
   // 2: one claim at a time: taller, thinner, fatter
-  const tl = T('taller'), qu = T('quiet'), th = T('thinner'), ft = T('fatter'), md = T('middle', 0, 'p0902');
-  go('tails', 'mid', md - .1, md + .7, 0, 1); go('tails', 'midTag', qu - .1, qu + .4, 0, 1); go('counts', 'in', qu + .2, qu + .7, 0, 1);
-  go('tails', 'mid', th - .2, th + .3, 1, .3); go('tails', 'midTag', th - .2, th + .2, 1, 0);
-  go('tails', 'shoulder', th - .1, th + .6, 0, 1); go('tails', 'shTag', th, th + .4, 0, 1);
-  go('tails', 'shTag', ft - .2, ft + .2, 1, 0); go('counts', 'in', ft - .2, ft + .2, 1, 0);
+  const tl = T('taller'), qu = T('dead-quiet'), th = T('thinner'), ft = T('fatter'), md = T('peak', 0, 'p0902');
+  go('tails', 'mid', md - .1, md + .7, 0, 1); go('counts', 'in', qu - .1, qu + .4, 0, 1);
+  go('tails', 'mid', th - .2, th + .3, 1, .3);
+  go('tails', 'shoulder', th - .1, th + .6, 0, 1);
+  go('counts', 'in', ft - .2, ft + .2, 1, 0);
   go('tails', 'fat', ft - .1, ft + .5, 0, 1);
   go('tails', 'dots', ft - .1, ft + 1.1, 0, 1, 'linear');
   go('tails', 'crim', T('violent') - .3, T('violent') + .5, 0, 1, 'linear');
@@ -51,44 +50,42 @@ export function build() {
   go('tails', 'fatName', T('fat') - .1, T('fat') + .4, 0, 1);
   X.beat(S('p0903').t, ['tails'], 'fat tails');
   // 4: the assumption: independent
-  const wr = T('wrong'), as = T('assumption'), ind = T('independent', 0, 'p0904');
+  const rs = T('breakdown'), wr = rs + .25, ar = T('math'), as = T('assumption'), ind = T('independence', 0, 'p0904');
   go('tails', 'out', wr, wr + .8, 0, 1);
-  for (const id of ['hist', 'bell']) { go(id, 'at.a', wr + .1, wr + 1.3, 1, .2); go(id, 'at.a', ind - .3, ind + .2, .2, 0); }
-  const rs = T('reasoning'), ar = T('arithmetic');
-  k('chain', 'in', rs - .1, 0); k('chain', 'in', wr + .6, 4, 'linear');
-  k('chain', 'tick', ar - .1, 0); k('chain', 'tick', ar + .9, 3, 'linear');
+  for (const id of ['hist', 'bell']) { go(id, 'at.a', wr + .1, Math.min(wr + 1.3, ind - .4), 1, .2); go(id, 'at.a', ind - .3, ind + .2, .2, 0); }
+  k('chain', 'in', rs - .1, 0); k('chain', 'in', ar - .15, 4, 'linear');
+  k('chain', 'tick', ar - .1, 0); k('chain', 'tick', Math.min(ar + .9, as - .2), 3, 'linear');
   go('chain', 'bad', as - .1, as + .4, 0, 1); go('chain', 'out', ind - .15, ind + .3, 0, 1);
   k('indep', 'in', 0, 0); go('indep', 'in', ind - .25, ind, 0, 1);
   for (const [ch, a, b] of [['at.x', 270, 800], ['at.y', 384, 300], ['at.sc', .3, 1]]) { k('indep', ch, 0, a); go('indep', ch, ind - .1, ind + .5, a, b, 'eio'); }
-  X.beat(S('p0904').t, ['indep'], 'where did our reasoning go wrong? in one assumption: independent');
+  X.beat(S('p0904').t, ['indep'], 'the breakdown was not in the math: in one assumption, independence');
   // 5: a coin never knows; people do; on some days people sell because others are selling
-  const cn = T('coin', 0, 'p0905'), pp = T('people', 0, 'p0905'), se = T('sell', 0, 'p0905');
+  const cn = T('coins', 0, 'p0905'), pp = T('traders', 0, 'p0905');
   for (const [ch, a, b] of [['at.sc', 1, .55], ['at.y', 300, 80]]) go('indep', ch, cn - .6, cn - .1, a, b);
-  const lf = T('last', 0, 'p0905'), fl = T('flip', 0, 'p0905');
+  const lf = T('memory', 0, 'p0905') - .35;
   // three tosses of .42 s, each landed face left as a chip; the blank chip on "last flip", NO MEMORY held before the board
-  go('coin', 'in', cn - .3, cn, 0, 1); k('coin', 'flips', cn + .02, 0); k('coin', 'flips', cn + 1.28, 3, 'linear');
-  go('coin', 'ask', lf + .12, lf + .42, 0, 1); go('coin', 'mem', lf + .25, lf + .55, 0, 1);
-  go('coin', 'at.a', pp - .3, pp + .05, 1, 0);
+  go('coin', 'in', cn - .45, cn - .15, 0, 1); k('coin', 'flips', cn - .13, 0); k('coin', 'flips', Math.max(cn + .9, pp - .5), 3, 'linear');
+  go('coin', 'ask', lf + .12, lf + .42, 0, 1);
+  go('coin', 'at.a', pp - .15, pp + .2, 1, 0);
   // the board comes in on "People do": three balls, each nail its own coin; INDEPENDENT moves to the left third
   go('board', 'in', pp - .15, pp + .3, 0, 1); k('board', 'time', pp, 0); k('board', 'time', L, L - pp, 'linear');
   for (const [ch, a, b] of [['at.x', 800, 262], ['at.y', 80, 250], ['at.sc', .55, .62]]) go('indep', ch, pp - .55, pp - .05, a, b, 'eio');
   // "because other people are selling": the paddles begin to copy the one above, row after row
-  const bc = T('because'), sp = T('stop', 0, 'p0906'), ln = T('line', 0, 'p0906'), cr = T('crash');
-  go('herdnote', 'in', bc - .1, bc + .4, 0, 1);
+  const bc = T('because', 0, 'p0905'), sp = T('stop', 0, 'p0906'), cr = T('crash');
   k('board', 'herd', bc - .25, 0); k('board', 'herd', sp, 1, 'linear');
-  X.beat(S('p0905').t, ['coin', 'board'], 'a coin never knows what the last flip did; people do');
+  X.beat(S('p0905').t, ['coin', 'board'], 'coins have no memory; traders do');
   // 6: they stop being independent; they line up: the ball goes down the left nails, off the board, a ripple becomes a crash
   go('indep', 'strike', sp - .1, sp + .5, 0, 1);
   // the ball is let go on "they", leaves the card on "a day", and stops on "crash" (run .9 is the landing)
-  const th0 = T('they', 0, 'p0906') - .15; k('board', 'run', th0, 0); k('board', 'run', th0 + (cr - th0) / .9, 1, 'linear');
-  X.beat(S('p0906').t, ['board'], 'they line up: a ripple becomes a crash');
+  const th0 = T('align', 0, 'p0906') - .15; k('board', 'run', th0, 0); k('board', 'run', th0 + (cr - th0) / .9, 1, 'linear');
+  X.beat(S('p0906').t, ['board'], 'the pushes align in one direction: a ripple becomes a crash');
   // 7: wild days come in bunches
-  const bu = T('bunches'), hf = T('half'), fx = T('fixed');
+  const hf = T('half'), fx = T('fixed');
   const an7 = S('p0907').t;
-  go('board', 'in', an7 - .1, an7 + .45, 1, 0); go('indep', 'in', an7 - .1, an7 + .45, 1, 0); go('herdnote', 'in', an7 - .1, an7 + .35, 1, 0);
+  go('board', 'in', an7 - .1, an7 + .45, 1, 0); go('indep', 'in', an7 - .1, an7 + .45, 1, 0);
   go('wild', 'in', an7 + .25, an7 + .85, 0, 1);
   const sg7 = T('ten', 0, 'p0907');
-  k('wild', 'draw', sg7 - .2, 0); k('wild', 'draw', T('between', 0, 'p0907') + .2, 1, 'linear'); go('wild', 'ghost', sg7 - .2, sg7 + .8, 0, 1);
+  k('wild', 'draw', sg7 - .2, 0); k('wild', 'draw', T('swung', 0, 'p0907') + .2, 1, 'linear'); go('wild', 'ghost', sg7 - .2, sg7 + .8, 0, 1);
   k('wild', 'ext', hf - .1, 0); k('wild', 'ext', hf + .4, .5); k('wild', 'ext', T('17') - .1, .5); k('wild', 'ext', T('17') + .4, 1);
   go('wild', 'fixed', fx - .2, fx + .6, 0, 1);
   k('wild', 'gap', T('calm') - .1, 0); k('wild', 'gap', T('calm') + .4, .5); k('wild', 'gap', T('storms') - .1, .5); k('wild', 'gap', T('storms') + .4, 1);
@@ -97,7 +94,7 @@ export function build() {
   const it = T('it', 0, 'p0908'), ni = T('nineteen', 0, 'p0908'), s7 = T('7', 0, 'p0908'), bn = T('billion'), si = T('since'), nn = T('nine', 0, 'p0908');
   go('wild', 'in', it - .1, it + .4, 1, 0);
   go('falls', 'in', it + .1, it + .6, 0, 1); go('falls', 'crash', ni - .1, E('eighty-seven', 0, 'p0908') + .2, 0, 1);
-  const fa = T('fall', 0, 'p0908');
+  const fa = s7 - .45;
   go('falls', 'seven', fa - .1, s7 + .3, 0, 1); go('falls', 'sig', s7 - .1, s7 + .4, 0, 1);
   go('falls', 'foot', bn - .1, bn + .5, 0, 1);
   go('falls', 'rows', T('years', 0, 'p0908') + .1, nn - .3, 0, 9, 'linear'); go('falls', 'count', nn - .15, nn + .35, 0, 1);
